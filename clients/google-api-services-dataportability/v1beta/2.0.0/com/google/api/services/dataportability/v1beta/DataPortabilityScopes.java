@@ -125,9 +125,6 @@ public class DataPortabilityScopes {
   /** Copy your Nest user information. */
   public static final String DATAPORTABILITY_NEST_USER = "https://www.googleapis.com/auth/dataportability.nest.user";
 
-  /** Move a copy of your food purchase and reservation activity. */
-  public static final String DATAPORTABILITY_ORDER_RESERVE_PURCHASES_RESERVATIONS = "https://www.googleapis.com/auth/dataportability.order_reserve.purchases_reservations";
-
   /** Usage and diagnostic data from your Pixel devices.. */
   public static final String DATAPORTABILITY_PIXEL_DEVICE_DATA = "https://www.googleapis.com/auth/dataportability.pixel.device_data";
 
@@ -283,7 +280,6 @@ public class DataPortabilityScopes {
     set.add(DATAPORTABILITY_NEST_CAMERA_VIDEO);
     set.add(DATAPORTABILITY_NEST_STORE);
     set.add(DATAPORTABILITY_NEST_USER);
-    set.add(DATAPORTABILITY_ORDER_RESERVE_PURCHASES_RESERVATIONS);
     set.add(DATAPORTABILITY_PIXEL_DEVICE_DATA);
     set.add(DATAPORTABILITY_PLAY_DEVICES);
     set.add(DATAPORTABILITY_PLAY_GROUPING);

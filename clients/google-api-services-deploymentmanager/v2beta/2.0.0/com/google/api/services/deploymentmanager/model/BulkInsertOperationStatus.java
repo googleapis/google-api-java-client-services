@@ -45,6 +45,16 @@ public final class BulkInsertOperationStatus extends com.google.api.client.json.
   private java.lang.Integer deletedVmCount;
 
   /**
+   * Output only. [Output Only] The time when the scheduler expects capacity for this location. The
+   * field is set only while the status is PENDING. The value 9999-12-31T23:59:59.999999999Z means
+   * that the scheduler expects no capacity. The field is absent when the scheduler gives no
+   * estimate, and it is cleared when the status changes.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private String estimatedAvailabilityTime;
+
+  /**
    * [Output Only] Count of VMs that started creating but encountered an error.
    * The value may be {@code null}.
    */
@@ -97,6 +107,29 @@ public final class BulkInsertOperationStatus extends com.google.api.client.json.
    */
   public BulkInsertOperationStatus setDeletedVmCount(java.lang.Integer deletedVmCount) {
     this.deletedVmCount = deletedVmCount;
+    return this;
+  }
+
+  /**
+   * Output only. [Output Only] The time when the scheduler expects capacity for this location. The
+   * field is set only while the status is PENDING. The value 9999-12-31T23:59:59.999999999Z means
+   * that the scheduler expects no capacity. The field is absent when the scheduler gives no
+   * estimate, and it is cleared when the status changes.
+   * @return value or {@code null} for none
+   */
+  public String getEstimatedAvailabilityTime() {
+    return estimatedAvailabilityTime;
+  }
+
+  /**
+   * Output only. [Output Only] The time when the scheduler expects capacity for this location. The
+   * field is set only while the status is PENDING. The value 9999-12-31T23:59:59.999999999Z means
+   * that the scheduler expects no capacity. The field is absent when the scheduler gives no
+   * estimate, and it is cleared when the status changes.
+   * @param estimatedAvailabilityTime estimatedAvailabilityTime or {@code null} for none
+   */
+  public BulkInsertOperationStatus setEstimatedAvailabilityTime(String estimatedAvailabilityTime) {
+    this.estimatedAvailabilityTime = estimatedAvailabilityTime;
     return this;
   }
 

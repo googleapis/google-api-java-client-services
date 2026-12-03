@@ -39,6 +39,13 @@ package com.google.api.services.deploymentmanager.model;
 public final class Operation extends com.google.api.client.json.GenericJson {
 
   /**
+   * Output only. [Output Only] Operation metadata for agentConversations.sendMessage.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private AgentConversationsSendMessageOperationMetadata agentConversationsSendMessageOperationMetadata;
+
+  /**
    * [Output Only] The value of `requestId` if you provided it in the request. Not present
    * otherwise.
    * The value may be {@code null}.
@@ -156,6 +163,20 @@ public final class Operation extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
+
+  /**
+   * Output only. [Output Only] Operation metadata for microVms.export.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private MicroVmsExportOperationMetadata microVmsExportOperationMetadata;
+
+  /**
+   * Output only. [Output Only] Operation metadata for microVms.import.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private MicroVmsImportOperationMetadata microVmsImportOperationMetadata;
 
   /**
    * [Output Only] Name of the operation.
@@ -295,6 +316,23 @@ public final class Operation extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private java.lang.String zone;
+
+  /**
+   * Output only. [Output Only] Operation metadata for agentConversations.sendMessage.
+   * @return value or {@code null} for none
+   */
+  public AgentConversationsSendMessageOperationMetadata getAgentConversationsSendMessageOperationMetadata() {
+    return agentConversationsSendMessageOperationMetadata;
+  }
+
+  /**
+   * Output only. [Output Only] Operation metadata for agentConversations.sendMessage.
+   * @param agentConversationsSendMessageOperationMetadata agentConversationsSendMessageOperationMetadata or {@code null} for none
+   */
+  public Operation setAgentConversationsSendMessageOperationMetadata(AgentConversationsSendMessageOperationMetadata agentConversationsSendMessageOperationMetadata) {
+    this.agentConversationsSendMessageOperationMetadata = agentConversationsSendMessageOperationMetadata;
+    return this;
+  }
 
   /**
    * [Output Only] The value of `requestId` if you provided it in the request. Not present
@@ -579,6 +617,40 @@ public final class Operation extends com.google.api.client.json.GenericJson {
    */
   public Operation setKind(java.lang.String kind) {
     this.kind = kind;
+    return this;
+  }
+
+  /**
+   * Output only. [Output Only] Operation metadata for microVms.export.
+   * @return value or {@code null} for none
+   */
+  public MicroVmsExportOperationMetadata getMicroVmsExportOperationMetadata() {
+    return microVmsExportOperationMetadata;
+  }
+
+  /**
+   * Output only. [Output Only] Operation metadata for microVms.export.
+   * @param microVmsExportOperationMetadata microVmsExportOperationMetadata or {@code null} for none
+   */
+  public Operation setMicroVmsExportOperationMetadata(MicroVmsExportOperationMetadata microVmsExportOperationMetadata) {
+    this.microVmsExportOperationMetadata = microVmsExportOperationMetadata;
+    return this;
+  }
+
+  /**
+   * Output only. [Output Only] Operation metadata for microVms.import.
+   * @return value or {@code null} for none
+   */
+  public MicroVmsImportOperationMetadata getMicroVmsImportOperationMetadata() {
+    return microVmsImportOperationMetadata;
+  }
+
+  /**
+   * Output only. [Output Only] Operation metadata for microVms.import.
+   * @param microVmsImportOperationMetadata microVmsImportOperationMetadata or {@code null} for none
+   */
+  public Operation setMicroVmsImportOperationMetadata(MicroVmsImportOperationMetadata microVmsImportOperationMetadata) {
+    this.microVmsImportOperationMetadata = microVmsImportOperationMetadata;
     return this;
   }
 

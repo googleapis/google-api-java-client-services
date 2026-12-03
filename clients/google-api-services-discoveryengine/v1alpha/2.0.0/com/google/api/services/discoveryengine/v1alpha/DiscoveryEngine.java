@@ -7091,20 +7091,22 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
            * This request holds the parameters needed by the discoveryengine server.  After setting any
            * optional parameters, call the {@link Mcp#execute()} method to invoke the remote operation.
            *
-           * @param projectsId
-           * @param locationsId
-           * @param collectionsId
+           * @param name Required. The DataConnector the MCP request is for. Format:
+           *        `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
            * @return the request
            */
-          public Mcp mcp(java.lang.String projectsId, java.lang.String locationsId, java.lang.String collectionsId) throws java.io.IOException {
-            Mcp result = new Mcp(projectsId, locationsId, collectionsId);
+          public Mcp mcp(java.lang.String name) throws java.io.IOException {
+            Mcp result = new Mcp(name);
             initialize(result);
             return result;
           }
 
           public class Mcp extends DiscoveryEngineRequest<com.google.api.services.discoveryengine.v1alpha.model.GoogleApiHttpBody> {
 
-            private static final String REST_PATH = "v1alpha/projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataConnector/mcp";
+            private static final String REST_PATH = "v1alpha/{+name}/mcp";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataConnector$");
 
             /**
              * ServeMcpDeleteRequest serves a MCP DELETE request.
@@ -7116,16 +7118,18 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
              * {@link Mcp#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
              * must be called to initialize this instance immediately after invoking the constructor. </p>
              *
-             * @param projectsId
-             * @param locationsId
-             * @param collectionsId
+             * @param name Required. The DataConnector the MCP request is for. Format:
+           *        `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
              * @since 1.13
              */
-            protected Mcp(java.lang.String projectsId, java.lang.String locationsId, java.lang.String collectionsId) {
+            protected Mcp(java.lang.String name) {
               super(DiscoveryEngine.this, "DELETE", REST_PATH, null, com.google.api.services.discoveryengine.v1alpha.model.GoogleApiHttpBody.class);
-              this.projectsId = com.google.api.client.util.Preconditions.checkNotNull(projectsId, "Required parameter projectsId must be specified.");
-              this.locationsId = com.google.api.client.util.Preconditions.checkNotNull(locationsId, "Required parameter locationsId must be specified.");
-              this.collectionsId = com.google.api.client.util.Preconditions.checkNotNull(collectionsId, "Required parameter collectionsId must be specified.");
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataConnector$");
+              }
             }
 
             @Override
@@ -7183,80 +7187,63 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
               return (Mcp) super.setUploadProtocol(uploadProtocol);
             }
 
+            /**
+             * Required. The DataConnector the MCP request is for. Format:
+             * `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
+             */
             @com.google.api.client.util.Key
-            private java.lang.String projectsId;
+            private java.lang.String name;
+
+            /** Required. The DataConnector the MCP request is for. Format:
+           `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
+             */
+            public java.lang.String getName() {
+              return name;
+            }
 
             /**
-
+             * Required. The DataConnector the MCP request is for. Format:
+             * `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
              */
-            public java.lang.String getProjectsId() {
-              return projectsId;
-            }
-
-            public Mcp setProjectsId(java.lang.String projectsId) {
-              this.projectsId = projectsId;
-              return this;
-            }
-
-            @com.google.api.client.util.Key
-            private java.lang.String locationsId;
-
-            /**
-
-             */
-            public java.lang.String getLocationsId() {
-              return locationsId;
-            }
-
-            public Mcp setLocationsId(java.lang.String locationsId) {
-              this.locationsId = locationsId;
-              return this;
-            }
-
-            @com.google.api.client.util.Key
-            private java.lang.String collectionsId;
-
-            /**
-
-             */
-            public java.lang.String getCollectionsId() {
-              return collectionsId;
-            }
-
-            public Mcp setCollectionsId(java.lang.String collectionsId) {
-              this.collectionsId = collectionsId;
+            public Mcp setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataConnector$");
+              }
+              this.name = name;
               return this;
             }
 
             /** The HTTP Content-Type header value specifying the content type of the body. */
-            @com.google.api.client.util.Key
-            private java.lang.String contentType;
+            @com.google.api.client.util.Key("httpBody.contentType")
+            private java.lang.String httpBodyContentType;
 
             /** The HTTP Content-Type header value specifying the content type of the body.
              */
-            public java.lang.String getContentType() {
-              return contentType;
+            public java.lang.String getHttpBodyContentType() {
+              return httpBodyContentType;
             }
 
             /** The HTTP Content-Type header value specifying the content type of the body. */
-            public Mcp setContentType(java.lang.String contentType) {
-              this.contentType = contentType;
+            public Mcp setHttpBodyContentType(java.lang.String httpBodyContentType) {
+              this.httpBodyContentType = httpBodyContentType;
               return this;
             }
 
             /** The HTTP request/response body as raw binary. */
-            @com.google.api.client.util.Key
-            private java.lang.String data;
+            @com.google.api.client.util.Key("httpBody.data")
+            private java.lang.String httpBodyData;
 
             /** The HTTP request/response body as raw binary.
              */
-            public java.lang.String getData() {
-              return data;
+            public java.lang.String getHttpBodyData() {
+              return httpBodyData;
             }
 
             /** The HTTP request/response body as raw binary. */
-            public Mcp setData(java.lang.String data) {
-              this.data = data;
+            public Mcp setHttpBodyData(java.lang.String httpBodyData) {
+              this.httpBodyData = httpBodyData;
               return this;
             }
 
@@ -7264,21 +7251,21 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
              * Application specific response metadata. Must be set in the first response for
              * streaming APIs.
              */
-            @com.google.api.client.util.Key
-            private java.util.List<java.lang.Object> extensions;
+            @com.google.api.client.util.Key("httpBody.extensions")
+            private java.util.List<java.lang.Object> httpBodyExtensions;
 
             /** Application specific response metadata. Must be set in the first response for streaming APIs.
              */
-            public java.util.List<java.lang.Object> getExtensions() {
-              return extensions;
+            public java.util.List<java.lang.Object> getHttpBodyExtensions() {
+              return httpBodyExtensions;
             }
 
             /**
              * Application specific response metadata. Must be set in the first response for
              * streaming APIs.
              */
-            public Mcp setExtensions(java.util.List<java.lang.Object> extensions) {
-              this.extensions = extensions;
+            public Mcp setHttpBodyExtensions(java.util.List<java.lang.Object> httpBodyExtensions) {
+              this.httpBodyExtensions = httpBodyExtensions;
               return this;
             }
 
@@ -31159,6 +31146,162 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                   return (Patch) super.set(parameterName, value);
                 }
               }
+              /**
+               * Transfers ownership of an Agent to a new owner. The new owner becomes the agent's only owner. The
+               * previous owner loses access unless `previous_owner_disposition` keeps them as a user. The
+               * previous owner's schedules and event triggers on the agent are disabled (their configuration
+               * stays on the agent), and the new owner is notified. Requires the `discoveryengine.agents.manage`
+               * permission on the agent. Private agents cannot be transferred. A failed call can be retried with
+               * the same request; the retry completes the transfer.
+               *
+               * Create a request for the method "agents.transferAgentOwner".
+               *
+               * This request holds the parameters needed by the discoveryengine server.  After setting any
+               * optional parameters, call the {@link TransferAgentOwner#execute()} method to invoke the remote
+               * operation.
+               *
+               * @param name Required. The name of the Agent whose ownership is being transferred. Format: `projects/{project}/lo
+               *        cations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}/agents
+               *        /{agent}`
+               * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequest}
+               * @return the request
+               */
+              public TransferAgentOwner transferAgentOwner(java.lang.String name, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequest content) throws java.io.IOException {
+                TransferAgentOwner result = new TransferAgentOwner(name, content);
+                initialize(result);
+                return result;
+              }
+
+              public class TransferAgentOwner extends DiscoveryEngineRequest<com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerResponse> {
+
+                private static final String REST_PATH = "v1alpha/{+name}:transferAgentOwner";
+
+                private final java.util.regex.Pattern NAME_PATTERN =
+                    java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/assistants/[^/]+/agents/[^/]+$");
+
+                /**
+                 * Transfers ownership of an Agent to a new owner. The new owner becomes the agent's only owner.
+                 * The previous owner loses access unless `previous_owner_disposition` keeps them as a user. The
+                 * previous owner's schedules and event triggers on the agent are disabled (their configuration
+                 * stays on the agent), and the new owner is notified. Requires the
+                 * `discoveryengine.agents.manage` permission on the agent. Private agents cannot be transferred.
+                 * A failed call can be retried with the same request; the retry completes the transfer.
+                 *
+                 * Create a request for the method "agents.transferAgentOwner".
+                 *
+                 * This request holds the parameters needed by the the discoveryengine server.  After setting any
+                 * optional parameters, call the {@link TransferAgentOwner#execute()} method to invoke the remote
+                 * operation. <p> {@link TransferAgentOwner#initialize(com.google.api.client.googleapis.services.A
+                 * bstractGoogleClientRequest)} must be called to initialize this instance immediately after
+                 * invoking the constructor. </p>
+                 *
+                 * @param name Required. The name of the Agent whose ownership is being transferred. Format: `projects/{project}/lo
+               *        cations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}/agents
+               *        /{agent}`
+                 * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequest}
+                 * @since 1.13
+                 */
+                protected TransferAgentOwner(java.lang.String name, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequest content) {
+                  super(DiscoveryEngine.this, "POST", REST_PATH, content, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerResponse.class);
+                  this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+                  if (!getSuppressPatternChecks()) {
+                    com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                        "Parameter name must conform to the pattern " +
+                        "^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/assistants/[^/]+/agents/[^/]+$");
+                  }
+                }
+
+                @Override
+                public TransferAgentOwner set$Xgafv(java.lang.String $Xgafv) {
+                  return (TransferAgentOwner) super.set$Xgafv($Xgafv);
+                }
+
+                @Override
+                public TransferAgentOwner setAccessToken(java.lang.String accessToken) {
+                  return (TransferAgentOwner) super.setAccessToken(accessToken);
+                }
+
+                @Override
+                public TransferAgentOwner setAlt(java.lang.String alt) {
+                  return (TransferAgentOwner) super.setAlt(alt);
+                }
+
+                @Override
+                public TransferAgentOwner setCallback(java.lang.String callback) {
+                  return (TransferAgentOwner) super.setCallback(callback);
+                }
+
+                @Override
+                public TransferAgentOwner setFields(java.lang.String fields) {
+                  return (TransferAgentOwner) super.setFields(fields);
+                }
+
+                @Override
+                public TransferAgentOwner setKey(java.lang.String key) {
+                  return (TransferAgentOwner) super.setKey(key);
+                }
+
+                @Override
+                public TransferAgentOwner setOauthToken(java.lang.String oauthToken) {
+                  return (TransferAgentOwner) super.setOauthToken(oauthToken);
+                }
+
+                @Override
+                public TransferAgentOwner setPrettyPrint(java.lang.Boolean prettyPrint) {
+                  return (TransferAgentOwner) super.setPrettyPrint(prettyPrint);
+                }
+
+                @Override
+                public TransferAgentOwner setQuotaUser(java.lang.String quotaUser) {
+                  return (TransferAgentOwner) super.setQuotaUser(quotaUser);
+                }
+
+                @Override
+                public TransferAgentOwner setUploadType(java.lang.String uploadType) {
+                  return (TransferAgentOwner) super.setUploadType(uploadType);
+                }
+
+                @Override
+                public TransferAgentOwner setUploadProtocol(java.lang.String uploadProtocol) {
+                  return (TransferAgentOwner) super.setUploadProtocol(uploadProtocol);
+                }
+
+                /**
+                 * Required. The name of the Agent whose ownership is being transferred. Format: `pr
+                 * ojects/{project}/locations/{location}/collections/{collection}/engines/{engine}/a
+                 * ssistants/{assistant}/agents/{agent}`
+                 */
+                @com.google.api.client.util.Key
+                private java.lang.String name;
+
+                /** Required. The name of the Agent whose ownership is being transferred. Format: `projects/{project}/l
+               ocations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}/agents/{agent}
+               `
+                 */
+                public java.lang.String getName() {
+                  return name;
+                }
+
+                /**
+                 * Required. The name of the Agent whose ownership is being transferred. Format: `pr
+                 * ojects/{project}/locations/{location}/collections/{collection}/engines/{engine}/a
+                 * ssistants/{assistant}/agents/{agent}`
+                 */
+                public TransferAgentOwner setName(java.lang.String name) {
+                  if (!getSuppressPatternChecks()) {
+                    com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                        "Parameter name must conform to the pattern " +
+                        "^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/assistants/[^/]+/agents/[^/]+$");
+                  }
+                  this.name = name;
+                  return this;
+                }
+
+                @Override
+                public TransferAgentOwner set(String parameterName, Object value) {
+                  return (TransferAgentOwner) super.set(parameterName, value);
+                }
+              }
 
               /**
                * An accessor for creating requests from the Files collection.
@@ -37580,6 +37723,158 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
               @Override
               public Patch set(String parameterName, Object value) {
                 return (Patch) super.set(parameterName, value);
+              }
+            }
+            /**
+             * Validates an A2A 3-legged-OAuth (3LO) downstream-auth consent flow after the user returns from
+             * the third-party consent screen, and finalizes the downstream credential with Auth Manager.
+             *
+             * Create a request for the method "sessions.validateUserAuthorization".
+             *
+             * This request holds the parameters needed by the discoveryengine server.  After setting any
+             * optional parameters, call the {@link ValidateUserAuthorization#execute()} method to invoke the
+             * remote operation.
+             *
+             * @param session Required. The resource name of the assist Session that initiated the consent flow. Used together
+             *        with `downstream_connector` to recover the server-stored `consent_nonce`. Format: `project
+             *        s/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{sessi
+             *        on}`
+             * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationRequest}
+             * @return the request
+             */
+            public ValidateUserAuthorization validateUserAuthorization(java.lang.String session, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationRequest content) throws java.io.IOException {
+              ValidateUserAuthorization result = new ValidateUserAuthorization(session, content);
+              initialize(result);
+              return result;
+            }
+
+            public class ValidateUserAuthorization extends DiscoveryEngineRequest<com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationResponse> {
+
+              private static final String REST_PATH = "v1alpha/{+session}:validateUserAuthorization";
+
+              private final java.util.regex.Pattern SESSION_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/sessions/[^/]+$");
+
+              /**
+               * Validates an A2A 3-legged-OAuth (3LO) downstream-auth consent flow after the user returns from
+               * the third-party consent screen, and finalizes the downstream credential with Auth Manager.
+               *
+               * Create a request for the method "sessions.validateUserAuthorization".
+               *
+               * This request holds the parameters needed by the the discoveryengine server.  After setting any
+               * optional parameters, call the {@link ValidateUserAuthorization#execute()} method to invoke the
+               * remote operation. <p> {@link ValidateUserAuthorization#initialize(com.google.api.client.googlea
+               * pis.services.AbstractGoogleClientRequest)} must be called to initialize this instance
+               * immediately after invoking the constructor. </p>
+               *
+               * @param session Required. The resource name of the assist Session that initiated the consent flow. Used together
+             *        with `downstream_connector` to recover the server-stored `consent_nonce`. Format: `project
+             *        s/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{sessi
+             *        on}`
+               * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationRequest}
+               * @since 1.13
+               */
+              protected ValidateUserAuthorization(java.lang.String session, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationRequest content) {
+                super(DiscoveryEngine.this, "POST", REST_PATH, content, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationResponse.class);
+                this.session = com.google.api.client.util.Preconditions.checkNotNull(session, "Required parameter session must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(SESSION_PATTERN.matcher(session).matches(),
+                      "Parameter session must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/sessions/[^/]+$");
+                }
+              }
+
+              @Override
+              public ValidateUserAuthorization set$Xgafv(java.lang.String $Xgafv) {
+                return (ValidateUserAuthorization) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public ValidateUserAuthorization setAccessToken(java.lang.String accessToken) {
+                return (ValidateUserAuthorization) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public ValidateUserAuthorization setAlt(java.lang.String alt) {
+                return (ValidateUserAuthorization) super.setAlt(alt);
+              }
+
+              @Override
+              public ValidateUserAuthorization setCallback(java.lang.String callback) {
+                return (ValidateUserAuthorization) super.setCallback(callback);
+              }
+
+              @Override
+              public ValidateUserAuthorization setFields(java.lang.String fields) {
+                return (ValidateUserAuthorization) super.setFields(fields);
+              }
+
+              @Override
+              public ValidateUserAuthorization setKey(java.lang.String key) {
+                return (ValidateUserAuthorization) super.setKey(key);
+              }
+
+              @Override
+              public ValidateUserAuthorization setOauthToken(java.lang.String oauthToken) {
+                return (ValidateUserAuthorization) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public ValidateUserAuthorization setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (ValidateUserAuthorization) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public ValidateUserAuthorization setQuotaUser(java.lang.String quotaUser) {
+                return (ValidateUserAuthorization) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public ValidateUserAuthorization setUploadType(java.lang.String uploadType) {
+                return (ValidateUserAuthorization) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public ValidateUserAuthorization setUploadProtocol(java.lang.String uploadProtocol) {
+                return (ValidateUserAuthorization) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The resource name of the assist Session that initiated the consent flow.
+               * Used together with `downstream_connector` to recover the server-stored
+               * `consent_nonce`. Format: `projects/{project}/locations/{location}/collections/{coll
+               * ection}/engines/{engine}/sessions/{session}`
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String session;
+
+              /** Required. The resource name of the assist Session that initiated the consent flow. Used together
+             with `downstream_connector` to recover the server-stored `consent_nonce`. Format: `projects/{projec
+             t}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}`
+               */
+              public java.lang.String getSession() {
+                return session;
+              }
+
+              /**
+               * Required. The resource name of the assist Session that initiated the consent flow.
+               * Used together with `downstream_connector` to recover the server-stored
+               * `consent_nonce`. Format: `projects/{project}/locations/{location}/collections/{coll
+               * ection}/engines/{engine}/sessions/{session}`
+               */
+              public ValidateUserAuthorization setSession(java.lang.String session) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(SESSION_PATTERN.matcher(session).matches(),
+                      "Parameter session must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/sessions/[^/]+$");
+                }
+                this.session = session;
+                return this;
+              }
+
+              @Override
+              public ValidateUserAuthorization set(String parameterName, Object value) {
+                return (ValidateUserAuthorization) super.set(parameterName, value);
               }
             }
 
@@ -67053,560 +67348,6 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
             @Override
             public List set(String parameterName, Object value) {
               return (List) super.set(parameterName, value);
-            }
-          }
-
-        }
-        /**
-         * An accessor for creating requests from the UserAvailabilities collection.
-         *
-         * <p>The typical use is:</p>
-         * <pre>
-         *   {@code DiscoveryEngine discoveryengine = new DiscoveryEngine(...);}
-         *   {@code DiscoveryEngine.UserAvailabilities.List request = discoveryengine.userAvailabilities().list(parameters ...)}
-         * </pre>
-         *
-         * @return the resource collection
-         */
-        public UserAvailabilities userAvailabilities() {
-          return new UserAvailabilities();
-        }
-
-        /**
-         * The "userAvailabilities" collection of methods.
-         */
-        public class UserAvailabilities {
-
-          /**
-           * Updates multiple UserAvailabilitys.
-           *
-           * Create a request for the method "userAvailabilities.batchUpdate".
-           *
-           * This request holds the parameters needed by the discoveryengine server.  After setting any
-           * optional parameters, call the {@link BatchUpdate#execute()} method to invoke the remote
-           * operation.
-           *
-           * @param parent Required. The parent UserStore resource name, format:
-           *        `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-           * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesRequest}
-           * @return the request
-           */
-          public BatchUpdate batchUpdate(java.lang.String parent, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesRequest content) throws java.io.IOException {
-            BatchUpdate result = new BatchUpdate(parent, content);
-            initialize(result);
-            return result;
-          }
-
-          public class BatchUpdate extends DiscoveryEngineRequest<com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesResponse> {
-
-            private static final String REST_PATH = "v1alpha/{+parent}/userAvailabilities:batchUpdate";
-
-            private final java.util.regex.Pattern PARENT_PATTERN =
-                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-
-            /**
-             * Updates multiple UserAvailabilitys.
-             *
-             * Create a request for the method "userAvailabilities.batchUpdate".
-             *
-             * This request holds the parameters needed by the the discoveryengine server.  After setting any
-             * optional parameters, call the {@link BatchUpdate#execute()} method to invoke the remote
-             * operation. <p> {@link
-             * BatchUpdate#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
-             * must be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * @param parent Required. The parent UserStore resource name, format:
-           *        `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesRequest}
-             * @since 1.13
-             */
-            protected BatchUpdate(java.lang.String parent, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesRequest content) {
-              super(DiscoveryEngine.this, "POST", REST_PATH, content, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesResponse.class);
-              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-              }
-            }
-
-            @Override
-            public BatchUpdate set$Xgafv(java.lang.String $Xgafv) {
-              return (BatchUpdate) super.set$Xgafv($Xgafv);
-            }
-
-            @Override
-            public BatchUpdate setAccessToken(java.lang.String accessToken) {
-              return (BatchUpdate) super.setAccessToken(accessToken);
-            }
-
-            @Override
-            public BatchUpdate setAlt(java.lang.String alt) {
-              return (BatchUpdate) super.setAlt(alt);
-            }
-
-            @Override
-            public BatchUpdate setCallback(java.lang.String callback) {
-              return (BatchUpdate) super.setCallback(callback);
-            }
-
-            @Override
-            public BatchUpdate setFields(java.lang.String fields) {
-              return (BatchUpdate) super.setFields(fields);
-            }
-
-            @Override
-            public BatchUpdate setKey(java.lang.String key) {
-              return (BatchUpdate) super.setKey(key);
-            }
-
-            @Override
-            public BatchUpdate setOauthToken(java.lang.String oauthToken) {
-              return (BatchUpdate) super.setOauthToken(oauthToken);
-            }
-
-            @Override
-            public BatchUpdate setPrettyPrint(java.lang.Boolean prettyPrint) {
-              return (BatchUpdate) super.setPrettyPrint(prettyPrint);
-            }
-
-            @Override
-            public BatchUpdate setQuotaUser(java.lang.String quotaUser) {
-              return (BatchUpdate) super.setQuotaUser(quotaUser);
-            }
-
-            @Override
-            public BatchUpdate setUploadType(java.lang.String uploadType) {
-              return (BatchUpdate) super.setUploadType(uploadType);
-            }
-
-            @Override
-            public BatchUpdate setUploadProtocol(java.lang.String uploadProtocol) {
-              return (BatchUpdate) super.setUploadProtocol(uploadProtocol);
-            }
-
-            /**
-             * Required. The parent UserStore resource name, format:
-             * `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            @com.google.api.client.util.Key
-            private java.lang.String parent;
-
-            /** Required. The parent UserStore resource name, format:
-           `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            public java.lang.String getParent() {
-              return parent;
-            }
-
-            /**
-             * Required. The parent UserStore resource name, format:
-             * `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            public BatchUpdate setParent(java.lang.String parent) {
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-              }
-              this.parent = parent;
-              return this;
-            }
-
-            @Override
-            public BatchUpdate set(String parameterName, Object value) {
-              return (BatchUpdate) super.set(parameterName, value);
-            }
-          }
-          /**
-           * Lists the UserAvailabilitys.
-           *
-           * Create a request for the method "userAvailabilities.list".
-           *
-           * This request holds the parameters needed by the discoveryengine server.  After setting any
-           * optional parameters, call the {@link List#execute()} method to invoke the remote operation.
-           *
-           * @param parent Required. The parent UserStore resource name, format:
-           *        `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-           * @return the request
-           */
-          public List list(java.lang.String parent) throws java.io.IOException {
-            List result = new List(parent);
-            initialize(result);
-            return result;
-          }
-
-          public class List extends DiscoveryEngineRequest<com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaListUserAvailabilitiesResponse> {
-
-            private static final String REST_PATH = "v1alpha/{+parent}/userAvailabilities";
-
-            private final java.util.regex.Pattern PARENT_PATTERN =
-                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-
-            /**
-             * Lists the UserAvailabilitys.
-             *
-             * Create a request for the method "userAvailabilities.list".
-             *
-             * This request holds the parameters needed by the the discoveryengine server.  After setting any
-             * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
-             * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
-             * must be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * @param parent Required. The parent UserStore resource name, format:
-           *        `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             * @since 1.13
-             */
-            protected List(java.lang.String parent) {
-              super(DiscoveryEngine.this, "GET", REST_PATH, null, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaListUserAvailabilitiesResponse.class);
-              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-              }
-            }
-
-            @Override
-            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
-              return super.executeUsingHead();
-            }
-
-            @Override
-            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
-              return super.buildHttpRequestUsingHead();
-            }
-
-            @Override
-            public List set$Xgafv(java.lang.String $Xgafv) {
-              return (List) super.set$Xgafv($Xgafv);
-            }
-
-            @Override
-            public List setAccessToken(java.lang.String accessToken) {
-              return (List) super.setAccessToken(accessToken);
-            }
-
-            @Override
-            public List setAlt(java.lang.String alt) {
-              return (List) super.setAlt(alt);
-            }
-
-            @Override
-            public List setCallback(java.lang.String callback) {
-              return (List) super.setCallback(callback);
-            }
-
-            @Override
-            public List setFields(java.lang.String fields) {
-              return (List) super.setFields(fields);
-            }
-
-            @Override
-            public List setKey(java.lang.String key) {
-              return (List) super.setKey(key);
-            }
-
-            @Override
-            public List setOauthToken(java.lang.String oauthToken) {
-              return (List) super.setOauthToken(oauthToken);
-            }
-
-            @Override
-            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
-              return (List) super.setPrettyPrint(prettyPrint);
-            }
-
-            @Override
-            public List setQuotaUser(java.lang.String quotaUser) {
-              return (List) super.setQuotaUser(quotaUser);
-            }
-
-            @Override
-            public List setUploadType(java.lang.String uploadType) {
-              return (List) super.setUploadType(uploadType);
-            }
-
-            @Override
-            public List setUploadProtocol(java.lang.String uploadProtocol) {
-              return (List) super.setUploadProtocol(uploadProtocol);
-            }
-
-            /**
-             * Required. The parent UserStore resource name, format:
-             * `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            @com.google.api.client.util.Key
-            private java.lang.String parent;
-
-            /** Required. The parent UserStore resource name, format:
-           `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            public java.lang.String getParent() {
-              return parent;
-            }
-
-            /**
-             * Required. The parent UserStore resource name, format:
-             * `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            public List setParent(java.lang.String parent) {
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-              }
-              this.parent = parent;
-              return this;
-            }
-
-            /**
-             * Optional. Filter for the list request. Supported fields (only `user_principal` is
-             * supported for now): * `user_principal` (will be normalized for matching) Examples: *
-             * `user_principal = "user1@example.com"` to list user availability for
-             * `user1@example.com`.
-             */
-            @com.google.api.client.util.Key
-            private java.lang.String filter;
-
-            /** Optional. Filter for the list request. Supported fields (only `user_principal` is supported for
-           now): * `user_principal` (will be normalized for matching) Examples: * `user_principal =
-           "user1@example.com"` to list user availability for `user1@example.com`.
-             */
-            public java.lang.String getFilter() {
-              return filter;
-            }
-
-            /**
-             * Optional. Filter for the list request. Supported fields (only `user_principal` is
-             * supported for now): * `user_principal` (will be normalized for matching) Examples: *
-             * `user_principal = "user1@example.com"` to list user availability for
-             * `user1@example.com`.
-             */
-            public List setFilter(java.lang.String filter) {
-              this.filter = filter;
-              return this;
-            }
-
-            /**
-             * Optional. Requested page size. Server may return fewer items than requested. If
-             * unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be
-             * coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned.
-             */
-            @com.google.api.client.util.Key
-            private java.lang.Integer pageSize;
-
-            /** Optional. Requested page size. Server may return fewer items than requested. If unspecified,
-           defaults to 100. The maximum value is 1000; values above 1000 will be coerced to 1000. If this
-           field is negative, an INVALID_ARGUMENT error is returned.
-             */
-            public java.lang.Integer getPageSize() {
-              return pageSize;
-            }
-
-            /**
-             * Optional. Requested page size. Server may return fewer items than requested. If
-             * unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be
-             * coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned.
-             */
-            public List setPageSize(java.lang.Integer pageSize) {
-              this.pageSize = pageSize;
-              return this;
-            }
-
-            /**
-             * Optional. A page token, received from a previous `ListUserAvailabilities` call.
-             * Provide this to retrieve the subsequent page. When paginating, all other parameters
-             * provided to `ListUserAvailabilities` must match the call that provided the page
-             * token.
-             */
-            @com.google.api.client.util.Key
-            private java.lang.String pageToken;
-
-            /** Optional. A page token, received from a previous `ListUserAvailabilities` call. Provide this to
-           retrieve the subsequent page. When paginating, all other parameters provided to
-           `ListUserAvailabilities` must match the call that provided the page token.
-             */
-            public java.lang.String getPageToken() {
-              return pageToken;
-            }
-
-            /**
-             * Optional. A page token, received from a previous `ListUserAvailabilities` call.
-             * Provide this to retrieve the subsequent page. When paginating, all other parameters
-             * provided to `ListUserAvailabilities` must match the call that provided the page
-             * token.
-             */
-            public List setPageToken(java.lang.String pageToken) {
-              this.pageToken = pageToken;
-              return this;
-            }
-
-            @Override
-            public List set(String parameterName, Object value) {
-              return (List) super.set(parameterName, value);
-            }
-          }
-
-        }
-        /**
-         * An accessor for creating requests from the UserAvailability collection.
-         *
-         * <p>The typical use is:</p>
-         * <pre>
-         *   {@code DiscoveryEngine discoveryengine = new DiscoveryEngine(...);}
-         *   {@code DiscoveryEngine.UserAvailability.List request = discoveryengine.userAvailability().list(parameters ...)}
-         * </pre>
-         *
-         * @return the resource collection
-         */
-        public UserAvailability userAvailability() {
-          return new UserAvailability();
-        }
-
-        /**
-         * The "userAvailability" collection of methods.
-         */
-        public class UserAvailability {
-
-          /**
-           * Updates a UserAvailability.
-           *
-           * Create a request for the method "userAvailability.update".
-           *
-           * This request holds the parameters needed by the discoveryengine server.  After setting any
-           * optional parameters, call the {@link Update#execute()} method to invoke the remote operation.
-           *
-           * @param parent Optional. The parent UserStore resource name, format:
-           *        `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-           * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest}
-           * @return the request
-           */
-          public Update update(java.lang.String parent, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest content) throws java.io.IOException {
-            Update result = new Update(parent, content);
-            initialize(result);
-            return result;
-          }
-
-          public class Update extends DiscoveryEngineRequest<com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaUserAvailability> {
-
-            private static final String REST_PATH = "v1alpha/{+parent}/userAvailability:update";
-
-            private final java.util.regex.Pattern PARENT_PATTERN =
-                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-
-            /**
-             * Updates a UserAvailability.
-             *
-             * Create a request for the method "userAvailability.update".
-             *
-             * This request holds the parameters needed by the the discoveryengine server.  After setting any
-             * optional parameters, call the {@link Update#execute()} method to invoke the remote operation.
-             * <p> {@link
-             * Update#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
-             * be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * @param parent Optional. The parent UserStore resource name, format:
-           *        `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest}
-             * @since 1.13
-             */
-            protected Update(java.lang.String parent, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest content) {
-              super(DiscoveryEngine.this, "POST", REST_PATH, content, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaUserAvailability.class);
-              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-              }
-            }
-
-            @Override
-            public Update set$Xgafv(java.lang.String $Xgafv) {
-              return (Update) super.set$Xgafv($Xgafv);
-            }
-
-            @Override
-            public Update setAccessToken(java.lang.String accessToken) {
-              return (Update) super.setAccessToken(accessToken);
-            }
-
-            @Override
-            public Update setAlt(java.lang.String alt) {
-              return (Update) super.setAlt(alt);
-            }
-
-            @Override
-            public Update setCallback(java.lang.String callback) {
-              return (Update) super.setCallback(callback);
-            }
-
-            @Override
-            public Update setFields(java.lang.String fields) {
-              return (Update) super.setFields(fields);
-            }
-
-            @Override
-            public Update setKey(java.lang.String key) {
-              return (Update) super.setKey(key);
-            }
-
-            @Override
-            public Update setOauthToken(java.lang.String oauthToken) {
-              return (Update) super.setOauthToken(oauthToken);
-            }
-
-            @Override
-            public Update setPrettyPrint(java.lang.Boolean prettyPrint) {
-              return (Update) super.setPrettyPrint(prettyPrint);
-            }
-
-            @Override
-            public Update setQuotaUser(java.lang.String quotaUser) {
-              return (Update) super.setQuotaUser(quotaUser);
-            }
-
-            @Override
-            public Update setUploadType(java.lang.String uploadType) {
-              return (Update) super.setUploadType(uploadType);
-            }
-
-            @Override
-            public Update setUploadProtocol(java.lang.String uploadProtocol) {
-              return (Update) super.setUploadProtocol(uploadProtocol);
-            }
-
-            /**
-             * Optional. The parent UserStore resource name, format:
-             * `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            @com.google.api.client.util.Key
-            private java.lang.String parent;
-
-            /** Optional. The parent UserStore resource name, format:
-           `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            public java.lang.String getParent() {
-              return parent;
-            }
-
-            /**
-             * Optional. The parent UserStore resource name, format:
-             * `projects/{project}/locations/{location}/userStores/{user_store_id}`.
-             */
-            public Update setParent(java.lang.String parent) {
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/userStores/[^/]+$");
-              }
-              this.parent = parent;
-              return this;
-            }
-
-            @Override
-            public Update set(String parameterName, Object value) {
-              return (Update) super.set(parameterName, value);
             }
           }
 

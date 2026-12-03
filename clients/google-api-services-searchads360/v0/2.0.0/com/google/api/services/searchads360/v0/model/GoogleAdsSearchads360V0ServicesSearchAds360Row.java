@@ -408,6 +408,13 @@ public final class GoogleAdsSearchads360V0ServicesSearchAds360Row extends com.go
   private GoogleAdsSearchads360V0ResourcesProductGroupView productGroupView;
 
   /**
+   * The Search Ads 360 bidding strategy referenced in the query.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy searchAds360BiddingStrategy;
+
+  /**
    * The segments.
    * The value may be {@code null}.
    */
@@ -1347,6 +1354,23 @@ public final class GoogleAdsSearchads360V0ServicesSearchAds360Row extends com.go
    */
   public GoogleAdsSearchads360V0ServicesSearchAds360Row setProductGroupView(GoogleAdsSearchads360V0ResourcesProductGroupView productGroupView) {
     this.productGroupView = productGroupView;
+    return this;
+  }
+
+  /**
+   * The Search Ads 360 bidding strategy referenced in the query.
+   * @return value or {@code null} for none
+   */
+  public GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy getSearchAds360BiddingStrategy() {
+    return searchAds360BiddingStrategy;
+  }
+
+  /**
+   * The Search Ads 360 bidding strategy referenced in the query.
+   * @param searchAds360BiddingStrategy searchAds360BiddingStrategy or {@code null} for none
+   */
+  public GoogleAdsSearchads360V0ServicesSearchAds360Row setSearchAds360BiddingStrategy(GoogleAdsSearchads360V0ResourcesSearchAds360BiddingStrategy searchAds360BiddingStrategy) {
+    this.searchAds360BiddingStrategy = searchAds360BiddingStrategy;
     return this;
   }
 

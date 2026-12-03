@@ -388,41 +388,6 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperationResponse exten
   private GoogleAdsSearchads360V23ServicesMutateExperimentResult experimentResult;
 
   /**
-   * The result for the keyword plan ad group keyword mutate.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult keywordPlanAdGroupKeywordResult;
-
-  /**
-   * The result for the keyword plan ad group mutate.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult keywordPlanAdGroupResult;
-
-  /**
-   * The result for the keyword plan campaign keyword mutate.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult keywordPlanCampaignKeywordResult;
-
-  /**
-   * The result for the keyword plan campaign mutate.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult keywordPlanCampaignResult;
-
-  /**
-   * The result for the keyword plan mutate.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult keywordPlanResult;
-
-  /**
    * The result for the label mutate.
    * The value may be {@code null}.
    */
@@ -444,6 +409,13 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperationResponse exten
   private GoogleAdsSearchads360V23ServicesMutateRemarketingActionResult remarketingActionResult;
 
   /**
+   * The result for the Search Ads 360 bidding strategy mutate.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult searchAds360BiddingStrategyResult;
+
+  /**
    * The result for the Search Ads 360 campaign mutate.
    * The value may be {@code null}.
    */
@@ -463,13 +435,6 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperationResponse exten
    */
   @com.google.api.client.util.Key
   private GoogleAdsSearchads360V23ServicesMutateSharedSetResult sharedSetResult;
-
-  /**
-   * The result for the Smart campaign setting mutate.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult smartCampaignSettingResult;
 
   /**
    * The result for the user list mutate.
@@ -1346,91 +1311,6 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperationResponse exten
   }
 
   /**
-   * The result for the keyword plan ad group keyword mutate.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult getKeywordPlanAdGroupKeywordResult() {
-    return keywordPlanAdGroupKeywordResult;
-  }
-
-  /**
-   * The result for the keyword plan ad group keyword mutate.
-   * @param keywordPlanAdGroupKeywordResult keywordPlanAdGroupKeywordResult or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperationResponse setKeywordPlanAdGroupKeywordResult(GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordResult keywordPlanAdGroupKeywordResult) {
-    this.keywordPlanAdGroupKeywordResult = keywordPlanAdGroupKeywordResult;
-    return this;
-  }
-
-  /**
-   * The result for the keyword plan ad group mutate.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult getKeywordPlanAdGroupResult() {
-    return keywordPlanAdGroupResult;
-  }
-
-  /**
-   * The result for the keyword plan ad group mutate.
-   * @param keywordPlanAdGroupResult keywordPlanAdGroupResult or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperationResponse setKeywordPlanAdGroupResult(GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupResult keywordPlanAdGroupResult) {
-    this.keywordPlanAdGroupResult = keywordPlanAdGroupResult;
-    return this;
-  }
-
-  /**
-   * The result for the keyword plan campaign keyword mutate.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult getKeywordPlanCampaignKeywordResult() {
-    return keywordPlanCampaignKeywordResult;
-  }
-
-  /**
-   * The result for the keyword plan campaign keyword mutate.
-   * @param keywordPlanCampaignKeywordResult keywordPlanCampaignKeywordResult or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperationResponse setKeywordPlanCampaignKeywordResult(GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordResult keywordPlanCampaignKeywordResult) {
-    this.keywordPlanCampaignKeywordResult = keywordPlanCampaignKeywordResult;
-    return this;
-  }
-
-  /**
-   * The result for the keyword plan campaign mutate.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult getKeywordPlanCampaignResult() {
-    return keywordPlanCampaignResult;
-  }
-
-  /**
-   * The result for the keyword plan campaign mutate.
-   * @param keywordPlanCampaignResult keywordPlanCampaignResult or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperationResponse setKeywordPlanCampaignResult(GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignResult keywordPlanCampaignResult) {
-    this.keywordPlanCampaignResult = keywordPlanCampaignResult;
-    return this;
-  }
-
-  /**
-   * The result for the keyword plan mutate.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult getKeywordPlanResult() {
-    return keywordPlanResult;
-  }
-
-  /**
-   * The result for the keyword plan mutate.
-   * @param keywordPlanResult keywordPlanResult or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperationResponse setKeywordPlanResult(GoogleAdsSearchads360V23ServicesMutateKeywordPlansResult keywordPlanResult) {
-    this.keywordPlanResult = keywordPlanResult;
-    return this;
-  }
-
-  /**
    * The result for the label mutate.
    * @return value or {@code null} for none
    */
@@ -1482,6 +1362,23 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperationResponse exten
   }
 
   /**
+   * The result for the Search Ads 360 bidding strategy mutate.
+   * @return value or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult getSearchAds360BiddingStrategyResult() {
+    return searchAds360BiddingStrategyResult;
+  }
+
+  /**
+   * The result for the Search Ads 360 bidding strategy mutate.
+   * @param searchAds360BiddingStrategyResult searchAds360BiddingStrategyResult or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23ServicesMutateOperationResponse setSearchAds360BiddingStrategyResult(GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult searchAds360BiddingStrategyResult) {
+    this.searchAds360BiddingStrategyResult = searchAds360BiddingStrategyResult;
+    return this;
+  }
+
+  /**
    * The result for the Search Ads 360 campaign mutate.
    * @return value or {@code null} for none
    */
@@ -1529,23 +1426,6 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperationResponse exten
    */
   public GoogleAdsSearchads360V23ServicesMutateOperationResponse setSharedSetResult(GoogleAdsSearchads360V23ServicesMutateSharedSetResult sharedSetResult) {
     this.sharedSetResult = sharedSetResult;
-    return this;
-  }
-
-  /**
-   * The result for the Smart campaign setting mutate.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult getSmartCampaignSettingResult() {
-    return smartCampaignSettingResult;
-  }
-
-  /**
-   * The result for the Smart campaign setting mutate.
-   * @param smartCampaignSettingResult smartCampaignSettingResult or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperationResponse setSmartCampaignSettingResult(GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult smartCampaignSettingResult) {
-    this.smartCampaignSettingResult = smartCampaignSettingResult;
     return this;
   }
 

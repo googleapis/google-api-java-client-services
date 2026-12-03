@@ -31,7 +31,11 @@ package com.google.api.services.searchads360.v23.model;
 public final class GoogleAdsSearchads360V23ResourcesUserInterest extends com.google.api.client.json.GenericJson {
 
   /**
-   * Output only. Availability information of the user interest.
+   * Output only. Availability information of the user interest. This field is empty when
+   * `launched_to_all` is true, or when `launched_to_all` is false and the user interest is not
+   * generally available for targeting (for example, deprecated or restricted user interests). When
+   * `launched_to_all` is false and the user interest is launched only to specific channels or
+   * locales, this field lists those availabilities.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -44,7 +48,10 @@ public final class GoogleAdsSearchads360V23ResourcesUserInterest extends com.goo
   }
 
   /**
-   * Output only. True if the user interest is launched to all channels and locales.
+   * Output only. True if the user interest is launched to all channels and locales. When true,
+   * `availabilities` is empty. When false, `availabilities` is populated for user interests that
+   * are launched only to specific channels or locales, and is empty if the user interest is not
+   * generally available for targeting (for example, deprecated or restricted user interests).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -87,7 +94,11 @@ public final class GoogleAdsSearchads360V23ResourcesUserInterest extends com.goo
   private java.lang.String userInterestParent;
 
   /**
-   * Output only. Availability information of the user interest.
+   * Output only. Availability information of the user interest. This field is empty when
+   * `launched_to_all` is true, or when `launched_to_all` is false and the user interest is not
+   * generally available for targeting (for example, deprecated or restricted user interests). When
+   * `launched_to_all` is false and the user interest is launched only to specific channels or
+   * locales, this field lists those availabilities.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleAdsSearchads360V23CommonCriterionCategoryAvailability> getAvailabilities() {
@@ -95,7 +106,11 @@ public final class GoogleAdsSearchads360V23ResourcesUserInterest extends com.goo
   }
 
   /**
-   * Output only. Availability information of the user interest.
+   * Output only. Availability information of the user interest. This field is empty when
+   * `launched_to_all` is true, or when `launched_to_all` is false and the user interest is not
+   * generally available for targeting (for example, deprecated or restricted user interests). When
+   * `launched_to_all` is false and the user interest is launched only to specific channels or
+   * locales, this field lists those availabilities.
    * @param availabilities availabilities or {@code null} for none
    */
   public GoogleAdsSearchads360V23ResourcesUserInterest setAvailabilities(java.util.List<GoogleAdsSearchads360V23CommonCriterionCategoryAvailability> availabilities) {
@@ -104,7 +119,10 @@ public final class GoogleAdsSearchads360V23ResourcesUserInterest extends com.goo
   }
 
   /**
-   * Output only. True if the user interest is launched to all channels and locales.
+   * Output only. True if the user interest is launched to all channels and locales. When true,
+   * `availabilities` is empty. When false, `availabilities` is populated for user interests that
+   * are launched only to specific channels or locales, and is empty if the user interest is not
+   * generally available for targeting (for example, deprecated or restricted user interests).
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getLaunchedToAll() {
@@ -112,7 +130,10 @@ public final class GoogleAdsSearchads360V23ResourcesUserInterest extends com.goo
   }
 
   /**
-   * Output only. True if the user interest is launched to all channels and locales.
+   * Output only. True if the user interest is launched to all channels and locales. When true,
+   * `availabilities` is empty. When false, `availabilities` is populated for user interests that
+   * are launched only to specific channels or locales, and is empty if the user interest is not
+   * generally available for targeting (for example, deprecated or restricted user interests).
    * @param launchedToAll launchedToAll or {@code null} for none
    */
   public GoogleAdsSearchads360V23ResourcesUserInterest setLaunchedToAll(java.lang.Boolean launchedToAll) {

@@ -53,7 +53,7 @@ public final class GoogleAdsSearchads360V0ResourcesCampaignShoppingSetting exten
    * 20 characters including uppercase letters, numbers, hyphens, and underscores. If you previously
    * used the deprecated `sales_country` in the two-letter country code (`XX`) format, the
    * `feed_label` field should be used instead. For more information see the [feed
-   * label](//support.google.com/merchants/answer/12453549) support article.
+   * label](https://support.google.com/merchants/answer/12453549) support article.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -126,7 +126,7 @@ public final class GoogleAdsSearchads360V0ResourcesCampaignShoppingSetting exten
    * 20 characters including uppercase letters, numbers, hyphens, and underscores. If you previously
    * used the deprecated `sales_country` in the two-letter country code (`XX`) format, the
    * `feed_label` field should be used instead. For more information see the [feed
-   * label](//support.google.com/merchants/answer/12453549) support article.
+   * label](https://support.google.com/merchants/answer/12453549) support article.
    * @return value or {@code null} for none
    */
   public java.lang.String getFeedLabel() {
@@ -138,7 +138,7 @@ public final class GoogleAdsSearchads360V0ResourcesCampaignShoppingSetting exten
    * 20 characters including uppercase letters, numbers, hyphens, and underscores. If you previously
    * used the deprecated `sales_country` in the two-letter country code (`XX`) format, the
    * `feed_label` field should be used instead. For more information see the [feed
-   * label](//support.google.com/merchants/answer/12453549) support article.
+   * label](https://support.google.com/merchants/answer/12453549) support article.
    * @param feedLabel feedLabel or {@code null} for none
    */
   public GoogleAdsSearchads360V0ResourcesCampaignShoppingSetting setFeedLabel(java.lang.String feedLabel) {

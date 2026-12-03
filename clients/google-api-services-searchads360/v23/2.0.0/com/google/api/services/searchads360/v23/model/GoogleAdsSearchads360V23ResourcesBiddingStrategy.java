@@ -41,6 +41,15 @@ public final class GoogleAdsSearchads360V23ResourcesBiddingStrategy extends com.
   private java.lang.Long alignedCampaignBudgetId;
 
   /**
+   * Immutable. Whether Google Ads auction-time bidding is enabled for this bidding strategy. This
+   * field does not cover Microsoft Advertising auction-time bidding. You can set this field only
+   * when you create the bidding strategy. The default value is false.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean auctionTimeBiddingEnabled;
+
+  /**
    * Output only. The number of campaigns attached to this bidding strategy. This field is read-
    * only.
    * The value may be {@code null}.
@@ -118,6 +127,20 @@ public final class GoogleAdsSearchads360V23ResourcesBiddingStrategy extends com.
   private java.lang.Long nonRemovedCampaignCount;
 
   /**
+   * Immutable. Whether this bidding strategy is a Search Ads 360 portfolio group. A portfolio group
+   * is the parent strategy of a multi-target portfolio. You can set this field only when you create
+   * the bidding strategy. To add a sub-strategy to a portfolio group, set
+   * `SearchAds360BiddingStrategy.portfolio_group_bidding_strategy` on the sub-strategy. Each sub-
+   * strategy must have the same bidding strategy type, currency, and Google Ads and Microsoft
+   * Advertising auction-time bidding settings as the portfolio group. A portfolio group cannot be a
+   * sub-strategy of another portfolio group. Campaigns must use a sub-strategy. A campaign cannot
+   * use a portfolio group directly.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean portfolioGroupEnabled;
+
+  /**
    * Immutable. The resource name of the bidding strategy. Bidding strategy resource names have the
    * form: `customers/{customer_id}/biddingStrategies/{bidding_strategy_id}`
    * The value may be {@code null}.
@@ -190,6 +213,27 @@ public final class GoogleAdsSearchads360V23ResourcesBiddingStrategy extends com.
    */
   public GoogleAdsSearchads360V23ResourcesBiddingStrategy setAlignedCampaignBudgetId(java.lang.Long alignedCampaignBudgetId) {
     this.alignedCampaignBudgetId = alignedCampaignBudgetId;
+    return this;
+  }
+
+  /**
+   * Immutable. Whether Google Ads auction-time bidding is enabled for this bidding strategy. This
+   * field does not cover Microsoft Advertising auction-time bidding. You can set this field only
+   * when you create the bidding strategy. The default value is false.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getAuctionTimeBiddingEnabled() {
+    return auctionTimeBiddingEnabled;
+  }
+
+  /**
+   * Immutable. Whether Google Ads auction-time bidding is enabled for this bidding strategy. This
+   * field does not cover Microsoft Advertising auction-time bidding. You can set this field only
+   * when you create the bidding strategy. The default value is false.
+   * @param auctionTimeBiddingEnabled auctionTimeBiddingEnabled or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23ResourcesBiddingStrategy setAuctionTimeBiddingEnabled(java.lang.Boolean auctionTimeBiddingEnabled) {
+    this.auctionTimeBiddingEnabled = auctionTimeBiddingEnabled;
     return this;
   }
 
@@ -371,6 +415,37 @@ public final class GoogleAdsSearchads360V23ResourcesBiddingStrategy extends com.
    */
   public GoogleAdsSearchads360V23ResourcesBiddingStrategy setNonRemovedCampaignCount(java.lang.Long nonRemovedCampaignCount) {
     this.nonRemovedCampaignCount = nonRemovedCampaignCount;
+    return this;
+  }
+
+  /**
+   * Immutable. Whether this bidding strategy is a Search Ads 360 portfolio group. A portfolio group
+   * is the parent strategy of a multi-target portfolio. You can set this field only when you create
+   * the bidding strategy. To add a sub-strategy to a portfolio group, set
+   * `SearchAds360BiddingStrategy.portfolio_group_bidding_strategy` on the sub-strategy. Each sub-
+   * strategy must have the same bidding strategy type, currency, and Google Ads and Microsoft
+   * Advertising auction-time bidding settings as the portfolio group. A portfolio group cannot be a
+   * sub-strategy of another portfolio group. Campaigns must use a sub-strategy. A campaign cannot
+   * use a portfolio group directly.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getPortfolioGroupEnabled() {
+    return portfolioGroupEnabled;
+  }
+
+  /**
+   * Immutable. Whether this bidding strategy is a Search Ads 360 portfolio group. A portfolio group
+   * is the parent strategy of a multi-target portfolio. You can set this field only when you create
+   * the bidding strategy. To add a sub-strategy to a portfolio group, set
+   * `SearchAds360BiddingStrategy.portfolio_group_bidding_strategy` on the sub-strategy. Each sub-
+   * strategy must have the same bidding strategy type, currency, and Google Ads and Microsoft
+   * Advertising auction-time bidding settings as the portfolio group. A portfolio group cannot be a
+   * sub-strategy of another portfolio group. Campaigns must use a sub-strategy. A campaign cannot
+   * use a portfolio group directly.
+   * @param portfolioGroupEnabled portfolioGroupEnabled or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23ResourcesBiddingStrategy setPortfolioGroupEnabled(java.lang.Boolean portfolioGroupEnabled) {
+    this.portfolioGroupEnabled = portfolioGroupEnabled;
     return this;
   }
 

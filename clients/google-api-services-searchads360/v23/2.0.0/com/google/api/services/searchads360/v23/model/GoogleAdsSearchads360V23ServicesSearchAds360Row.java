@@ -1178,6 +1178,13 @@ public final class GoogleAdsSearchads360V23ServicesSearchAds360Row extends com.g
   private GoogleAdsSearchads360V23ResourcesRemarketingAction remarketingAction;
 
   /**
+   * The Search Ads 360 bidding strategy referenced in the query.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy searchAds360BiddingStrategy;
+
+  /**
    * The Search Ads 360 campaign referenced in the query.
    * The value may be {@code null}.
    */
@@ -4099,6 +4106,23 @@ public final class GoogleAdsSearchads360V23ServicesSearchAds360Row extends com.g
    */
   public GoogleAdsSearchads360V23ServicesSearchAds360Row setRemarketingAction(GoogleAdsSearchads360V23ResourcesRemarketingAction remarketingAction) {
     this.remarketingAction = remarketingAction;
+    return this;
+  }
+
+  /**
+   * The Search Ads 360 bidding strategy referenced in the query.
+   * @return value or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy getSearchAds360BiddingStrategy() {
+    return searchAds360BiddingStrategy;
+  }
+
+  /**
+   * The Search Ads 360 bidding strategy referenced in the query.
+   * @param searchAds360BiddingStrategy searchAds360BiddingStrategy or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23ServicesSearchAds360Row setSearchAds360BiddingStrategy(GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy searchAds360BiddingStrategy) {
+    this.searchAds360BiddingStrategy = searchAds360BiddingStrategy;
     return this;
   }
 

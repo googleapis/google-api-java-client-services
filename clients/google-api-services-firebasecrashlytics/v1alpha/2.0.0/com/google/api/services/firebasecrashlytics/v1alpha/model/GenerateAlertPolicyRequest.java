@@ -38,7 +38,20 @@ public final class GenerateAlertPolicyRequest extends com.google.api.client.json
   private java.lang.String alertType;
 
   /**
-   * Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE.
+   * Optional. Channel format to generate the alert policy for, which determines both the template
+   * format and language. `EMAIL` always uses the requester's language preference with a rich HTML
+   * template, and `INTEGRATION` always uses en-US with a concise Markdown template. Defaults to
+   * EMAIL behavior when unspecified.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String channelFormat;
+
+  /**
+   * Optional. Deprecated: Prefer `channel_format`, which determines both the template format and
+   * language (`EMAIL` always uses the requester's language preference with a rich HTML template,
+   * and `INTEGRATION` always uses en-US with a concise Markdown template). Optional. Language to
+   * use for the alert policy. Defaults to USER_PREFERENCE.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -62,7 +75,33 @@ public final class GenerateAlertPolicyRequest extends com.google.api.client.json
   }
 
   /**
-   * Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE.
+   * Optional. Channel format to generate the alert policy for, which determines both the template
+   * format and language. `EMAIL` always uses the requester's language preference with a rich HTML
+   * template, and `INTEGRATION` always uses en-US with a concise Markdown template. Defaults to
+   * EMAIL behavior when unspecified.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getChannelFormat() {
+    return channelFormat;
+  }
+
+  /**
+   * Optional. Channel format to generate the alert policy for, which determines both the template
+   * format and language. `EMAIL` always uses the requester's language preference with a rich HTML
+   * template, and `INTEGRATION` always uses en-US with a concise Markdown template. Defaults to
+   * EMAIL behavior when unspecified.
+   * @param channelFormat channelFormat or {@code null} for none
+   */
+  public GenerateAlertPolicyRequest setChannelFormat(java.lang.String channelFormat) {
+    this.channelFormat = channelFormat;
+    return this;
+  }
+
+  /**
+   * Optional. Deprecated: Prefer `channel_format`, which determines both the template format and
+   * language (`EMAIL` always uses the requester's language preference with a rich HTML template,
+   * and `INTEGRATION` always uses en-US with a concise Markdown template). Optional. Language to
+   * use for the alert policy. Defaults to USER_PREFERENCE.
    * @return value or {@code null} for none
    */
   public java.lang.String getLanguage() {
@@ -70,7 +109,10 @@ public final class GenerateAlertPolicyRequest extends com.google.api.client.json
   }
 
   /**
-   * Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE.
+   * Optional. Deprecated: Prefer `channel_format`, which determines both the template format and
+   * language (`EMAIL` always uses the requester's language preference with a rich HTML template,
+   * and `INTEGRATION` always uses en-US with a concise Markdown template). Optional. Language to
+   * use for the alert policy. Defaults to USER_PREFERENCE.
    * @param language language or {@code null} for none
    */
   public GenerateAlertPolicyRequest setLanguage(java.lang.String language) {

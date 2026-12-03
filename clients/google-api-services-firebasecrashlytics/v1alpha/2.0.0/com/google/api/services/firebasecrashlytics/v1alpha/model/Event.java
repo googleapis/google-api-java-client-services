@@ -90,6 +90,13 @@ public final class Event extends com.google.api.client.json.GenericJson {
   private java.lang.String crashlyticsSdkVersion;
 
   /**
+   * Output only. Mobile only. Unique identifier for the Crashlytics device session.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String crashlyticsSessionId;
+
+  /**
    * Custom keys set by the developer during the session.
    * The value may be {@code null}.
    */
@@ -396,6 +403,23 @@ public final class Event extends com.google.api.client.json.GenericJson {
    */
   public Event setCrashlyticsSdkVersion(java.lang.String crashlyticsSdkVersion) {
     this.crashlyticsSdkVersion = crashlyticsSdkVersion;
+    return this;
+  }
+
+  /**
+   * Output only. Mobile only. Unique identifier for the Crashlytics device session.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getCrashlyticsSessionId() {
+    return crashlyticsSessionId;
+  }
+
+  /**
+   * Output only. Mobile only. Unique identifier for the Crashlytics device session.
+   * @param crashlyticsSessionId crashlyticsSessionId or {@code null} for none
+   */
+  public Event setCrashlyticsSessionId(java.lang.String crashlyticsSessionId) {
+    this.crashlyticsSessionId = crashlyticsSessionId;
     return this;
   }
 

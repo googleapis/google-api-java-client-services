@@ -67,10 +67,8 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
 
   /**
    * The video's privacy status. In a `videos.insert` request, if you don't specify a value for this
-   * property, the uploaded video's privacy status defaults to `public`. Certain uploads might
-   * default to `private` based on creator account settings, as explained in the [YouTube Help
-   * Center](https://support.google.com/youtube/answer/157177). Videos uploaded from unverified API
-   * projects are not restricted to private viewing mode.
+   * property, the uploaded video's privacy status defaults to `public`. Videos uploaded from
+   * unverified API projects are not restricted to private viewing mode.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -203,10 +201,8 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
 
   /**
    * The video's privacy status. In a `videos.insert` request, if you don't specify a value for this
-   * property, the uploaded video's privacy status defaults to `public`. Certain uploads might
-   * default to `private` based on creator account settings, as explained in the [YouTube Help
-   * Center](https://support.google.com/youtube/answer/157177). Videos uploaded from unverified API
-   * projects are not restricted to private viewing mode.
+   * property, the uploaded video's privacy status defaults to `public`. Videos uploaded from
+   * unverified API projects are not restricted to private viewing mode.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrivacyStatus() {
@@ -215,10 +211,8 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
 
   /**
    * The video's privacy status. In a `videos.insert` request, if you don't specify a value for this
-   * property, the uploaded video's privacy status defaults to `public`. Certain uploads might
-   * default to `private` based on creator account settings, as explained in the [YouTube Help
-   * Center](https://support.google.com/youtube/answer/157177). Videos uploaded from unverified API
-   * projects are not restricted to private viewing mode.
+   * property, the uploaded video's privacy status defaults to `public`. Videos uploaded from
+   * unverified API projects are not restricted to private viewing mode.
    * @param privacyStatus privacyStatus or {@code null} for none
    */
   public VideoStatus setPrivacyStatus(java.lang.String privacyStatus) {

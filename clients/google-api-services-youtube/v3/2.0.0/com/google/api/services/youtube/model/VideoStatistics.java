@@ -60,7 +60,10 @@ public final class VideoStatistics extends com.google.api.client.json.GenericJso
   private java.math.BigInteger likeCount;
 
   /**
-   * The number of times the video has been viewed.
+   * The number of times the video has been viewed. For all video formats (long-form, Live, and
+   * Shorts), `viewCount` counts views the moment a video begins to play (includes autoplay, hold
+   * the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts),
+   * `viewCount` includes co-views when multiple people watch together on a television screen.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -139,7 +142,10 @@ public final class VideoStatistics extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The number of times the video has been viewed.
+   * The number of times the video has been viewed. For all video formats (long-form, Live, and
+   * Shorts), `viewCount` counts views the moment a video begins to play (includes autoplay, hold
+   * the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts),
+   * `viewCount` includes co-views when multiple people watch together on a television screen.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getViewCount() {
@@ -147,7 +153,10 @@ public final class VideoStatistics extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The number of times the video has been viewed.
+   * The number of times the video has been viewed. For all video formats (long-form, Live, and
+   * Shorts), `viewCount` counts views the moment a video begins to play (includes autoplay, hold
+   * the pointer over, and click/tap to play). For all video formats (long-form, Live, and Shorts),
+   * `viewCount` includes co-views when multiple people watch together on a television screen.
    * @param viewCount viewCount or {@code null} for none
    */
   public VideoStatistics setViewCount(java.math.BigInteger viewCount) {

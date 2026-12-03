@@ -45,7 +45,9 @@ public final class VideoStatsStatistics extends com.google.api.client.json.Gener
   private java.lang.Long likeCount;
 
   /**
-   * Output only. The number of times the video has been viewed.
+   * Output only. The number of times the video has been viewed. For all video formats (long-form,
+   * Live, and Shorts), `viewCount` includes co-views when multiple people watch together on a
+   * television screen.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -88,7 +90,9 @@ public final class VideoStatsStatistics extends com.google.api.client.json.Gener
   }
 
   /**
-   * Output only. The number of times the video has been viewed.
+   * Output only. The number of times the video has been viewed. For all video formats (long-form,
+   * Live, and Shorts), `viewCount` includes co-views when multiple people watch together on a
+   * television screen.
    * @return value or {@code null} for none
    */
   public java.lang.Long getViewCount() {
@@ -96,7 +100,9 @@ public final class VideoStatsStatistics extends com.google.api.client.json.Gener
   }
 
   /**
-   * Output only. The number of times the video has been viewed.
+   * Output only. The number of times the video has been viewed. For all video formats (long-form,
+   * Live, and Shorts), `viewCount` includes co-views when multiple people watch together on a
+   * television screen.
    * @param viewCount viewCount or {@code null} for none
    */
   public VideoStatsStatistics setViewCount(java.lang.Long viewCount) {

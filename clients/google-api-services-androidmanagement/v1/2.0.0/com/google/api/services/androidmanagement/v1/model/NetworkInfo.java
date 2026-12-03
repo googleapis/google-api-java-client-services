@@ -31,7 +31,10 @@ package com.google.api.services.androidmanagement.v1.model;
 public final class NetworkInfo extends com.google.api.client.json.GenericJson {
 
   /**
-   * IMEI number of the GSM device. For example, A1000031212.
+   * IMEI number of the GSM device. For example, A1000031212. This value corresponds to the result
+   * of TelephonyManager.getImei()(https://developer.android.com/reference/android/telephony/Telepho
+   * nyManager#getImei()). On dual-SIM devices, reports the IMEI associated with the default active
+   * subscription, such as the IMEI of the eSIM slot when only an eSIM is active.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -67,7 +70,10 @@ public final class NetworkInfo extends com.google.api.client.json.GenericJson {
   private java.lang.String wifiMacAddress;
 
   /**
-   * IMEI number of the GSM device. For example, A1000031212.
+   * IMEI number of the GSM device. For example, A1000031212. This value corresponds to the result
+   * of TelephonyManager.getImei()(https://developer.android.com/reference/android/telephony/Telepho
+   * nyManager#getImei()). On dual-SIM devices, reports the IMEI associated with the default active
+   * subscription, such as the IMEI of the eSIM slot when only an eSIM is active.
    * @return value or {@code null} for none
    */
   public java.lang.String getImei() {
@@ -75,7 +81,10 @@ public final class NetworkInfo extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * IMEI number of the GSM device. For example, A1000031212.
+   * IMEI number of the GSM device. For example, A1000031212. This value corresponds to the result
+   * of TelephonyManager.getImei()(https://developer.android.com/reference/android/telephony/Telepho
+   * nyManager#getImei()). On dual-SIM devices, reports the IMEI associated with the default active
+   * subscription, such as the IMEI of the eSIM slot when only an eSIM is active.
    * @param imei imei or {@code null} for none
    */
   public NetworkInfo setImei(java.lang.String imei) {

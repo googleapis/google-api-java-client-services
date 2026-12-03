@@ -106,9 +106,16 @@ public final class MigrationToken extends com.google.api.client.json.GenericJson
   private String ttl;
 
   /**
-   * Required. Immutable. The user id of the Managed Google Play account on the device, as in the
-   * Play EMM API. This corresponds to the userId parameter in Play EMM API's Devices.get
-   * (https://developers.google.com/android/work/play/emm-api/v1/devices/get#parameters) call.
+   * Required. Immutable. The user ID of the account on the device, as in the Play EMM API. This is
+   * either a managed Google Play Account
+   * (https://developers.google.com/android/work/terminology#managed_google_play_account), for
+   * devices belonging to a managed Google Play Accounts enterprise, or a managed Google Account
+   * (https://developers.google.com/android/work/terminology#managed_google_account), for devices
+   * belonging to a managed Google domain. This corresponds to the userId parameter in Play EMM
+   * API's Devices.get (https://developers.google.com/android/work/play/emm-
+   * api/v1/devices/get#parameters) call. For a managed Google Account, the user ID can be looked up
+   * by email address using Play EMM API's Users.list
+   * (https://developers.google.com/android/work/play/emm-api/v1/users/list) call.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -295,9 +302,16 @@ public final class MigrationToken extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Required. Immutable. The user id of the Managed Google Play account on the device, as in the
-   * Play EMM API. This corresponds to the userId parameter in Play EMM API's Devices.get
-   * (https://developers.google.com/android/work/play/emm-api/v1/devices/get#parameters) call.
+   * Required. Immutable. The user ID of the account on the device, as in the Play EMM API. This is
+   * either a managed Google Play Account
+   * (https://developers.google.com/android/work/terminology#managed_google_play_account), for
+   * devices belonging to a managed Google Play Accounts enterprise, or a managed Google Account
+   * (https://developers.google.com/android/work/terminology#managed_google_account), for devices
+   * belonging to a managed Google domain. This corresponds to the userId parameter in Play EMM
+   * API's Devices.get (https://developers.google.com/android/work/play/emm-
+   * api/v1/devices/get#parameters) call. For a managed Google Account, the user ID can be looked up
+   * by email address using Play EMM API's Users.list
+   * (https://developers.google.com/android/work/play/emm-api/v1/users/list) call.
    * @return value or {@code null} for none
    */
   public java.lang.String getUserId() {
@@ -305,9 +319,16 @@ public final class MigrationToken extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Required. Immutable. The user id of the Managed Google Play account on the device, as in the
-   * Play EMM API. This corresponds to the userId parameter in Play EMM API's Devices.get
-   * (https://developers.google.com/android/work/play/emm-api/v1/devices/get#parameters) call.
+   * Required. Immutable. The user ID of the account on the device, as in the Play EMM API. This is
+   * either a managed Google Play Account
+   * (https://developers.google.com/android/work/terminology#managed_google_play_account), for
+   * devices belonging to a managed Google Play Accounts enterprise, or a managed Google Account
+   * (https://developers.google.com/android/work/terminology#managed_google_account), for devices
+   * belonging to a managed Google domain. This corresponds to the userId parameter in Play EMM
+   * API's Devices.get (https://developers.google.com/android/work/play/emm-
+   * api/v1/devices/get#parameters) call. For a managed Google Account, the user ID can be looked up
+   * by email address using Play EMM API's Users.list
+   * (https://developers.google.com/android/work/play/emm-api/v1/users/list) call.
    * @param userId userId or {@code null} for none
    */
   public MigrationToken setUserId(java.lang.String userId) {

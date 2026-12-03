@@ -32,7 +32,14 @@ public final class SessionConfigSessionNotificationConfig extends com.google.api
   /**
    * Optional. The Pub/Sub topics to which session events are published. Format:
    * `projects/{project}/topics/{topic}`. See
-   * https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions
+   * https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions Each
+   * published Pub/Sub message includes the following attributes: - `eventType`: The type of event
+   * (`JOB_ENDED` or `SESSION_ENDED`). - `payloadFormat`: The format of the `data` field (`JSON`). -
+   * `sessionName`: The resource name of the session, in the format
+   * `projects/{project}/locations/{location}/sessions/{session}`, where `{project}` is the project
+   * number. The `data` field contains a UTF-8 JSON payload corresponding to `eventType`: -
+   * `JOB_ENDED`: UTF-8 JSON representation of JobReport. - `SESSION_ENDED`: UTF-8 JSON
+   * representation of SessionReport.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -41,7 +48,14 @@ public final class SessionConfigSessionNotificationConfig extends com.google.api
   /**
    * Optional. The Pub/Sub topics to which session events are published. Format:
    * `projects/{project}/topics/{topic}`. See
-   * https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions
+   * https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions Each
+   * published Pub/Sub message includes the following attributes: - `eventType`: The type of event
+   * (`JOB_ENDED` or `SESSION_ENDED`). - `payloadFormat`: The format of the `data` field (`JSON`). -
+   * `sessionName`: The resource name of the session, in the format
+   * `projects/{project}/locations/{location}/sessions/{session}`, where `{project}` is the project
+   * number. The `data` field contains a UTF-8 JSON payload corresponding to `eventType`: -
+   * `JOB_ENDED`: UTF-8 JSON representation of JobReport. - `SESSION_ENDED`: UTF-8 JSON
+   * representation of SessionReport.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getPubsubTopic() {
@@ -51,7 +65,14 @@ public final class SessionConfigSessionNotificationConfig extends com.google.api
   /**
    * Optional. The Pub/Sub topics to which session events are published. Format:
    * `projects/{project}/topics/{topic}`. See
-   * https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions
+   * https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions Each
+   * published Pub/Sub message includes the following attributes: - `eventType`: The type of event
+   * (`JOB_ENDED` or `SESSION_ENDED`). - `payloadFormat`: The format of the `data` field (`JSON`). -
+   * `sessionName`: The resource name of the session, in the format
+   * `projects/{project}/locations/{location}/sessions/{session}`, where `{project}` is the project
+   * number. The `data` field contains a UTF-8 JSON payload corresponding to `eventType`: -
+   * `JOB_ENDED`: UTF-8 JSON representation of JobReport. - `SESSION_ENDED`: UTF-8 JSON
+   * representation of SessionReport.
    * @param pubsubTopic pubsubTopic or {@code null} for none
    */
   public SessionConfigSessionNotificationConfig setPubsubTopic(java.util.List<java.lang.String> pubsubTopic) {

@@ -30,6 +30,13 @@ package com.google.api.services.devicerun.v1alpha.model;
 public final class SessionConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Information about the client which invoked the session.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ClientInfo clientInfo;
+
+  /**
    * Optional. User-settable, human-readable name for the session. Maximum size is 63 bytes when
    * encoded as UTF-8. If set, must match regex: `^A-Za-z0-9*$`.
    * The value may be {@code null}.
@@ -63,6 +70,23 @@ public final class SessionConfig extends com.google.api.client.json.GenericJson 
    */
   @com.google.api.client.util.Key
   private SessionConfigSessionOutputFileDirectoryConfig outputDirectoryConfig;
+
+  /**
+   * Optional. Information about the client which invoked the session.
+   * @return value or {@code null} for none
+   */
+  public ClientInfo getClientInfo() {
+    return clientInfo;
+  }
+
+  /**
+   * Optional. Information about the client which invoked the session.
+   * @param clientInfo clientInfo or {@code null} for none
+   */
+  public SessionConfig setClientInfo(ClientInfo clientInfo) {
+    this.clientInfo = clientInfo;
+    return this;
+  }
 
   /**
    * Optional. User-settable, human-readable name for the session. Maximum size is 63 bytes when

@@ -60,7 +60,9 @@ public final class GoogleChromeManagementV1ChromeAppRequest extends com.google.a
   private java.lang.String displayName;
 
   /**
-   * Output only. A link to an image that can be used as an icon for the product.
+   * Output only. A link to an image that can be used as an icon for the product. The link is
+   * temporary and may stop working after some time. Don't store it; request the data again for a
+   * current link.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -151,7 +153,9 @@ public final class GoogleChromeManagementV1ChromeAppRequest extends com.google.a
   }
 
   /**
-   * Output only. A link to an image that can be used as an icon for the product.
+   * Output only. A link to an image that can be used as an icon for the product. The link is
+   * temporary and may stop working after some time. Don't store it; request the data again for a
+   * current link.
    * @return value or {@code null} for none
    */
   public java.lang.String getIconUri() {
@@ -159,7 +163,9 @@ public final class GoogleChromeManagementV1ChromeAppRequest extends com.google.a
   }
 
   /**
-   * Output only. A link to an image that can be used as an icon for the product.
+   * Output only. A link to an image that can be used as an icon for the product. The link is
+   * temporary and may stop working after some time. Don't store it; request the data again for a
+   * current link.
    * @param iconUri iconUri or {@code null} for none
    */
   public GoogleChromeManagementV1ChromeAppRequest setIconUri(java.lang.String iconUri) {

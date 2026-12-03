@@ -154,6 +154,160 @@ public class ChromeManagement extends com.google.api.client.googleapis.services.
   public class Customers {
 
     /**
+     * Gets the aggregated subscription and license information for a given customer as a singleton
+     * resource. Note: Because the data is snapshotted for ChromeOS devices, the exact numbers can be
+     * delayed by up to 10 seconds.
+     *
+     * Create a request for the method "customers.getSubscriptionInfo".
+     *
+     * This request holds the parameters needed by the chromemanagement server.  After setting any
+     * optional parameters, call the {@link GetSubscriptionInfo#execute()} method to invoke the remote
+     * operation.
+     *
+     * @param name Required. The resource name of the customer subscription info to retrieve. Format:
+     *        customers/{customer}/subscriptionInfo
+     * @return the request
+     */
+    public GetSubscriptionInfo getSubscriptionInfo(java.lang.String name) throws java.io.IOException {
+      GetSubscriptionInfo result = new GetSubscriptionInfo(name);
+      initialize(result);
+      return result;
+    }
+
+    public class GetSubscriptionInfo extends ChromeManagementRequest<com.google.api.services.chromemanagement.v1.model.GoogleChromeManagementVersionsV1SubscriptionInfo> {
+
+      private static final String REST_PATH = "v1/{+name}";
+
+      private final java.util.regex.Pattern NAME_PATTERN =
+          java.util.regex.Pattern.compile("^customers/[^/]+/subscriptionInfo$");
+
+      /**
+       * Gets the aggregated subscription and license information for a given customer as a singleton
+       * resource. Note: Because the data is snapshotted for ChromeOS devices, the exact numbers can be
+       * delayed by up to 10 seconds.
+       *
+       * Create a request for the method "customers.getSubscriptionInfo".
+       *
+       * This request holds the parameters needed by the the chromemanagement server.  After setting any
+       * optional parameters, call the {@link GetSubscriptionInfo#execute()} method to invoke the remote
+       * operation. <p> {@link GetSubscriptionInfo#initialize(com.google.api.client.googleapis.services.
+       * AbstractGoogleClientRequest)} must be called to initialize this instance immediately after
+       * invoking the constructor. </p>
+       *
+       * @param name Required. The resource name of the customer subscription info to retrieve. Format:
+     *        customers/{customer}/subscriptionInfo
+       * @since 1.13
+       */
+      protected GetSubscriptionInfo(java.lang.String name) {
+        super(ChromeManagement.this, "GET", REST_PATH, null, com.google.api.services.chromemanagement.v1.model.GoogleChromeManagementVersionsV1SubscriptionInfo.class);
+        this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+        if (!getSuppressPatternChecks()) {
+          com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+              "Parameter name must conform to the pattern " +
+              "^customers/[^/]+/subscriptionInfo$");
+        }
+      }
+
+      @Override
+      public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+        return super.executeUsingHead();
+      }
+
+      @Override
+      public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+        return super.buildHttpRequestUsingHead();
+      }
+
+      @Override
+      public GetSubscriptionInfo set$Xgafv(java.lang.String $Xgafv) {
+        return (GetSubscriptionInfo) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public GetSubscriptionInfo setAccessToken(java.lang.String accessToken) {
+        return (GetSubscriptionInfo) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public GetSubscriptionInfo setAlt(java.lang.String alt) {
+        return (GetSubscriptionInfo) super.setAlt(alt);
+      }
+
+      @Override
+      public GetSubscriptionInfo setCallback(java.lang.String callback) {
+        return (GetSubscriptionInfo) super.setCallback(callback);
+      }
+
+      @Override
+      public GetSubscriptionInfo setFields(java.lang.String fields) {
+        return (GetSubscriptionInfo) super.setFields(fields);
+      }
+
+      @Override
+      public GetSubscriptionInfo setKey(java.lang.String key) {
+        return (GetSubscriptionInfo) super.setKey(key);
+      }
+
+      @Override
+      public GetSubscriptionInfo setOauthToken(java.lang.String oauthToken) {
+        return (GetSubscriptionInfo) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public GetSubscriptionInfo setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (GetSubscriptionInfo) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public GetSubscriptionInfo setQuotaUser(java.lang.String quotaUser) {
+        return (GetSubscriptionInfo) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public GetSubscriptionInfo setUploadType(java.lang.String uploadType) {
+        return (GetSubscriptionInfo) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public GetSubscriptionInfo setUploadProtocol(java.lang.String uploadProtocol) {
+        return (GetSubscriptionInfo) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /**
+       * Required. The resource name of the customer subscription info to retrieve. Format:
+       * customers/{customer}/subscriptionInfo
+       */
+      @com.google.api.client.util.Key
+      private java.lang.String name;
+
+      /** Required. The resource name of the customer subscription info to retrieve. Format:
+     customers/{customer}/subscriptionInfo
+       */
+      public java.lang.String getName() {
+        return name;
+      }
+
+      /**
+       * Required. The resource name of the customer subscription info to retrieve. Format:
+       * customers/{customer}/subscriptionInfo
+       */
+      public GetSubscriptionInfo setName(java.lang.String name) {
+        if (!getSuppressPatternChecks()) {
+          com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+              "Parameter name must conform to the pattern " +
+              "^customers/[^/]+/subscriptionInfo$");
+        }
+        this.name = name;
+        return this;
+      }
+
+      @Override
+      public GetSubscriptionInfo set(String parameterName, Object value) {
+        return (GetSubscriptionInfo) super.set(parameterName, value);
+      }
+    }
+
+    /**
      * An accessor for creating requests from the Apps collection.
      *
      * <p>The typical use is:</p>
@@ -2784,14 +2938,17 @@ public class ChromeManagement extends com.google.api.client.googleapis.services.
          * fields or functions can be used to specify a filter, and filtering by multiple fields or
          * functions is supported with AND operator. String type, Integer type fields and enum type
          * fields support `=` and `:` operators. The timestamp type fields support `=`, `<=` and
-         * `>=` operators. Timestamps expect an RFC-3339 formatted string enclosed in double quotes
-         * (e.g., `"2012-04-21T11:30:00-04:00"`). Wildcard `*` is only supported for `machine_name`,
-         * `annotated_asset_id`, and `browser_version`. In addition, global string literal filtering
-         * without a field name is supported: a single term (e.g., `ABC`) matches if any indexed
-         * string field contains `ABC`, and multiple terms joined by `AND` or whitespace (e.g.,
-         * `machine AND 73` or `machine 73`) match browsers where every term appears in at least one
-         * indexed string field (whereas a single quoted phrase like `"machine 73"` matches the
-         * contiguous phrase within a single field).
+         * `>=` operators. Timestamps expect an RFC-3339 formatted string (e.g.,
+         * `"2012-04-21T11:30:00-04:00"`). Values can be enclosed in double quotes or single quotes,
+         * or be left unquoted; quote values that contain whitespace or special characters. Empty or
+         * blank values (such as `""` or `''`) and values containing double quote characters are not
+         * supported. Wildcard `*` is only supported for `machine_name`, `annotated_asset_id`, and
+         * `browser_version`. In addition, global string literal filtering without a field name is
+         * supported: a single term (e.g., `ABC`) matches if any indexed string field contains
+         * `ABC`, and multiple terms joined by `AND` or whitespace (e.g., `machine AND 73` or
+         * `machine 73`) match browsers where every term appears in at least one indexed string
+         * field (whereas a single quoted phrase like `"machine 73"` matches the contiguous phrase
+         * within a single field).
          */
         @com.google.api.client.util.Key
         private java.lang.String filter;
@@ -2807,14 +2964,16 @@ public class ChromeManagement extends com.google.api.client.googleapis.services.
        `in_group("groups/{group_id}")`). Any of the above fields or functions can be used to specify a
        filter, and filtering by multiple fields or functions is supported with AND operator. String type,
        Integer type fields and enum type fields support `=` and `:` operators. The timestamp type fields
-       support `=`, `<=` and `>=` operators. Timestamps expect an RFC-3339 formatted string enclosed in
-       double quotes (e.g., `"2012-04-21T11:30:00-04:00"`). Wildcard `*` is only supported for
-       `machine_name`, `annotated_asset_id`, and `browser_version`. In addition, global string literal
-       filtering without a field name is supported: a single term (e.g., `ABC`) matches if any indexed
-       string field contains `ABC`, and multiple terms joined by `AND` or whitespace (e.g., `machine AND
-       73` or `machine 73`) match browsers where every term appears in at least one indexed string field
-       (whereas a single quoted phrase like `"machine 73"` matches the contiguous phrase within a single
-       field).
+       support `=`, `<=` and `>=` operators. Timestamps expect an RFC-3339 formatted string (e.g.,
+       `"2012-04-21T11:30:00-04:00"`). Values can be enclosed in double quotes or single quotes, or be
+       left unquoted; quote values that contain whitespace or special characters. Empty or blank values
+       (such as `""` or `''`) and values containing double quote characters are not supported. Wildcard
+       `*` is only supported for `machine_name`, `annotated_asset_id`, and `browser_version`. In addition,
+       global string literal filtering without a field name is supported: a single term (e.g., `ABC`)
+       matches if any indexed string field contains `ABC`, and multiple terms joined by `AND` or
+       whitespace (e.g., `machine AND 73` or `machine 73`) match browsers where every term appears in at
+       least one indexed string field (whereas a single quoted phrase like `"machine 73"` matches the
+       contiguous phrase within a single field).
          */
         public java.lang.String getFilter() {
           return filter;
@@ -2833,14 +2992,17 @@ public class ChromeManagement extends com.google.api.client.googleapis.services.
          * fields or functions can be used to specify a filter, and filtering by multiple fields or
          * functions is supported with AND operator. String type, Integer type fields and enum type
          * fields support `=` and `:` operators. The timestamp type fields support `=`, `<=` and
-         * `>=` operators. Timestamps expect an RFC-3339 formatted string enclosed in double quotes
-         * (e.g., `"2012-04-21T11:30:00-04:00"`). Wildcard `*` is only supported for `machine_name`,
-         * `annotated_asset_id`, and `browser_version`. In addition, global string literal filtering
-         * without a field name is supported: a single term (e.g., `ABC`) matches if any indexed
-         * string field contains `ABC`, and multiple terms joined by `AND` or whitespace (e.g.,
-         * `machine AND 73` or `machine 73`) match browsers where every term appears in at least one
-         * indexed string field (whereas a single quoted phrase like `"machine 73"` matches the
-         * contiguous phrase within a single field).
+         * `>=` operators. Timestamps expect an RFC-3339 formatted string (e.g.,
+         * `"2012-04-21T11:30:00-04:00"`). Values can be enclosed in double quotes or single quotes,
+         * or be left unquoted; quote values that contain whitespace or special characters. Empty or
+         * blank values (such as `""` or `''`) and values containing double quote characters are not
+         * supported. Wildcard `*` is only supported for `machine_name`, `annotated_asset_id`, and
+         * `browser_version`. In addition, global string literal filtering without a field name is
+         * supported: a single term (e.g., `ABC`) matches if any indexed string field contains
+         * `ABC`, and multiple terms joined by `AND` or whitespace (e.g., `machine AND 73` or
+         * `machine 73`) match browsers where every term appears in at least one indexed string
+         * field (whereas a single quoted phrase like `"machine 73"` matches the contiguous phrase
+         * within a single field).
          */
         public List setFilter(java.lang.String filter) {
           this.filter = filter;
@@ -2890,17 +3052,17 @@ public class ChromeManagement extends com.google.api.client.googleapis.services.
           return this;
         }
 
-        /** Optional. Maximum number of results to return. Maximum and default are 100. */
+        /** Optional. Maximum number of results to return. Maximum and default are 50. */
         @com.google.api.client.util.Key
         private java.lang.Integer pageSize;
 
-        /** Optional. Maximum number of results to return. Maximum and default are 100.
+        /** Optional. Maximum number of results to return. Maximum and default are 50.
          */
         public java.lang.Integer getPageSize() {
           return pageSize;
         }
 
-        /** Optional. Maximum number of results to return. Maximum and default are 100. */
+        /** Optional. Maximum number of results to return. Maximum and default are 50. */
         public List setPageSize(java.lang.Integer pageSize) {
           this.pageSize = pageSize;
           return this;

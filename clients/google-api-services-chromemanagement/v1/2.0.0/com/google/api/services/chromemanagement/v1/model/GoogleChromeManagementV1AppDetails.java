@@ -97,7 +97,9 @@ public final class GoogleChromeManagementV1AppDetails extends com.google.api.cli
   private java.lang.String homepageUri;
 
   /**
-   * Output only. A link to an image that can be used as an icon for the product.
+   * Output only. A link to an image that can be used as an icon for the product. For Chrome Web
+   * Store items, the link is temporary and may stop working after some time. Don't store it; get
+   * the app details again for a current link.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -338,7 +340,9 @@ public final class GoogleChromeManagementV1AppDetails extends com.google.api.cli
   }
 
   /**
-   * Output only. A link to an image that can be used as an icon for the product.
+   * Output only. A link to an image that can be used as an icon for the product. For Chrome Web
+   * Store items, the link is temporary and may stop working after some time. Don't store it; get
+   * the app details again for a current link.
    * @return value or {@code null} for none
    */
   public java.lang.String getIconUri() {
@@ -346,7 +350,9 @@ public final class GoogleChromeManagementV1AppDetails extends com.google.api.cli
   }
 
   /**
-   * Output only. A link to an image that can be used as an icon for the product.
+   * Output only. A link to an image that can be used as an icon for the product. For Chrome Web
+   * Store items, the link is temporary and may stop working after some time. Don't store it; get
+   * the app details again for a current link.
    * @param iconUri iconUri or {@code null} for none
    */
   public GoogleChromeManagementV1AppDetails setIconUri(java.lang.String iconUri) {

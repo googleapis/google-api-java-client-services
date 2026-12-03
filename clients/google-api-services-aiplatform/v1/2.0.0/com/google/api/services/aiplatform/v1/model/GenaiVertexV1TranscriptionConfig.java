@@ -60,6 +60,18 @@ public final class GenaiVertexV1TranscriptionConfig extends com.google.api.clien
   private java.util.List<java.lang.String> languageCodes;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiVertexV1TranscriptionMode modeConfig;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String modeEnum;
+
+  /**
    * Optional. The granularity of timestamps to include in the transcription output. Supported
    * values: "word". If empty, no timestamps are generated.
    * The value may be {@code null}.
@@ -136,6 +148,36 @@ public final class GenaiVertexV1TranscriptionConfig extends com.google.api.clien
    */
   public GenaiVertexV1TranscriptionConfig setLanguageCodes(java.util.List<java.lang.String> languageCodes) {
     this.languageCodes = languageCodes;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1TranscriptionMode getModeConfig() {
+    return modeConfig;
+  }
+
+  /**
+   * @param modeConfig modeConfig or {@code null} for none
+   */
+  public GenaiVertexV1TranscriptionConfig setModeConfig(GenaiVertexV1TranscriptionMode modeConfig) {
+    this.modeConfig = modeConfig;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getModeEnum() {
+    return modeEnum;
+  }
+
+  /**
+   * @param modeEnum modeEnum or {@code null} for none
+   */
+  public GenaiVertexV1TranscriptionConfig setModeEnum(java.lang.String modeEnum) {
+    this.modeEnum = modeEnum;
     return this;
   }
 

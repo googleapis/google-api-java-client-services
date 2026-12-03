@@ -30,10 +30,9 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1FunctionResponseFileData extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. Display name of the file data. Used to provide a label or filename to distinguish
-   * file datas. This field is only returned in PromptMessage for prompt management. It is currently
-   * used in the Gemini GenerateContent calls only when server side tools (code_execution,
-   * google_search, and url_context) are enabled.
+   * Optional. Display name of the file. Used to provide a label or filename to distinguish file
+   * data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref":
+   * ""}`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -54,10 +53,9 @@ public final class GoogleCloudAiplatformV1beta1FunctionResponseFileData extends 
   private java.lang.String mimeType;
 
   /**
-   * Optional. Display name of the file data. Used to provide a label or filename to distinguish
-   * file datas. This field is only returned in PromptMessage for prompt management. It is currently
-   * used in the Gemini GenerateContent calls only when server side tools (code_execution,
-   * google_search, and url_context) are enabled.
+   * Optional. Display name of the file. Used to provide a label or filename to distinguish file
+   * data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref":
+   * ""}`).
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayName() {
@@ -65,10 +63,9 @@ public final class GoogleCloudAiplatformV1beta1FunctionResponseFileData extends 
   }
 
   /**
-   * Optional. Display name of the file data. Used to provide a label or filename to distinguish
-   * file datas. This field is only returned in PromptMessage for prompt management. It is currently
-   * used in the Gemini GenerateContent calls only when server side tools (code_execution,
-   * google_search, and url_context) are enabled.
+   * Optional. Display name of the file. Used to provide a label or filename to distinguish file
+   * data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref":
+   * ""}`).
    * @param displayName displayName or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1FunctionResponseFileData setDisplayName(java.lang.String displayName) {

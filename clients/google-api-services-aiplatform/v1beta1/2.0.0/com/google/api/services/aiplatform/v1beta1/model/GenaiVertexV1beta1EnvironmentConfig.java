@@ -30,12 +30,27 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiVertexV1beta1EnvironmentConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted
+   * environment poller. Only supported when `mode` is `SELF_HOSTED`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.Map<String, java.lang.Object> customConfig;
+
+  /**
    * Optional. The environment ID for the interaction. If specified, the request will update the
    * existing environment instead of creating a new one.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String environmentId;
+
+  /**
+   * The compute lifecycle mode for this environment.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String mode;
 
   /**
    * Allow only specific domains.
@@ -58,6 +73,25 @@ public final class GenaiVertexV1beta1EnvironmentConfig extends com.google.api.cl
   private java.util.List<GenaiVertexV1beta1EnvironmentConfigSource> sources;
 
   /**
+   * Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted
+   * environment poller. Only supported when `mode` is `SELF_HOSTED`.
+   * @return value or {@code null} for none
+   */
+  public java.util.Map<String, java.lang.Object> getCustomConfig() {
+    return customConfig;
+  }
+
+  /**
+   * Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted
+   * environment poller. Only supported when `mode` is `SELF_HOSTED`.
+   * @param customConfig customConfig or {@code null} for none
+   */
+  public GenaiVertexV1beta1EnvironmentConfig setCustomConfig(java.util.Map<String, java.lang.Object> customConfig) {
+    this.customConfig = customConfig;
+    return this;
+  }
+
+  /**
    * Optional. The environment ID for the interaction. If specified, the request will update the
    * existing environment instead of creating a new one.
    * @return value or {@code null} for none
@@ -73,6 +107,23 @@ public final class GenaiVertexV1beta1EnvironmentConfig extends com.google.api.cl
    */
   public GenaiVertexV1beta1EnvironmentConfig setEnvironmentId(java.lang.String environmentId) {
     this.environmentId = environmentId;
+    return this;
+  }
+
+  /**
+   * The compute lifecycle mode for this environment.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getMode() {
+    return mode;
+  }
+
+  /**
+   * The compute lifecycle mode for this environment.
+   * @param mode mode or {@code null} for none
+   */
+  public GenaiVertexV1beta1EnvironmentConfig setMode(java.lang.String mode) {
+    this.mode = mode;
     return this;
   }
 

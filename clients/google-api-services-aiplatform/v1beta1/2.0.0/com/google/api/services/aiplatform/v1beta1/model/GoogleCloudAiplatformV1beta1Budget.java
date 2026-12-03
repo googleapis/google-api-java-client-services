@@ -37,7 +37,13 @@ public final class GoogleCloudAiplatformV1beta1Budget extends com.google.api.cli
   private java.lang.Long maxToolCalls;
 
   /**
-   * Optional. Maximum total model tokens across the whole task.
+   * Optional. Maximum total model tokens across the whole task: the sum, over the model steps of
+   * the task's agent and its subagents and over its goal checks, in the task and the tasks below
+   * it, of the uncached prompt tokens (cache writes included) and the output tokens (thinking
+   * included). Supporting model calls the platform makes around a turn, such as titles, summaries,
+   * memory and safety checks, are not counted. Prompt tokens served from the model's cache are not
+   * counted. A cache miss, such as after the cache expires while the task is idle or after the
+   * prompt is compacted, counts the whole prompt again.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -69,7 +75,13 @@ public final class GoogleCloudAiplatformV1beta1Budget extends com.google.api.cli
   }
 
   /**
-   * Optional. Maximum total model tokens across the whole task.
+   * Optional. Maximum total model tokens across the whole task: the sum, over the model steps of
+   * the task's agent and its subagents and over its goal checks, in the task and the tasks below
+   * it, of the uncached prompt tokens (cache writes included) and the output tokens (thinking
+   * included). Supporting model calls the platform makes around a turn, such as titles, summaries,
+   * memory and safety checks, are not counted. Prompt tokens served from the model's cache are not
+   * counted. A cache miss, such as after the cache expires while the task is idle or after the
+   * prompt is compacted, counts the whole prompt again.
    * @return value or {@code null} for none
    */
   public java.lang.Long getMaxTotalTokens() {
@@ -77,7 +89,13 @@ public final class GoogleCloudAiplatformV1beta1Budget extends com.google.api.cli
   }
 
   /**
-   * Optional. Maximum total model tokens across the whole task.
+   * Optional. Maximum total model tokens across the whole task: the sum, over the model steps of
+   * the task's agent and its subagents and over its goal checks, in the task and the tasks below
+   * it, of the uncached prompt tokens (cache writes included) and the output tokens (thinking
+   * included). Supporting model calls the platform makes around a turn, such as titles, summaries,
+   * memory and safety checks, are not counted. Prompt tokens served from the model's cache are not
+   * counted. A cache miss, such as after the cache expires while the task is idle or after the
+   * prompt is compacted, counts the whole prompt again.
    * @param maxTotalTokens maxTotalTokens or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1Budget setMaxTotalTokens(java.lang.Long maxTotalTokens) {

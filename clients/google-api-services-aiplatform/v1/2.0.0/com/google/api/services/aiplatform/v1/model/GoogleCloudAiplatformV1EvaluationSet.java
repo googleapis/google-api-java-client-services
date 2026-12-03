@@ -74,6 +74,18 @@ public final class GoogleCloudAiplatformV1EvaluationSet extends com.google.api.c
   private java.util.List<java.lang.String> evaluationItems;
 
   /**
+   * Optional. The labels with user-defined metadata to organize your EvaluationSets. An
+   * EvaluationSet can have at most 64 labels. Label keys must be 1 to 63 characters (Unicode code
+   * points) long and must start with a lowercase letter. Label values can be empty and can be at
+   * most 63 characters long. Keys and values can each be at most 128 bytes when encoded in UTF-8,
+   * and can only contain lowercase letters, numeric characters, underscores and dashes.
+   * International characters are allowed.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.Map<String, java.lang.String> labels;
+
+  /**
    * Optional. Metadata for the EvaluationSet.
    * The value may be {@code null}.
    */
@@ -183,6 +195,33 @@ public final class GoogleCloudAiplatformV1EvaluationSet extends com.google.api.c
    */
   public GoogleCloudAiplatformV1EvaluationSet setEvaluationItems(java.util.List<java.lang.String> evaluationItems) {
     this.evaluationItems = evaluationItems;
+    return this;
+  }
+
+  /**
+   * Optional. The labels with user-defined metadata to organize your EvaluationSets. An
+   * EvaluationSet can have at most 64 labels. Label keys must be 1 to 63 characters (Unicode code
+   * points) long and must start with a lowercase letter. Label values can be empty and can be at
+   * most 63 characters long. Keys and values can each be at most 128 bytes when encoded in UTF-8,
+   * and can only contain lowercase letters, numeric characters, underscores and dashes.
+   * International characters are allowed.
+   * @return value or {@code null} for none
+   */
+  public java.util.Map<String, java.lang.String> getLabels() {
+    return labels;
+  }
+
+  /**
+   * Optional. The labels with user-defined metadata to organize your EvaluationSets. An
+   * EvaluationSet can have at most 64 labels. Label keys must be 1 to 63 characters (Unicode code
+   * points) long and must start with a lowercase letter. Label values can be empty and can be at
+   * most 63 characters long. Keys and values can each be at most 128 bytes when encoded in UTF-8,
+   * and can only contain lowercase letters, numeric characters, underscores and dashes.
+   * International characters are allowed.
+   * @param labels labels or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1EvaluationSet setLabels(java.util.Map<String, java.lang.String> labels) {
+    this.labels = labels;
     return this;
   }
 

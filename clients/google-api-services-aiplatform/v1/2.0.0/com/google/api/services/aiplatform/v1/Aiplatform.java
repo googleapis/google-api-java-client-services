@@ -37315,6 +37315,669 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
       }
 
       /**
+       * An accessor for creating requests from the AgentAnomalyDetectionScopes collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+       *   {@code Aiplatform.AgentAnomalyDetectionScopes.List request = aiplatform.agentAnomalyDetectionScopes().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public AgentAnomalyDetectionScopes agentAnomalyDetectionScopes() {
+        return new AgentAnomalyDetectionScopes();
+      }
+
+      /**
+       * The "agentAnomalyDetectionScopes" collection of methods.
+       */
+      public class AgentAnomalyDetectionScopes {
+
+        /**
+         * Creates a new AgentAnomalyDetectionScope.
+         *
+         * Create a request for the method "agentAnomalyDetectionScopes.create".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the Location to create the AgentAnomalyDetectionScope in. Format:
+         *        `projects/{project}/locations/{location}`
+         * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AgentAnomalyDetectionScope}
+         * @return the request
+         */
+        public Create create(java.lang.String parent, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AgentAnomalyDetectionScope content) throws java.io.IOException {
+          Create result = new Create(parent, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Create extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1/{+parent}/agentAnomalyDetectionScopes";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Creates a new AgentAnomalyDetectionScope.
+           *
+           * Create a request for the method "agentAnomalyDetectionScopes.create".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the Location to create the AgentAnomalyDetectionScope in. Format:
+         *        `projects/{project}/locations/{location}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AgentAnomalyDetectionScope}
+           * @since 1.13
+           */
+          protected Create(java.lang.String parent, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AgentAnomalyDetectionScope content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Create set$Xgafv(java.lang.String $Xgafv) {
+            return (Create) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Create setAccessToken(java.lang.String accessToken) {
+            return (Create) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Create setAlt(java.lang.String alt) {
+            return (Create) super.setAlt(alt);
+          }
+
+          @Override
+          public Create setCallback(java.lang.String callback) {
+            return (Create) super.setCallback(callback);
+          }
+
+          @Override
+          public Create setFields(java.lang.String fields) {
+            return (Create) super.setFields(fields);
+          }
+
+          @Override
+          public Create setKey(java.lang.String key) {
+            return (Create) super.setKey(key);
+          }
+
+          @Override
+          public Create setOauthToken(java.lang.String oauthToken) {
+            return (Create) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Create) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Create setQuotaUser(java.lang.String quotaUser) {
+            return (Create) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Create setUploadType(java.lang.String uploadType) {
+            return (Create) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Create setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Create) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the Location to create the AgentAnomalyDetectionScope
+           * in. Format: `projects/{project}/locations/{location}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the Location to create the AgentAnomalyDetectionScope in. Format:
+         `projects/{project}/locations/{location}`
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the Location to create the AgentAnomalyDetectionScope
+           * in. Format: `projects/{project}/locations/{location}`
+           */
+          public Create setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Required. The ID to use for the AgentAnomalyDetectionScope, which will become the final
+           * component of the AgentAnomalyDetectionScope's resource name. This value should be 1-63
+           * characters, and valid characters are /[a-z]([a-z0-9-]{0,61}[a-z0-9])?/.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String agentAnomalyDetectionScopeId;
+
+          /** Required. The ID to use for the AgentAnomalyDetectionScope, which will become the final component
+         of the AgentAnomalyDetectionScope's resource name. This value should be 1-63 characters, and valid
+         characters are /[a-z]([a-z0-9-]{0,61}[a-z0-9])?/.
+           */
+          public java.lang.String getAgentAnomalyDetectionScopeId() {
+            return agentAnomalyDetectionScopeId;
+          }
+
+          /**
+           * Required. The ID to use for the AgentAnomalyDetectionScope, which will become the final
+           * component of the AgentAnomalyDetectionScope's resource name. This value should be 1-63
+           * characters, and valid characters are /[a-z]([a-z0-9-]{0,61}[a-z0-9])?/.
+           */
+          public Create setAgentAnomalyDetectionScopeId(java.lang.String agentAnomalyDetectionScopeId) {
+            this.agentAnomalyDetectionScopeId = agentAnomalyDetectionScopeId;
+            return this;
+          }
+
+          @Override
+          public Create set(String parameterName, Object value) {
+            return (Create) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Deletes a specific AgentAnomalyDetectionScope.
+         *
+         * Create a request for the method "agentAnomalyDetectionScopes.delete".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the AgentAnomalyDetectionScope resource to be deleted. Format: `projects/{proj
+         *        ect}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
+         * @return the request
+         */
+        public Delete delete(java.lang.String name) throws java.io.IOException {
+          Delete result = new Delete(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agentAnomalyDetectionScopes/[^/]+$");
+
+          /**
+           * Deletes a specific AgentAnomalyDetectionScope.
+           *
+           * Create a request for the method "agentAnomalyDetectionScopes.delete".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the AgentAnomalyDetectionScope resource to be deleted. Format: `projects/{proj
+         *        ect}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
+           * @since 1.13
+           */
+          protected Delete(java.lang.String name) {
+            super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/agentAnomalyDetectionScopes/[^/]+$");
+            }
+          }
+
+          @Override
+          public Delete set$Xgafv(java.lang.String $Xgafv) {
+            return (Delete) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Delete setAccessToken(java.lang.String accessToken) {
+            return (Delete) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Delete setAlt(java.lang.String alt) {
+            return (Delete) super.setAlt(alt);
+          }
+
+          @Override
+          public Delete setCallback(java.lang.String callback) {
+            return (Delete) super.setCallback(callback);
+          }
+
+          @Override
+          public Delete setFields(java.lang.String fields) {
+            return (Delete) super.setFields(fields);
+          }
+
+          @Override
+          public Delete setKey(java.lang.String key) {
+            return (Delete) super.setKey(key);
+          }
+
+          @Override
+          public Delete setOauthToken(java.lang.String oauthToken) {
+            return (Delete) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Delete) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Delete setQuotaUser(java.lang.String quotaUser) {
+            return (Delete) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Delete setUploadType(java.lang.String uploadType) {
+            return (Delete) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Delete) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the AgentAnomalyDetectionScope resource to be deleted. Format: `p
+           * rojects/{project}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detec
+           * tion_scope}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the AgentAnomalyDetectionScope resource to be deleted. Format: `projects/{pro
+         ject}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the AgentAnomalyDetectionScope resource to be deleted. Format: `p
+           * rojects/{project}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detec
+           * tion_scope}`
+           */
+          public Delete setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/agentAnomalyDetectionScopes/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Delete set(String parameterName, Object value) {
+            return (Delete) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Gets the details of a specific AgentAnomalyDetectionScope.
+         *
+         * Create a request for the method "agentAnomalyDetectionScopes.get".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the AgentAnomalyDetectionScope resource. Format: `projects/{project}/locations
+         *        /{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
+         * @return the request
+         */
+        public Get get(java.lang.String name) throws java.io.IOException {
+          Get result = new Get(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AgentAnomalyDetectionScope> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agentAnomalyDetectionScopes/[^/]+$");
+
+          /**
+           * Gets the details of a specific AgentAnomalyDetectionScope.
+           *
+           * Create a request for the method "agentAnomalyDetectionScopes.get".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+           * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the AgentAnomalyDetectionScope resource. Format: `projects/{project}/locations
+         *        /{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
+           * @since 1.13
+           */
+          protected Get(java.lang.String name) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AgentAnomalyDetectionScope.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/agentAnomalyDetectionScopes/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public Get set$Xgafv(java.lang.String $Xgafv) {
+            return (Get) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Get setAccessToken(java.lang.String accessToken) {
+            return (Get) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Get setAlt(java.lang.String alt) {
+            return (Get) super.setAlt(alt);
+          }
+
+          @Override
+          public Get setCallback(java.lang.String callback) {
+            return (Get) super.setCallback(callback);
+          }
+
+          @Override
+          public Get setFields(java.lang.String fields) {
+            return (Get) super.setFields(fields);
+          }
+
+          @Override
+          public Get setKey(java.lang.String key) {
+            return (Get) super.setKey(key);
+          }
+
+          @Override
+          public Get setOauthToken(java.lang.String oauthToken) {
+            return (Get) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Get) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Get setQuotaUser(java.lang.String quotaUser) {
+            return (Get) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Get setUploadType(java.lang.String uploadType) {
+            return (Get) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Get setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Get) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the AgentAnomalyDetectionScope resource. Format: `projects/{proje
+           * ct}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the AgentAnomalyDetectionScope resource. Format: `projects/{project}/location
+         s/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the AgentAnomalyDetectionScope resource. Format: `projects/{proje
+           * ct}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
+           */
+          public Get setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/agentAnomalyDetectionScopes/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Get set(String parameterName, Object value) {
+            return (Get) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Lists AgentAnomalyDetectionScopes in a Location.
+         *
+         * Create a request for the method "agentAnomalyDetectionScopes.list".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the Location to list the AgentAnomalyDetectionScopes from. Format:
+         *        `projects/{project}/locations/{location}`
+         * @return the request
+         */
+        public List list(java.lang.String parent) throws java.io.IOException {
+          List result = new List(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse> {
+
+          private static final String REST_PATH = "v1/{+parent}/agentAnomalyDetectionScopes";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Lists AgentAnomalyDetectionScopes in a Location.
+           *
+           * Create a request for the method "agentAnomalyDetectionScopes.list".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+           * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the Location to list the AgentAnomalyDetectionScopes from. Format:
+         *        `projects/{project}/locations/{location}`
+           * @since 1.13
+           */
+          protected List(java.lang.String parent) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public List set$Xgafv(java.lang.String $Xgafv) {
+            return (List) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public List setAccessToken(java.lang.String accessToken) {
+            return (List) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public List setAlt(java.lang.String alt) {
+            return (List) super.setAlt(alt);
+          }
+
+          @Override
+          public List setCallback(java.lang.String callback) {
+            return (List) super.setCallback(callback);
+          }
+
+          @Override
+          public List setFields(java.lang.String fields) {
+            return (List) super.setFields(fields);
+          }
+
+          @Override
+          public List setKey(java.lang.String key) {
+            return (List) super.setKey(key);
+          }
+
+          @Override
+          public List setOauthToken(java.lang.String oauthToken) {
+            return (List) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (List) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public List setQuotaUser(java.lang.String quotaUser) {
+            return (List) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public List setUploadType(java.lang.String uploadType) {
+            return (List) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public List setUploadProtocol(java.lang.String uploadProtocol) {
+            return (List) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the Location to list the AgentAnomalyDetectionScopes
+           * from. Format: `projects/{project}/locations/{location}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the Location to list the AgentAnomalyDetectionScopes from. Format:
+         `projects/{project}/locations/{location}`
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the Location to list the AgentAnomalyDetectionScopes
+           * from. Format: `projects/{project}/locations/{location}`
+           */
+          public List setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. The standard list page size. The maximum value is 100; values above 100 will
+           * be coerced to 100. If unspecified, at most 10 AgentAnomalyDetectionScopes will be
+           * returned.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. The standard list page size. The maximum value is 100; values above 100 will be coerced
+         to 100. If unspecified, at most 10 AgentAnomalyDetectionScopes will be returned.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /**
+           * Optional. The standard list page size. The maximum value is 100; values above 100 will
+           * be coerced to 100. If unspecified, at most 10 AgentAnomalyDetectionScopes will be
+           * returned.
+           */
+          public List setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /** Optional. The standard list page token. */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. The standard list page token.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /** Optional. The standard list page token. */
+          public List setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          @Override
+          public List set(String parameterName, Object value) {
+            return (List) super.set(parameterName, value);
+          }
+        }
+
+      }
+      /**
        * An accessor for creating requests from the Agents collection.
        *
        * <p>The typical use is:</p>
@@ -38459,6 +39122,222 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           @Override
           public Patch set(String parameterName, Object value) {
             return (Patch) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Searches the agents in a location that the caller has access to.
+         *
+         * Create a request for the method "agents.search".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Search#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the location to search agents in. Format:
+         *        `projects/{project}/locations/{location}`.
+         * @return the request
+         */
+        public Search search(java.lang.String parent) throws java.io.IOException {
+          Search result = new Search(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class Search extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1SearchAgentsResponse> {
+
+          private static final String REST_PATH = "v1/{+parent}/agents:search";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Searches the agents in a location that the caller has access to.
+           *
+           * Create a request for the method "agents.search".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Search#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Search#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the location to search agents in. Format:
+         *        `projects/{project}/locations/{location}`.
+           * @since 1.13
+           */
+          protected Search(java.lang.String parent) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1SearchAgentsResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public Search set$Xgafv(java.lang.String $Xgafv) {
+            return (Search) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Search setAccessToken(java.lang.String accessToken) {
+            return (Search) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Search setAlt(java.lang.String alt) {
+            return (Search) super.setAlt(alt);
+          }
+
+          @Override
+          public Search setCallback(java.lang.String callback) {
+            return (Search) super.setCallback(callback);
+          }
+
+          @Override
+          public Search setFields(java.lang.String fields) {
+            return (Search) super.setFields(fields);
+          }
+
+          @Override
+          public Search setKey(java.lang.String key) {
+            return (Search) super.setKey(key);
+          }
+
+          @Override
+          public Search setOauthToken(java.lang.String oauthToken) {
+            return (Search) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Search setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Search) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Search setQuotaUser(java.lang.String quotaUser) {
+            return (Search) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Search setUploadType(java.lang.String uploadType) {
+            return (Search) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Search setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Search) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the location to search agents in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the location to search agents in. Format:
+         `projects/{project}/locations/{location}`.
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the location to search agents in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          public Search setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. An [AIP-160](https://google.aip.dev/160) filter over the returned agents.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String filter;
+
+          /** Optional. An [AIP-160](https://google.aip.dev/160) filter over the returned agents.
+           */
+          public java.lang.String getFilter() {
+            return filter;
+          }
+
+          /**
+           * Optional. An [AIP-160](https://google.aip.dev/160) filter over the returned agents.
+           */
+          public Search setFilter(java.lang.String filter) {
+            this.filter = filter;
+            return this;
+          }
+
+          /** Optional. A comma-separated list of fields to order by, such as `created desc`. */
+          @com.google.api.client.util.Key
+          private java.lang.String orderBy;
+
+          /** Optional. A comma-separated list of fields to order by, such as `created desc`.
+           */
+          public java.lang.String getOrderBy() {
+            return orderBy;
+          }
+
+          /** Optional. A comma-separated list of fields to order by, such as `created desc`. */
+          public Search setOrderBy(java.lang.String orderBy) {
+            this.orderBy = orderBy;
+            return this;
+          }
+
+          /** Optional. The maximum number of agents to return. The maximum page size is 100. */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. The maximum number of agents to return. The maximum page size is 100.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /** Optional. The maximum number of agents to return. The maximum page size is 100. */
+          public Search setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /** Optional. A page token, received from a previous AgentService.SearchAgents call. */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. A page token, received from a previous AgentService.SearchAgents call.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /** Optional. A page token, received from a previous AgentService.SearchAgents call. */
+          public Search setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          @Override
+          public Search set(String parameterName, Object value) {
+            return (Search) super.set(parameterName, value);
           }
         }
         /**
@@ -108461,6 +109340,1949 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         }
       }
       /**
+       * An accessor for creating requests from the MonitoredAgents collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+       *   {@code Aiplatform.MonitoredAgents.List request = aiplatform.monitoredAgents().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public MonitoredAgents monitoredAgents() {
+        return new MonitoredAgents();
+      }
+
+      /**
+       * The "monitoredAgents" collection of methods.
+       */
+      public class MonitoredAgents {
+
+        /**
+         * Clears (purges) the trained model artifacts derived from a MonitoredAgent's data. The purged
+         * model is rebuilt by the next scheduled training run. To clear every MonitoredAgent in a
+         * location's scope, use the `-` wildcard agent segment for the name field:
+         * `projects/{project}/locations/{location}/monitoredAgents/-` This is the on-demand data-deletion
+         * path for customers who have deleted the underlying logs / observability data a model was trained
+         * on. It deletes only the derived model artifacts in the tenant project (it does NOT delete the
+         * scope, tenant project, or monitoring). To stop monitoring an agent entirely, disable it via
+         * DisableMonitoredAgent. See go/aad-clear-training-data.
+         *
+         * Create a request for the method "monitoredAgents.clearTrainingData".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link ClearTrainingData#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-` wildcard agent
+         *        segment to purge every MonitoredAgent in the scope. Format:
+         *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+         * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClearTrainingDataRequest}
+         * @return the request
+         */
+        public ClearTrainingData clearTrainingData(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClearTrainingDataRequest content) throws java.io.IOException {
+          ClearTrainingData result = new ClearTrainingData(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class ClearTrainingData extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1/{+name}:clearTrainingData";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+
+          /**
+           * Clears (purges) the trained model artifacts derived from a MonitoredAgent's data. The purged
+           * model is rebuilt by the next scheduled training run. To clear every MonitoredAgent in a
+           * location's scope, use the `-` wildcard agent segment for the name field:
+           * `projects/{project}/locations/{location}/monitoredAgents/-` This is the on-demand data-deletion
+           * path for customers who have deleted the underlying logs / observability data a model was
+           * trained on. It deletes only the derived model artifacts in the tenant project (it does NOT
+           * delete the scope, tenant project, or monitoring). To stop monitoring an agent entirely, disable
+           * it via DisableMonitoredAgent. See go/aad-clear-training-data.
+           *
+           * Create a request for the method "monitoredAgents.clearTrainingData".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link ClearTrainingData#execute()} method to invoke the remote
+           * operation. <p> {@link ClearTrainingData#initialize(com.google.api.client.googleapis.services.Ab
+           * stractGoogleClientRequest)} must be called to initialize this instance immediately after
+           * invoking the constructor. </p>
+           *
+           * @param name Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-` wildcard agent
+         *        segment to purge every MonitoredAgent in the scope. Format:
+         *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClearTrainingDataRequest}
+           * @since 1.13
+           */
+          protected ClearTrainingData(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClearTrainingDataRequest content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+            }
+          }
+
+          @Override
+          public ClearTrainingData set$Xgafv(java.lang.String $Xgafv) {
+            return (ClearTrainingData) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public ClearTrainingData setAccessToken(java.lang.String accessToken) {
+            return (ClearTrainingData) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public ClearTrainingData setAlt(java.lang.String alt) {
+            return (ClearTrainingData) super.setAlt(alt);
+          }
+
+          @Override
+          public ClearTrainingData setCallback(java.lang.String callback) {
+            return (ClearTrainingData) super.setCallback(callback);
+          }
+
+          @Override
+          public ClearTrainingData setFields(java.lang.String fields) {
+            return (ClearTrainingData) super.setFields(fields);
+          }
+
+          @Override
+          public ClearTrainingData setKey(java.lang.String key) {
+            return (ClearTrainingData) super.setKey(key);
+          }
+
+          @Override
+          public ClearTrainingData setOauthToken(java.lang.String oauthToken) {
+            return (ClearTrainingData) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public ClearTrainingData setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (ClearTrainingData) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public ClearTrainingData setQuotaUser(java.lang.String quotaUser) {
+            return (ClearTrainingData) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public ClearTrainingData setUploadType(java.lang.String uploadType) {
+            return (ClearTrainingData) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public ClearTrainingData setUploadProtocol(java.lang.String uploadProtocol) {
+            return (ClearTrainingData) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-`
+           * wildcard agent segment to purge every MonitoredAgent in the scope. Format:
+           * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-` wildcard agent
+         segment to purge every MonitoredAgent in the scope. Format:
+         `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-`
+           * wildcard agent segment to purge every MonitoredAgent in the scope. Format:
+           * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          public ClearTrainingData setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public ClearTrainingData set(String parameterName, Object value) {
+            return (ClearTrainingData) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Disables a specific MonitoredAgent.
+         *
+         * Create a request for the method "monitoredAgents.disable".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Disable#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the MonitoredAgent resource to be disabled. Format:
+         *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+         * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DisableMonitoredAgentRequest}
+         * @return the request
+         */
+        public Disable disable(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DisableMonitoredAgentRequest content) throws java.io.IOException {
+          Disable result = new Disable(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Disable extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1/{+name}:disable";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+
+          /**
+           * Disables a specific MonitoredAgent.
+           *
+           * Create a request for the method "monitoredAgents.disable".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Disable#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Disable#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the MonitoredAgent resource to be disabled. Format:
+         *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DisableMonitoredAgentRequest}
+           * @since 1.13
+           */
+          protected Disable(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DisableMonitoredAgentRequest content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+            }
+          }
+
+          @Override
+          public Disable set$Xgafv(java.lang.String $Xgafv) {
+            return (Disable) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Disable setAccessToken(java.lang.String accessToken) {
+            return (Disable) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Disable setAlt(java.lang.String alt) {
+            return (Disable) super.setAlt(alt);
+          }
+
+          @Override
+          public Disable setCallback(java.lang.String callback) {
+            return (Disable) super.setCallback(callback);
+          }
+
+          @Override
+          public Disable setFields(java.lang.String fields) {
+            return (Disable) super.setFields(fields);
+          }
+
+          @Override
+          public Disable setKey(java.lang.String key) {
+            return (Disable) super.setKey(key);
+          }
+
+          @Override
+          public Disable setOauthToken(java.lang.String oauthToken) {
+            return (Disable) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Disable setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Disable) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Disable setQuotaUser(java.lang.String quotaUser) {
+            return (Disable) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Disable setUploadType(java.lang.String uploadType) {
+            return (Disable) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Disable setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Disable) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the MonitoredAgent resource to be disabled. Format:
+           * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the MonitoredAgent resource to be disabled. Format:
+         `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the MonitoredAgent resource to be disabled. Format:
+           * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          public Disable setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Disable set(String parameterName, Object value) {
+            return (Disable) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Enables a specific MonitoredAgent.
+         *
+         * Create a request for the method "monitoredAgents.enable".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Enable#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the MonitoredAgent resource to be enabled. Format:
+         *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+         * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1EnableMonitoredAgentRequest}
+         * @return the request
+         */
+        public Enable enable(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1EnableMonitoredAgentRequest content) throws java.io.IOException {
+          Enable result = new Enable(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Enable extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1/{+name}:enable";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+
+          /**
+           * Enables a specific MonitoredAgent.
+           *
+           * Create a request for the method "monitoredAgents.enable".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Enable#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Enable#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the MonitoredAgent resource to be enabled. Format:
+         *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1EnableMonitoredAgentRequest}
+           * @since 1.13
+           */
+          protected Enable(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1EnableMonitoredAgentRequest content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleLongrunningOperation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+            }
+          }
+
+          @Override
+          public Enable set$Xgafv(java.lang.String $Xgafv) {
+            return (Enable) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Enable setAccessToken(java.lang.String accessToken) {
+            return (Enable) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Enable setAlt(java.lang.String alt) {
+            return (Enable) super.setAlt(alt);
+          }
+
+          @Override
+          public Enable setCallback(java.lang.String callback) {
+            return (Enable) super.setCallback(callback);
+          }
+
+          @Override
+          public Enable setFields(java.lang.String fields) {
+            return (Enable) super.setFields(fields);
+          }
+
+          @Override
+          public Enable setKey(java.lang.String key) {
+            return (Enable) super.setKey(key);
+          }
+
+          @Override
+          public Enable setOauthToken(java.lang.String oauthToken) {
+            return (Enable) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Enable setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Enable) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Enable setQuotaUser(java.lang.String quotaUser) {
+            return (Enable) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Enable setUploadType(java.lang.String uploadType) {
+            return (Enable) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Enable setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Enable) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the MonitoredAgent resource to be enabled. Format:
+           * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the MonitoredAgent resource to be enabled. Format:
+         `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the MonitoredAgent resource to be enabled. Format:
+           * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          public Enable setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Enable set(String parameterName, Object value) {
+            return (Enable) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Gets the details of a specific MonitoredAgent.
+         *
+         * Create a request for the method "monitoredAgents.get".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the MonitoredAgent resource. Format:
+         *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+         * @return the request
+         */
+        public Get get(java.lang.String name) throws java.io.IOException {
+          Get result = new Get(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1MonitoredAgent> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+
+          /**
+           * Gets the details of a specific MonitoredAgent.
+           *
+           * Create a request for the method "monitoredAgents.get".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+           * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the MonitoredAgent resource. Format:
+         *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           * @since 1.13
+           */
+          protected Get(java.lang.String name) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1MonitoredAgent.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public Get set$Xgafv(java.lang.String $Xgafv) {
+            return (Get) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Get setAccessToken(java.lang.String accessToken) {
+            return (Get) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Get setAlt(java.lang.String alt) {
+            return (Get) super.setAlt(alt);
+          }
+
+          @Override
+          public Get setCallback(java.lang.String callback) {
+            return (Get) super.setCallback(callback);
+          }
+
+          @Override
+          public Get setFields(java.lang.String fields) {
+            return (Get) super.setFields(fields);
+          }
+
+          @Override
+          public Get setKey(java.lang.String key) {
+            return (Get) super.setKey(key);
+          }
+
+          @Override
+          public Get setOauthToken(java.lang.String oauthToken) {
+            return (Get) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Get) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Get setQuotaUser(java.lang.String quotaUser) {
+            return (Get) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Get setUploadType(java.lang.String uploadType) {
+            return (Get) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Get setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Get) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the MonitoredAgent resource. Format:
+           * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the MonitoredAgent resource. Format:
+         `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the MonitoredAgent resource. Format:
+           * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           */
+          public Get setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Get set(String parameterName, Object value) {
+            return (Get) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Lists MonitoredAgents in a specific Location.
+         *
+         * Create a request for the method "monitoredAgents.list".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the Location to list the MonitoredAgents from. Format:
+         *        `projects/{project}/locations/{location}`
+         * @return the request
+         */
+        public List list(java.lang.String parent) throws java.io.IOException {
+          List result = new List(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListMonitoredAgentsResponse> {
+
+          private static final String REST_PATH = "v1/{+parent}/monitoredAgents";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Lists MonitoredAgents in a specific Location.
+           *
+           * Create a request for the method "monitoredAgents.list".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+           * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the Location to list the MonitoredAgents from. Format:
+         *        `projects/{project}/locations/{location}`
+           * @since 1.13
+           */
+          protected List(java.lang.String parent) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListMonitoredAgentsResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public List set$Xgafv(java.lang.String $Xgafv) {
+            return (List) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public List setAccessToken(java.lang.String accessToken) {
+            return (List) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public List setAlt(java.lang.String alt) {
+            return (List) super.setAlt(alt);
+          }
+
+          @Override
+          public List setCallback(java.lang.String callback) {
+            return (List) super.setCallback(callback);
+          }
+
+          @Override
+          public List setFields(java.lang.String fields) {
+            return (List) super.setFields(fields);
+          }
+
+          @Override
+          public List setKey(java.lang.String key) {
+            return (List) super.setKey(key);
+          }
+
+          @Override
+          public List setOauthToken(java.lang.String oauthToken) {
+            return (List) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (List) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public List setQuotaUser(java.lang.String quotaUser) {
+            return (List) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public List setUploadType(java.lang.String uploadType) {
+            return (List) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public List setUploadProtocol(java.lang.String uploadProtocol) {
+            return (List) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the Location to list the MonitoredAgents from. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the Location to list the MonitoredAgents from. Format:
+         `projects/{project}/locations/{location}`
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the Location to list the MonitoredAgents from. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          public List setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. An AIP-160 filter, currently restricted to a single equality predicate on
+           * `state`. The value must be the exact, case-sensitive name of a
+           * `MonitoredAgent.EnablementState` value: `ACTIVE`, `DISABLED`, `ENABLING`, or
+           * `ENABLEMENT_STATE_UNSPECIFIED`. A blank or absent filter returns every MonitoredAgent
+           * in the parent regardless of state; any other value returns `INVALID_ARGUMENT`. Example:
+           * ``` state = ACTIVE ```
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String filter;
+
+          /** Optional. An AIP-160 filter, currently restricted to a single equality predicate on `state`. The
+         value must be the exact, case-sensitive name of a `MonitoredAgent.EnablementState` value: `ACTIVE`,
+         `DISABLED`, `ENABLING`, or `ENABLEMENT_STATE_UNSPECIFIED`. A blank or absent filter returns every
+         MonitoredAgent in the parent regardless of state; any other value returns `INVALID_ARGUMENT`.
+         Example: ``` state = ACTIVE ```
+           */
+          public java.lang.String getFilter() {
+            return filter;
+          }
+
+          /**
+           * Optional. An AIP-160 filter, currently restricted to a single equality predicate on
+           * `state`. The value must be the exact, case-sensitive name of a
+           * `MonitoredAgent.EnablementState` value: `ACTIVE`, `DISABLED`, `ENABLING`, or
+           * `ENABLEMENT_STATE_UNSPECIFIED`. A blank or absent filter returns every MonitoredAgent
+           * in the parent regardless of state; any other value returns `INVALID_ARGUMENT`. Example:
+           * ``` state = ACTIVE ```
+           */
+          public List setFilter(java.lang.String filter) {
+            this.filter = filter;
+            return this;
+          }
+
+          /**
+           * Optional. The standard list page size. The maximum value is 100; values above 100 will
+           * be coerced to 100. If unspecified, at most 10 MonitoredAgents will be returned.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. The standard list page size. The maximum value is 100; values above 100 will be coerced
+         to 100. If unspecified, at most 10 MonitoredAgents will be returned.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /**
+           * Optional. The standard list page size. The maximum value is 100; values above 100 will
+           * be coerced to 100. If unspecified, at most 10 MonitoredAgents will be returned.
+           */
+          public List setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /** Optional. The standard list page token. */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. The standard list page token.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /** Optional. The standard list page token. */
+          public List setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          @Override
+          public List set(String parameterName, Object value) {
+            return (List) super.set(parameterName, value);
+          }
+        }
+
+        /**
+         * An accessor for creating requests from the AnalyzedSessions collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+         *   {@code Aiplatform.AnalyzedSessions.List request = aiplatform.analyzedSessions().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public AnalyzedSessions analyzedSessions() {
+          return new AnalyzedSessions();
+        }
+
+        /**
+         * The "analyzedSessions" collection of methods.
+         */
+        public class AnalyzedSessions {
+
+          /**
+           * Aggregates AnalyzedSessions across MonitoredAgents. To aggregate across all MonitoredAgents in a
+           * location, use the following format for the parent field:
+           * `projects/{project}/locations/{location}/monitoredAgents/-`
+           *
+           * Create a request for the method "analyzedSessions.aggregate".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Aggregate#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The parent MonitoredAgent resource. Use the `-` wildcard for the monitored_agent segment
+           *        to aggregate across multiple agents in the location. Format:
+           *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           * @return the request
+           */
+          public Aggregate aggregate(java.lang.String parent) throws java.io.IOException {
+            Aggregate result = new Aggregate(parent);
+            initialize(result);
+            return result;
+          }
+
+          public class Aggregate extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse> {
+
+            private static final String REST_PATH = "v1/{+parent}/analyzedSessions:aggregate";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+
+            /**
+             * Aggregates AnalyzedSessions across MonitoredAgents. To aggregate across all MonitoredAgents in
+             * a location, use the following format for the parent field:
+             * `projects/{project}/locations/{location}/monitoredAgents/-`
+             *
+             * Create a request for the method "analyzedSessions.aggregate".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Aggregate#execute()} method to invoke the remote
+             * operation. <p> {@link
+             * Aggregate#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent MonitoredAgent resource. Use the `-` wildcard for the monitored_agent segment
+           *        to aggregate across multiple agents in the location. Format:
+           *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+             * @since 1.13
+             */
+            protected Aggregate(java.lang.String parent) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public Aggregate set$Xgafv(java.lang.String $Xgafv) {
+              return (Aggregate) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Aggregate setAccessToken(java.lang.String accessToken) {
+              return (Aggregate) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Aggregate setAlt(java.lang.String alt) {
+              return (Aggregate) super.setAlt(alt);
+            }
+
+            @Override
+            public Aggregate setCallback(java.lang.String callback) {
+              return (Aggregate) super.setCallback(callback);
+            }
+
+            @Override
+            public Aggregate setFields(java.lang.String fields) {
+              return (Aggregate) super.setFields(fields);
+            }
+
+            @Override
+            public Aggregate setKey(java.lang.String key) {
+              return (Aggregate) super.setKey(key);
+            }
+
+            @Override
+            public Aggregate setOauthToken(java.lang.String oauthToken) {
+              return (Aggregate) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Aggregate setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Aggregate) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Aggregate setQuotaUser(java.lang.String quotaUser) {
+              return (Aggregate) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Aggregate setUploadType(java.lang.String uploadType) {
+              return (Aggregate) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Aggregate setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Aggregate) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent MonitoredAgent resource. Use the `-` wildcard for the
+             * monitored_agent segment to aggregate across multiple agents in the location. Format:
+             * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent MonitoredAgent resource. Use the `-` wildcard for the monitored_agent segment
+           to aggregate across multiple agents in the location. Format:
+           `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent MonitoredAgent resource. Use the `-` wildcard for the
+             * monitored_agent segment to aggregate across multiple agents in the location. Format:
+             * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+             */
+            public Aggregate setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            /**
+             * Optional. Filter expression restricting which AnalyzedSessions are included in the
+             * aggregation. Supports a subset of the `ListAnalyzedSessionsRequest.filter` grammar: a
+             * closed `detection_time` window with both bounds required. The `severity` clause is
+             * not supported here. If empty, the aggregation covers the last 3 days. Example: ```
+             * detection_time >= "2024-01-01T00:00:00Z" AND detection_time <= "2024-01-08T00:00:00Z"
+             * ```
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String filter;
+
+            /** Optional. Filter expression restricting which AnalyzedSessions are included in the aggregation.
+           Supports a subset of the `ListAnalyzedSessionsRequest.filter` grammar: a closed `detection_time`
+           window with both bounds required. The `severity` clause is not supported here. If empty, the
+           aggregation covers the last 3 days. Example: ``` detection_time >= "2024-01-01T00:00:00Z" AND
+           detection_time <= "2024-01-08T00:00:00Z" ```
+             */
+            public java.lang.String getFilter() {
+              return filter;
+            }
+
+            /**
+             * Optional. Filter expression restricting which AnalyzedSessions are included in the
+             * aggregation. Supports a subset of the `ListAnalyzedSessionsRequest.filter` grammar: a
+             * closed `detection_time` window with both bounds required. The `severity` clause is
+             * not supported here. If empty, the aggregation covers the last 3 days. Example: ```
+             * detection_time >= "2024-01-01T00:00:00Z" AND detection_time <= "2024-01-08T00:00:00Z"
+             * ```
+             */
+            public Aggregate setFilter(java.lang.String filter) {
+              this.filter = filter;
+              return this;
+            }
+
+            /**
+             * Optional. The standard list page size. The maximum value is 100; values above 100
+             * will be coerced to 100. If unspecified, at most 10 MonitoredAgents will be returned.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Integer pageSize;
+
+            /** Optional. The standard list page size. The maximum value is 100; values above 100 will be coerced
+           to 100. If unspecified, at most 10 MonitoredAgents will be returned.
+             */
+            public java.lang.Integer getPageSize() {
+              return pageSize;
+            }
+
+            /**
+             * Optional. The standard list page size. The maximum value is 100; values above 100
+             * will be coerced to 100. If unspecified, at most 10 MonitoredAgents will be returned.
+             */
+            public Aggregate setPageSize(java.lang.Integer pageSize) {
+              this.pageSize = pageSize;
+              return this;
+            }
+
+            /** Optional. The standard list page token. */
+            @com.google.api.client.util.Key
+            private java.lang.String pageToken;
+
+            /** Optional. The standard list page token.
+             */
+            public java.lang.String getPageToken() {
+              return pageToken;
+            }
+
+            /** Optional. The standard list page token. */
+            public Aggregate setPageToken(java.lang.String pageToken) {
+              this.pageToken = pageToken;
+              return this;
+            }
+
+            @Override
+            public Aggregate set(String parameterName, Object value) {
+              return (Aggregate) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Gets the details of a specific AnalyzedSession.
+           *
+           * Create a request for the method "analyzedSessions.get".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the AnalyzedSession resource. Format: `projects/{project}/locations/{location}
+           *        /monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}`
+           * @return the request
+           */
+          public Get get(java.lang.String name) throws java.io.IOException {
+            Get result = new Get(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AnalyzedSession> {
+
+            private static final String REST_PATH = "v1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+$");
+
+            /**
+             * Gets the details of a specific AnalyzedSession.
+             *
+             * Create a request for the method "analyzedSessions.get".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+             * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the AnalyzedSession resource. Format: `projects/{project}/locations/{location}
+           *        /monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}`
+             * @since 1.13
+             */
+            protected Get(java.lang.String name) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AnalyzedSession.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public Get set$Xgafv(java.lang.String $Xgafv) {
+              return (Get) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Get setAccessToken(java.lang.String accessToken) {
+              return (Get) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Get setAlt(java.lang.String alt) {
+              return (Get) super.setAlt(alt);
+            }
+
+            @Override
+            public Get setCallback(java.lang.String callback) {
+              return (Get) super.setCallback(callback);
+            }
+
+            @Override
+            public Get setFields(java.lang.String fields) {
+              return (Get) super.setFields(fields);
+            }
+
+            @Override
+            public Get setKey(java.lang.String key) {
+              return (Get) super.setKey(key);
+            }
+
+            @Override
+            public Get setOauthToken(java.lang.String oauthToken) {
+              return (Get) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Get) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Get setQuotaUser(java.lang.String quotaUser) {
+              return (Get) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Get setUploadType(java.lang.String uploadType) {
+              return (Get) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Get setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Get) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the AnalyzedSession resource. Format: `projects/{project}/locat
+             * ions/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}
+             * `
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the AnalyzedSession resource. Format: `projects/{project}/locations/{location
+           }/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}`
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the AnalyzedSession resource. Format: `projects/{project}/locat
+             * ions/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}
+             * `
+             */
+            public Get setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /** Optional. Resource view to control which fields are returned. */
+            @com.google.api.client.util.Key
+            private java.lang.String view;
+
+            /** Optional. Resource view to control which fields are returned.
+             */
+            public java.lang.String getView() {
+              return view;
+            }
+
+            /** Optional. Resource view to control which fields are returned. */
+            public Get setView(java.lang.String view) {
+              this.view = view;
+              return this;
+            }
+
+            @Override
+            public Get set(String parameterName, Object value) {
+              return (Get) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Lists AnalyzedSessions in a MonitoredAgent.
+           *
+           * Create a request for the method "analyzedSessions.list".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link List#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The parent MonitoredAgent resource. Format:
+           *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+           * @return the request
+           */
+          public List list(java.lang.String parent) throws java.io.IOException {
+            List result = new List(parent);
+            initialize(result);
+            return result;
+          }
+
+          public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListAnalyzedSessionsResponse> {
+
+            private static final String REST_PATH = "v1/{+parent}/analyzedSessions";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+
+            /**
+             * Lists AnalyzedSessions in a MonitoredAgent.
+             *
+             * Create a request for the method "analyzedSessions.list".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+             * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent MonitoredAgent resource. Format:
+           *        `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+             * @since 1.13
+             */
+            protected List(java.lang.String parent) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListAnalyzedSessionsResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public List set$Xgafv(java.lang.String $Xgafv) {
+              return (List) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public List setAccessToken(java.lang.String accessToken) {
+              return (List) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public List setAlt(java.lang.String alt) {
+              return (List) super.setAlt(alt);
+            }
+
+            @Override
+            public List setCallback(java.lang.String callback) {
+              return (List) super.setCallback(callback);
+            }
+
+            @Override
+            public List setFields(java.lang.String fields) {
+              return (List) super.setFields(fields);
+            }
+
+            @Override
+            public List setKey(java.lang.String key) {
+              return (List) super.setKey(key);
+            }
+
+            @Override
+            public List setOauthToken(java.lang.String oauthToken) {
+              return (List) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (List) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public List setQuotaUser(java.lang.String quotaUser) {
+              return (List) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public List setUploadType(java.lang.String uploadType) {
+              return (List) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public List setUploadProtocol(java.lang.String uploadProtocol) {
+              return (List) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent MonitoredAgent resource. Format:
+             * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent MonitoredAgent resource. Format:
+           `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent MonitoredAgent resource. Format:
+             * `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
+             */
+            public List setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            /**
+             * Optional. Filter expression restricting which AnalyzedSessions are returned. Supports
+             * a subset of AIP-160: a closed `detection_time` window (both bounds required), an
+             * equality on `severity`, an equality on `agent_type`, and an equality on `session_id`,
+             * joined by `AND`. Each clause is optional, may appear at most once, and may appear in
+             * any order. The `severity` value is the **canonical** `Severity` enum name --
+             * `SEVERITY_CRITICAL`, `SEVERITY_HIGH`, `SEVERITY_MEDIUM` or `SEVERITY_LOW`. Short
+             * forms such as `"CRITICAL"` are rejected, as is `SEVERITY_UNSPECIFIED`. It matches
+             * sessions whose *maximum* severity equals that bucket: a session that fires at both
+             * LOW and CRITICAL matches `severity = "SEVERITY_CRITICAL"`, not `severity =
+             * "SEVERITY_LOW"`. The `agent_type` value is the canonical `AgentResource.AgentType`
+             * enum name -- `REASONING_ENGINE`, `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`,
+             * `AWS`, `AZURE`, `AGENT_TYPE_OTHER` or `AGENT_TYPE_UNSPECIFIED` -- and matches
+             * sessions run by an agent on that runtime. Unlike `severity`, `agent_type` accepts its
+             * `UNSPECIFIED` value. The two are not analogous: a session always has a computed
+             * severity bucket, so `SEVERITY_UNSPECIFIED` is never returned and filtering on it
+             * could only match nothing. `AGENT_TYPE_UNSPECIFIED` *is* returned -- it is what
+             * `AnalyzedSession.agent_type` reports for an agent whose runtime was never recorded --
+             * so it must remain filterable. The `session_id` value is a case-sensitive exact match
+             * (no substring or prefix matching) on `AnalyzedSession.session_id`. Unlike `severity`
+             * and `agent_type` it is not a closed enum, so any non-empty value is accepted; an
+             * empty value (`session_id = ""`) is rejected rather than treated as "no filter".
+             * Example (time window, severity and runtime): ``` detection_time >=
+             * "2024-01-01T00:00:00Z" AND detection_time <= "2024-01-08T00:00:00Z" AND severity =
+             * "SEVERITY_CRITICAL" AND agent_type = "CLOUD_RUN_SERVICE" ``` If empty, results are
+             * restricted to the last 7 days with no severity, runtime, or session restriction.
+             * Other fields, additional operators, set membership (`IN`), and boolean combinations
+             * (`OR`, `NOT`, parentheses) are not yet supported.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String filter;
+
+            /** Optional. Filter expression restricting which AnalyzedSessions are returned. Supports a subset of
+           AIP-160: a closed `detection_time` window (both bounds required), an equality on `severity`, an
+           equality on `agent_type`, and an equality on `session_id`, joined by `AND`. Each clause is
+           optional, may appear at most once, and may appear in any order. The `severity` value is the
+           **canonical** `Severity` enum name -- `SEVERITY_CRITICAL`, `SEVERITY_HIGH`, `SEVERITY_MEDIUM` or
+           `SEVERITY_LOW`. Short forms such as `"CRITICAL"` are rejected, as is `SEVERITY_UNSPECIFIED`. It
+           matches sessions whose *maximum* severity equals that bucket: a session that fires at both LOW and
+           CRITICAL matches `severity = "SEVERITY_CRITICAL"`, not `severity = "SEVERITY_LOW"`. The
+           `agent_type` value is the canonical `AgentResource.AgentType` enum name -- `REASONING_ENGINE`,
+           `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`, `AWS`, `AZURE`, `AGENT_TYPE_OTHER` or
+           `AGENT_TYPE_UNSPECIFIED` -- and matches sessions run by an agent on that runtime. Unlike
+           `severity`, `agent_type` accepts its `UNSPECIFIED` value. The two are not analogous: a session
+           always has a computed severity bucket, so `SEVERITY_UNSPECIFIED` is never returned and filtering on
+           it could only match nothing. `AGENT_TYPE_UNSPECIFIED` *is* returned -- it is what
+           `AnalyzedSession.agent_type` reports for an agent whose runtime was never recorded -- so it must
+           remain filterable. The `session_id` value is a case-sensitive exact match (no substring or prefix
+           matching) on `AnalyzedSession.session_id`. Unlike `severity` and `agent_type` it is not a closed
+           enum, so any non-empty value is accepted; an empty value (`session_id = ""`) is rejected rather
+           than treated as "no filter". Example (time window, severity and runtime): ``` detection_time >=
+           "2024-01-01T00:00:00Z" AND detection_time <= "2024-01-08T00:00:00Z" AND severity =
+           "SEVERITY_CRITICAL" AND agent_type = "CLOUD_RUN_SERVICE" ``` If empty, results are restricted to
+           the last 7 days with no severity, runtime, or session restriction. Other fields, additional
+           operators, set membership (`IN`), and boolean combinations (`OR`, `NOT`, parentheses) are not yet
+           supported.
+             */
+            public java.lang.String getFilter() {
+              return filter;
+            }
+
+            /**
+             * Optional. Filter expression restricting which AnalyzedSessions are returned. Supports
+             * a subset of AIP-160: a closed `detection_time` window (both bounds required), an
+             * equality on `severity`, an equality on `agent_type`, and an equality on `session_id`,
+             * joined by `AND`. Each clause is optional, may appear at most once, and may appear in
+             * any order. The `severity` value is the **canonical** `Severity` enum name --
+             * `SEVERITY_CRITICAL`, `SEVERITY_HIGH`, `SEVERITY_MEDIUM` or `SEVERITY_LOW`. Short
+             * forms such as `"CRITICAL"` are rejected, as is `SEVERITY_UNSPECIFIED`. It matches
+             * sessions whose *maximum* severity equals that bucket: a session that fires at both
+             * LOW and CRITICAL matches `severity = "SEVERITY_CRITICAL"`, not `severity =
+             * "SEVERITY_LOW"`. The `agent_type` value is the canonical `AgentResource.AgentType`
+             * enum name -- `REASONING_ENGINE`, `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`,
+             * `AWS`, `AZURE`, `AGENT_TYPE_OTHER` or `AGENT_TYPE_UNSPECIFIED` -- and matches
+             * sessions run by an agent on that runtime. Unlike `severity`, `agent_type` accepts its
+             * `UNSPECIFIED` value. The two are not analogous: a session always has a computed
+             * severity bucket, so `SEVERITY_UNSPECIFIED` is never returned and filtering on it
+             * could only match nothing. `AGENT_TYPE_UNSPECIFIED` *is* returned -- it is what
+             * `AnalyzedSession.agent_type` reports for an agent whose runtime was never recorded --
+             * so it must remain filterable. The `session_id` value is a case-sensitive exact match
+             * (no substring or prefix matching) on `AnalyzedSession.session_id`. Unlike `severity`
+             * and `agent_type` it is not a closed enum, so any non-empty value is accepted; an
+             * empty value (`session_id = ""`) is rejected rather than treated as "no filter".
+             * Example (time window, severity and runtime): ``` detection_time >=
+             * "2024-01-01T00:00:00Z" AND detection_time <= "2024-01-08T00:00:00Z" AND severity =
+             * "SEVERITY_CRITICAL" AND agent_type = "CLOUD_RUN_SERVICE" ``` If empty, results are
+             * restricted to the last 7 days with no severity, runtime, or session restriction.
+             * Other fields, additional operators, set membership (`IN`), and boolean combinations
+             * (`OR`, `NOT`, parentheses) are not yet supported.
+             */
+            public List setFilter(java.lang.String filter) {
+              this.filter = filter;
+              return this;
+            }
+
+            /**
+             * Optional. Comma-separated list of fields to sort by, following AIP-132 syntax. The
+             * default sort direction is ascending; append " desc" to a field to sort descending.
+             * Supported fields (any other field yields INVALID_ARGUMENT): * `latest_detection_time`
+             * - the session's most-recent flagged detection time. `latest_detection_time desc` puts
+             * the newest sessions first. * `max_severity_rank` - the session's bucketed maximum
+             * severity, ranked LOW=1 < MEDIUM=2 < HIGH=3 < CRITICAL=4. `max_severity_rank desc`
+             * puts the most-severe sessions first. * `agent_display_name` - the MonitoredAgent's
+             * display name. Sorted as a STRING (case-sensitive, code-point order). If empty,
+             * defaults to `latest_detection_time desc`. Multi-field sort (for example,
+             * `max_severity_rank desc, latest_detection_time desc`) is supported. The `order_by`
+             * value MUST match the value used on the call that minted any supplied `page_token`
+             * (AIP-158). Mismatches yield INVALID_ARGUMENT.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String orderBy;
+
+            /** Optional. Comma-separated list of fields to sort by, following AIP-132 syntax. The default sort
+           direction is ascending; append " desc" to a field to sort descending. Supported fields (any other
+           field yields INVALID_ARGUMENT): * `latest_detection_time` - the session's most-recent flagged
+           detection time. `latest_detection_time desc` puts the newest sessions first. * `max_severity_rank`
+           - the session's bucketed maximum severity, ranked LOW=1 < MEDIUM=2 < HIGH=3 < CRITICAL=4.
+           `max_severity_rank desc` puts the most-severe sessions first. * `agent_display_name` - the
+           MonitoredAgent's display name. Sorted as a STRING (case-sensitive, code-point order). If empty,
+           defaults to `latest_detection_time desc`. Multi-field sort (for example, `max_severity_rank desc,
+           latest_detection_time desc`) is supported. The `order_by` value MUST match the value used on the
+           call that minted any supplied `page_token` (AIP-158). Mismatches yield INVALID_ARGUMENT.
+             */
+            public java.lang.String getOrderBy() {
+              return orderBy;
+            }
+
+            /**
+             * Optional. Comma-separated list of fields to sort by, following AIP-132 syntax. The
+             * default sort direction is ascending; append " desc" to a field to sort descending.
+             * Supported fields (any other field yields INVALID_ARGUMENT): * `latest_detection_time`
+             * - the session's most-recent flagged detection time. `latest_detection_time desc` puts
+             * the newest sessions first. * `max_severity_rank` - the session's bucketed maximum
+             * severity, ranked LOW=1 < MEDIUM=2 < HIGH=3 < CRITICAL=4. `max_severity_rank desc`
+             * puts the most-severe sessions first. * `agent_display_name` - the MonitoredAgent's
+             * display name. Sorted as a STRING (case-sensitive, code-point order). If empty,
+             * defaults to `latest_detection_time desc`. Multi-field sort (for example,
+             * `max_severity_rank desc, latest_detection_time desc`) is supported. The `order_by`
+             * value MUST match the value used on the call that minted any supplied `page_token`
+             * (AIP-158). Mismatches yield INVALID_ARGUMENT.
+             */
+            public List setOrderBy(java.lang.String orderBy) {
+              this.orderBy = orderBy;
+              return this;
+            }
+
+            /** Optional. The maximum number of analyzed sessions to return. */
+            @com.google.api.client.util.Key
+            private java.lang.Integer pageSize;
+
+            /** Optional. The maximum number of analyzed sessions to return.
+             */
+            public java.lang.Integer getPageSize() {
+              return pageSize;
+            }
+
+            /** Optional. The maximum number of analyzed sessions to return. */
+            public List setPageSize(java.lang.Integer pageSize) {
+              this.pageSize = pageSize;
+              return this;
+            }
+
+            /** Optional. A page token, received from a previous `ListAnalyzedSessions` call. */
+            @com.google.api.client.util.Key
+            private java.lang.String pageToken;
+
+            /** Optional. A page token, received from a previous `ListAnalyzedSessions` call.
+             */
+            public java.lang.String getPageToken() {
+              return pageToken;
+            }
+
+            /** Optional. A page token, received from a previous `ListAnalyzedSessions` call. */
+            public List setPageToken(java.lang.String pageToken) {
+              this.pageToken = pageToken;
+              return this;
+            }
+
+            /** Optional. Resource view to control which fields are returned. */
+            @com.google.api.client.util.Key
+            private java.lang.String view;
+
+            /** Optional. Resource view to control which fields are returned.
+             */
+            public java.lang.String getView() {
+              return view;
+            }
+
+            /** Optional. Resource view to control which fields are returned. */
+            public List setView(java.lang.String view) {
+              this.view = view;
+              return this;
+            }
+
+            @Override
+            public List set(String parameterName, Object value) {
+              return (List) super.set(parameterName, value);
+            }
+          }
+
+          /**
+           * An accessor for creating requests from the AnalyzedInvocations collection.
+           *
+           * <p>The typical use is:</p>
+           * <pre>
+           *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+           *   {@code Aiplatform.AnalyzedInvocations.List request = aiplatform.analyzedInvocations().list(parameters ...)}
+           * </pre>
+           *
+           * @return the resource collection
+           */
+          public AnalyzedInvocations analyzedInvocations() {
+            return new AnalyzedInvocations();
+          }
+
+          /**
+           * The "analyzedInvocations" collection of methods.
+           */
+          public class AnalyzedInvocations {
+
+            /**
+             * Gets the details of a specific AnalyzedInvocation.
+             *
+             * Create a request for the method "analyzedInvocations.get".
+             *
+             * This request holds the parameters needed by the aiplatform server.  After setting any optional
+             * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+             *
+             * @param name Required. The name of the AnalyzedInvocation resource. Format: `projects/{project}/locations/{locati
+             *        on}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}/analyzedInvocati
+             *        ons/{analyzed_invocation}`
+             * @return the request
+             */
+            public Get get(java.lang.String name) throws java.io.IOException {
+              Get result = new Get(name);
+              initialize(result);
+              return result;
+            }
+
+            public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AnalyzedInvocation> {
+
+              private static final String REST_PATH = "v1/{+name}";
+
+              private final java.util.regex.Pattern NAME_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+/analyzedInvocations/[^/]+$");
+
+              /**
+               * Gets the details of a specific AnalyzedInvocation.
+               *
+               * Create a request for the method "analyzedInvocations.get".
+               *
+               * This request holds the parameters needed by the the aiplatform server.  After setting any
+               * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+               * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+               * must be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param name Required. The name of the AnalyzedInvocation resource. Format: `projects/{project}/locations/{locati
+             *        on}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}/analyzedInvocati
+             *        ons/{analyzed_invocation}`
+               * @since 1.13
+               */
+              protected Get(java.lang.String name) {
+                super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1AnalyzedInvocation.class);
+                this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                      "Parameter name must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+/analyzedInvocations/[^/]+$");
+                }
+              }
+
+              @Override
+              public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+                return super.executeUsingHead();
+              }
+
+              @Override
+              public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+                return super.buildHttpRequestUsingHead();
+              }
+
+              @Override
+              public Get set$Xgafv(java.lang.String $Xgafv) {
+                return (Get) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public Get setAccessToken(java.lang.String accessToken) {
+                return (Get) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public Get setAlt(java.lang.String alt) {
+                return (Get) super.setAlt(alt);
+              }
+
+              @Override
+              public Get setCallback(java.lang.String callback) {
+                return (Get) super.setCallback(callback);
+              }
+
+              @Override
+              public Get setFields(java.lang.String fields) {
+                return (Get) super.setFields(fields);
+              }
+
+              @Override
+              public Get setKey(java.lang.String key) {
+                return (Get) super.setKey(key);
+              }
+
+              @Override
+              public Get setOauthToken(java.lang.String oauthToken) {
+                return (Get) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (Get) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public Get setQuotaUser(java.lang.String quotaUser) {
+                return (Get) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public Get setUploadType(java.lang.String uploadType) {
+                return (Get) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public Get setUploadProtocol(java.lang.String uploadProtocol) {
+                return (Get) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The name of the AnalyzedInvocation resource. Format: `projects/{project}/
+               * locations/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_s
+               * ession}/analyzedInvocations/{analyzed_invocation}`
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String name;
+
+              /** Required. The name of the AnalyzedInvocation resource. Format: `projects/{project}/locations/{locat
+             ion}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}/analyzedInvocations/{ana
+             lyzed_invocation}`
+               */
+              public java.lang.String getName() {
+                return name;
+              }
+
+              /**
+               * Required. The name of the AnalyzedInvocation resource. Format: `projects/{project}/
+               * locations/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_s
+               * ession}/analyzedInvocations/{analyzed_invocation}`
+               */
+              public Get setName(java.lang.String name) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                      "Parameter name must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+/analyzedInvocations/[^/]+$");
+                }
+                this.name = name;
+                return this;
+              }
+
+              @Override
+              public Get set(String parameterName, Object value) {
+                return (Get) super.set(parameterName, value);
+              }
+            }
+            /**
+             * Lists AnalyzedInvocations in a MonitoredAgent's AnalyzedSession.
+             *
+             * Create a request for the method "analyzedInvocations.list".
+             *
+             * This request holds the parameters needed by the aiplatform server.  After setting any optional
+             * parameters, call the {@link List#execute()} method to invoke the remote operation.
+             *
+             * @param parent Required. The parent AnalyzedSession resource. Format: `projects/{project}/locations/{location}/moni
+             *        toredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}`
+             * @return the request
+             */
+            public List list(java.lang.String parent) throws java.io.IOException {
+              List result = new List(parent);
+              initialize(result);
+              return result;
+            }
+
+            public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse> {
+
+              private static final String REST_PATH = "v1/{+parent}/analyzedInvocations";
+
+              private final java.util.regex.Pattern PARENT_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+$");
+
+              /**
+               * Lists AnalyzedInvocations in a MonitoredAgent's AnalyzedSession.
+               *
+               * Create a request for the method "analyzedInvocations.list".
+               *
+               * This request holds the parameters needed by the the aiplatform server.  After setting any
+               * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+               * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+               * must be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param parent Required. The parent AnalyzedSession resource. Format: `projects/{project}/locations/{location}/moni
+             *        toredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}`
+               * @since 1.13
+               */
+              protected List(java.lang.String parent) {
+                super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse.class);
+                this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+$");
+                }
+              }
+
+              @Override
+              public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+                return super.executeUsingHead();
+              }
+
+              @Override
+              public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+                return super.buildHttpRequestUsingHead();
+              }
+
+              @Override
+              public List set$Xgafv(java.lang.String $Xgafv) {
+                return (List) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public List setAccessToken(java.lang.String accessToken) {
+                return (List) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public List setAlt(java.lang.String alt) {
+                return (List) super.setAlt(alt);
+              }
+
+              @Override
+              public List setCallback(java.lang.String callback) {
+                return (List) super.setCallback(callback);
+              }
+
+              @Override
+              public List setFields(java.lang.String fields) {
+                return (List) super.setFields(fields);
+              }
+
+              @Override
+              public List setKey(java.lang.String key) {
+                return (List) super.setKey(key);
+              }
+
+              @Override
+              public List setOauthToken(java.lang.String oauthToken) {
+                return (List) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (List) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public List setQuotaUser(java.lang.String quotaUser) {
+                return (List) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public List setUploadType(java.lang.String uploadType) {
+                return (List) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public List setUploadProtocol(java.lang.String uploadProtocol) {
+                return (List) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The parent AnalyzedSession resource. Format: `projects/{project}/location
+               * s/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}`
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String parent;
+
+              /** Required. The parent AnalyzedSession resource. Format: `projects/{project}/locations/{location}/mon
+             itoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}`
+               */
+              public java.lang.String getParent() {
+                return parent;
+              }
+
+              /**
+               * Required. The parent AnalyzedSession resource. Format: `projects/{project}/location
+               * s/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}`
+               */
+              public List setParent(java.lang.String parent) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/monitoredAgents/[^/]+/analyzedSessions/[^/]+$");
+                }
+                this.parent = parent;
+                return this;
+              }
+
+              /** Optional. The maximum number of analyzed invocations to return. */
+              @com.google.api.client.util.Key
+              private java.lang.Integer pageSize;
+
+              /** Optional. The maximum number of analyzed invocations to return.
+               */
+              public java.lang.Integer getPageSize() {
+                return pageSize;
+              }
+
+              /** Optional. The maximum number of analyzed invocations to return. */
+              public List setPageSize(java.lang.Integer pageSize) {
+                this.pageSize = pageSize;
+                return this;
+              }
+
+              /**
+               * Optional. A page token, received from a previous `ListAnalyzedInvocations` call.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String pageToken;
+
+              /** Optional. A page token, received from a previous `ListAnalyzedInvocations` call.
+               */
+              public java.lang.String getPageToken() {
+                return pageToken;
+              }
+
+              /**
+               * Optional. A page token, received from a previous `ListAnalyzedInvocations` call.
+               */
+              public List setPageToken(java.lang.String pageToken) {
+                this.pageToken = pageToken;
+                return this;
+              }
+
+              @Override
+              public List set(String parameterName, Object value) {
+                return (List) super.set(parameterName, value);
+              }
+            }
+
+          }
+        }
+      }
+      /**
        * An accessor for creating requests from the NasJobs collection.
        *
        * <p>The typical use is:</p>
@@ -140522,7 +143344,11 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * Optional. The user defined ID to use for session, which will become the final
              * component of the session resource name. If not provided, Vertex AI will generate a
              * value for this ID. This value may be up to 63 characters, and valid characters are
-             * `[a-z0-9-]`. The first and last characters must be a letter or number.
+             * `[a-z0-9-]`. The first and last characters must be a letter or number. Prefer an ID
+             * that contains at least one letter. An ID made up only of digits cannot be reused by a
+             * new session until the original session has been permanently deleted, which happens
+             * some time after you delete it. An ID containing a letter becomes available again as
+             * soon as the session is deleted.
              */
             @com.google.api.client.util.Key
             private java.lang.String sessionId;
@@ -140530,7 +143356,10 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             /** Optional. The user defined ID to use for session, which will become the final component of the
            session resource name. If not provided, Vertex AI will generate a value for this ID. This value may
            be up to 63 characters, and valid characters are `[a-z0-9-]`. The first and last characters must be
-           a letter or number.
+           a letter or number. Prefer an ID that contains at least one letter. An ID made up only of digits
+           cannot be reused by a new session until the original session has been permanently deleted, which
+           happens some time after you delete it. An ID containing a letter becomes available again as soon as
+           the session is deleted.
              */
             public java.lang.String getSessionId() {
               return sessionId;
@@ -140540,7 +143369,11 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * Optional. The user defined ID to use for session, which will become the final
              * component of the session resource name. If not provided, Vertex AI will generate a
              * value for this ID. This value may be up to 63 characters, and valid characters are
-             * `[a-z0-9-]`. The first and last characters must be a letter or number.
+             * `[a-z0-9-]`. The first and last characters must be a letter or number. Prefer an ID
+             * that contains at least one letter. An ID made up only of digits cannot be reused by a
+             * new session until the original session has been permanently deleted, which happens
+             * some time after you delete it. An ID containing a letter becomes available again as
+             * soon as the session is deleted.
              */
             public Create setSessionId(java.lang.String sessionId) {
               this.sessionId = sessionId;

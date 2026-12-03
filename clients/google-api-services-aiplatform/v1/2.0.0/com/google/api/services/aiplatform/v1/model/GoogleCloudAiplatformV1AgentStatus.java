@@ -37,7 +37,7 @@ public final class GoogleCloudAiplatformV1AgentStatus extends com.google.api.cli
   private String deleteTime;
 
   /**
-   * Output only. The current state of the agent.
+   * Optional. The current state of the agent.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -68,7 +68,7 @@ public final class GoogleCloudAiplatformV1AgentStatus extends com.google.api.cli
   }
 
   /**
-   * Output only. The current state of the agent.
+   * Optional. The current state of the agent.
    * @return value or {@code null} for none
    */
   public java.lang.String getState() {
@@ -76,7 +76,7 @@ public final class GoogleCloudAiplatformV1AgentStatus extends com.google.api.cli
   }
 
   /**
-   * Output only. The current state of the agent.
+   * Optional. The current state of the agent.
    * @param state state or {@code null} for none
    */
   public GoogleCloudAiplatformV1AgentStatus setState(java.lang.String state) {

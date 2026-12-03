@@ -41,10 +41,7 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   /**
    * Output only. The resource name or identifier of the agent that ran this session. Matches
    * `AgentResource.agent` on the corresponding `MonitoredAgent`, so the format depends on that
-   * agent's `AgentResource.agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * agent's `AgentResource.agent_type`. For the format of each agent type, see AgentResource.agent.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -64,7 +61,7 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
    * `CLOUD_RUN_SERVICE`). `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to this service --
    * the agent is not enrolled as a `MonitoredAgent`, or was enrolled before its runtime was
    * recorded. That is distinct from `AGENT_TYPE_OTHER`, which means the runtime is known and is not
-   * one of the enumerated Google Cloud runtimes.
+   * one of the other enumerated runtimes.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -92,8 +89,9 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   private String latestAnalyzedTime;
 
   /**
-   * Output only. The Google Cloud location (region) of the agent that ran this session (for
-   * example, `us-central1`). Empty when the agent is not enrolled or its location is unknown.
+   * Output only. The region of the agent that ran this session, in the same form as
+   * `AgentResource.location` (for example, `us-central1`). Empty when the agent is not enrolled or
+   * its location is unknown.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -121,8 +119,10 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   private java.lang.String sessionState;
 
   /**
-   * Output only. Map of severity counts for listing analyzed sessions. The key is the string
-   * representation of Severity. Populated in BASIC view only.
+   * Output only. Map of the detectors that flagged this session, grouped by severity. The key is
+   * the string representation of `Severity`. Populated only for flagged sessions, in both views. In
+   * AgentAnomalyDetectionService.ListAnalyzedSessions responses, the map holds only the session's
+   * highest severity.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -159,10 +159,7 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   /**
    * Output only. The resource name or identifier of the agent that ran this session. Matches
    * `AgentResource.agent` on the corresponding `MonitoredAgent`, so the format depends on that
-   * agent's `AgentResource.agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * agent's `AgentResource.agent_type`. For the format of each agent type, see AgentResource.agent.
    * @return value or {@code null} for none
    */
   public java.lang.String getAgentResourceName() {
@@ -172,10 +169,7 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   /**
    * Output only. The resource name or identifier of the agent that ran this session. Matches
    * `AgentResource.agent` on the corresponding `MonitoredAgent`, so the format depends on that
-   * agent's `AgentResource.agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * agent's `AgentResource.agent_type`. For the format of each agent type, see AgentResource.agent.
    * @param agentResourceName agentResourceName or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AnalyzedSession setAgentResourceName(java.lang.String agentResourceName) {
@@ -209,7 +203,7 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
    * `CLOUD_RUN_SERVICE`). `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to this service --
    * the agent is not enrolled as a `MonitoredAgent`, or was enrolled before its runtime was
    * recorded. That is distinct from `AGENT_TYPE_OTHER`, which means the runtime is known and is not
-   * one of the enumerated Google Cloud runtimes.
+   * one of the other enumerated runtimes.
    * @return value or {@code null} for none
    */
   public java.lang.String getAgentType() {
@@ -221,7 +215,7 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
    * `CLOUD_RUN_SERVICE`). `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to this service --
    * the agent is not enrolled as a `MonitoredAgent`, or was enrolled before its runtime was
    * recorded. That is distinct from `AGENT_TYPE_OTHER`, which means the runtime is known and is not
-   * one of the enumerated Google Cloud runtimes.
+   * one of the other enumerated runtimes.
    * @param agentType agentType or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AnalyzedSession setAgentType(java.lang.String agentType) {
@@ -281,8 +275,9 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   }
 
   /**
-   * Output only. The Google Cloud location (region) of the agent that ran this session (for
-   * example, `us-central1`). Empty when the agent is not enrolled or its location is unknown.
+   * Output only. The region of the agent that ran this session, in the same form as
+   * `AgentResource.location` (for example, `us-central1`). Empty when the agent is not enrolled or
+   * its location is unknown.
    * @return value or {@code null} for none
    */
   public java.lang.String getLocation() {
@@ -290,8 +285,9 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   }
 
   /**
-   * Output only. The Google Cloud location (region) of the agent that ran this session (for
-   * example, `us-central1`). Empty when the agent is not enrolled or its location is unknown.
+   * Output only. The region of the agent that ran this session, in the same form as
+   * `AgentResource.location` (for example, `us-central1`). Empty when the agent is not enrolled or
+   * its location is unknown.
    * @param location location or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AnalyzedSession setLocation(java.lang.String location) {
@@ -351,8 +347,10 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   }
 
   /**
-   * Output only. Map of severity counts for listing analyzed sessions. The key is the string
-   * representation of Severity. Populated in BASIC view only.
+   * Output only. Map of the detectors that flagged this session, grouped by severity. The key is
+   * the string representation of `Severity`. Populated only for flagged sessions, in both views. In
+   * AgentAnomalyDetectionService.ListAnalyzedSessions responses, the map holds only the session's
+   * highest severity.
    * @return value or {@code null} for none
    */
   public java.util.Map<String, GoogleCloudAiplatformV1beta1AnalyzedSessionSeveritySummary> getSeverities() {
@@ -360,8 +358,10 @@ public final class GoogleCloudAiplatformV1beta1AnalyzedSession extends com.googl
   }
 
   /**
-   * Output only. Map of severity counts for listing analyzed sessions. The key is the string
-   * representation of Severity. Populated in BASIC view only.
+   * Output only. Map of the detectors that flagged this session, grouped by severity. The key is
+   * the string representation of `Severity`. Populated only for flagged sessions, in both views. In
+   * AgentAnomalyDetectionService.ListAnalyzedSessions responses, the map holds only the session's
+   * highest severity.
    * @param severities severities or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AnalyzedSession setSeverities(java.util.Map<String, GoogleCloudAiplatformV1beta1AnalyzedSessionSeveritySummary> severities) {

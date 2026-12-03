@@ -31,12 +31,45 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiVertexV1beta1VoicePromptedVoice extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. The name or ID of an existing base voice to edit or remix. Use the voice name for
+   * prebuilt voices (e.g., `Puck`) or the voice ID for previously created voices (e.g.,
+   * `voice_abc123`). This can be any prompted or replicated voice that the user has access to. When
+   * present, `input` describes relative alterations to make to the base voice.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String baseVoice;
+
+  /**
    * Required. The natural-language prompt describing the desired voice, e.g. "A deep, booming male
    * voice of a massive evil ogre in his middle years."
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String input;
+
+  /**
+   * Optional. The name or ID of an existing base voice to edit or remix. Use the voice name for
+   * prebuilt voices (e.g., `Puck`) or the voice ID for previously created voices (e.g.,
+   * `voice_abc123`). This can be any prompted or replicated voice that the user has access to. When
+   * present, `input` describes relative alterations to make to the base voice.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getBaseVoice() {
+    return baseVoice;
+  }
+
+  /**
+   * Optional. The name or ID of an existing base voice to edit or remix. Use the voice name for
+   * prebuilt voices (e.g., `Puck`) or the voice ID for previously created voices (e.g.,
+   * `voice_abc123`). This can be any prompted or replicated voice that the user has access to. When
+   * present, `input` describes relative alterations to make to the base voice.
+   * @param baseVoice baseVoice or {@code null} for none
+   */
+  public GenaiVertexV1beta1VoicePromptedVoice setBaseVoice(java.lang.String baseVoice) {
+    this.baseVoice = baseVoice;
+    return this;
+  }
 
   /**
    * Required. The natural-language prompt describing the desired voice, e.g. "A deep, booming male

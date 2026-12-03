@@ -183,7 +183,7 @@ public final class GoogleCloudAiplatformV1beta1Agent extends com.google.api.clie
   private GoogleCloudAiplatformV1beta1Persona persona;
 
   /**
-   * Output only. The current operational state of the agent.
+   * Optional. The current operational state of the agent.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -572,7 +572,7 @@ public final class GoogleCloudAiplatformV1beta1Agent extends com.google.api.clie
   }
 
   /**
-   * Output only. The current operational state of the agent.
+   * Optional. The current operational state of the agent.
    * @return value or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentStatus getStatus() {
@@ -580,7 +580,7 @@ public final class GoogleCloudAiplatformV1beta1Agent extends com.google.api.clie
   }
 
   /**
-   * Output only. The current operational state of the agent.
+   * Optional. The current operational state of the agent.
    * @param status status or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1Agent setStatus(GoogleCloudAiplatformV1beta1AgentStatus status) {

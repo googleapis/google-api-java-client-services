@@ -58,7 +58,9 @@ public final class CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimatio
   private java.util.List<CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimationConfigCharacterReference> targetCharacterReferences;
 
   /**
-   * Optional.
+   * Optional. How much to temporally smooth the 3D fitting optimization (the fitting server's
+   * `temporal_weight`). Must be finite and >= 0. Defaults to the fitting server's default (10) if
+   * unset.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -133,7 +135,9 @@ public final class CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimatio
   }
 
   /**
-   * Optional.
+   * Optional. How much to temporally smooth the 3D fitting optimization (the fitting server's
+   * `temporal_weight`). Must be finite and >= 0. Defaults to the fitting server's default (10) if
+   * unset.
    * @return value or {@code null} for none
    */
   public java.lang.Float getTemporalSmoothness() {
@@ -141,7 +145,9 @@ public final class CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimatio
   }
 
   /**
-   * Optional.
+   * Optional. How much to temporally smooth the 3D fitting optimization (the fitting server's
+   * `temporal_weight`). Must be finite and >= 0. Defaults to the fitting server's default (10) if
+   * unset.
    * @param temporalSmoothness temporalSmoothness or {@code null} for none
    */
   public CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimationConfig setTemporalSmoothness(java.lang.Float temporalSmoothness) {

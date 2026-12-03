@@ -30,6 +30,13 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiVertexV1beta1CodeExecutionResultStep extends com.google.api.client.json.GenericJson {
 
   /**
+   * Multimodal output of the code execution.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiVertexV1beta1ContentList content;
+
+  /**
    * Whether the code execution resulted in an error.
    * The value may be {@code null}.
    */
@@ -42,6 +49,23 @@ public final class GenaiVertexV1beta1CodeExecutionResultStep extends com.google.
    */
   @com.google.api.client.util.Key
   private java.lang.String result;
+
+  /**
+   * Multimodal output of the code execution.
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1beta1ContentList getContent() {
+    return content;
+  }
+
+  /**
+   * Multimodal output of the code execution.
+   * @param content content or {@code null} for none
+   */
+  public GenaiVertexV1beta1CodeExecutionResultStep setContent(GenaiVertexV1beta1ContentList content) {
+    this.content = content;
+    return this;
+  }
 
   /**
    * Whether the code execution resulted in an error.

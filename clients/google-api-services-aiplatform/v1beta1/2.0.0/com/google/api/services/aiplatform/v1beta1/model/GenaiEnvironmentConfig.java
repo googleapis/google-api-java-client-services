@@ -30,6 +30,14 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiEnvironmentConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted
+   * environment poller. Only supported when `mode` is `SELF_HOSTED`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.Map<String, java.lang.Object> customConfig;
+
+  /**
    * Environment variables to set in the sandbox environment.
    * The value may be {@code null}.
    */
@@ -54,6 +62,13 @@ public final class GenaiEnvironmentConfig extends com.google.api.client.json.Gen
   private java.util.List<GenaiEnvironmentConfigMemoryMount> memoryMounts;
 
   /**
+   * The compute lifecycle mode for this environment.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String mode;
+
+  /**
    * Allow only specific domains.
    * The value may be {@code null}.
    */
@@ -72,6 +87,25 @@ public final class GenaiEnvironmentConfig extends com.google.api.client.json.Gen
    */
   @com.google.api.client.util.Key
   private java.util.List<GenaiEnvironmentConfigSource> sources;
+
+  /**
+   * Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted
+   * environment poller. Only supported when `mode` is `SELF_HOSTED`.
+   * @return value or {@code null} for none
+   */
+  public java.util.Map<String, java.lang.Object> getCustomConfig() {
+    return customConfig;
+  }
+
+  /**
+   * Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted
+   * environment poller. Only supported when `mode` is `SELF_HOSTED`.
+   * @param customConfig customConfig or {@code null} for none
+   */
+  public GenaiEnvironmentConfig setCustomConfig(java.util.Map<String, java.lang.Object> customConfig) {
+    this.customConfig = customConfig;
+    return this;
+  }
 
   /**
    * Environment variables to set in the sandbox environment.
@@ -127,6 +161,23 @@ public final class GenaiEnvironmentConfig extends com.google.api.client.json.Gen
    */
   public GenaiEnvironmentConfig setMemoryMounts(java.util.List<GenaiEnvironmentConfigMemoryMount> memoryMounts) {
     this.memoryMounts = memoryMounts;
+    return this;
+  }
+
+  /**
+   * The compute lifecycle mode for this environment.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getMode() {
+    return mode;
+  }
+
+  /**
+   * The compute lifecycle mode for this environment.
+   * @param mode mode or {@code null} for none
+   */
+  public GenaiEnvironmentConfig setMode(java.lang.String mode) {
+    this.mode = mode;
     return this;
   }
 

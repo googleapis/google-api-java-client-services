@@ -30,21 +30,21 @@ package com.google.api.services.merchantapi.products_v1.model;
 public final class QuestionAndAnswer extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. The answer text.
+   * Required. The [answer](https://support.google.com/merchants/answer/17085211) text.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String answer;
 
   /**
-   * Required. The question text.
+   * Required. The [question](https://support.google.com/merchants/answer/17085211) text.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String question;
 
   /**
-   * Required. The answer text.
+   * Required. The [answer](https://support.google.com/merchants/answer/17085211) text.
    * @return value or {@code null} for none
    */
   public java.lang.String getAnswer() {
@@ -52,7 +52,7 @@ public final class QuestionAndAnswer extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Required. The answer text.
+   * Required. The [answer](https://support.google.com/merchants/answer/17085211) text.
    * @param answer answer or {@code null} for none
    */
   public QuestionAndAnswer setAnswer(java.lang.String answer) {
@@ -61,7 +61,7 @@ public final class QuestionAndAnswer extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Required. The question text.
+   * Required. The [question](https://support.google.com/merchants/answer/17085211) text.
    * @return value or {@code null} for none
    */
   public java.lang.String getQuestion() {
@@ -69,7 +69,7 @@ public final class QuestionAndAnswer extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Required. The question text.
+   * Required. The [question](https://support.google.com/merchants/answer/17085211) text.
    * @param question question or {@code null} for none
    */
   public QuestionAndAnswer setQuestion(java.lang.String question) {

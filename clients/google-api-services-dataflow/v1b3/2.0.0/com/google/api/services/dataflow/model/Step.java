@@ -55,7 +55,7 @@ public final class Step extends com.google.api.client.json.GenericJson {
 
   /**
    * Named properties associated with the step. Each kind of predefined step has its own required
-   * set of properties. Must be provided on Create. Only retrieved with JOB_VIEW_ALL.
+   * set of properties. Must be provided on Create. Only retrieved with `JOB_VIEW_ALL`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -99,7 +99,7 @@ public final class Step extends com.google.api.client.json.GenericJson {
 
   /**
    * Named properties associated with the step. Each kind of predefined step has its own required
-   * set of properties. Must be provided on Create. Only retrieved with JOB_VIEW_ALL.
+   * set of properties. Must be provided on Create. Only retrieved with `JOB_VIEW_ALL`.
    * @return value or {@code null} for none
    */
   public java.util.Map<String, java.lang.Object> getProperties() {
@@ -108,7 +108,7 @@ public final class Step extends com.google.api.client.json.GenericJson {
 
   /**
    * Named properties associated with the step. Each kind of predefined step has its own required
-   * set of properties. Must be provided on Create. Only retrieved with JOB_VIEW_ALL.
+   * set of properties. Must be provided on Create. Only retrieved with `JOB_VIEW_ALL`.
    * @param properties properties or {@code null} for none
    */
   public Step setProperties(java.util.Map<String, java.lang.Object> properties) {

@@ -6695,6 +6695,974 @@ public class CloudObservability extends com.google.api.client.googleapis.service
 
       }
       /**
+       * An accessor for creating requests from the Reports collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code CloudObservability observability = new CloudObservability(...);}
+       *   {@code CloudObservability.Reports.List request = observability.reports().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public Reports reports() {
+        return new Reports();
+      }
+
+      /**
+       * The "reports" collection of methods.
+       */
+      public class Reports {
+
+        /**
+         * Create a Report.
+         *
+         * Create a request for the method "reports.create".
+         *
+         * This request holds the parameters needed by the observability server.  After setting any optional
+         * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The full resource name of the location where the report should be created
+         *        projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-
+         *        project/locations/global
+         * @param content the {@link com.google.api.services.observability.v1.model.Report}
+         * @return the request
+         */
+        public Create create(java.lang.String parent, com.google.api.services.observability.v1.model.Report content) throws java.io.IOException {
+          Create result = new Create(parent, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Create extends CloudObservabilityRequest<com.google.api.services.observability.v1.model.Operation> {
+
+          private static final String REST_PATH = "v1/{+parent}/reports";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Create a Report.
+           *
+           * Create a request for the method "reports.create".
+           *
+           * This request holds the parameters needed by the the observability server.  After setting any
+           * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The full resource name of the location where the report should be created
+         *        projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-
+         *        project/locations/global
+           * @param content the {@link com.google.api.services.observability.v1.model.Report}
+           * @since 1.13
+           */
+          protected Create(java.lang.String parent, com.google.api.services.observability.v1.model.Report content) {
+            super(CloudObservability.this, "POST", REST_PATH, content, com.google.api.services.observability.v1.model.Operation.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Create set$Xgafv(java.lang.String $Xgafv) {
+            return (Create) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Create setAccessToken(java.lang.String accessToken) {
+            return (Create) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Create setAlt(java.lang.String alt) {
+            return (Create) super.setAlt(alt);
+          }
+
+          @Override
+          public Create setCallback(java.lang.String callback) {
+            return (Create) super.setCallback(callback);
+          }
+
+          @Override
+          public Create setFields(java.lang.String fields) {
+            return (Create) super.setFields(fields);
+          }
+
+          @Override
+          public Create setKey(java.lang.String key) {
+            return (Create) super.setKey(key);
+          }
+
+          @Override
+          public Create setOauthToken(java.lang.String oauthToken) {
+            return (Create) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Create) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Create setQuotaUser(java.lang.String quotaUser) {
+            return (Create) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Create setUploadType(java.lang.String uploadType) {
+            return (Create) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Create setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Create) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The full resource name of the location where the report should be created
+           * projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-
+           * project/locations/global
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The full resource name of the location where the report should be created
+         projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-project/locations/global
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The full resource name of the location where the report should be created
+           * projects/[PROJECT_ID]/locations/[LOCATION_ID] For example: projects/my-
+           * project/locations/global
+           */
+          public Create setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Required. A client-assigned identifier for the report. The maximum length is 63
+           * characters. Valid characters are `a-zA-Z0-9-._~%!$&'()*+,;=@`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String reportId;
+
+          /** Required. A client-assigned identifier for the report. The maximum length is 63 characters. Valid
+         characters are `a-zA-Z0-9-._~%!$&'()*+,;=@`
+           */
+          public java.lang.String getReportId() {
+            return reportId;
+          }
+
+          /**
+           * Required. A client-assigned identifier for the report. The maximum length is 63
+           * characters. Valid characters are `a-zA-Z0-9-._~%!$&'()*+,;=@`
+           */
+          public Create setReportId(java.lang.String reportId) {
+            this.reportId = reportId;
+            return this;
+          }
+
+          @Override
+          public Create set(String parameterName, Object value) {
+            return (Create) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Deletes a Report resource.
+         *
+         * Create a request for the method "reports.delete".
+         *
+         * This request holds the parameters needed by the observability server.  After setting any optional
+         * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the report to delete. Format:
+         *        projects/{project}/locations/{location}/reports/{REPORT_ID}
+         * @return the request
+         */
+        public Delete delete(java.lang.String name) throws java.io.IOException {
+          Delete result = new Delete(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Delete extends CloudObservabilityRequest<com.google.api.services.observability.v1.model.Operation> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+
+          /**
+           * Deletes a Report resource.
+           *
+           * Create a request for the method "reports.delete".
+           *
+           * This request holds the parameters needed by the the observability server.  After setting any
+           * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the report to delete. Format:
+         *        projects/{project}/locations/{location}/reports/{REPORT_ID}
+           * @since 1.13
+           */
+          protected Delete(java.lang.String name) {
+            super(CloudObservability.this, "DELETE", REST_PATH, null, com.google.api.services.observability.v1.model.Operation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+            }
+          }
+
+          @Override
+          public Delete set$Xgafv(java.lang.String $Xgafv) {
+            return (Delete) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Delete setAccessToken(java.lang.String accessToken) {
+            return (Delete) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Delete setAlt(java.lang.String alt) {
+            return (Delete) super.setAlt(alt);
+          }
+
+          @Override
+          public Delete setCallback(java.lang.String callback) {
+            return (Delete) super.setCallback(callback);
+          }
+
+          @Override
+          public Delete setFields(java.lang.String fields) {
+            return (Delete) super.setFields(fields);
+          }
+
+          @Override
+          public Delete setKey(java.lang.String key) {
+            return (Delete) super.setKey(key);
+          }
+
+          @Override
+          public Delete setOauthToken(java.lang.String oauthToken) {
+            return (Delete) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Delete) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Delete setQuotaUser(java.lang.String quotaUser) {
+            return (Delete) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Delete setUploadType(java.lang.String uploadType) {
+            return (Delete) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Delete) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the report to delete. Format:
+           * projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the report to delete. Format:
+         projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the report to delete. Format:
+           * projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          public Delete setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Delete set(String parameterName, Object value) {
+            return (Delete) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Report Endpoints Gets a Report resource.
+         *
+         * Create a request for the method "reports.get".
+         *
+         * This request holds the parameters needed by the observability server.  After setting any optional
+         * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the report to retrieve. Format:
+         *        projects/{project}/locations/{location}/reports/{REPORT_ID}
+         * @return the request
+         */
+        public Get get(java.lang.String name) throws java.io.IOException {
+          Get result = new Get(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Get extends CloudObservabilityRequest<com.google.api.services.observability.v1.model.Report> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+
+          /**
+           * Report Endpoints Gets a Report resource.
+           *
+           * Create a request for the method "reports.get".
+           *
+           * This request holds the parameters needed by the the observability server.  After setting any
+           * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+           * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the report to retrieve. Format:
+         *        projects/{project}/locations/{location}/reports/{REPORT_ID}
+           * @since 1.13
+           */
+          protected Get(java.lang.String name) {
+            super(CloudObservability.this, "GET", REST_PATH, null, com.google.api.services.observability.v1.model.Report.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public Get set$Xgafv(java.lang.String $Xgafv) {
+            return (Get) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Get setAccessToken(java.lang.String accessToken) {
+            return (Get) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Get setAlt(java.lang.String alt) {
+            return (Get) super.setAlt(alt);
+          }
+
+          @Override
+          public Get setCallback(java.lang.String callback) {
+            return (Get) super.setCallback(callback);
+          }
+
+          @Override
+          public Get setFields(java.lang.String fields) {
+            return (Get) super.setFields(fields);
+          }
+
+          @Override
+          public Get setKey(java.lang.String key) {
+            return (Get) super.setKey(key);
+          }
+
+          @Override
+          public Get setOauthToken(java.lang.String oauthToken) {
+            return (Get) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Get) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Get setQuotaUser(java.lang.String quotaUser) {
+            return (Get) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Get setUploadType(java.lang.String uploadType) {
+            return (Get) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Get setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Get) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the report to retrieve. Format:
+           * projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the report to retrieve. Format:
+         projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the report to retrieve. Format:
+           * projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          public Get setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Get set(String parameterName, Object value) {
+            return (Get) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Lists Report resources
+         *
+         * Create a request for the method "reports.list".
+         *
+         * This request holds the parameters needed by the observability server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The scope of reports to list Format: projects/{project}/locations/{location}
+         * @return the request
+         */
+        public List list(java.lang.String parent) throws java.io.IOException {
+          List result = new List(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class List extends CloudObservabilityRequest<com.google.api.services.observability.v1.model.ListReportsResponse> {
+
+          private static final String REST_PATH = "v1/{+parent}/reports";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Lists Report resources
+           *
+           * Create a request for the method "reports.list".
+           *
+           * This request holds the parameters needed by the the observability server.  After setting any
+           * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+           * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The scope of reports to list Format: projects/{project}/locations/{location}
+           * @since 1.13
+           */
+          protected List(java.lang.String parent) {
+            super(CloudObservability.this, "GET", REST_PATH, null, com.google.api.services.observability.v1.model.ListReportsResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public List set$Xgafv(java.lang.String $Xgafv) {
+            return (List) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public List setAccessToken(java.lang.String accessToken) {
+            return (List) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public List setAlt(java.lang.String alt) {
+            return (List) super.setAlt(alt);
+          }
+
+          @Override
+          public List setCallback(java.lang.String callback) {
+            return (List) super.setCallback(callback);
+          }
+
+          @Override
+          public List setFields(java.lang.String fields) {
+            return (List) super.setFields(fields);
+          }
+
+          @Override
+          public List setKey(java.lang.String key) {
+            return (List) super.setKey(key);
+          }
+
+          @Override
+          public List setOauthToken(java.lang.String oauthToken) {
+            return (List) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (List) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public List setQuotaUser(java.lang.String quotaUser) {
+            return (List) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public List setUploadType(java.lang.String uploadType) {
+            return (List) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public List setUploadProtocol(java.lang.String uploadProtocol) {
+            return (List) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The scope of reports to list Format: projects/{project}/locations/{location}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The scope of reports to list Format: projects/{project}/locations/{location}
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The scope of reports to list Format: projects/{project}/locations/{location}
+           */
+          public List setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. The maximum number of results to return from this request. Note that the
+           * server may return fewer reports than requested. If unspecified, the server will pick an
+           * appropriate default. The maximum value is 100; values above 100 will be coerced to 100.
+           * If not provided, the default page size is 10.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. The maximum number of results to return from this request. Note that the server may
+         return fewer reports than requested. If unspecified, the server will pick an appropriate default.
+         The maximum value is 100; values above 100 will be coerced to 100. If not provided, the default
+         page size is 10.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /**
+           * Optional. The maximum number of results to return from this request. Note that the
+           * server may return fewer reports than requested. If unspecified, the server will pick an
+           * appropriate default. The maximum value is 100; values above 100 will be coerced to 100.
+           * If not provided, the default page size is 10.
+           */
+          public List setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListReports` call. Provide this to
+           * retrieve the subsequent page. When paginating, all other parameters provided to
+           * `ListReports` must match the call that provided the page token (except `page_size`,
+           * which may differ).
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. A page token, received from a previous `ListReports` call. Provide this to retrieve the
+         subsequent page. When paginating, all other parameters provided to `ListReports` must match the
+         call that provided the page token (except `page_size`, which may differ).
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListReports` call. Provide this to
+           * retrieve the subsequent page. When paginating, all other parameters provided to
+           * `ListReports` must match the call that provided the page token (except `page_size`,
+           * which may differ).
+           */
+          public List setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          @Override
+          public List set(String parameterName, Object value) {
+            return (List) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Updates a Report resource.
+         *
+         * Create a request for the method "reports.patch".
+         *
+         * This request holds the parameters needed by the observability server.  After setting any optional
+         * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+         *
+         * @param name Identifier. The resource name of the report. Format:
+         *        projects/{project}/locations/{location}/reports/{report}
+         * @param content the {@link com.google.api.services.observability.v1.model.Report}
+         * @return the request
+         */
+        public Patch patch(java.lang.String name, com.google.api.services.observability.v1.model.Report content) throws java.io.IOException {
+          Patch result = new Patch(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Patch extends CloudObservabilityRequest<com.google.api.services.observability.v1.model.Operation> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+
+          /**
+           * Updates a Report resource.
+           *
+           * Create a request for the method "reports.patch".
+           *
+           * This request holds the parameters needed by the the observability server.  After setting any
+           * optional parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Identifier. The resource name of the report. Format:
+         *        projects/{project}/locations/{location}/reports/{report}
+           * @param content the {@link com.google.api.services.observability.v1.model.Report}
+           * @since 1.13
+           */
+          protected Patch(java.lang.String name, com.google.api.services.observability.v1.model.Report content) {
+            super(CloudObservability.this, "PATCH", REST_PATH, content, com.google.api.services.observability.v1.model.Operation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+            }
+          }
+
+          @Override
+          public Patch set$Xgafv(java.lang.String $Xgafv) {
+            return (Patch) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Patch setAccessToken(java.lang.String accessToken) {
+            return (Patch) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Patch setAlt(java.lang.String alt) {
+            return (Patch) super.setAlt(alt);
+          }
+
+          @Override
+          public Patch setCallback(java.lang.String callback) {
+            return (Patch) super.setCallback(callback);
+          }
+
+          @Override
+          public Patch setFields(java.lang.String fields) {
+            return (Patch) super.setFields(fields);
+          }
+
+          @Override
+          public Patch setKey(java.lang.String key) {
+            return (Patch) super.setKey(key);
+          }
+
+          @Override
+          public Patch setOauthToken(java.lang.String oauthToken) {
+            return (Patch) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Patch setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Patch) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Patch setQuotaUser(java.lang.String quotaUser) {
+            return (Patch) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Patch setUploadType(java.lang.String uploadType) {
+            return (Patch) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Patch setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Patch) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Identifier. The resource name of the report. Format:
+           * projects/{project}/locations/{location}/reports/{report}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Identifier. The resource name of the report. Format:
+         projects/{project}/locations/{location}/reports/{report}
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Identifier. The resource name of the report. Format:
+           * projects/{project}/locations/{location}/reports/{report}
+           */
+          public Patch setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          /** Optional. The field mask specifying which fields of the report are to be updated. */
+          @com.google.api.client.util.Key
+          private String updateMask;
+
+          /** Optional. The field mask specifying which fields of the report are to be updated.
+           */
+          public String getUpdateMask() {
+            return updateMask;
+          }
+
+          /** Optional. The field mask specifying which fields of the report are to be updated. */
+          public Patch setUpdateMask(String updateMask) {
+            this.updateMask = updateMask;
+            return this;
+          }
+
+          @Override
+          public Patch set(String parameterName, Object value) {
+            return (Patch) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Sends a Report resource via email.
+         *
+         * Create a request for the method "reports.send".
+         *
+         * This request holds the parameters needed by the observability server.  After setting any optional
+         * parameters, call the {@link Send#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the report to send. Format:
+         *        projects/{project}/locations/{location}/reports/{REPORT_ID}
+         * @param content the {@link com.google.api.services.observability.v1.model.SendReportRequest}
+         * @return the request
+         */
+        public Send send(java.lang.String name, com.google.api.services.observability.v1.model.SendReportRequest content) throws java.io.IOException {
+          Send result = new Send(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Send extends CloudObservabilityRequest<com.google.api.services.observability.v1.model.Operation> {
+
+          private static final String REST_PATH = "v1/{+name}:send";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+
+          /**
+           * Sends a Report resource via email.
+           *
+           * Create a request for the method "reports.send".
+           *
+           * This request holds the parameters needed by the the observability server.  After setting any
+           * optional parameters, call the {@link Send#execute()} method to invoke the remote operation. <p>
+           * {@link Send#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the report to send. Format:
+         *        projects/{project}/locations/{location}/reports/{REPORT_ID}
+           * @param content the {@link com.google.api.services.observability.v1.model.SendReportRequest}
+           * @since 1.13
+           */
+          protected Send(java.lang.String name, com.google.api.services.observability.v1.model.SendReportRequest content) {
+            super(CloudObservability.this, "POST", REST_PATH, content, com.google.api.services.observability.v1.model.Operation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+            }
+          }
+
+          @Override
+          public Send set$Xgafv(java.lang.String $Xgafv) {
+            return (Send) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Send setAccessToken(java.lang.String accessToken) {
+            return (Send) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Send setAlt(java.lang.String alt) {
+            return (Send) super.setAlt(alt);
+          }
+
+          @Override
+          public Send setCallback(java.lang.String callback) {
+            return (Send) super.setCallback(callback);
+          }
+
+          @Override
+          public Send setFields(java.lang.String fields) {
+            return (Send) super.setFields(fields);
+          }
+
+          @Override
+          public Send setKey(java.lang.String key) {
+            return (Send) super.setKey(key);
+          }
+
+          @Override
+          public Send setOauthToken(java.lang.String oauthToken) {
+            return (Send) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Send setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Send) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Send setQuotaUser(java.lang.String quotaUser) {
+            return (Send) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Send setUploadType(java.lang.String uploadType) {
+            return (Send) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Send setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Send) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the report to send. Format:
+           * projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the report to send. Format:
+         projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the report to send. Format:
+           * projects/{project}/locations/{location}/reports/{REPORT_ID}
+           */
+          public Send setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/reports/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Send set(String parameterName, Object value) {
+            return (Send) super.set(parameterName, value);
+          }
+        }
+
+      }
+      /**
        * An accessor for creating requests from the Scopes collection.
        *
        * <p>The typical use is:</p>

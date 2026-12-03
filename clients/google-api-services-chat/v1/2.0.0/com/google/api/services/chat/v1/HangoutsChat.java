@@ -2818,7 +2818,7 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
       /**
        * Required. The updated field paths, comma separated if there are multiple. You can update
        * the following fields for a space: `space_details`: Updates the space's description and
-       * guidelines. You must pass both description and guidelines in the update request as
+       * guidelines. You must pass description and guidelines in the update request as
        * `SpaceDetails`. If you only want to update one of the fields, pass the existing value for
        * the other field. `display_name`: Only supports updating the display name for spaces where
        * `spaceType` field is `SPACE`. If you receive the error message `ALREADY_EXISTS`, try a
@@ -2873,8 +2873,8 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
 
       /** Required. The updated field paths, comma separated if there are multiple. You can update the
      following fields for a space: `space_details`: Updates the space's description and guidelines. You
-     must pass both description and guidelines in the update request as `SpaceDetails`. If you only want
-     to update one of the fields, pass the existing value for the other field. `display_name`: Only
+     must pass description and guidelines in the update request as `SpaceDetails`. If you only want to
+     update one of the fields, pass the existing value for the other field. `display_name`: Only
      supports updating the display name for spaces where `spaceType` field is `SPACE`. If you receive
      the error message `ALREADY_EXISTS`, try a different value. An existing space within the Google
      Workspace organization might already use this display name. `space_type`: Only supports changing a
@@ -2924,7 +2924,7 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
       /**
        * Required. The updated field paths, comma separated if there are multiple. You can update
        * the following fields for a space: `space_details`: Updates the space's description and
-       * guidelines. You must pass both description and guidelines in the update request as
+       * guidelines. You must pass description and guidelines in the update request as
        * `SpaceDetails`. If you only want to update one of the fields, pass the existing value for
        * the other field. `display_name`: Only supports updating the display name for spaces where
        * `spaceType` field is `SPACE`. If you receive the error message `ALREADY_EXISTS`, try a
@@ -11945,6 +11945,191 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
           @Override
           public GetThreadReadState set(String parameterName, Object value) {
             return (GetThreadReadState) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Updates a user's read state within a thread, used to identify read and unread messages. For an
+         * example, see [Update a user's thread read
+         * state](https://developers.google.com/workspace/chat/update-thread-read-state). Requires [user
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+         * with the [authorization scope](https://developers.google.com/workspace/chat/authenticate-
+         * authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.users.readstate`
+         *
+         * Create a request for the method "threads.updateThreadReadState".
+         *
+         * This request holds the parameters needed by the chat server.  After setting any optional
+         * parameters, call the {@link UpdateThreadReadState#execute()} method to invoke the remote
+         * operation.
+         *
+         * @param name Resource name of the thread read state. Format:
+         *        `users/{user}/spaces/{space}/threads/{thread}/threadReadState`
+         * @param content the {@link com.google.api.services.chat.v1.model.ThreadReadState}
+         * @return the request
+         */
+        public UpdateThreadReadState updateThreadReadState(java.lang.String name, com.google.api.services.chat.v1.model.ThreadReadState content) throws java.io.IOException {
+          UpdateThreadReadState result = new UpdateThreadReadState(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class UpdateThreadReadState extends HangoutsChatRequest<com.google.api.services.chat.v1.model.ThreadReadState> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^users/[^/]+/spaces/[^/]+/threads/[^/]+/threadReadState$");
+
+          /**
+           * Updates a user's read state within a thread, used to identify read and unread messages. For an
+           * example, see [Update a user's thread read
+           * state](https://developers.google.com/workspace/chat/update-thread-read-state). Requires [user
+           * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+           * with the [authorization scope](https://developers.google.com/workspace/chat/authenticate-
+           * authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.users.readstate`
+           *
+           * Create a request for the method "threads.updateThreadReadState".
+           *
+           * This request holds the parameters needed by the the chat server.  After setting any optional
+           * parameters, call the {@link UpdateThreadReadState#execute()} method to invoke the remote
+           * operation. <p> {@link UpdateThreadReadState#initialize(com.google.api.client.googleapis.service
+           * s.AbstractGoogleClientRequest)} must be called to initialize this instance immediately after
+           * invoking the constructor. </p>
+           *
+           * @param name Resource name of the thread read state. Format:
+         *        `users/{user}/spaces/{space}/threads/{thread}/threadReadState`
+           * @param content the {@link com.google.api.services.chat.v1.model.ThreadReadState}
+           * @since 1.13
+           */
+          protected UpdateThreadReadState(java.lang.String name, com.google.api.services.chat.v1.model.ThreadReadState content) {
+            super(HangoutsChat.this, "PATCH", REST_PATH, content, com.google.api.services.chat.v1.model.ThreadReadState.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^users/[^/]+/spaces/[^/]+/threads/[^/]+/threadReadState$");
+            }
+          }
+
+          @Override
+          public UpdateThreadReadState set$Xgafv(java.lang.String $Xgafv) {
+            return (UpdateThreadReadState) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public UpdateThreadReadState setAccessToken(java.lang.String accessToken) {
+            return (UpdateThreadReadState) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public UpdateThreadReadState setAlt(java.lang.String alt) {
+            return (UpdateThreadReadState) super.setAlt(alt);
+          }
+
+          @Override
+          public UpdateThreadReadState setCallback(java.lang.String callback) {
+            return (UpdateThreadReadState) super.setCallback(callback);
+          }
+
+          @Override
+          public UpdateThreadReadState setFields(java.lang.String fields) {
+            return (UpdateThreadReadState) super.setFields(fields);
+          }
+
+          @Override
+          public UpdateThreadReadState setKey(java.lang.String key) {
+            return (UpdateThreadReadState) super.setKey(key);
+          }
+
+          @Override
+          public UpdateThreadReadState setOauthToken(java.lang.String oauthToken) {
+            return (UpdateThreadReadState) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public UpdateThreadReadState setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (UpdateThreadReadState) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public UpdateThreadReadState setQuotaUser(java.lang.String quotaUser) {
+            return (UpdateThreadReadState) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public UpdateThreadReadState setUploadType(java.lang.String uploadType) {
+            return (UpdateThreadReadState) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public UpdateThreadReadState setUploadProtocol(java.lang.String uploadProtocol) {
+            return (UpdateThreadReadState) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Resource name of the thread read state. Format:
+           * `users/{user}/spaces/{space}/threads/{thread}/threadReadState`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Resource name of the thread read state. Format:
+         `users/{user}/spaces/{space}/threads/{thread}/threadReadState`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Resource name of the thread read state. Format:
+           * `users/{user}/spaces/{space}/threads/{thread}/threadReadState`
+           */
+          public UpdateThreadReadState setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^users/[^/]+/spaces/[^/]+/threads/[^/]+/threadReadState$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          /**
+           * Required. The field paths to update. Currently supported field paths: -
+           * `last_read_time` When `last_read_time` is before the latest message create time, the
+           * thread appears as unread in the UI. To mark the thread as read, set `last_read_time` to
+           * a timestamp equal to or later than the latest message create time. Future timestamps
+           * are coerced to the current request time. Setting a negative timestamp (before
+           * `1970-01-01T00:00:00Z`) returns an `INVALID_ARGUMENT` error.
+           */
+          @com.google.api.client.util.Key
+          private String updateMask;
+
+          /** Required. The field paths to update. Currently supported field paths: - `last_read_time` When
+         `last_read_time` is before the latest message create time, the thread appears as unread in the UI.
+         To mark the thread as read, set `last_read_time` to a timestamp equal to or later than the latest
+         message create time. Future timestamps are coerced to the current request time. Setting a negative
+         timestamp (before `1970-01-01T00:00:00Z`) returns an `INVALID_ARGUMENT` error.
+           */
+          public String getUpdateMask() {
+            return updateMask;
+          }
+
+          /**
+           * Required. The field paths to update. Currently supported field paths: -
+           * `last_read_time` When `last_read_time` is before the latest message create time, the
+           * thread appears as unread in the UI. To mark the thread as read, set `last_read_time` to
+           * a timestamp equal to or later than the latest message create time. Future timestamps
+           * are coerced to the current request time. Setting a negative timestamp (before
+           * `1970-01-01T00:00:00Z`) returns an `INVALID_ARGUMENT` error.
+           */
+          public UpdateThreadReadState setUpdateMask(String updateMask) {
+            this.updateMask = updateMask;
+            return this;
+          }
+
+          @Override
+          public UpdateThreadReadState set(String parameterName, Object value) {
+            return (UpdateThreadReadState) super.set(parameterName, value);
           }
         }
 

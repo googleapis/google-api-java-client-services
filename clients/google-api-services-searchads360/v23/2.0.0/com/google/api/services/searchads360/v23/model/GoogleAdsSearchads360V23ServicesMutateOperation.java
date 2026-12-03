@@ -388,41 +388,6 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperation extends com.g
   private GoogleAdsSearchads360V23ServicesExperimentOperation experimentOperation;
 
   /**
-   * A keyword plan ad group keyword operation.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation keywordPlanAdGroupKeywordOperation;
-
-  /**
-   * A keyword plan ad group operation.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation keywordPlanAdGroupOperation;
-
-  /**
-   * A keyword plan campaign keyword operation.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation keywordPlanCampaignKeywordOperation;
-
-  /**
-   * A keyword plan campaign operation.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation keywordPlanCampaignOperation;
-
-  /**
-   * A keyword plan operation.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesKeywordPlanOperation keywordPlanOperation;
-
-  /**
    * A label mutate operation.
    * The value may be {@code null}.
    */
@@ -444,6 +409,13 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperation extends com.g
   private GoogleAdsSearchads360V23ServicesRemarketingActionOperation remarketingActionOperation;
 
   /**
+   * A Search Ads 360 bidding strategy mutate operation.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation searchAds360BiddingStrategyOperation;
+
+  /**
    * A Search Ads 360 campaign mutate operation.
    * The value may be {@code null}.
    */
@@ -463,13 +435,6 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperation extends com.g
    */
   @com.google.api.client.util.Key
   private GoogleAdsSearchads360V23ServicesSharedSetOperation sharedSetOperation;
-
-  /**
-   * A Smart campaign setting mutate operation.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation smartCampaignSettingOperation;
 
   /**
    * A user list mutate operation.
@@ -1346,91 +1311,6 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperation extends com.g
   }
 
   /**
-   * A keyword plan ad group keyword operation.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation getKeywordPlanAdGroupKeywordOperation() {
-    return keywordPlanAdGroupKeywordOperation;
-  }
-
-  /**
-   * A keyword plan ad group keyword operation.
-   * @param keywordPlanAdGroupKeywordOperation keywordPlanAdGroupKeywordOperation or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperation setKeywordPlanAdGroupKeywordOperation(GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation keywordPlanAdGroupKeywordOperation) {
-    this.keywordPlanAdGroupKeywordOperation = keywordPlanAdGroupKeywordOperation;
-    return this;
-  }
-
-  /**
-   * A keyword plan ad group operation.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation getKeywordPlanAdGroupOperation() {
-    return keywordPlanAdGroupOperation;
-  }
-
-  /**
-   * A keyword plan ad group operation.
-   * @param keywordPlanAdGroupOperation keywordPlanAdGroupOperation or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperation setKeywordPlanAdGroupOperation(GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation keywordPlanAdGroupOperation) {
-    this.keywordPlanAdGroupOperation = keywordPlanAdGroupOperation;
-    return this;
-  }
-
-  /**
-   * A keyword plan campaign keyword operation.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation getKeywordPlanCampaignKeywordOperation() {
-    return keywordPlanCampaignKeywordOperation;
-  }
-
-  /**
-   * A keyword plan campaign keyword operation.
-   * @param keywordPlanCampaignKeywordOperation keywordPlanCampaignKeywordOperation or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperation setKeywordPlanCampaignKeywordOperation(GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation keywordPlanCampaignKeywordOperation) {
-    this.keywordPlanCampaignKeywordOperation = keywordPlanCampaignKeywordOperation;
-    return this;
-  }
-
-  /**
-   * A keyword plan campaign operation.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation getKeywordPlanCampaignOperation() {
-    return keywordPlanCampaignOperation;
-  }
-
-  /**
-   * A keyword plan campaign operation.
-   * @param keywordPlanCampaignOperation keywordPlanCampaignOperation or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperation setKeywordPlanCampaignOperation(GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation keywordPlanCampaignOperation) {
-    this.keywordPlanCampaignOperation = keywordPlanCampaignOperation;
-    return this;
-  }
-
-  /**
-   * A keyword plan operation.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesKeywordPlanOperation getKeywordPlanOperation() {
-    return keywordPlanOperation;
-  }
-
-  /**
-   * A keyword plan operation.
-   * @param keywordPlanOperation keywordPlanOperation or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperation setKeywordPlanOperation(GoogleAdsSearchads360V23ServicesKeywordPlanOperation keywordPlanOperation) {
-    this.keywordPlanOperation = keywordPlanOperation;
-    return this;
-  }
-
-  /**
    * A label mutate operation.
    * @return value or {@code null} for none
    */
@@ -1482,6 +1362,23 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperation extends com.g
   }
 
   /**
+   * A Search Ads 360 bidding strategy mutate operation.
+   * @return value or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation getSearchAds360BiddingStrategyOperation() {
+    return searchAds360BiddingStrategyOperation;
+  }
+
+  /**
+   * A Search Ads 360 bidding strategy mutate operation.
+   * @param searchAds360BiddingStrategyOperation searchAds360BiddingStrategyOperation or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23ServicesMutateOperation setSearchAds360BiddingStrategyOperation(GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation searchAds360BiddingStrategyOperation) {
+    this.searchAds360BiddingStrategyOperation = searchAds360BiddingStrategyOperation;
+    return this;
+  }
+
+  /**
    * A Search Ads 360 campaign mutate operation.
    * @return value or {@code null} for none
    */
@@ -1529,23 +1426,6 @@ public final class GoogleAdsSearchads360V23ServicesMutateOperation extends com.g
    */
   public GoogleAdsSearchads360V23ServicesMutateOperation setSharedSetOperation(GoogleAdsSearchads360V23ServicesSharedSetOperation sharedSetOperation) {
     this.sharedSetOperation = sharedSetOperation;
-    return this;
-  }
-
-  /**
-   * A Smart campaign setting mutate operation.
-   * @return value or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation getSmartCampaignSettingOperation() {
-    return smartCampaignSettingOperation;
-  }
-
-  /**
-   * A Smart campaign setting mutate operation.
-   * @param smartCampaignSettingOperation smartCampaignSettingOperation or {@code null} for none
-   */
-  public GoogleAdsSearchads360V23ServicesMutateOperation setSmartCampaignSettingOperation(GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation smartCampaignSettingOperation) {
-    this.smartCampaignSettingOperation = smartCampaignSettingOperation;
     return this;
   }
 

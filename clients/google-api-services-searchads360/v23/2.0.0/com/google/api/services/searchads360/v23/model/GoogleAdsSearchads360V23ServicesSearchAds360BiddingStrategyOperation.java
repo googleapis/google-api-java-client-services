@@ -17,7 +17,7 @@
 package com.google.api.services.searchads360.v23.model;
 
 /**
- * A single operation to update Smart campaign settings for a campaign.
+ * A single update operation on a Search Ads 360 bidding strategy.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Search Ads 360 Reporting API. For a detailed
@@ -28,41 +28,41 @@ package com.google.api.services.searchads360.v23.model;
  * @author Google, Inc.
  */
 @SuppressWarnings("javadoc")
-public final class GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation extends com.google.api.client.json.GenericJson {
+public final class GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation extends com.google.api.client.json.GenericJson {
 
   /**
-   * Update operation: The Smart campaign setting must specify a valid resource name.
+   * Update operation: The Search Ads 360 bidding strategy must specify a valid resource name.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ResourcesSmartCampaignSetting update;
+  private GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy update;
 
   /**
-   * FieldMask that determines which resource fields are modified in an update.
+   * FieldMask that specifies which resource fields this update changes.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String updateMask;
 
   /**
-   * Update operation: The Smart campaign setting must specify a valid resource name.
+   * Update operation: The Search Ads 360 bidding strategy must specify a valid resource name.
    * @return value or {@code null} for none
    */
-  public GoogleAdsSearchads360V23ResourcesSmartCampaignSetting getUpdate() {
+  public GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy getUpdate() {
     return update;
   }
 
   /**
-   * Update operation: The Smart campaign setting must specify a valid resource name.
+   * Update operation: The Search Ads 360 bidding strategy must specify a valid resource name.
    * @param update update or {@code null} for none
    */
-  public GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation setUpdate(GoogleAdsSearchads360V23ResourcesSmartCampaignSetting update) {
+  public GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation setUpdate(GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy update) {
     this.update = update;
     return this;
   }
 
   /**
-   * FieldMask that determines which resource fields are modified in an update.
+   * FieldMask that specifies which resource fields this update changes.
    * @return value or {@code null} for none
    */
   public String getUpdateMask() {
@@ -70,22 +70,22 @@ public final class GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation
   }
 
   /**
-   * FieldMask that determines which resource fields are modified in an update.
+   * FieldMask that specifies which resource fields this update changes.
    * @param updateMask updateMask or {@code null} for none
    */
-  public GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation setUpdateMask(String updateMask) {
+  public GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation setUpdateMask(String updateMask) {
     this.updateMask = updateMask;
     return this;
   }
 
   @Override
-  public GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation set(String fieldName, Object value) {
-    return (GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation) super.set(fieldName, value);
+  public GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation set(String fieldName, Object value) {
+    return (GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation) super.set(fieldName, value);
   }
 
   @Override
-  public GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation clone() {
-    return (GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation) super.clone();
+  public GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation clone() {
+    return (GoogleAdsSearchads360V23ServicesSearchAds360BiddingStrategyOperation) super.clone();
   }
 
 }

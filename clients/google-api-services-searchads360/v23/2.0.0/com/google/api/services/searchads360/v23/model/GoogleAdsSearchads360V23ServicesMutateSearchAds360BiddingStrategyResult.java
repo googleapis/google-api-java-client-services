@@ -17,7 +17,7 @@
 package com.google.api.services.searchads360.v23.model;
 
 /**
- * The result for the Smart campaign setting mutate.
+ * The result for a Search Ads 360 bidding strategy mutate.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Search Ads 360 Reporting API. For a detailed
@@ -28,7 +28,7 @@ package com.google.api.services.searchads360.v23.model;
  * @author Google, Inc.
  */
 @SuppressWarnings("javadoc")
-public final class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult extends com.google.api.client.json.GenericJson {
+public final class GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult extends com.google.api.client.json.GenericJson {
 
   /**
    * Returned for successful operations.
@@ -38,12 +38,12 @@ public final class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingRes
   private java.lang.String resourceName;
 
   /**
-   * The mutated Smart campaign setting with only mutable fields after mutate. The field will only
-   * be returned when response_content_type is set to "MUTABLE_RESOURCE".
+   * The updated Search Ads 360 bidding strategy with mutable fields when response_content_type is
+   * MUTABLE_RESOURCE.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private GoogleAdsSearchads360V23ResourcesSmartCampaignSetting smartCampaignSetting;
+  private GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy searchAds360BiddingStrategy;
 
   /**
    * Returned for successful operations.
@@ -57,38 +57,38 @@ public final class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingRes
    * Returned for successful operations.
    * @param resourceName resourceName or {@code null} for none
    */
-  public GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult setResourceName(java.lang.String resourceName) {
+  public GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult setResourceName(java.lang.String resourceName) {
     this.resourceName = resourceName;
     return this;
   }
 
   /**
-   * The mutated Smart campaign setting with only mutable fields after mutate. The field will only
-   * be returned when response_content_type is set to "MUTABLE_RESOURCE".
+   * The updated Search Ads 360 bidding strategy with mutable fields when response_content_type is
+   * MUTABLE_RESOURCE.
    * @return value or {@code null} for none
    */
-  public GoogleAdsSearchads360V23ResourcesSmartCampaignSetting getSmartCampaignSetting() {
-    return smartCampaignSetting;
+  public GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy getSearchAds360BiddingStrategy() {
+    return searchAds360BiddingStrategy;
   }
 
   /**
-   * The mutated Smart campaign setting with only mutable fields after mutate. The field will only
-   * be returned when response_content_type is set to "MUTABLE_RESOURCE".
-   * @param smartCampaignSetting smartCampaignSetting or {@code null} for none
+   * The updated Search Ads 360 bidding strategy with mutable fields when response_content_type is
+   * MUTABLE_RESOURCE.
+   * @param searchAds360BiddingStrategy searchAds360BiddingStrategy or {@code null} for none
    */
-  public GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult setSmartCampaignSetting(GoogleAdsSearchads360V23ResourcesSmartCampaignSetting smartCampaignSetting) {
-    this.smartCampaignSetting = smartCampaignSetting;
+  public GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult setSearchAds360BiddingStrategy(GoogleAdsSearchads360V23ResourcesSearchAds360BiddingStrategy searchAds360BiddingStrategy) {
+    this.searchAds360BiddingStrategy = searchAds360BiddingStrategy;
     return this;
   }
 
   @Override
-  public GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult set(String fieldName, Object value) {
-    return (GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult) super.set(fieldName, value);
+  public GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult set(String fieldName, Object value) {
+    return (GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult) super.set(fieldName, value);
   }
 
   @Override
-  public GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult clone() {
-    return (GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult) super.clone();
+  public GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult clone() {
+    return (GoogleAdsSearchads360V23ServicesMutateSearchAds360BiddingStrategyResult) super.clone();
   }
 
 }

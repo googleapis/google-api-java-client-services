@@ -84,10 +84,10 @@ public final class AgentRemoteDialogflowAgent extends com.google.api.client.json
   /**
    * Optional. Indicates whether to respect the message-level interruption settings configured in
    * the Dialogflow agent. * If false: all response messages from the Dialogflow agent follow the
-   * app-level barge-in settings. * If true: only response messages with [`allow_playback_interrupti
-   * on`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.
-   * v3#text) set to true will be interruptable, all other messages follow the app-level barge-in
-   * settings.
+   * app-level barge-in settings. * If true: response messages with [`allow_playback_interruption`](
+   * https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#te
+   * xt) set to false will not be interruptable regardless of the app-level barge-in settings, all
+   * other messages follow the app-level barge-in settings.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -210,10 +210,10 @@ public final class AgentRemoteDialogflowAgent extends com.google.api.client.json
   /**
    * Optional. Indicates whether to respect the message-level interruption settings configured in
    * the Dialogflow agent. * If false: all response messages from the Dialogflow agent follow the
-   * app-level barge-in settings. * If true: only response messages with [`allow_playback_interrupti
-   * on`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.
-   * v3#text) set to true will be interruptable, all other messages follow the app-level barge-in
-   * settings.
+   * app-level barge-in settings. * If true: response messages with [`allow_playback_interruption`](
+   * https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#te
+   * xt) set to false will not be interruptable regardless of the app-level barge-in settings, all
+   * other messages follow the app-level barge-in settings.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getRespectResponseInterruptionSettings() {
@@ -223,10 +223,10 @@ public final class AgentRemoteDialogflowAgent extends com.google.api.client.json
   /**
    * Optional. Indicates whether to respect the message-level interruption settings configured in
    * the Dialogflow agent. * If false: all response messages from the Dialogflow agent follow the
-   * app-level barge-in settings. * If true: only response messages with [`allow_playback_interrupti
-   * on`](https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.
-   * v3#text) set to true will be interruptable, all other messages follow the app-level barge-in
-   * settings.
+   * app-level barge-in settings. * If true: response messages with [`allow_playback_interruption`](
+   * https://docs.cloud.google.com/dialogflow/cx/docs/reference/rpc/google.cloud.dialogflow.cx.v3#te
+   * xt) set to false will not be interruptable regardless of the app-level barge-in settings, all
+   * other messages follow the app-level barge-in settings.
    * @param respectResponseInterruptionSettings respectResponseInterruptionSettings or {@code null} for none
    */
   public AgentRemoteDialogflowAgent setRespectResponseInterruptionSettings(java.lang.Boolean respectResponseInterruptionSettings) {

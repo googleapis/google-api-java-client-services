@@ -71,6 +71,15 @@ public final class InitializeServiceRequest extends com.google.api.client.json.G
   private java.lang.String resourceType;
 
   /**
+   * Optional. If set to `true`, only provisions the Backup and DR service agent for the project and
+   * skips creating the default BackupVault and BackupPlan resources. When set to `true`,
+   * `validate_only` must also be set to `true`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean serviceAgentOnly;
+
+  /**
    * Optional. If set, validates the request and returns the result, but does not actually run it.
    * The value may be {@code null}.
    */
@@ -166,6 +175,27 @@ public final class InitializeServiceRequest extends com.google.api.client.json.G
    */
   public InitializeServiceRequest setResourceType(java.lang.String resourceType) {
     this.resourceType = resourceType;
+    return this;
+  }
+
+  /**
+   * Optional. If set to `true`, only provisions the Backup and DR service agent for the project and
+   * skips creating the default BackupVault and BackupPlan resources. When set to `true`,
+   * `validate_only` must also be set to `true`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getServiceAgentOnly() {
+    return serviceAgentOnly;
+  }
+
+  /**
+   * Optional. If set to `true`, only provisions the Backup and DR service agent for the project and
+   * skips creating the default BackupVault and BackupPlan resources. When set to `true`,
+   * `validate_only` must also be set to `true`.
+   * @param serviceAgentOnly serviceAgentOnly or {@code null} for none
+   */
+  public InitializeServiceRequest setServiceAgentOnly(java.lang.Boolean serviceAgentOnly) {
+    this.serviceAgentOnly = serviceAgentOnly;
     return this;
   }
 

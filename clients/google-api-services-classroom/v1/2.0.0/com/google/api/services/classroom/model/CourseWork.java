@@ -97,8 +97,9 @@ public final class CourseWork extends com.google.api.client.json.GenericJson {
   private Date dueDate;
 
   /**
-   * Optional time of day, in UTC, that submissions for this course work are due. This must be
-   * specified if `due_date` is specified.
+   * Optional time of day, in UTC, that submissions for this course work are due. If `due_time` is
+   * not specified on course work with a `due_date`, the course work's `due_time` is set to `23:59`
+   * on the due date.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -378,8 +379,9 @@ public final class CourseWork extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional time of day, in UTC, that submissions for this course work are due. This must be
-   * specified if `due_date` is specified.
+   * Optional time of day, in UTC, that submissions for this course work are due. If `due_time` is
+   * not specified on course work with a `due_date`, the course work's `due_time` is set to `23:59`
+   * on the due date.
    * @return value or {@code null} for none
    */
   public TimeOfDay getDueTime() {
@@ -387,8 +389,9 @@ public final class CourseWork extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional time of day, in UTC, that submissions for this course work are due. This must be
-   * specified if `due_date` is specified.
+   * Optional time of day, in UTC, that submissions for this course work are due. If `due_time` is
+   * not specified on course work with a `due_date`, the course work's `due_time` is set to `23:59`
+   * on the due date.
    * @param dueTime dueTime or {@code null} for none
    */
   public CourseWork setDueTime(TimeOfDay dueTime) {

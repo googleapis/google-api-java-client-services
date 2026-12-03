@@ -3784,9 +3784,9 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
           }
         }
         /**
-         * Updates a cluster within an instance. Note that UpdateCluster does not support updating
-         * cluster_config.cluster_autoscaling_config. In order to update it, you must use
-         * PartialUpdateCluster.
+         * Updates a cluster within an instance. This method updates only the serve_nodes for a Cluster, and
+         * can only be used on manually scaled clusters. To update autoscaled clusters or enable autoscaling
+         * via cluster_config.cluster_autoscaling_config, use PartialUpdateCluster.
          *
          * Create a request for the method "clusters.update".
          *
@@ -3812,9 +3812,9 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
               java.util.regex.Pattern.compile("^projects/[^/]+/instances/[^/]+/clusters/[^/]+$");
 
           /**
-           * Updates a cluster within an instance. Note that UpdateCluster does not support updating
-           * cluster_config.cluster_autoscaling_config. In order to update it, you must use
-           * PartialUpdateCluster.
+           * Updates a cluster within an instance. This method updates only the serve_nodes for a Cluster,
+           * and can only be used on manually scaled clusters. To update autoscaled clusters or enable
+           * autoscaling via cluster_config.cluster_autoscaling_config, use PartialUpdateCluster.
            *
            * Create a request for the method "clusters.update".
            *

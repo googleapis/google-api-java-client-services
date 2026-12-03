@@ -30,6 +30,22 @@ package com.google.api.services.discoveryengine.v1beta.model;
 public final class GoogleCloudDiscoveryengineV1alphaObservabilityConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. The Cloud Storage bucket that agent artifacts are written to. Artifacts are the
+   * multi-modal content (e.g. generated images and files) that an agent produces while handling an
+   * invocation. Persisting them makes them available for inspection alongside the observability
+   * traces and logs emitted for the same invocation. This must be a bucket URI without an object
+   * path. Example value: `gs://my-observability-bucket`. The bucket must be owned by the same
+   * project as the resource, and the Gemini Enterprise service agent must be able to write to it.
+   * Otherwise an `INVALID_ARGUMENT` or `PERMISSION_DENIED` error is returned. If unset, artifacts
+   * are only held for the duration of the invocation and are not persisted. This field has no
+   * effect when set on a Project; setting it there returns an `INVALID_ARGUMENT` error. Configure
+   * it on an Engine or an Agent instead. When set on both, the agent-level value takes precedence.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String artifactGcsBucket;
+
+  /**
    * Optional. Enables observability. If `false`, all other flags are ignored.
    * The value may be {@code null}.
    */
@@ -43,6 +59,51 @@ public final class GoogleCloudDiscoveryengineV1alphaObservabilityConfig extends 
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean sensitiveLoggingEnabled;
+
+  /**
+   * Optional. Logs the end user's identity on activity log entries even when
+   * `sensitive_logging_enabled` is `false`. Prompt and response content stays redacted. Has no
+   * effect when `sensitive_logging_enabled` is `true`. Setting this field on a Project returns an
+   * `INVALID_ARGUMENT` error. Configure it on an Engine or an Agent instead.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean userPrincipalLoggingEnabled;
+
+  /**
+   * Optional. The Cloud Storage bucket that agent artifacts are written to. Artifacts are the
+   * multi-modal content (e.g. generated images and files) that an agent produces while handling an
+   * invocation. Persisting them makes them available for inspection alongside the observability
+   * traces and logs emitted for the same invocation. This must be a bucket URI without an object
+   * path. Example value: `gs://my-observability-bucket`. The bucket must be owned by the same
+   * project as the resource, and the Gemini Enterprise service agent must be able to write to it.
+   * Otherwise an `INVALID_ARGUMENT` or `PERMISSION_DENIED` error is returned. If unset, artifacts
+   * are only held for the duration of the invocation and are not persisted. This field has no
+   * effect when set on a Project; setting it there returns an `INVALID_ARGUMENT` error. Configure
+   * it on an Engine or an Agent instead. When set on both, the agent-level value takes precedence.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getArtifactGcsBucket() {
+    return artifactGcsBucket;
+  }
+
+  /**
+   * Optional. The Cloud Storage bucket that agent artifacts are written to. Artifacts are the
+   * multi-modal content (e.g. generated images and files) that an agent produces while handling an
+   * invocation. Persisting them makes them available for inspection alongside the observability
+   * traces and logs emitted for the same invocation. This must be a bucket URI without an object
+   * path. Example value: `gs://my-observability-bucket`. The bucket must be owned by the same
+   * project as the resource, and the Gemini Enterprise service agent must be able to write to it.
+   * Otherwise an `INVALID_ARGUMENT` or `PERMISSION_DENIED` error is returned. If unset, artifacts
+   * are only held for the duration of the invocation and are not persisted. This field has no
+   * effect when set on a Project; setting it there returns an `INVALID_ARGUMENT` error. Configure
+   * it on an Engine or an Agent instead. When set on both, the agent-level value takes precedence.
+   * @param artifactGcsBucket artifactGcsBucket or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1alphaObservabilityConfig setArtifactGcsBucket(java.lang.String artifactGcsBucket) {
+    this.artifactGcsBucket = artifactGcsBucket;
+    return this;
+  }
 
   /**
    * Optional. Enables observability. If `false`, all other flags are ignored.
@@ -77,6 +138,29 @@ public final class GoogleCloudDiscoveryengineV1alphaObservabilityConfig extends 
    */
   public GoogleCloudDiscoveryengineV1alphaObservabilityConfig setSensitiveLoggingEnabled(java.lang.Boolean sensitiveLoggingEnabled) {
     this.sensitiveLoggingEnabled = sensitiveLoggingEnabled;
+    return this;
+  }
+
+  /**
+   * Optional. Logs the end user's identity on activity log entries even when
+   * `sensitive_logging_enabled` is `false`. Prompt and response content stays redacted. Has no
+   * effect when `sensitive_logging_enabled` is `true`. Setting this field on a Project returns an
+   * `INVALID_ARGUMENT` error. Configure it on an Engine or an Agent instead.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getUserPrincipalLoggingEnabled() {
+    return userPrincipalLoggingEnabled;
+  }
+
+  /**
+   * Optional. Logs the end user's identity on activity log entries even when
+   * `sensitive_logging_enabled` is `false`. Prompt and response content stays redacted. Has no
+   * effect when `sensitive_logging_enabled` is `true`. Setting this field on a Project returns an
+   * `INVALID_ARGUMENT` error. Configure it on an Engine or an Agent instead.
+   * @param userPrincipalLoggingEnabled userPrincipalLoggingEnabled or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1alphaObservabilityConfig setUserPrincipalLoggingEnabled(java.lang.Boolean userPrincipalLoggingEnabled) {
+    this.userPrincipalLoggingEnabled = userPrincipalLoggingEnabled;
     return this;
   }
 

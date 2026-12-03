@@ -3274,20 +3274,22 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
            * This request holds the parameters needed by the discoveryengine server.  After setting any
            * optional parameters, call the {@link Mcp#execute()} method to invoke the remote operation.
            *
-           * @param projectsId
-           * @param locationsId
-           * @param collectionsId
+           * @param name Required. The DataConnector the MCP request is for. Format:
+           *        `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
            * @return the request
            */
-          public Mcp mcp(java.lang.String projectsId, java.lang.String locationsId, java.lang.String collectionsId) throws java.io.IOException {
-            Mcp result = new Mcp(projectsId, locationsId, collectionsId);
+          public Mcp mcp(java.lang.String name) throws java.io.IOException {
+            Mcp result = new Mcp(name);
             initialize(result);
             return result;
           }
 
           public class Mcp extends DiscoveryEngineRequest<com.google.api.services.discoveryengine.v1.model.GoogleApiHttpBody> {
 
-            private static final String REST_PATH = "v1/projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataConnector/mcp";
+            private static final String REST_PATH = "v1/{+name}/mcp";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataConnector$");
 
             /**
              * ServeMcpDeleteRequest serves a MCP DELETE request.
@@ -3299,16 +3301,18 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
              * {@link Mcp#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
              * must be called to initialize this instance immediately after invoking the constructor. </p>
              *
-             * @param projectsId
-             * @param locationsId
-             * @param collectionsId
+             * @param name Required. The DataConnector the MCP request is for. Format:
+           *        `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
              * @since 1.13
              */
-            protected Mcp(java.lang.String projectsId, java.lang.String locationsId, java.lang.String collectionsId) {
+            protected Mcp(java.lang.String name) {
               super(DiscoveryEngine.this, "DELETE", REST_PATH, null, com.google.api.services.discoveryengine.v1.model.GoogleApiHttpBody.class);
-              this.projectsId = com.google.api.client.util.Preconditions.checkNotNull(projectsId, "Required parameter projectsId must be specified.");
-              this.locationsId = com.google.api.client.util.Preconditions.checkNotNull(locationsId, "Required parameter locationsId must be specified.");
-              this.collectionsId = com.google.api.client.util.Preconditions.checkNotNull(collectionsId, "Required parameter collectionsId must be specified.");
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataConnector$");
+              }
             }
 
             @Override
@@ -3366,80 +3370,63 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
               return (Mcp) super.setUploadProtocol(uploadProtocol);
             }
 
+            /**
+             * Required. The DataConnector the MCP request is for. Format:
+             * `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
+             */
             @com.google.api.client.util.Key
-            private java.lang.String projectsId;
+            private java.lang.String name;
+
+            /** Required. The DataConnector the MCP request is for. Format:
+           `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
+             */
+            public java.lang.String getName() {
+              return name;
+            }
 
             /**
-
+             * Required. The DataConnector the MCP request is for. Format:
+             * `projects/{project}/locations/{location}/collections/{collection}/dataConnector`
              */
-            public java.lang.String getProjectsId() {
-              return projectsId;
-            }
-
-            public Mcp setProjectsId(java.lang.String projectsId) {
-              this.projectsId = projectsId;
-              return this;
-            }
-
-            @com.google.api.client.util.Key
-            private java.lang.String locationsId;
-
-            /**
-
-             */
-            public java.lang.String getLocationsId() {
-              return locationsId;
-            }
-
-            public Mcp setLocationsId(java.lang.String locationsId) {
-              this.locationsId = locationsId;
-              return this;
-            }
-
-            @com.google.api.client.util.Key
-            private java.lang.String collectionsId;
-
-            /**
-
-             */
-            public java.lang.String getCollectionsId() {
-              return collectionsId;
-            }
-
-            public Mcp setCollectionsId(java.lang.String collectionsId) {
-              this.collectionsId = collectionsId;
+            public Mcp setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataConnector$");
+              }
+              this.name = name;
               return this;
             }
 
             /** The HTTP Content-Type header value specifying the content type of the body. */
-            @com.google.api.client.util.Key
-            private java.lang.String contentType;
+            @com.google.api.client.util.Key("httpBody.contentType")
+            private java.lang.String httpBodyContentType;
 
             /** The HTTP Content-Type header value specifying the content type of the body.
              */
-            public java.lang.String getContentType() {
-              return contentType;
+            public java.lang.String getHttpBodyContentType() {
+              return httpBodyContentType;
             }
 
             /** The HTTP Content-Type header value specifying the content type of the body. */
-            public Mcp setContentType(java.lang.String contentType) {
-              this.contentType = contentType;
+            public Mcp setHttpBodyContentType(java.lang.String httpBodyContentType) {
+              this.httpBodyContentType = httpBodyContentType;
               return this;
             }
 
             /** The HTTP request/response body as raw binary. */
-            @com.google.api.client.util.Key
-            private java.lang.String data;
+            @com.google.api.client.util.Key("httpBody.data")
+            private java.lang.String httpBodyData;
 
             /** The HTTP request/response body as raw binary.
              */
-            public java.lang.String getData() {
-              return data;
+            public java.lang.String getHttpBodyData() {
+              return httpBodyData;
             }
 
             /** The HTTP request/response body as raw binary. */
-            public Mcp setData(java.lang.String data) {
-              this.data = data;
+            public Mcp setHttpBodyData(java.lang.String httpBodyData) {
+              this.httpBodyData = httpBodyData;
               return this;
             }
 
@@ -3447,21 +3434,21 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
              * Application specific response metadata. Must be set in the first response for
              * streaming APIs.
              */
-            @com.google.api.client.util.Key
-            private java.util.List<java.lang.Object> extensions;
+            @com.google.api.client.util.Key("httpBody.extensions")
+            private java.util.List<java.lang.Object> httpBodyExtensions;
 
             /** Application specific response metadata. Must be set in the first response for streaming APIs.
              */
-            public java.util.List<java.lang.Object> getExtensions() {
-              return extensions;
+            public java.util.List<java.lang.Object> getHttpBodyExtensions() {
+              return httpBodyExtensions;
             }
 
             /**
              * Application specific response metadata. Must be set in the first response for
              * streaming APIs.
              */
-            public Mcp setExtensions(java.util.List<java.lang.Object> extensions) {
-              this.extensions = extensions;
+            public Mcp setHttpBodyExtensions(java.util.List<java.lang.Object> httpBodyExtensions) {
+              this.httpBodyExtensions = httpBodyExtensions;
               return this;
             }
 

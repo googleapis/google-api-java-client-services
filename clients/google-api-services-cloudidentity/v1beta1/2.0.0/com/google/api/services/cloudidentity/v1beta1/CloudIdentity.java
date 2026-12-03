@@ -11027,16 +11027,16 @@ public class CloudIdentity extends com.google.api.client.googleapis.services.jso
 
       /**
        * A CEL expression to filter the results. The only supported filter is filtering by customer.
-       * For example: `customer==customers/C0123abc`. Omitting the filter or specifying a filter of
-       * `customer==customers/my_customer` will return the assignments for the customer that the
-       * caller (authenticated user) belongs to.
+       * For example: `customer=="customers/C0123abc"`. Omitting the filter or specifying a filter
+       * of `customer=="customers/my_customer"` will return the assignments for the customer that
+       * the caller (authenticated user) belongs to.
        */
       @com.google.api.client.util.Key
       private java.lang.String filter;
 
       /** A CEL expression to filter the results. The only supported filter is filtering by customer. For
-     example: `customer==customers/C0123abc`. Omitting the filter or specifying a filter of
-     `customer==customers/my_customer` will return the assignments for the customer that the caller
+     example: `customer=="customers/C0123abc"`. Omitting the filter or specifying a filter of
+     `customer=="customers/my_customer"` will return the assignments for the customer that the caller
      (authenticated user) belongs to.
        */
       public java.lang.String getFilter() {
@@ -11045,9 +11045,9 @@ public class CloudIdentity extends com.google.api.client.googleapis.services.jso
 
       /**
        * A CEL expression to filter the results. The only supported filter is filtering by customer.
-       * For example: `customer==customers/C0123abc`. Omitting the filter or specifying a filter of
-       * `customer==customers/my_customer` will return the assignments for the customer that the
-       * caller (authenticated user) belongs to.
+       * For example: `customer=="customers/C0123abc"`. Omitting the filter or specifying a filter
+       * of `customer=="customers/my_customer"` will return the assignments for the customer that
+       * the caller (authenticated user) belongs to.
        */
       public List setFilter(java.lang.String filter) {
         this.filter = filter;

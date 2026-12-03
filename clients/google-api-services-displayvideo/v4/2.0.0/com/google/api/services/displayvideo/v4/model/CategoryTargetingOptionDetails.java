@@ -39,6 +39,13 @@ public final class CategoryTargetingOptionDetails extends com.google.api.client.
   private java.lang.String displayName;
 
   /**
+   * Output only. The exclusion status of the category.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String exclusionStatus;
+
+  /**
    * Output only. The display name of the category.
    * @return value or {@code null} for none
    */
@@ -52,6 +59,23 @@ public final class CategoryTargetingOptionDetails extends com.google.api.client.
    */
   public CategoryTargetingOptionDetails setDisplayName(java.lang.String displayName) {
     this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * Output only. The exclusion status of the category.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getExclusionStatus() {
+    return exclusionStatus;
+  }
+
+  /**
+   * Output only. The exclusion status of the category.
+   * @param exclusionStatus exclusionStatus or {@code null} for none
+   */
+  public CategoryTargetingOptionDetails setExclusionStatus(java.lang.String exclusionStatus) {
+    this.exclusionStatus = exclusionStatus;
     return this;
   }
 

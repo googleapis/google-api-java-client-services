@@ -39,8 +39,9 @@ public final class VideoPerformanceAd extends com.google.api.client.json.Generic
   private java.util.List<java.lang.String> actionButtonLabels;
 
   /**
-   * Optional. The business name shown on the ad. This setting is required unless a default value is
-   * set at the advertiser level. If left unset, the default value will be applied.
+   * Optional. The business name shown on the ad. This setting is required unless
+   * defaultBusinessName is set for the parent advertiser. If this field is unset, the advertiser's
+   * default business name is used.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -112,8 +113,9 @@ public final class VideoPerformanceAd extends com.google.api.client.json.Generic
   private java.util.List<java.lang.String> headlines;
 
   /**
-   * Optional. The logo image used by this ad. This setting is required unless a default value is
-   * set at the advertiser level. If left unset, the default value will be applied.
+   * Optional. The logo image used by this ad. This setting is required unless defaultLogoAssetId is
+   * set for the parent advertiser. If this field is unset, the advertiser's default logo asset is
+   * used.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -164,8 +166,9 @@ public final class VideoPerformanceAd extends com.google.api.client.json.Generic
   }
 
   /**
-   * Optional. The business name shown on the ad. This setting is required unless a default value is
-   * set at the advertiser level. If left unset, the default value will be applied.
+   * Optional. The business name shown on the ad. This setting is required unless
+   * defaultBusinessName is set for the parent advertiser. If this field is unset, the advertiser's
+   * default business name is used.
    * @return value or {@code null} for none
    */
   public java.lang.String getBusinessName() {
@@ -173,8 +176,9 @@ public final class VideoPerformanceAd extends com.google.api.client.json.Generic
   }
 
   /**
-   * Optional. The business name shown on the ad. This setting is required unless a default value is
-   * set at the advertiser level. If left unset, the default value will be applied.
+   * Optional. The business name shown on the ad. This setting is required unless
+   * defaultBusinessName is set for the parent advertiser. If this field is unset, the advertiser's
+   * default business name is used.
    * @param businessName businessName or {@code null} for none
    */
   public VideoPerformanceAd setBusinessName(java.lang.String businessName) {
@@ -325,8 +329,9 @@ public final class VideoPerformanceAd extends com.google.api.client.json.Generic
   }
 
   /**
-   * Optional. The logo image used by this ad. This setting is required unless a default value is
-   * set at the advertiser level. If left unset, the default value will be applied.
+   * Optional. The logo image used by this ad. This setting is required unless defaultLogoAssetId is
+   * set for the parent advertiser. If this field is unset, the advertiser's default logo asset is
+   * used.
    * @return value or {@code null} for none
    */
   public ImageAsset getLogo() {
@@ -334,8 +339,9 @@ public final class VideoPerformanceAd extends com.google.api.client.json.Generic
   }
 
   /**
-   * Optional. The logo image used by this ad. This setting is required unless a default value is
-   * set at the advertiser level. If left unset, the default value will be applied.
+   * Optional. The logo image used by this ad. This setting is required unless defaultLogoAssetId is
+   * set for the parent advertiser. If this field is unset, the advertiser's default logo asset is
+   * used.
    * @param logo logo or {@code null} for none
    */
   public VideoPerformanceAd setLogo(ImageAsset logo) {

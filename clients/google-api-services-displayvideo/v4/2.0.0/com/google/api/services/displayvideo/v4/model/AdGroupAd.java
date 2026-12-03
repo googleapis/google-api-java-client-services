@@ -186,8 +186,8 @@ public final class AdGroupAd extends com.google.api.client.json.GenericJson {
   private VideoDiscoveryAd videoDiscoverAd;
 
   /**
-   * Optional. Details of an [ad used in a video action campaign](//support.google.com/google-
-   * ads/answer/10147229) to drive actions to the business, service or product.
+   * Optional. Details of a YouTube ad that can be served across various formats, such as in-stream
+   * (bumper, skippable, non-skippable), Shorts, and in-feed.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -564,8 +564,8 @@ public final class AdGroupAd extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. Details of an [ad used in a video action campaign](//support.google.com/google-
-   * ads/answer/10147229) to drive actions to the business, service or product.
+   * Optional. Details of a YouTube ad that can be served across various formats, such as in-stream
+   * (bumper, skippable, non-skippable), Shorts, and in-feed.
    * @return value or {@code null} for none
    */
   public VideoPerformanceAd getVideoPerformanceAd() {
@@ -573,8 +573,8 @@ public final class AdGroupAd extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. Details of an [ad used in a video action campaign](//support.google.com/google-
-   * ads/answer/10147229) to drive actions to the business, service or product.
+   * Optional. Details of a YouTube ad that can be served across various formats, such as in-stream
+   * (bumper, skippable, non-skippable), Shorts, and in-feed.
    * @param videoPerformanceAd videoPerformanceAd or {@code null} for none
    */
   public AdGroupAd setVideoPerformanceAd(VideoPerformanceAd videoPerformanceAd) {

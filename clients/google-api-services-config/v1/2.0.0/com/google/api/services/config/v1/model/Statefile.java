@@ -17,7 +17,7 @@
 package com.google.api.services.config.v1.model;
 
 /**
- * Contains info about a Terraform state file
+ * Contains info about a state file.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Infrastructure Manager API. For a detailed

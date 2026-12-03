@@ -3040,7 +3040,7 @@ public class Config extends com.google.api.client.googleapis.services.json.Abstr
           }
         }
         /**
-         * Deletes Terraform state file in a given deployment.
+         * Deletes state file in a given deployment.
          *
          * Create a request for the method "deployments.deleteState".
          *
@@ -3066,7 +3066,7 @@ public class Config extends com.google.api.client.googleapis.services.json.Abstr
               java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/deployments/[^/]+$");
 
           /**
-           * Deletes Terraform state file in a given deployment.
+           * Deletes state file in a given deployment.
            *
            * Create a request for the method "deployments.deleteState".
            *
@@ -3328,7 +3328,7 @@ public class Config extends com.google.api.client.googleapis.services.json.Abstr
           }
         }
         /**
-         * Exports Terraform state file from a given deployment.
+         * Exports state file from a given deployment.
          *
          * Create a request for the method "deployments.exportState".
          *
@@ -3354,7 +3354,7 @@ public class Config extends com.google.api.client.googleapis.services.json.Abstr
               java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/deployments/[^/]+$");
 
           /**
-           * Exports Terraform state file from a given deployment.
+           * Exports state file from a given deployment.
            *
            * Create a request for the method "deployments.exportState".
            *
@@ -3813,7 +3813,7 @@ public class Config extends com.google.api.client.googleapis.services.json.Abstr
           }
         }
         /**
-         * Imports Terraform state file in a given deployment. The state file does not take effect until the
+         * Imports state file in a given deployment. The state file does not take effect until the
          * Deployment has been unlocked.
          *
          * Create a request for the method "deployments.importState".
@@ -3840,8 +3840,8 @@ public class Config extends com.google.api.client.googleapis.services.json.Abstr
               java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/deployments/[^/]+$");
 
           /**
-           * Imports Terraform state file in a given deployment. The state file does not take effect until
-           * the Deployment has been unlocked.
+           * Imports state file in a given deployment. The state file does not take effect until the
+           * Deployment has been unlocked.
            *
            * Create a request for the method "deployments.importState".
            *
@@ -5015,7 +5015,7 @@ public class Config extends com.google.api.client.googleapis.services.json.Abstr
         public class Revisions {
 
           /**
-           * Exports Terraform state file from a given revision.
+           * Exports state file from a given revision.
            *
            * Create a request for the method "revisions.exportState".
            *
@@ -5042,7 +5042,7 @@ public class Config extends com.google.api.client.googleapis.services.json.Abstr
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/deployments/[^/]+/revisions/[^/]+$");
 
             /**
-             * Exports Terraform state file from a given revision.
+             * Exports state file from a given revision.
              *
              * Create a request for the method "revisions.exportState".
              *

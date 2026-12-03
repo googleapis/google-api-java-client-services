@@ -87,7 +87,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   private java.lang.String errorCode;
 
   /**
-   * Output only. Location of Terraform error logs in Google Cloud Storage. Format:
+   * Output only. Location of actuation engine error logs in Google Cloud Storage. Format:
    * `gs://{bucket}/{object}`.
    * The value may be {@code null}.
    */
@@ -95,9 +95,9 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   private java.lang.String errorLogs;
 
   /**
-   * By default, Infra Manager will return a failure when Terraform encounters a 409 code (resource
-   * conflict error) during actuation. If this flag is set to true, Infra Manager will instead
-   * attempt to automatically import the resource into the Terraform state (for supported resource
+   * By default, Infra Manager will return a failure when the actuation engine encounters a 409 code
+   * (resource conflict error) during actuation. If this flag is set to true, Infra Manager will
+   * instead attempt to automatically import the resource into the state (for supported resource
    * types) and continue actuation. Not all resource types are supported, refer to documentation.
    * The value may be {@code null}.
    */
@@ -142,8 +142,8 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   private ProviderConfig providerConfig;
 
   /**
-   * Optional. Input to control quota checks for resources in terraform configuration files. There
-   * are limited resources on which quota validation applies.
+   * Optional. Input to control quota checks for resources in configuration files. There are limited
+   * resources on which quota validation applies.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -351,7 +351,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Location of Terraform error logs in Google Cloud Storage. Format:
+   * Output only. Location of actuation engine error logs in Google Cloud Storage. Format:
    * `gs://{bucket}/{object}`.
    * @return value or {@code null} for none
    */
@@ -360,7 +360,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Location of Terraform error logs in Google Cloud Storage. Format:
+   * Output only. Location of actuation engine error logs in Google Cloud Storage. Format:
    * `gs://{bucket}/{object}`.
    * @param errorLogs errorLogs or {@code null} for none
    */
@@ -370,9 +370,9 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * By default, Infra Manager will return a failure when Terraform encounters a 409 code (resource
-   * conflict error) during actuation. If this flag is set to true, Infra Manager will instead
-   * attempt to automatically import the resource into the Terraform state (for supported resource
+   * By default, Infra Manager will return a failure when the actuation engine encounters a 409 code
+   * (resource conflict error) during actuation. If this flag is set to true, Infra Manager will
+   * instead attempt to automatically import the resource into the state (for supported resource
    * types) and continue actuation. Not all resource types are supported, refer to documentation.
    * @return value or {@code null} for none
    */
@@ -381,9 +381,9 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * By default, Infra Manager will return a failure when Terraform encounters a 409 code (resource
-   * conflict error) during actuation. If this flag is set to true, Infra Manager will instead
-   * attempt to automatically import the resource into the Terraform state (for supported resource
+   * By default, Infra Manager will return a failure when the actuation engine encounters a 409 code
+   * (resource conflict error) during actuation. If this flag is set to true, Infra Manager will
+   * instead attempt to automatically import the resource into the state (for supported resource
    * types) and continue actuation. Not all resource types are supported, refer to documentation.
    * @param importExistingResources importExistingResources or {@code null} for none
    */
@@ -482,8 +482,8 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. Input to control quota checks for resources in terraform configuration files. There
-   * are limited resources on which quota validation applies.
+   * Optional. Input to control quota checks for resources in configuration files. There are limited
+   * resources on which quota validation applies.
    * @return value or {@code null} for none
    */
   public java.lang.String getQuotaValidation() {
@@ -491,8 +491,8 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. Input to control quota checks for resources in terraform configuration files. There
-   * are limited resources on which quota validation applies.
+   * Optional. Input to control quota checks for resources in configuration files. There are limited
+   * resources on which quota validation applies.
    * @param quotaValidation quotaValidation or {@code null} for none
    */
   public Deployment setQuotaValidation(java.lang.String quotaValidation) {

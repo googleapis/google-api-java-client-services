@@ -53,6 +53,25 @@ public final class Database extends com.google.api.client.json.GenericJson {
   private java.lang.String defaultLeader;
 
   /**
+   * Output only. The default read lock mode for transactions. If not configured via DDL,
+   * `READ_LOCK_MODE_UNSPECIFIED` will be returned. For transactions, if lock mode is unspecified,
+   * it defaults to `PESSIMISTIC` for `SERIALIZABLE` isolation and `OPTIMISTIC` for
+   * `REPEATABLE_READ` isolation.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String defaultReadLockMode;
+
+  /**
+   * Output only. The default isolation level for transactions in this database. If not configured
+   * via DDL, `ISOLATION_LEVEL_UNSPECIFIED` will be returned. For transactions, if isolation level
+   * is unspecified, it defaults to `SERIALIZABLE`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String defaultTransactionIsolation;
+
+  /**
    * Output only. Earliest timestamp at which older versions of the data can be read. This value is
    * continuously updated by Cloud Spanner and becomes stale the moment it is queried. If you are
    * using this value to recover data, make sure to account for the time from the moment when the
@@ -193,6 +212,50 @@ public final class Database extends com.google.api.client.json.GenericJson {
    */
   public Database setDefaultLeader(java.lang.String defaultLeader) {
     this.defaultLeader = defaultLeader;
+    return this;
+  }
+
+  /**
+   * Output only. The default read lock mode for transactions. If not configured via DDL,
+   * `READ_LOCK_MODE_UNSPECIFIED` will be returned. For transactions, if lock mode is unspecified,
+   * it defaults to `PESSIMISTIC` for `SERIALIZABLE` isolation and `OPTIMISTIC` for
+   * `REPEATABLE_READ` isolation.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getDefaultReadLockMode() {
+    return defaultReadLockMode;
+  }
+
+  /**
+   * Output only. The default read lock mode for transactions. If not configured via DDL,
+   * `READ_LOCK_MODE_UNSPECIFIED` will be returned. For transactions, if lock mode is unspecified,
+   * it defaults to `PESSIMISTIC` for `SERIALIZABLE` isolation and `OPTIMISTIC` for
+   * `REPEATABLE_READ` isolation.
+   * @param defaultReadLockMode defaultReadLockMode or {@code null} for none
+   */
+  public Database setDefaultReadLockMode(java.lang.String defaultReadLockMode) {
+    this.defaultReadLockMode = defaultReadLockMode;
+    return this;
+  }
+
+  /**
+   * Output only. The default isolation level for transactions in this database. If not configured
+   * via DDL, `ISOLATION_LEVEL_UNSPECIFIED` will be returned. For transactions, if isolation level
+   * is unspecified, it defaults to `SERIALIZABLE`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getDefaultTransactionIsolation() {
+    return defaultTransactionIsolation;
+  }
+
+  /**
+   * Output only. The default isolation level for transactions in this database. If not configured
+   * via DDL, `ISOLATION_LEVEL_UNSPECIFIED` will be returned. For transactions, if isolation level
+   * is unspecified, it defaults to `SERIALIZABLE`.
+   * @param defaultTransactionIsolation defaultTransactionIsolation or {@code null} for none
+   */
+  public Database setDefaultTransactionIsolation(java.lang.String defaultTransactionIsolation) {
+    this.defaultTransactionIsolation = defaultTransactionIsolation;
     return this;
   }
 

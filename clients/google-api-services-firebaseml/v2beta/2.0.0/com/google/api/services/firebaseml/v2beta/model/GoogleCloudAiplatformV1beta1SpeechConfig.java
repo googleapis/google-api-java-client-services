@@ -45,6 +45,13 @@ public final class GoogleCloudAiplatformV1beta1SpeechConfig extends com.google.a
   private GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig multiSpeakerVoiceConfig;
 
   /**
+   * Optional. Controls text normalization before speech synthesis.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String textNormalization;
+
+  /**
    * The configuration for the voice to use.
    * The value may be {@code null}.
    */
@@ -84,6 +91,23 @@ public final class GoogleCloudAiplatformV1beta1SpeechConfig extends com.google.a
    */
   public GoogleCloudAiplatformV1beta1SpeechConfig setMultiSpeakerVoiceConfig(GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig multiSpeakerVoiceConfig) {
     this.multiSpeakerVoiceConfig = multiSpeakerVoiceConfig;
+    return this;
+  }
+
+  /**
+   * Optional. Controls text normalization before speech synthesis.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getTextNormalization() {
+    return textNormalization;
+  }
+
+  /**
+   * Optional. Controls text normalization before speech synthesis.
+   * @param textNormalization textNormalization or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1SpeechConfig setTextNormalization(java.lang.String textNormalization) {
+    this.textNormalization = textNormalization;
     return this;
   }
 

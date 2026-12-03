@@ -2037,6 +2037,34 @@ public class WebContentPublisher extends com.google.api.client.googleapis.servic
         return this;
       }
 
+      /**
+       * Required. The canonical `https://` URL of the article being accessed, matching the ``
+       * element on the rendered page. When calling the REST `GET` endpoint directly without a
+       * client library, callers must percent-encode the `canonicalUrl` query parameter; the service
+       * URL-decodes it automatically.
+       */
+      @com.google.api.client.util.Key
+      private java.lang.String canonicalUrl;
+
+      /** Required. The canonical `https://` URL of the article being accessed, matching the `` element on
+     the rendered page. When calling the REST `GET` endpoint directly without a client library, callers
+     must percent-encode the `canonicalUrl` query parameter; the service URL-decodes it automatically.
+       */
+      public java.lang.String getCanonicalUrl() {
+        return canonicalUrl;
+      }
+
+      /**
+       * Required. The canonical `https://` URL of the article being accessed, matching the ``
+       * element on the rendered page. When calling the REST `GET` endpoint directly without a
+       * client library, callers must percent-encode the `canonicalUrl` query parameter; the service
+       * URL-decodes it automatically.
+       */
+      public CheckProgramAccess setCanonicalUrl(java.lang.String canonicalUrl) {
+        this.canonicalUrl = canonicalUrl;
+        return this;
+      }
+
       /** Required. The specific product ID being accessed. */
       @com.google.api.client.util.Key
       private java.lang.String productId;

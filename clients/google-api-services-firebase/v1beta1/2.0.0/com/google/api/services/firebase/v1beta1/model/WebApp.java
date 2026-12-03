@@ -92,6 +92,21 @@ public final class WebApp extends com.google.api.client.json.GenericJson {
   private String expireTime;
 
   /**
+   * Optional. Set of labels assigned to the `WebApp`. Valid label keys have two segments: an
+   * optional prefix and a name, separated by a slash (`/`). `firebase.` prefixes are reserved for
+   * Firebase-service use, and `express.cloud/` is reserved for Google Cloud Express. In update
+   * requests, `labels` is only replaced when explicitly named in `update_mask` or populated in the
+   * request. To change one label, name it in `update_mask` as `labels.`, for example `labels.env`.
+   * If the request's `labels` doesn't have that key, the label is removed. Write keys in lowercase.
+   * In REST requests, `update_mask` uses the [JSON encoding](https://protobuf.dev/programming-
+   * guides/json/), which converts each path from lowerCamelCase to snake_case, keys included. So
+   * `labels.myKey` becomes `labels.my_key`, and `labels.Env` becomes `labels.env`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.Map<String, java.lang.String> labels;
+
+  /**
    * The resource name of the WebApp, in the format: projects/PROJECT_IDENTIFIER /webApps/APP_ID *
    * PROJECT_IDENTIFIER: the parent Project's
    * [`ProjectNumber`](../projects#FirebaseProject.FIELDS.project_number) ***(recommended)*** or its
@@ -267,6 +282,39 @@ public final class WebApp extends com.google.api.client.json.GenericJson {
    */
   public WebApp setExpireTime(String expireTime) {
     this.expireTime = expireTime;
+    return this;
+  }
+
+  /**
+   * Optional. Set of labels assigned to the `WebApp`. Valid label keys have two segments: an
+   * optional prefix and a name, separated by a slash (`/`). `firebase.` prefixes are reserved for
+   * Firebase-service use, and `express.cloud/` is reserved for Google Cloud Express. In update
+   * requests, `labels` is only replaced when explicitly named in `update_mask` or populated in the
+   * request. To change one label, name it in `update_mask` as `labels.`, for example `labels.env`.
+   * If the request's `labels` doesn't have that key, the label is removed. Write keys in lowercase.
+   * In REST requests, `update_mask` uses the [JSON encoding](https://protobuf.dev/programming-
+   * guides/json/), which converts each path from lowerCamelCase to snake_case, keys included. So
+   * `labels.myKey` becomes `labels.my_key`, and `labels.Env` becomes `labels.env`.
+   * @return value or {@code null} for none
+   */
+  public java.util.Map<String, java.lang.String> getLabels() {
+    return labels;
+  }
+
+  /**
+   * Optional. Set of labels assigned to the `WebApp`. Valid label keys have two segments: an
+   * optional prefix and a name, separated by a slash (`/`). `firebase.` prefixes are reserved for
+   * Firebase-service use, and `express.cloud/` is reserved for Google Cloud Express. In update
+   * requests, `labels` is only replaced when explicitly named in `update_mask` or populated in the
+   * request. To change one label, name it in `update_mask` as `labels.`, for example `labels.env`.
+   * If the request's `labels` doesn't have that key, the label is removed. Write keys in lowercase.
+   * In REST requests, `update_mask` uses the [JSON encoding](https://protobuf.dev/programming-
+   * guides/json/), which converts each path from lowerCamelCase to snake_case, keys included. So
+   * `labels.myKey` becomes `labels.my_key`, and `labels.Env` becomes `labels.env`.
+   * @param labels labels or {@code null} for none
+   */
+  public WebApp setLabels(java.util.Map<String, java.lang.String> labels) {
+    this.labels = labels;
     return this;
   }
 

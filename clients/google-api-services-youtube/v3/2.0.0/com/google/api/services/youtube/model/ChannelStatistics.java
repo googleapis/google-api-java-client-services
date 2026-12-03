@@ -58,7 +58,11 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   private java.math.BigInteger videoCount;
 
   /**
-   * The number of times the channel has been viewed.
+   * The sum of the number of times all the videos in all formats have been viewed for a channel.
+   * For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` counts views the
+   * moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to
+   * play). For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` includes
+   * co-views when multiple people watch together on a television screen.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -133,7 +137,11 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The number of times the channel has been viewed.
+   * The sum of the number of times all the videos in all formats have been viewed for a channel.
+   * For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` counts views the
+   * moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to
+   * play). For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` includes
+   * co-views when multiple people watch together on a television screen.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getViewCount() {
@@ -141,7 +149,11 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The number of times the channel has been viewed.
+   * The sum of the number of times all the videos in all formats have been viewed for a channel.
+   * For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` counts views the
+   * moment a video begins to play (includes autoplay, hold the pointer over, and click/tap to
+   * play). For all video formats (long-form, Live, and Shorts) on a channel, `viewCount` includes
+   * co-views when multiple people watch together on a television screen.
    * @param viewCount viewCount or {@code null} for none
    */
   public ChannelStatistics setViewCount(java.math.BigInteger viewCount) {

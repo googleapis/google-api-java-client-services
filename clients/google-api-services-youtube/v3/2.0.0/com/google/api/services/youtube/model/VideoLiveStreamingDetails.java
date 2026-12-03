@@ -57,11 +57,16 @@ public final class VideoLiveStreamingDetails extends com.google.api.client.json.
   private com.google.api.client.util.DateTime actualStartTime;
 
   /**
-   * The number of viewers currently watching the broadcast. The property and its value will be
-   * present if the broadcast has current viewers and the broadcast owner has not hidden the
-   * viewcount for the video. Note that YouTube stops tracking the number of concurrent viewers for
-   * a broadcast when the broadcast ends. So, this property would not identify the number of viewers
-   * watching an archived video of a live broadcast that already ended.
+   * The number of viewers watching the broadcast at the time of the request. This count includes
+   * co-viewers when multiple people watch together on a television screen. The property and its
+   * value will be present if the broadcast has current viewers and the broadcast owner has not
+   * hidden the viewcount for the video. Note that YouTube stops tracking the number of concurrent
+   * viewers for a broadcast when the broadcast ends. So, this property would not identify the
+   * number of viewers watching an archived video of a live broadcast that already ended. The
+   * concurrent viewer counts that the YouTube Data API returns might differ from the processed,
+   * despammed concurrent viewer counts available through YouTube Analytics. Learn more about live
+   * streaming metrics in the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/2853833).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -146,11 +151,16 @@ public final class VideoLiveStreamingDetails extends com.google.api.client.json.
   }
 
   /**
-   * The number of viewers currently watching the broadcast. The property and its value will be
-   * present if the broadcast has current viewers and the broadcast owner has not hidden the
-   * viewcount for the video. Note that YouTube stops tracking the number of concurrent viewers for
-   * a broadcast when the broadcast ends. So, this property would not identify the number of viewers
-   * watching an archived video of a live broadcast that already ended.
+   * The number of viewers watching the broadcast at the time of the request. This count includes
+   * co-viewers when multiple people watch together on a television screen. The property and its
+   * value will be present if the broadcast has current viewers and the broadcast owner has not
+   * hidden the viewcount for the video. Note that YouTube stops tracking the number of concurrent
+   * viewers for a broadcast when the broadcast ends. So, this property would not identify the
+   * number of viewers watching an archived video of a live broadcast that already ended. The
+   * concurrent viewer counts that the YouTube Data API returns might differ from the processed,
+   * despammed concurrent viewer counts available through YouTube Analytics. Learn more about live
+   * streaming metrics in the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/2853833).
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getConcurrentViewers() {
@@ -158,11 +168,16 @@ public final class VideoLiveStreamingDetails extends com.google.api.client.json.
   }
 
   /**
-   * The number of viewers currently watching the broadcast. The property and its value will be
-   * present if the broadcast has current viewers and the broadcast owner has not hidden the
-   * viewcount for the video. Note that YouTube stops tracking the number of concurrent viewers for
-   * a broadcast when the broadcast ends. So, this property would not identify the number of viewers
-   * watching an archived video of a live broadcast that already ended.
+   * The number of viewers watching the broadcast at the time of the request. This count includes
+   * co-viewers when multiple people watch together on a television screen. The property and its
+   * value will be present if the broadcast has current viewers and the broadcast owner has not
+   * hidden the viewcount for the video. Note that YouTube stops tracking the number of concurrent
+   * viewers for a broadcast when the broadcast ends. So, this property would not identify the
+   * number of viewers watching an archived video of a live broadcast that already ended. The
+   * concurrent viewer counts that the YouTube Data API returns might differ from the processed,
+   * despammed concurrent viewer counts available through YouTube Analytics. Learn more about live
+   * streaming metrics in the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/2853833).
    * @param concurrentViewers concurrentViewers or {@code null} for none
    */
   public VideoLiveStreamingDetails setConcurrentViewers(java.math.BigInteger concurrentViewers) {

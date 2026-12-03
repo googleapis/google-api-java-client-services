@@ -39,7 +39,7 @@ public final class GoogleCloudAiplatformV1beta1TaskArtifactFile extends com.goog
   /**
    * Output only. Absolute path in the task's sandbox, e.g. "/workspace/userdata/input.csv" or
    * "/workspace/report.md". Always under "/workspace" and never contains "..". Can be passed as-is
-   * to DownloadTaskArtifact.
+   * to ArtifactService.DownloadArtifact.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -87,7 +87,7 @@ public final class GoogleCloudAiplatformV1beta1TaskArtifactFile extends com.goog
   /**
    * Output only. Absolute path in the task's sandbox, e.g. "/workspace/userdata/input.csv" or
    * "/workspace/report.md". Always under "/workspace" and never contains "..". Can be passed as-is
-   * to DownloadTaskArtifact.
+   * to ArtifactService.DownloadArtifact.
    * @return value or {@code null} for none
    */
   public java.lang.String getPath() {
@@ -97,7 +97,7 @@ public final class GoogleCloudAiplatformV1beta1TaskArtifactFile extends com.goog
   /**
    * Output only. Absolute path in the task's sandbox, e.g. "/workspace/userdata/input.csv" or
    * "/workspace/report.md". Always under "/workspace" and never contains "..". Can be passed as-is
-   * to DownloadTaskArtifact.
+   * to ArtifactService.DownloadArtifact.
    * @param path path or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskArtifactFile setPath(java.lang.String path) {

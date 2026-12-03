@@ -146,6 +146,13 @@ public final class GoogleCloudAiplatformV1beta1TuningJob extends com.google.api.
   private java.lang.String name;
 
   /**
+   * Optional. Tuning Spec for Omni LoRA Tuning.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1OmniLoraTuningSpec omniLoraTuningSpec;
+
+  /**
    * Optional. Cloud Storage path to the directory where tuning job outputs are written to. This
    * field is only available and required for open source models.
    * The value may be {@code null}.
@@ -553,6 +560,23 @@ public final class GoogleCloudAiplatformV1beta1TuningJob extends com.google.api.
    */
   public GoogleCloudAiplatformV1beta1TuningJob setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * Optional. Tuning Spec for Omni LoRA Tuning.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1OmniLoraTuningSpec getOmniLoraTuningSpec() {
+    return omniLoraTuningSpec;
+  }
+
+  /**
+   * Optional. Tuning Spec for Omni LoRA Tuning.
+   * @param omniLoraTuningSpec omniLoraTuningSpec or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TuningJob setOmniLoraTuningSpec(GoogleCloudAiplatformV1beta1OmniLoraTuningSpec omniLoraTuningSpec) {
+    this.omniLoraTuningSpec = omniLoraTuningSpec;
     return this;
   }
 

@@ -84,10 +84,10 @@ public final class GoogleCloudAiplatformV1beta1TaskSpec extends com.google.api.c
    * (`subscribe_task`) and sends the first input. * CreateTaskBidiStream `create_task` with no
    * inputs is a connect-only / pre-warm create; the first input is sent later as a client step.
    * Recommended pattern for giving a task files before it runs: 1. CreateTask with empty `inputs`.
-   * The task is IDLE; nothing runs yet. 2. UploadTaskArtifact each file to `/workspace/userdata/`.
-   * 3. CreateTaskBidiStream with `subscribe_task`, then send the first input, referring to the
-   * files by their `/workspace/userdata/` paths. This dispatches the task with the uploaded files
-   * in its workspace.
+   * The task is IDLE; nothing runs yet. 2. ArtifactService.UploadArtifact each file to
+   * `/workspace/userdata/`. 3. CreateTaskBidiStream with `subscribe_task`, then send the first
+   * input, referring to the files by their `/workspace/userdata/` paths. This dispatches the task
+   * with the uploaded files in its workspace.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -263,10 +263,10 @@ public final class GoogleCloudAiplatformV1beta1TaskSpec extends com.google.api.c
    * (`subscribe_task`) and sends the first input. * CreateTaskBidiStream `create_task` with no
    * inputs is a connect-only / pre-warm create; the first input is sent later as a client step.
    * Recommended pattern for giving a task files before it runs: 1. CreateTask with empty `inputs`.
-   * The task is IDLE; nothing runs yet. 2. UploadTaskArtifact each file to `/workspace/userdata/`.
-   * 3. CreateTaskBidiStream with `subscribe_task`, then send the first input, referring to the
-   * files by their `/workspace/userdata/` paths. This dispatches the task with the uploaded files
-   * in its workspace.
+   * The task is IDLE; nothing runs yet. 2. ArtifactService.UploadArtifact each file to
+   * `/workspace/userdata/`. 3. CreateTaskBidiStream with `subscribe_task`, then send the first
+   * input, referring to the files by their `/workspace/userdata/` paths. This dispatches the task
+   * with the uploaded files in its workspace.
    * @return value or {@code null} for none
    */
   public java.util.List<GenaiStep> getInputs() {
@@ -282,10 +282,10 @@ public final class GoogleCloudAiplatformV1beta1TaskSpec extends com.google.api.c
    * (`subscribe_task`) and sends the first input. * CreateTaskBidiStream `create_task` with no
    * inputs is a connect-only / pre-warm create; the first input is sent later as a client step.
    * Recommended pattern for giving a task files before it runs: 1. CreateTask with empty `inputs`.
-   * The task is IDLE; nothing runs yet. 2. UploadTaskArtifact each file to `/workspace/userdata/`.
-   * 3. CreateTaskBidiStream with `subscribe_task`, then send the first input, referring to the
-   * files by their `/workspace/userdata/` paths. This dispatches the task with the uploaded files
-   * in its workspace.
+   * The task is IDLE; nothing runs yet. 2. ArtifactService.UploadArtifact each file to
+   * `/workspace/userdata/`. 3. CreateTaskBidiStream with `subscribe_task`, then send the first
+   * input, referring to the files by their `/workspace/userdata/` paths. This dispatches the task
+   * with the uploaded files in its workspace.
    * @param inputs inputs or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskSpec setInputs(java.util.List<GenaiStep> inputs) {

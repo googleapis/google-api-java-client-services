@@ -56,6 +56,17 @@ public final class AndroidInstrumentationTest extends com.google.api.client.json
   private java.lang.String appPackageId;
 
   /**
+   * Optional. Whether to use Private Compute Core (PCC) sandbox testing. For self-instrumenting
+   * test APKs, the test process runs directly inside the PCC sandbox. For separate test and
+   * application APKs, the PCC sandbox is configured to allow the application's PCC components to
+   * run and accept connections from the test process. Effective only on Android 17 (API level 37)
+   * and higher, ignored otherwise. Cannot be combined with `OrchestratorOption.USE_ORCHESTRATOR`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean instrumentInPrivateComputeCore;
+
+  /**
    * The option of whether running each test within its own invocation of instrumentation with
    * Android Test Orchestrator or not. ** Orchestrator is only compatible with AndroidJUnitRunner
    * version 1.1 or higher! ** Orchestrator offers the following benefits: - No shared state -
@@ -155,6 +166,31 @@ public final class AndroidInstrumentationTest extends com.google.api.client.json
    */
   public AndroidInstrumentationTest setAppPackageId(java.lang.String appPackageId) {
     this.appPackageId = appPackageId;
+    return this;
+  }
+
+  /**
+   * Optional. Whether to use Private Compute Core (PCC) sandbox testing. For self-instrumenting
+   * test APKs, the test process runs directly inside the PCC sandbox. For separate test and
+   * application APKs, the PCC sandbox is configured to allow the application's PCC components to
+   * run and accept connections from the test process. Effective only on Android 17 (API level 37)
+   * and higher, ignored otherwise. Cannot be combined with `OrchestratorOption.USE_ORCHESTRATOR`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getInstrumentInPrivateComputeCore() {
+    return instrumentInPrivateComputeCore;
+  }
+
+  /**
+   * Optional. Whether to use Private Compute Core (PCC) sandbox testing. For self-instrumenting
+   * test APKs, the test process runs directly inside the PCC sandbox. For separate test and
+   * application APKs, the PCC sandbox is configured to allow the application's PCC components to
+   * run and accept connections from the test process. Effective only on Android 17 (API level 37)
+   * and higher, ignored otherwise. Cannot be combined with `OrchestratorOption.USE_ORCHESTRATOR`.
+   * @param instrumentInPrivateComputeCore instrumentInPrivateComputeCore or {@code null} for none
+   */
+  public AndroidInstrumentationTest setInstrumentInPrivateComputeCore(java.lang.Boolean instrumentInPrivateComputeCore) {
+    this.instrumentInPrivateComputeCore = instrumentInPrivateComputeCore;
     return this;
   }
 

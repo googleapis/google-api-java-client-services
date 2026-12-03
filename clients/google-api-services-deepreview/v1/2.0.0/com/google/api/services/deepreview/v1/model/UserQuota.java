@@ -17,8 +17,8 @@
 package com.google.api.services.deepreview.v1.model;
 
 /**
- * Singleton resource representing the authenticated caller's review quota limits and sliding-window
- * usage.
+ * Singleton resource representing the authenticated caller's review quota limits, sliding-window
+ * usage, and non-expiring bonus credits.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Deep Review API. For a detailed explanation see:
@@ -29,6 +29,15 @@ package com.google.api.services.deepreview.v1.model;
  */
 @SuppressWarnings("javadoc")
 public final class UserQuota extends com.google.api.client.json.GenericJson {
+
+  /**
+   * Output only. Remaining non-expiring bonus free-tier review credits. Bonus credits are consumed
+   * only after the rolling 7-day weekly allowance is exhausted and are included in
+   * `remaining_review_count`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Integer bonusReviewCount;
 
   /**
    * Output only. Whether a custom per-user quota override is active for this user.
@@ -60,8 +69,9 @@ public final class UserQuota extends com.google.api.client.json.GenericJson {
   private String nextAvailableTime;
 
   /**
-   * Output only. Remaining free-tier reviews available in the current rolling 7-day window (`max(0,
-   * max_review_count_per_week - used_review_count)`).
+   * Output only. Total remaining free-tier reviews currently available, combining the remaining
+   * rolling 7-day weekly allowance and any non-expiring bonus credits (`max(0,
+   * max_review_count_per_week - used_review_count) + bonus_review_count`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -73,6 +83,27 @@ public final class UserQuota extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private java.lang.Integer usedReviewCount;
+
+  /**
+   * Output only. Remaining non-expiring bonus free-tier review credits. Bonus credits are consumed
+   * only after the rolling 7-day weekly allowance is exhausted and are included in
+   * `remaining_review_count`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Integer getBonusReviewCount() {
+    return bonusReviewCount;
+  }
+
+  /**
+   * Output only. Remaining non-expiring bonus free-tier review credits. Bonus credits are consumed
+   * only after the rolling 7-day weekly allowance is exhausted and are included in
+   * `remaining_review_count`.
+   * @param bonusReviewCount bonusReviewCount or {@code null} for none
+   */
+  public UserQuota setBonusReviewCount(java.lang.Integer bonusReviewCount) {
+    this.bonusReviewCount = bonusReviewCount;
+    return this;
+  }
 
   /**
    * Output only. Whether a custom per-user quota override is active for this user.
@@ -145,8 +176,9 @@ public final class UserQuota extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Remaining free-tier reviews available in the current rolling 7-day window (`max(0,
-   * max_review_count_per_week - used_review_count)`).
+   * Output only. Total remaining free-tier reviews currently available, combining the remaining
+   * rolling 7-day weekly allowance and any non-expiring bonus credits (`max(0,
+   * max_review_count_per_week - used_review_count) + bonus_review_count`).
    * @return value or {@code null} for none
    */
   public java.lang.Integer getRemainingReviewCount() {
@@ -154,8 +186,9 @@ public final class UserQuota extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Remaining free-tier reviews available in the current rolling 7-day window (`max(0,
-   * max_review_count_per_week - used_review_count)`).
+   * Output only. Total remaining free-tier reviews currently available, combining the remaining
+   * rolling 7-day weekly allowance and any non-expiring bonus credits (`max(0,
+   * max_review_count_per_week - used_review_count) + bonus_review_count`).
    * @param remainingReviewCount remainingReviewCount or {@code null} for none
    */
   public UserQuota setRemainingReviewCount(java.lang.Integer remainingReviewCount) {

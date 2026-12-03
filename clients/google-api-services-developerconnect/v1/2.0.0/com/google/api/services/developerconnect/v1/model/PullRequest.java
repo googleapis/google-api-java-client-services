@@ -38,7 +38,7 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   private java.lang.String author;
 
   /**
-   * Required. The target commit SHA of the base branch.
+   * Required. The name of the target (base) branch that the changes are merged into.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -75,7 +75,7 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   private String declineTime;
 
   /**
-   * Required. The source commit SHA of the head branch.
+   * Required. The name of the source (head) branch that contains the changes.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -89,7 +89,8 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   private java.lang.String htmlUrl;
 
   /**
-   * Required. The ID of the PR.
+   * Optional. The ID of the PR, assigned by the SCM provider (for example, "45"). Ignored by
+   * `OpenGitRepositoryLinkPullRequest`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -148,7 +149,7 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The target commit SHA of the base branch.
+   * Required. The name of the target (base) branch that the changes are merged into.
    * @return value or {@code null} for none
    */
   public java.lang.String getBaseRef() {
@@ -156,7 +157,7 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The target commit SHA of the base branch.
+   * Required. The name of the target (base) branch that the changes are merged into.
    * @param baseRef baseRef or {@code null} for none
    */
   public PullRequest setBaseRef(java.lang.String baseRef) {
@@ -237,7 +238,7 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The source commit SHA of the head branch.
+   * Required. The name of the source (head) branch that contains the changes.
    * @return value or {@code null} for none
    */
   public java.lang.String getHeadRef() {
@@ -245,7 +246,7 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The source commit SHA of the head branch.
+   * Required. The name of the source (head) branch that contains the changes.
    * @param headRef headRef or {@code null} for none
    */
   public PullRequest setHeadRef(java.lang.String headRef) {
@@ -271,7 +272,8 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The ID of the PR.
+   * Optional. The ID of the PR, assigned by the SCM provider (for example, "45"). Ignored by
+   * `OpenGitRepositoryLinkPullRequest`.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -279,7 +281,8 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The ID of the PR.
+   * Optional. The ID of the PR, assigned by the SCM provider (for example, "45"). Ignored by
+   * `OpenGitRepositoryLinkPullRequest`.
    * @param id id or {@code null} for none
    */
   public PullRequest setId(java.lang.String id) {

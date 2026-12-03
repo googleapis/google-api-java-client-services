@@ -5328,7 +5328,8 @@ public class DeveloperConnect extends com.google.api.client.googleapis.services.
            * This request holds the parameters needed by the developerconnect server.  After setting any
            * optional parameters, call the {@link DiffCommit#execute()} method to invoke the remote operation.
            *
-           * @param name Required. The resource name of the GitRepositoryLink.
+           * @param name Required. The resource name of the GitRepositoryLink in the format
+           *        `projects/locations/connections/gitRepositoryLinks`.
            * @return the request
            */
           public DiffCommit diffCommit(java.lang.String name) throws java.io.IOException {
@@ -5355,7 +5356,8 @@ public class DeveloperConnect extends com.google.api.client.googleapis.services.
              * DiffCommit#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
              * must be called to initialize this instance immediately after invoking the constructor. </p>
              *
-             * @param name Required. The resource name of the GitRepositoryLink.
+             * @param name Required. The resource name of the GitRepositoryLink in the format
+           *        `projects/locations/connections/gitRepositoryLinks`.
              * @since 1.13
              */
             protected DiffCommit(java.lang.String name) {
@@ -5433,17 +5435,24 @@ public class DeveloperConnect extends com.google.api.client.googleapis.services.
               return (DiffCommit) super.setUploadProtocol(uploadProtocol);
             }
 
-            /** Required. The resource name of the GitRepositoryLink. */
+            /**
+             * Required. The resource name of the GitRepositoryLink in the format
+             * `projects/locations/connections/gitRepositoryLinks`.
+             */
             @com.google.api.client.util.Key
             private java.lang.String name;
 
-            /** Required. The resource name of the GitRepositoryLink.
+            /** Required. The resource name of the GitRepositoryLink in the format
+           `projects/locations/connections/gitRepositoryLinks`.
              */
             public java.lang.String getName() {
               return name;
             }
 
-            /** Required. The resource name of the GitRepositoryLink. */
+            /**
+             * Required. The resource name of the GitRepositoryLink in the format
+             * `projects/locations/connections/gitRepositoryLinks`.
+             */
             public DiffCommit setName(java.lang.String name) {
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),

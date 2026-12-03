@@ -31,15 +31,17 @@ package com.google.api.services.developerconnect.v1.model;
 public final class AddGitRepositoryLinkPullRequestReviewCommentRequest extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. The review comment to add.
+   * Required. The review comment to add. Input fields used: `body`, `path`, `first_line`,
+   * `last_line`, `side`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private PullRequestReviewComment comment;
 
   /**
-   * Optional. The commit SHA to comment on. If not specified, defaults to the HEAD commit of the
-   * Pull Request.
+   * Optional. The SHA of a commit in the pull request to comment on. If not specified, defaults to
+   * the HEAD commit of the pull request. Set this only to comment on a specific, known commit in
+   * the pull request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -53,7 +55,8 @@ public final class AddGitRepositoryLinkPullRequestReviewCommentRequest extends c
   private java.lang.String pullRequestId;
 
   /**
-   * Required. The review comment to add.
+   * Required. The review comment to add. Input fields used: `body`, `path`, `first_line`,
+   * `last_line`, `side`.
    * @return value or {@code null} for none
    */
   public PullRequestReviewComment getComment() {
@@ -61,7 +64,8 @@ public final class AddGitRepositoryLinkPullRequestReviewCommentRequest extends c
   }
 
   /**
-   * Required. The review comment to add.
+   * Required. The review comment to add. Input fields used: `body`, `path`, `first_line`,
+   * `last_line`, `side`.
    * @param comment comment or {@code null} for none
    */
   public AddGitRepositoryLinkPullRequestReviewCommentRequest setComment(PullRequestReviewComment comment) {
@@ -70,8 +74,9 @@ public final class AddGitRepositoryLinkPullRequestReviewCommentRequest extends c
   }
 
   /**
-   * Optional. The commit SHA to comment on. If not specified, defaults to the HEAD commit of the
-   * Pull Request.
+   * Optional. The SHA of a commit in the pull request to comment on. If not specified, defaults to
+   * the HEAD commit of the pull request. Set this only to comment on a specific, known commit in
+   * the pull request.
    * @return value or {@code null} for none
    */
   public java.lang.String getCommitId() {
@@ -79,8 +84,9 @@ public final class AddGitRepositoryLinkPullRequestReviewCommentRequest extends c
   }
 
   /**
-   * Optional. The commit SHA to comment on. If not specified, defaults to the HEAD commit of the
-   * Pull Request.
+   * Optional. The SHA of a commit in the pull request to comment on. If not specified, defaults to
+   * the HEAD commit of the pull request. Set this only to comment on a specific, known commit in
+   * the pull request.
    * @param commitId commitId or {@code null} for none
    */
   public AddGitRepositoryLinkPullRequestReviewCommentRequest setCommitId(java.lang.String commitId) {

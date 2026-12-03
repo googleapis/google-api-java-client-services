@@ -40,7 +40,7 @@ public final class GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinition ex
   /**
    * Org policy condition/expression. For example:
    * `resource.instanceName.matches("(production|test)_(.+_)?[\d]+")` or,
-   * `resource.management.auto_upgrade == true` The max length of the condition is 1000 characters.
+   * `resource.management.auto_upgrade == true` The max length of the condition is 1,500 characters.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -89,7 +89,7 @@ public final class GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinition ex
   /**
    * Org policy condition/expression. For example:
    * `resource.instanceName.matches("(production|test)_(.+_)?[\d]+")` or,
-   * `resource.management.auto_upgrade == true` The max length of the condition is 1000 characters.
+   * `resource.management.auto_upgrade == true` The max length of the condition is 1,500 characters.
    * @return value or {@code null} for none
    */
   public java.lang.String getCondition() {
@@ -99,7 +99,7 @@ public final class GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinition ex
   /**
    * Org policy condition/expression. For example:
    * `resource.instanceName.matches("(production|test)_(.+_)?[\d]+")` or,
-   * `resource.management.auto_upgrade == true` The max length of the condition is 1000 characters.
+   * `resource.management.auto_upgrade == true` The max length of the condition is 1,500 characters.
    * @param condition condition or {@code null} for none
    */
   public GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinition setCondition(java.lang.String condition) {

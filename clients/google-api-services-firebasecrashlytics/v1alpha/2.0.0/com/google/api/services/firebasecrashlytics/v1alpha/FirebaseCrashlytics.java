@@ -1312,53 +1312,79 @@ public class FirebaseCrashlytics extends com.google.api.client.googleapis.servic
           }
 
           /**
-           * Optional. Filters events by custom keys
+           * Optional. Filters events by `crashlytics_session_id` and/or `custom_keys`
            * (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys).
-           * Supported forms: * Equality: `custom_keys.level = "vip"` * Has:
-           * `custom_keys.level:"vip"` (matches the same events as equality) * Presence:
+           * Supported fields and forms: * `crashlytics_session_id` (mobile apps only; matches
+           * Event.crashlytics_session_id): * Equality: `crashlytics_session_id = "abc"` * Has:
+           * `crashlytics_session_id:"abc"` (matches the same events as equality) * OR across
+           * session IDs: `crashlytics_session_id = "abc" OR crashlytics_session_id = "def"` *
+           * `custom_keys.` (matches Event.custom_keys): * Equality: `custom_keys.level = "vip"` *
+           * Has: `custom_keys.level:"vip"` (matches the same events as equality) * Presence:
            * `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR
-           * custom_keys.level = "enterprise"` * AND across different keys: `custom_keys.level =
-           * "vip" AND custom_keys.region = "us"` Keys are case-sensitive. Keys and values
-           * containing spaces must be double-quoted, for example `custom_keys."app state" =
-           * "background"`. OR across different keys, repeating a key within an AND, NOT, and
-           * comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are
-           * not supported in values; use `custom_keys.:*` to match events that set a key to any
-           * value. This filter expression applies in addition to the `filter` field above. The
-           * syntax is a subset of AIP-160 (https://google.aip.dev/160).
+           * custom_keys.level = "enterprise"` * AND across different fields or custom keys: *
+           * `(crashlytics_session_id = "abc" OR crashlytics_session_id = "def") AND
+           * custom_keys.level = "vip"` * `custom_keys.level = "vip" AND custom_keys.region = "us"`
+           * Filtering by `crashlytics_session_id` is supported only for mobile apps; requests for
+           * web apps that specify `crashlytics_session_id` are rejected with INVALID_ARGUMENT.
+           * Custom keys and values are case-sensitive. Keys and values containing spaces must be
+           * double-quoted, for example `custom_keys."app state" = "background"`. Empty
+           * `crashlytics_session_id` values, OR across different fields or keys, repeating the same
+           * field or key within an AND, NOT, and comparators other than `=` and `:` are rejected
+           * with INVALID_ARGUMENT. Wildcards are not supported in values; for custom keys, use
+           * `custom_keys.:*` to match events that set a key to any value. This filter expression
+           * applies in addition to the `filter` field above. The syntax is a subset of AIP-160
+           * (https://google.aip.dev/160).
            */
           @com.google.api.client.util.Key
           private java.lang.String filterExpression;
 
-          /** Optional. Filters events by custom keys (https://firebase.google.com/docs/crashlytics/customize-
-         crash-reports#add-keys). Supported forms: * Equality: `custom_keys.level = "vip"` * Has:
-         `custom_keys.level:"vip"` (matches the same events as equality) * Presence: `custom_keys.level:*` *
-         OR across values of one key: `custom_keys.level = "vip" OR custom_keys.level = "enterprise"` * AND
-         across different keys: `custom_keys.level = "vip" AND custom_keys.region = "us"` Keys are case-
-         sensitive. Keys and values containing spaces must be double-quoted, for example `custom_keys."app
-         state" = "background"`. OR across different keys, repeating a key within an AND, NOT, and
-         comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are not supported
-         in values; use `custom_keys.:*` to match events that set a key to any value. This filter expression
-         applies in addition to the `filter` field above. The syntax is a subset of AIP-160
-         (https://google.aip.dev/160).
+          /** Optional. Filters events by `crashlytics_session_id` and/or `custom_keys`
+         (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys). Supported fields
+         and forms: * `crashlytics_session_id` (mobile apps only; matches Event.crashlytics_session_id): *
+         Equality: `crashlytics_session_id = "abc"` * Has: `crashlytics_session_id:"abc"` (matches the same
+         events as equality) * OR across session IDs: `crashlytics_session_id = "abc" OR
+         crashlytics_session_id = "def"` * `custom_keys.` (matches Event.custom_keys): * Equality:
+         `custom_keys.level = "vip"` * Has: `custom_keys.level:"vip"` (matches the same events as equality)
+         * Presence: `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR
+         custom_keys.level = "enterprise"` * AND across different fields or custom keys: *
+         `(crashlytics_session_id = "abc" OR crashlytics_session_id = "def") AND custom_keys.level = "vip"`
+         * `custom_keys.level = "vip" AND custom_keys.region = "us"` Filtering by `crashlytics_session_id`
+         is supported only for mobile apps; requests for web apps that specify `crashlytics_session_id` are
+         rejected with INVALID_ARGUMENT. Custom keys and values are case-sensitive. Keys and values
+         containing spaces must be double-quoted, for example `custom_keys."app state" = "background"`.
+         Empty `crashlytics_session_id` values, OR across different fields or keys, repeating the same field
+         or key within an AND, NOT, and comparators other than `=` and `:` are rejected with
+         INVALID_ARGUMENT. Wildcards are not supported in values; for custom keys, use `custom_keys.:*` to
+         match events that set a key to any value. This filter expression applies in addition to the
+         `filter` field above. The syntax is a subset of AIP-160 (https://google.aip.dev/160).
            */
           public java.lang.String getFilterExpression() {
             return filterExpression;
           }
 
           /**
-           * Optional. Filters events by custom keys
+           * Optional. Filters events by `crashlytics_session_id` and/or `custom_keys`
            * (https://firebase.google.com/docs/crashlytics/customize-crash-reports#add-keys).
-           * Supported forms: * Equality: `custom_keys.level = "vip"` * Has:
-           * `custom_keys.level:"vip"` (matches the same events as equality) * Presence:
+           * Supported fields and forms: * `crashlytics_session_id` (mobile apps only; matches
+           * Event.crashlytics_session_id): * Equality: `crashlytics_session_id = "abc"` * Has:
+           * `crashlytics_session_id:"abc"` (matches the same events as equality) * OR across
+           * session IDs: `crashlytics_session_id = "abc" OR crashlytics_session_id = "def"` *
+           * `custom_keys.` (matches Event.custom_keys): * Equality: `custom_keys.level = "vip"` *
+           * Has: `custom_keys.level:"vip"` (matches the same events as equality) * Presence:
            * `custom_keys.level:*` * OR across values of one key: `custom_keys.level = "vip" OR
-           * custom_keys.level = "enterprise"` * AND across different keys: `custom_keys.level =
-           * "vip" AND custom_keys.region = "us"` Keys are case-sensitive. Keys and values
-           * containing spaces must be double-quoted, for example `custom_keys."app state" =
-           * "background"`. OR across different keys, repeating a key within an AND, NOT, and
-           * comparators other than `=` and `:` are rejected with INVALID_ARGUMENT. Wildcards are
-           * not supported in values; use `custom_keys.:*` to match events that set a key to any
-           * value. This filter expression applies in addition to the `filter` field above. The
-           * syntax is a subset of AIP-160 (https://google.aip.dev/160).
+           * custom_keys.level = "enterprise"` * AND across different fields or custom keys: *
+           * `(crashlytics_session_id = "abc" OR crashlytics_session_id = "def") AND
+           * custom_keys.level = "vip"` * `custom_keys.level = "vip" AND custom_keys.region = "us"`
+           * Filtering by `crashlytics_session_id` is supported only for mobile apps; requests for
+           * web apps that specify `crashlytics_session_id` are rejected with INVALID_ARGUMENT.
+           * Custom keys and values are case-sensitive. Keys and values containing spaces must be
+           * double-quoted, for example `custom_keys."app state" = "background"`. Empty
+           * `crashlytics_session_id` values, OR across different fields or keys, repeating the same
+           * field or key within an AND, NOT, and comparators other than `=` and `:` are rejected
+           * with INVALID_ARGUMENT. Wildcards are not supported in values; for custom keys, use
+           * `custom_keys.:*` to match events that set a key to any value. This filter expression
+           * applies in addition to the `filter` field above. The syntax is a subset of AIP-160
+           * (https://google.aip.dev/160).
            */
           public List setFilterExpression(java.lang.String filterExpression) {
             this.filterExpression = filterExpression;

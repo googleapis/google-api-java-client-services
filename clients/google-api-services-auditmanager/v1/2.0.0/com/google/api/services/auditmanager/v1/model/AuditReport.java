@@ -92,6 +92,13 @@ public final class AuditReport extends com.google.api.client.json.GenericJson {
   private java.lang.String operationId;
 
   /**
+   * Output only. Additional formats in which the audit report was requested to be exported.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> reportExportFormats;
+
+  /**
    * Output only. State of audit report generation.
    * The value may be {@code null}.
    */
@@ -267,6 +274,23 @@ public final class AuditReport extends com.google.api.client.json.GenericJson {
    */
   public AuditReport setOperationId(java.lang.String operationId) {
     this.operationId = operationId;
+    return this;
+  }
+
+  /**
+   * Output only. Additional formats in which the audit report was requested to be exported.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getReportExportFormats() {
+    return reportExportFormats;
+  }
+
+  /**
+   * Output only. Additional formats in which the audit report was requested to be exported.
+   * @param reportExportFormats reportExportFormats or {@code null} for none
+   */
+  public AuditReport setReportExportFormats(java.util.List<java.lang.String> reportExportFormats) {
+    this.reportExportFormats = reportExportFormats;
     return this;
   }
 

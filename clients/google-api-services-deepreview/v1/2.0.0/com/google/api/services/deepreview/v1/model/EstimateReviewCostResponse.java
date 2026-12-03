@@ -17,9 +17,13 @@
 package com.google.api.services.deepreview.v1.model;
 
 /**
- * Response message for estimating what a review would cost. When the cost can't be estimated, for
- * example because too few past reviews used the same model, depth, and thinking level, the costs
- * are unset and `past_review_count` is 0.
+ * Response message for estimating what a review would cost and how long it will take on the
+ * caller's Gemini API key. Structural guidance fields (`document_token_count`,
+ * `estimated_model_calls`, `paid_tier1_estimated_duration`, `paid_tier2_plus_estimated_duration`,
+ * and `explicit_caching_supported`) are populated whenever the document can be measured and PAT is
+ * configured, even when too few past reviews exist (or the model has no listed price) to compute
+ * USD cost percentiles. When USD cost can't be estimated, `low_cost`, `median_cost`, and
+ * `high_cost` are unset and `past_review_count` is 0.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Deep Review API. For a detailed explanation see:
@@ -30,6 +34,33 @@ package com.google.api.services.deepreview.v1.model;
  */
 @SuppressWarnings("javadoc")
 public final class EstimateReviewCostResponse extends com.google.api.client.json.GenericJson {
+
+  /**
+   * Output only. Estimated size of the document in tokens (matching the stored
+   * `Document.estimated_tokens` used by submission gates when available).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long documentTokenCount;
+
+  /**
+   * Output only. Planned PAT workflow topology model call budget for the configured depth and
+   * enabled modules (including dynamic prompt-writer calls when enabled and 3 progress slots for
+   * citation checking; actual citation verification runs additional per-reference lookups).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Integer estimatedModelCalls;
+
+  /**
+   * Output only. Whether explicit context caching applies on Paid Tier Gemini API keys for the
+   * configured model and document size, and is reflected in the cost estimate (false when post-
+   * launch BYOK analytics show explicit caching is falling back inline; Free-Tier keys do not
+   * create explicit caches).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean explicitCachingSupported;
 
   /**
    * The 95th percentile of what comparable past reviews would cost for this document.
@@ -53,11 +84,91 @@ public final class EstimateReviewCostResponse extends com.google.api.client.json
   private Money medianCost;
 
   /**
+   * Output only. Estimated wall-clock turnaround range on a Paid Tier 1 Gemini API key (bounded by
+   * Paid Tier 1's 1M-2M tokens/min ceilings and retry/spend throttle backoff; single-attempt worker
+   * runs cap at 55 minutes until multi-slice continuations are enabled).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private DurationRange paidTier1EstimatedDuration;
+
+  /**
+   * Output only. Estimated wall-clock turnaround range on a Paid Tier 2 or Paid Tier 3 Gemini API
+   * key (unconstrained up to worker concurrency).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private DurationRange paidTier2PlusEstimatedDuration;
+
+  /**
    * Number of past reviews the estimate is based on.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Integer pastReviewCount;
+
+  /**
+   * Output only. Estimated size of the document in tokens (matching the stored
+   * `Document.estimated_tokens` used by submission gates when available).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getDocumentTokenCount() {
+    return documentTokenCount;
+  }
+
+  /**
+   * Output only. Estimated size of the document in tokens (matching the stored
+   * `Document.estimated_tokens` used by submission gates when available).
+   * @param documentTokenCount documentTokenCount or {@code null} for none
+   */
+  public EstimateReviewCostResponse setDocumentTokenCount(java.lang.Long documentTokenCount) {
+    this.documentTokenCount = documentTokenCount;
+    return this;
+  }
+
+  /**
+   * Output only. Planned PAT workflow topology model call budget for the configured depth and
+   * enabled modules (including dynamic prompt-writer calls when enabled and 3 progress slots for
+   * citation checking; actual citation verification runs additional per-reference lookups).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Integer getEstimatedModelCalls() {
+    return estimatedModelCalls;
+  }
+
+  /**
+   * Output only. Planned PAT workflow topology model call budget for the configured depth and
+   * enabled modules (including dynamic prompt-writer calls when enabled and 3 progress slots for
+   * citation checking; actual citation verification runs additional per-reference lookups).
+   * @param estimatedModelCalls estimatedModelCalls or {@code null} for none
+   */
+  public EstimateReviewCostResponse setEstimatedModelCalls(java.lang.Integer estimatedModelCalls) {
+    this.estimatedModelCalls = estimatedModelCalls;
+    return this;
+  }
+
+  /**
+   * Output only. Whether explicit context caching applies on Paid Tier Gemini API keys for the
+   * configured model and document size, and is reflected in the cost estimate (false when post-
+   * launch BYOK analytics show explicit caching is falling back inline; Free-Tier keys do not
+   * create explicit caches).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getExplicitCachingSupported() {
+    return explicitCachingSupported;
+  }
+
+  /**
+   * Output only. Whether explicit context caching applies on Paid Tier Gemini API keys for the
+   * configured model and document size, and is reflected in the cost estimate (false when post-
+   * launch BYOK analytics show explicit caching is falling back inline; Free-Tier keys do not
+   * create explicit caches).
+   * @param explicitCachingSupported explicitCachingSupported or {@code null} for none
+   */
+  public EstimateReviewCostResponse setExplicitCachingSupported(java.lang.Boolean explicitCachingSupported) {
+    this.explicitCachingSupported = explicitCachingSupported;
+    return this;
+  }
 
   /**
    * The 95th percentile of what comparable past reviews would cost for this document.
@@ -107,6 +218,46 @@ public final class EstimateReviewCostResponse extends com.google.api.client.json
    */
   public EstimateReviewCostResponse setMedianCost(Money medianCost) {
     this.medianCost = medianCost;
+    return this;
+  }
+
+  /**
+   * Output only. Estimated wall-clock turnaround range on a Paid Tier 1 Gemini API key (bounded by
+   * Paid Tier 1's 1M-2M tokens/min ceilings and retry/spend throttle backoff; single-attempt worker
+   * runs cap at 55 minutes until multi-slice continuations are enabled).
+   * @return value or {@code null} for none
+   */
+  public DurationRange getPaidTier1EstimatedDuration() {
+    return paidTier1EstimatedDuration;
+  }
+
+  /**
+   * Output only. Estimated wall-clock turnaround range on a Paid Tier 1 Gemini API key (bounded by
+   * Paid Tier 1's 1M-2M tokens/min ceilings and retry/spend throttle backoff; single-attempt worker
+   * runs cap at 55 minutes until multi-slice continuations are enabled).
+   * @param paidTier1EstimatedDuration paidTier1EstimatedDuration or {@code null} for none
+   */
+  public EstimateReviewCostResponse setPaidTier1EstimatedDuration(DurationRange paidTier1EstimatedDuration) {
+    this.paidTier1EstimatedDuration = paidTier1EstimatedDuration;
+    return this;
+  }
+
+  /**
+   * Output only. Estimated wall-clock turnaround range on a Paid Tier 2 or Paid Tier 3 Gemini API
+   * key (unconstrained up to worker concurrency).
+   * @return value or {@code null} for none
+   */
+  public DurationRange getPaidTier2PlusEstimatedDuration() {
+    return paidTier2PlusEstimatedDuration;
+  }
+
+  /**
+   * Output only. Estimated wall-clock turnaround range on a Paid Tier 2 or Paid Tier 3 Gemini API
+   * key (unconstrained up to worker concurrency).
+   * @param paidTier2PlusEstimatedDuration paidTier2PlusEstimatedDuration or {@code null} for none
+   */
+  public EstimateReviewCostResponse setPaidTier2PlusEstimatedDuration(DurationRange paidTier2PlusEstimatedDuration) {
+    this.paidTier2PlusEstimatedDuration = paidTier2PlusEstimatedDuration;
     return this;
   }
 

@@ -531,6 +531,21 @@ public final class GoogleAdsSearchads360V0CommonSegments extends com.google.api.
   private java.lang.String verticalAdsListingRegion;
 
   /**
+   * Integer value specifying the user rating of the vertical ads listing as a number from 1 to 5,
+   * where 5 is the best. The value will always be within this range.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long verticalAdsListingUserRating;
+
+  /**
+   * The name of the venue for the vertical ads listing, for example, the venue for a concert event.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String verticalAdsListingVenue;
+
+  /**
    * A specific partner account within a Partner Center (for example, Hotel Center) that supplies
    * inventory feed data for Vertical Ads.
    * The value may be {@code null}.
@@ -1768,6 +1783,42 @@ public final class GoogleAdsSearchads360V0CommonSegments extends com.google.api.
    */
   public GoogleAdsSearchads360V0CommonSegments setVerticalAdsListingRegion(java.lang.String verticalAdsListingRegion) {
     this.verticalAdsListingRegion = verticalAdsListingRegion;
+    return this;
+  }
+
+  /**
+   * Integer value specifying the user rating of the vertical ads listing as a number from 1 to 5,
+   * where 5 is the best. The value will always be within this range.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getVerticalAdsListingUserRating() {
+    return verticalAdsListingUserRating;
+  }
+
+  /**
+   * Integer value specifying the user rating of the vertical ads listing as a number from 1 to 5,
+   * where 5 is the best. The value will always be within this range.
+   * @param verticalAdsListingUserRating verticalAdsListingUserRating or {@code null} for none
+   */
+  public GoogleAdsSearchads360V0CommonSegments setVerticalAdsListingUserRating(java.lang.Long verticalAdsListingUserRating) {
+    this.verticalAdsListingUserRating = verticalAdsListingUserRating;
+    return this;
+  }
+
+  /**
+   * The name of the venue for the vertical ads listing, for example, the venue for a concert event.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getVerticalAdsListingVenue() {
+    return verticalAdsListingVenue;
+  }
+
+  /**
+   * The name of the venue for the vertical ads listing, for example, the venue for a concert event.
+   * @param verticalAdsListingVenue verticalAdsListingVenue or {@code null} for none
+   */
+  public GoogleAdsSearchads360V0CommonSegments setVerticalAdsListingVenue(java.lang.String verticalAdsListingVenue) {
+    this.verticalAdsListingVenue = verticalAdsListingVenue;
     return this;
   }
 

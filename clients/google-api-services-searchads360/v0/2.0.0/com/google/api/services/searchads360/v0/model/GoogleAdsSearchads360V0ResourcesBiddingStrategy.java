@@ -31,6 +31,14 @@ package com.google.api.services.searchads360.v0.model;
 public final class GoogleAdsSearchads360V0ResourcesBiddingStrategy extends com.google.api.client.json.GenericJson {
 
   /**
+   * Immutable. Whether Google Ads auction-time bidding is enabled for this bidding strategy. This
+   * field does not cover Microsoft Advertising auction-time bidding.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean auctionTimeBiddingEnabled;
+
+  /**
    * Output only. The number of campaigns attached to this bidding strategy. This field is read-
    * only.
    * The value may be {@code null}.
@@ -108,6 +116,14 @@ public final class GoogleAdsSearchads360V0ResourcesBiddingStrategy extends com.g
   private java.lang.Long nonRemovedCampaignCount;
 
   /**
+   * Immutable. Whether this bidding strategy is a Search Ads 360 portfolio group. A portfolio group
+   * is the parent strategy of a multi-target portfolio.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean portfolioGroupEnabled;
+
+  /**
    * Immutable. The resource name of the bidding strategy. Bidding strategy resource names have the
    * form: `customers/{customer_id}/biddingStrategies/{bidding_strategy_id}`
    * The value may be {@code null}.
@@ -169,6 +185,25 @@ public final class GoogleAdsSearchads360V0ResourcesBiddingStrategy extends com.g
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
+
+  /**
+   * Immutable. Whether Google Ads auction-time bidding is enabled for this bidding strategy. This
+   * field does not cover Microsoft Advertising auction-time bidding.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getAuctionTimeBiddingEnabled() {
+    return auctionTimeBiddingEnabled;
+  }
+
+  /**
+   * Immutable. Whether Google Ads auction-time bidding is enabled for this bidding strategy. This
+   * field does not cover Microsoft Advertising auction-time bidding.
+   * @param auctionTimeBiddingEnabled auctionTimeBiddingEnabled or {@code null} for none
+   */
+  public GoogleAdsSearchads360V0ResourcesBiddingStrategy setAuctionTimeBiddingEnabled(java.lang.Boolean auctionTimeBiddingEnabled) {
+    this.auctionTimeBiddingEnabled = auctionTimeBiddingEnabled;
+    return this;
+  }
 
   /**
    * Output only. The number of campaigns attached to this bidding strategy. This field is read-
@@ -348,6 +383,25 @@ public final class GoogleAdsSearchads360V0ResourcesBiddingStrategy extends com.g
    */
   public GoogleAdsSearchads360V0ResourcesBiddingStrategy setNonRemovedCampaignCount(java.lang.Long nonRemovedCampaignCount) {
     this.nonRemovedCampaignCount = nonRemovedCampaignCount;
+    return this;
+  }
+
+  /**
+   * Immutable. Whether this bidding strategy is a Search Ads 360 portfolio group. A portfolio group
+   * is the parent strategy of a multi-target portfolio.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getPortfolioGroupEnabled() {
+    return portfolioGroupEnabled;
+  }
+
+  /**
+   * Immutable. Whether this bidding strategy is a Search Ads 360 portfolio group. A portfolio group
+   * is the parent strategy of a multi-target portfolio.
+   * @param portfolioGroupEnabled portfolioGroupEnabled or {@code null} for none
+   */
+  public GoogleAdsSearchads360V0ResourcesBiddingStrategy setPortfolioGroupEnabled(java.lang.Boolean portfolioGroupEnabled) {
+    this.portfolioGroupEnabled = portfolioGroupEnabled;
     return this;
   }
 

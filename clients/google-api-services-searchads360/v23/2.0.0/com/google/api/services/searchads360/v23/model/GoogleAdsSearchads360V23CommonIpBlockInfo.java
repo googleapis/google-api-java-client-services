@@ -20,10 +20,10 @@ package com.google.api.services.searchads360.v23.model;
  * An IpBlock criterion used for excluding IP addresses. We support excluding individual IP
  * addresses or CIDR blocks. Create one IpBlockInfo criterion for each individual IP address or CIDR
  * block you want to exclude. You can exclude up to 500 IP addresses per campaign. For more details,
- * see [Exclude IP addresses](//support.google.com/google-ads/answer/2456098). IPv4 examples: *
- * Individual address: 192.168.0.1 * Individual address as CIDR block: 192.168.0.1/32 * CIDR block:
- * 192.168.0.0/24 IPv6 examples: * Individual address: 2001:db8:a0b:12f0::1 * Individual address as
- * CIDR block: 2001:db8:a0b:12f0::1/128 * CIDR block: 2001:db8::/48
+ * see [Exclude IP addresses](https://support.google.com/google-ads/answer/2456098). IPv4 examples:
+ * * Individual address: 192.168.0.1 * Individual address as CIDR block: 192.168.0.1/32 * CIDR
+ * block: 192.168.0.0/24 IPv6 examples: * Individual address: 2001:db8:a0b:12f0::1 * Individual
+ * address as CIDR block: 2001:db8:a0b:12f0::1/128 * CIDR block: 2001:db8::/48
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Search Ads 360 Reporting API. For a detailed

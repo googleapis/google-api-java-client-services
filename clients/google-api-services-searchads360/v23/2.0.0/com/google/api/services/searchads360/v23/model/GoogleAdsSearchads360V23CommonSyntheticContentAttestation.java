@@ -38,7 +38,8 @@ public final class GoogleAdsSearchads360V23CommonSyntheticContentAttestation ext
   private java.lang.String source;
 
   /**
-   * Indicates whether the content is considered synthetic by this source.
+   * Indicates the attestation status for whether the content should be labeled as created or edited
+   * with AI by this source.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -62,7 +63,8 @@ public final class GoogleAdsSearchads360V23CommonSyntheticContentAttestation ext
   }
 
   /**
-   * Indicates whether the content is considered synthetic by this source.
+   * Indicates the attestation status for whether the content should be labeled as created or edited
+   * with AI by this source.
    * @return value or {@code null} for none
    */
   public java.lang.String getStatus() {
@@ -70,7 +72,8 @@ public final class GoogleAdsSearchads360V23CommonSyntheticContentAttestation ext
   }
 
   /**
-   * Indicates whether the content is considered synthetic by this source.
+   * Indicates the attestation status for whether the content should be labeled as created or edited
+   * with AI by this source.
    * @param status status or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonSyntheticContentAttestation setStatus(java.lang.String status) {

@@ -4019,6 +4019,29 @@ public class BigQueryReservation extends com.google.api.client.googleapis.servic
             return this;
           }
 
+          /**
+           * Optional. The filter to apply to the list results. Only filtering by reservation group
+           * is supported. Examples: "reservation_group=my-group"
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String filter;
+
+          /** Optional. The filter to apply to the list results. Only filtering by reservation group is
+         supported. Examples: "reservation_group=my-group"
+           */
+          public java.lang.String getFilter() {
+            return filter;
+          }
+
+          /**
+           * Optional. The filter to apply to the list results. Only filtering by reservation group
+           * is supported. Examples: "reservation_group=my-group"
+           */
+          public List setFilter(java.lang.String filter) {
+            this.filter = filter;
+            return this;
+          }
+
           /** The maximum number of items to return per page. */
           @com.google.api.client.util.Key
           private java.lang.Integer pageSize;

@@ -312,6 +312,159 @@ public class AgentRegistry extends com.google.api.client.googleapis.services.jso
         }
       }
       /**
+       * ========================================================================= # Skill Encryption Spec
+       * Service Methods Gets the customer-managed encryption key (CMEK) configuration for Skills in a
+       * specific project and location.
+       *
+       * Create a request for the method "locations.getSkillEncryptionSpec".
+       *
+       * This request holds the parameters needed by the agentregistry server.  After setting any optional
+       * parameters, call the {@link GetSkillEncryptionSpec#execute()} method to invoke the remote
+       * operation.
+       *
+       * @param name Required. The name of the SkillEncryptionSpec to retrieve. Format:
+       *        `projects/{project}/locations/{location}/skillEncryptionSpec`.
+       * @return the request
+       */
+      public GetSkillEncryptionSpec getSkillEncryptionSpec(java.lang.String name) throws java.io.IOException {
+        GetSkillEncryptionSpec result = new GetSkillEncryptionSpec(name);
+        initialize(result);
+        return result;
+      }
+
+      public class GetSkillEncryptionSpec extends AgentRegistryRequest<com.google.api.services.agentregistry.v1alpha.model.SkillEncryptionSpec> {
+
+        private static final String REST_PATH = "v1alpha/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/skillEncryptionSpec$");
+
+        /**
+         * ========================================================================= # Skill Encryption
+         * Spec Service Methods Gets the customer-managed encryption key (CMEK) configuration for Skills
+         * in a specific project and location.
+         *
+         * Create a request for the method "locations.getSkillEncryptionSpec".
+         *
+         * This request holds the parameters needed by the the agentregistry server.  After setting any
+         * optional parameters, call the {@link GetSkillEncryptionSpec#execute()} method to invoke the
+         * remote operation. <p> {@link GetSkillEncryptionSpec#initialize(com.google.api.client.googleapis
+         * .services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+         * after invoking the constructor. </p>
+         *
+         * @param name Required. The name of the SkillEncryptionSpec to retrieve. Format:
+       *        `projects/{project}/locations/{location}/skillEncryptionSpec`.
+         * @since 1.13
+         */
+        protected GetSkillEncryptionSpec(java.lang.String name) {
+          super(AgentRegistry.this, "GET", REST_PATH, null, com.google.api.services.agentregistry.v1alpha.model.SkillEncryptionSpec.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^projects/[^/]+/locations/[^/]+/skillEncryptionSpec$");
+          }
+        }
+
+        @Override
+        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+          return super.executeUsingHead();
+        }
+
+        @Override
+        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+          return super.buildHttpRequestUsingHead();
+        }
+
+        @Override
+        public GetSkillEncryptionSpec set$Xgafv(java.lang.String $Xgafv) {
+          return (GetSkillEncryptionSpec) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setAccessToken(java.lang.String accessToken) {
+          return (GetSkillEncryptionSpec) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setAlt(java.lang.String alt) {
+          return (GetSkillEncryptionSpec) super.setAlt(alt);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setCallback(java.lang.String callback) {
+          return (GetSkillEncryptionSpec) super.setCallback(callback);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setFields(java.lang.String fields) {
+          return (GetSkillEncryptionSpec) super.setFields(fields);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setKey(java.lang.String key) {
+          return (GetSkillEncryptionSpec) super.setKey(key);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setOauthToken(java.lang.String oauthToken) {
+          return (GetSkillEncryptionSpec) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (GetSkillEncryptionSpec) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setQuotaUser(java.lang.String quotaUser) {
+          return (GetSkillEncryptionSpec) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setUploadType(java.lang.String uploadType) {
+          return (GetSkillEncryptionSpec) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public GetSkillEncryptionSpec setUploadProtocol(java.lang.String uploadProtocol) {
+          return (GetSkillEncryptionSpec) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The name of the SkillEncryptionSpec to retrieve. Format:
+         * `projects/{project}/locations/{location}/skillEncryptionSpec`.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Required. The name of the SkillEncryptionSpec to retrieve. Format:
+       `projects/{project}/locations/{location}/skillEncryptionSpec`.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Required. The name of the SkillEncryptionSpec to retrieve. Format:
+         * `projects/{project}/locations/{location}/skillEncryptionSpec`.
+         */
+        public GetSkillEncryptionSpec setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^projects/[^/]+/locations/[^/]+/skillEncryptionSpec$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public GetSkillEncryptionSpec set(String parameterName, Object value) {
+          return (GetSkillEncryptionSpec) super.set(parameterName, value);
+        }
+      }
+      /**
        * Lists information about the supported locations for this service. This method lists locations
        * based on the resource scope provided in the ListLocationsRequest.name field: * **Global
        * locations**: If `name` is empty, the method lists the public locations available to all projects.
@@ -549,6 +702,184 @@ public class AgentRegistry extends com.google.api.client.googleapis.services.jso
         @Override
         public List set(String parameterName, Object value) {
           return (List) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Updates the customer-managed encryption key (CMEK) configuration for Skills in a specific project
+       * and location. This method is only allowed when no Skills exist in the target project and
+       * location. If any Skill already exists in the location, the request fails with
+       * `FAILED_PRECONDITION`.
+       *
+       * Create a request for the method "locations.updateSkillEncryptionSpec".
+       *
+       * This request holds the parameters needed by the agentregistry server.  After setting any optional
+       * parameters, call the {@link UpdateSkillEncryptionSpec#execute()} method to invoke the remote
+       * operation.
+       *
+       * @param name Identifier. Resource name of the SkillEncryptionSpec. Format:
+       *        `projects/{project}/locations/{location}/skillEncryptionSpec`
+       * @param content the {@link com.google.api.services.agentregistry.v1alpha.model.SkillEncryptionSpec}
+       * @return the request
+       */
+      public UpdateSkillEncryptionSpec updateSkillEncryptionSpec(java.lang.String name, com.google.api.services.agentregistry.v1alpha.model.SkillEncryptionSpec content) throws java.io.IOException {
+        UpdateSkillEncryptionSpec result = new UpdateSkillEncryptionSpec(name, content);
+        initialize(result);
+        return result;
+      }
+
+      public class UpdateSkillEncryptionSpec extends AgentRegistryRequest<com.google.api.services.agentregistry.v1alpha.model.Operation> {
+
+        private static final String REST_PATH = "v1alpha/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/skillEncryptionSpec$");
+
+        /**
+         * Updates the customer-managed encryption key (CMEK) configuration for Skills in a specific
+         * project and location. This method is only allowed when no Skills exist in the target project
+         * and location. If any Skill already exists in the location, the request fails with
+         * `FAILED_PRECONDITION`.
+         *
+         * Create a request for the method "locations.updateSkillEncryptionSpec".
+         *
+         * This request holds the parameters needed by the the agentregistry server.  After setting any
+         * optional parameters, call the {@link UpdateSkillEncryptionSpec#execute()} method to invoke the
+         * remote operation. <p> {@link UpdateSkillEncryptionSpec#initialize(com.google.api.client.googlea
+         * pis.services.AbstractGoogleClientRequest)} must be called to initialize this instance
+         * immediately after invoking the constructor. </p>
+         *
+         * @param name Identifier. Resource name of the SkillEncryptionSpec. Format:
+       *        `projects/{project}/locations/{location}/skillEncryptionSpec`
+         * @param content the {@link com.google.api.services.agentregistry.v1alpha.model.SkillEncryptionSpec}
+         * @since 1.13
+         */
+        protected UpdateSkillEncryptionSpec(java.lang.String name, com.google.api.services.agentregistry.v1alpha.model.SkillEncryptionSpec content) {
+          super(AgentRegistry.this, "PATCH", REST_PATH, content, com.google.api.services.agentregistry.v1alpha.model.Operation.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^projects/[^/]+/locations/[^/]+/skillEncryptionSpec$");
+          }
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec set$Xgafv(java.lang.String $Xgafv) {
+          return (UpdateSkillEncryptionSpec) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setAccessToken(java.lang.String accessToken) {
+          return (UpdateSkillEncryptionSpec) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setAlt(java.lang.String alt) {
+          return (UpdateSkillEncryptionSpec) super.setAlt(alt);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setCallback(java.lang.String callback) {
+          return (UpdateSkillEncryptionSpec) super.setCallback(callback);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setFields(java.lang.String fields) {
+          return (UpdateSkillEncryptionSpec) super.setFields(fields);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setKey(java.lang.String key) {
+          return (UpdateSkillEncryptionSpec) super.setKey(key);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setOauthToken(java.lang.String oauthToken) {
+          return (UpdateSkillEncryptionSpec) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (UpdateSkillEncryptionSpec) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setQuotaUser(java.lang.String quotaUser) {
+          return (UpdateSkillEncryptionSpec) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setUploadType(java.lang.String uploadType) {
+          return (UpdateSkillEncryptionSpec) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec setUploadProtocol(java.lang.String uploadProtocol) {
+          return (UpdateSkillEncryptionSpec) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Identifier. Resource name of the SkillEncryptionSpec. Format:
+         * `projects/{project}/locations/{location}/skillEncryptionSpec`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Identifier. Resource name of the SkillEncryptionSpec. Format:
+       `projects/{project}/locations/{location}/skillEncryptionSpec`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Identifier. Resource name of the SkillEncryptionSpec. Format:
+         * `projects/{project}/locations/{location}/skillEncryptionSpec`
+         */
+        public UpdateSkillEncryptionSpec setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^projects/[^/]+/locations/[^/]+/skillEncryptionSpec$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        /**
+         * Optional. Field mask is used to specify the fields to be overwritten in the
+         * SkillEncryptionSpec resource by the update. The fields specified in the update_mask are
+         * relative to the resource, not the full request. A field will be overwritten if it is in
+         * the mask. If the user does not provide a mask then all fields present in the request will
+         * be overwritten.
+         */
+        @com.google.api.client.util.Key
+        private String updateMask;
+
+        /** Optional. Field mask is used to specify the fields to be overwritten in the SkillEncryptionSpec
+       resource by the update. The fields specified in the update_mask are relative to the resource, not
+       the full request. A field will be overwritten if it is in the mask. If the user does not provide a
+       mask then all fields present in the request will be overwritten.
+         */
+        public String getUpdateMask() {
+          return updateMask;
+        }
+
+        /**
+         * Optional. Field mask is used to specify the fields to be overwritten in the
+         * SkillEncryptionSpec resource by the update. The fields specified in the update_mask are
+         * relative to the resource, not the full request. A field will be overwritten if it is in
+         * the mask. If the user does not provide a mask then all fields present in the request will
+         * be overwritten.
+         */
+        public UpdateSkillEncryptionSpec setUpdateMask(String updateMask) {
+          this.updateMask = updateMask;
+          return this;
+        }
+
+        @Override
+        public UpdateSkillEncryptionSpec set(String parameterName, Object value) {
+          return (UpdateSkillEncryptionSpec) super.set(parameterName, value);
         }
       }
 

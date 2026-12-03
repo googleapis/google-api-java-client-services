@@ -50,7 +50,9 @@ public final class NotificationSetting extends com.google.api.client.json.Generi
 
   /**
    * Optional. The Google Pub/Sub topic that will receive notifications when locations managed by
-   * this account are updated. If unset, no notifications will be posted. The account mybusiness-
+   * this account are updated. If unset, no notifications will be posted. The topic must belong to
+   * the Google Cloud project that owns the OAuth 2.0 client making the request. This applies only
+   * to the topic: subscriptions that read from it can be in any project. The account mybusiness-
    * api-pubsub@system.gserviceaccount.com must have at least Publish permissions on the Pub/Sub
    * topic.
    * The value may be {@code null}.
@@ -100,7 +102,9 @@ public final class NotificationSetting extends com.google.api.client.json.Generi
 
   /**
    * Optional. The Google Pub/Sub topic that will receive notifications when locations managed by
-   * this account are updated. If unset, no notifications will be posted. The account mybusiness-
+   * this account are updated. If unset, no notifications will be posted. The topic must belong to
+   * the Google Cloud project that owns the OAuth 2.0 client making the request. This applies only
+   * to the topic: subscriptions that read from it can be in any project. The account mybusiness-
    * api-pubsub@system.gserviceaccount.com must have at least Publish permissions on the Pub/Sub
    * topic.
    * @return value or {@code null} for none
@@ -111,7 +115,9 @@ public final class NotificationSetting extends com.google.api.client.json.Generi
 
   /**
    * Optional. The Google Pub/Sub topic that will receive notifications when locations managed by
-   * this account are updated. If unset, no notifications will be posted. The account mybusiness-
+   * this account are updated. If unset, no notifications will be posted. The topic must belong to
+   * the Google Cloud project that owns the OAuth 2.0 client making the request. This applies only
+   * to the topic: subscriptions that read from it can be in any project. The account mybusiness-
    * api-pubsub@system.gserviceaccount.com must have at least Publish permissions on the Pub/Sub
    * topic.
    * @param pubsubTopic pubsubTopic or {@code null} for none

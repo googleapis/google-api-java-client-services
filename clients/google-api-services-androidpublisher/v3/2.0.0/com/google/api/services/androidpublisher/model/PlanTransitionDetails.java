@@ -38,6 +38,14 @@ public final class PlanTransitionDetails extends com.google.api.client.json.Gene
   private java.lang.String basePlanId;
 
   /**
+   * The offer ID. Only present for discounted offers. This is only set if the target plan is not a
+   * base plan.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String offerId;
+
+  /**
    * [Required] The product ID to which this plan would be transitioned, (for example,
    * 'monthly001').
    * The value may be {@code null}.
@@ -67,6 +75,25 @@ public final class PlanTransitionDetails extends com.google.api.client.json.Gene
    */
   public PlanTransitionDetails setBasePlanId(java.lang.String basePlanId) {
     this.basePlanId = basePlanId;
+    return this;
+  }
+
+  /**
+   * The offer ID. Only present for discounted offers. This is only set if the target plan is not a
+   * base plan.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getOfferId() {
+    return offerId;
+  }
+
+  /**
+   * The offer ID. Only present for discounted offers. This is only set if the target plan is not a
+   * base plan.
+   * @param offerId offerId or {@code null} for none
+   */
+  public PlanTransitionDetails setOfferId(java.lang.String offerId) {
+    this.offerId = offerId;
     return this;
   }
 

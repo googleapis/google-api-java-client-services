@@ -22456,6 +22456,159 @@ public class AndroidPublisher extends com.google.api.client.googleapis.services.
     public class Subscriptionsv2 {
 
       /**
+       * Activates targeting for a specific offer.
+       *
+       * Create a request for the method "subscriptionsv2.activateoffertargeting".
+       *
+       * This request holds the parameters needed by the androidpublisher server.  After setting any
+       * optional parameters, call the {@link Activateoffertargeting#execute()} method to invoke the
+       * remote operation.
+       *
+       * @param packageName Required. The package of the application for which this subscription was purchased. Required.
+       * @param purchaseToken Required. The purchase token provided to the user's device when the subscription was purchased.
+       *        Required.
+       * @param content the {@link com.google.api.services.androidpublisher.model.ActivateOfferTargetingRequest}
+       * @return the request
+       */
+      public Activateoffertargeting activateoffertargeting(java.lang.String packageName, java.lang.String purchaseToken, com.google.api.services.androidpublisher.model.ActivateOfferTargetingRequest content) throws java.io.IOException {
+        Activateoffertargeting result = new Activateoffertargeting(packageName, purchaseToken, content);
+        initialize(result);
+        return result;
+      }
+
+      public class Activateoffertargeting extends AndroidPublisherRequest<com.google.api.services.androidpublisher.model.ActivateOfferTargetingResponse> {
+
+        private static final String REST_PATH = "androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{purchaseToken}:activateOfferTargeting";
+
+        /**
+         * Activates targeting for a specific offer.
+         *
+         * Create a request for the method "subscriptionsv2.activateoffertargeting".
+         *
+         * This request holds the parameters needed by the the androidpublisher server.  After setting any
+         * optional parameters, call the {@link Activateoffertargeting#execute()} method to invoke the
+         * remote operation. <p> {@link Activateoffertargeting#initialize(com.google.api.client.googleapis
+         * .services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+         * after invoking the constructor. </p>
+         *
+         * @param packageName Required. The package of the application for which this subscription was purchased. Required.
+         * @param purchaseToken Required. The purchase token provided to the user's device when the subscription was purchased.
+       *        Required.
+         * @param content the {@link com.google.api.services.androidpublisher.model.ActivateOfferTargetingRequest}
+         * @since 1.13
+         */
+        protected Activateoffertargeting(java.lang.String packageName, java.lang.String purchaseToken, com.google.api.services.androidpublisher.model.ActivateOfferTargetingRequest content) {
+          super(AndroidPublisher.this, "POST", REST_PATH, content, com.google.api.services.androidpublisher.model.ActivateOfferTargetingResponse.class);
+          this.packageName = com.google.api.client.util.Preconditions.checkNotNull(packageName, "Required parameter packageName must be specified.");
+          this.purchaseToken = com.google.api.client.util.Preconditions.checkNotNull(purchaseToken, "Required parameter purchaseToken must be specified.");
+        }
+
+        @Override
+        public Activateoffertargeting set$Xgafv(java.lang.String $Xgafv) {
+          return (Activateoffertargeting) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Activateoffertargeting setAccessToken(java.lang.String accessToken) {
+          return (Activateoffertargeting) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Activateoffertargeting setAlt(java.lang.String alt) {
+          return (Activateoffertargeting) super.setAlt(alt);
+        }
+
+        @Override
+        public Activateoffertargeting setCallback(java.lang.String callback) {
+          return (Activateoffertargeting) super.setCallback(callback);
+        }
+
+        @Override
+        public Activateoffertargeting setFields(java.lang.String fields) {
+          return (Activateoffertargeting) super.setFields(fields);
+        }
+
+        @Override
+        public Activateoffertargeting setKey(java.lang.String key) {
+          return (Activateoffertargeting) super.setKey(key);
+        }
+
+        @Override
+        public Activateoffertargeting setOauthToken(java.lang.String oauthToken) {
+          return (Activateoffertargeting) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Activateoffertargeting setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Activateoffertargeting) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Activateoffertargeting setQuotaUser(java.lang.String quotaUser) {
+          return (Activateoffertargeting) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Activateoffertargeting setUploadType(java.lang.String uploadType) {
+          return (Activateoffertargeting) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Activateoffertargeting setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Activateoffertargeting) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The package of the application for which this subscription was purchased.
+         * Required.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String packageName;
+
+        /** Required. The package of the application for which this subscription was purchased. Required.
+         */
+        public java.lang.String getPackageName() {
+          return packageName;
+        }
+
+        /**
+         * Required. The package of the application for which this subscription was purchased.
+         * Required.
+         */
+        public Activateoffertargeting setPackageName(java.lang.String packageName) {
+          this.packageName = packageName;
+          return this;
+        }
+
+        /**
+         * Required. The purchase token provided to the user's device when the subscription was
+         * purchased. Required.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String purchaseToken;
+
+        /** Required. The purchase token provided to the user's device when the subscription was purchased.
+       Required.
+         */
+        public java.lang.String getPurchaseToken() {
+          return purchaseToken;
+        }
+
+        /**
+         * Required. The purchase token provided to the user's device when the subscription was
+         * purchased. Required.
+         */
+        public Activateoffertargeting setPurchaseToken(java.lang.String purchaseToken) {
+          this.purchaseToken = purchaseToken;
+          return this;
+        }
+
+        @Override
+        public Activateoffertargeting set(String parameterName, Object value) {
+          return (Activateoffertargeting) super.set(parameterName, value);
+        }
+      }
+      /**
        * Cancel a subscription purchase for the user.
        *
        * Create a request for the method "subscriptionsv2.cancel".
@@ -22754,6 +22907,159 @@ public class AndroidPublisher extends com.google.api.client.googleapis.services.
         @Override
         public Cancelplantransition set(String parameterName, Object value) {
           return (Cancelplantransition) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Deactivates targeting for a specific offer.
+       *
+       * Create a request for the method "subscriptionsv2.deactivateoffertargeting".
+       *
+       * This request holds the parameters needed by the androidpublisher server.  After setting any
+       * optional parameters, call the {@link Deactivateoffertargeting#execute()} method to invoke the
+       * remote operation.
+       *
+       * @param packageName Required. The package of the application for which this subscription was purchased. Required.
+       * @param purchaseToken Required. The purchase token provided to the user's device when the subscription was purchased.
+       *        Required.
+       * @param content the {@link com.google.api.services.androidpublisher.model.DeactivateOfferTargetingRequest}
+       * @return the request
+       */
+      public Deactivateoffertargeting deactivateoffertargeting(java.lang.String packageName, java.lang.String purchaseToken, com.google.api.services.androidpublisher.model.DeactivateOfferTargetingRequest content) throws java.io.IOException {
+        Deactivateoffertargeting result = new Deactivateoffertargeting(packageName, purchaseToken, content);
+        initialize(result);
+        return result;
+      }
+
+      public class Deactivateoffertargeting extends AndroidPublisherRequest<com.google.api.services.androidpublisher.model.DeactivateOfferTargetingResponse> {
+
+        private static final String REST_PATH = "androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{purchaseToken}:deactivateOfferTargeting";
+
+        /**
+         * Deactivates targeting for a specific offer.
+         *
+         * Create a request for the method "subscriptionsv2.deactivateoffertargeting".
+         *
+         * This request holds the parameters needed by the the androidpublisher server.  After setting any
+         * optional parameters, call the {@link Deactivateoffertargeting#execute()} method to invoke the
+         * remote operation. <p> {@link Deactivateoffertargeting#initialize(com.google.api.client.googleap
+         * is.services.AbstractGoogleClientRequest)} must be called to initialize this instance
+         * immediately after invoking the constructor. </p>
+         *
+         * @param packageName Required. The package of the application for which this subscription was purchased. Required.
+         * @param purchaseToken Required. The purchase token provided to the user's device when the subscription was purchased.
+       *        Required.
+         * @param content the {@link com.google.api.services.androidpublisher.model.DeactivateOfferTargetingRequest}
+         * @since 1.13
+         */
+        protected Deactivateoffertargeting(java.lang.String packageName, java.lang.String purchaseToken, com.google.api.services.androidpublisher.model.DeactivateOfferTargetingRequest content) {
+          super(AndroidPublisher.this, "POST", REST_PATH, content, com.google.api.services.androidpublisher.model.DeactivateOfferTargetingResponse.class);
+          this.packageName = com.google.api.client.util.Preconditions.checkNotNull(packageName, "Required parameter packageName must be specified.");
+          this.purchaseToken = com.google.api.client.util.Preconditions.checkNotNull(purchaseToken, "Required parameter purchaseToken must be specified.");
+        }
+
+        @Override
+        public Deactivateoffertargeting set$Xgafv(java.lang.String $Xgafv) {
+          return (Deactivateoffertargeting) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Deactivateoffertargeting setAccessToken(java.lang.String accessToken) {
+          return (Deactivateoffertargeting) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Deactivateoffertargeting setAlt(java.lang.String alt) {
+          return (Deactivateoffertargeting) super.setAlt(alt);
+        }
+
+        @Override
+        public Deactivateoffertargeting setCallback(java.lang.String callback) {
+          return (Deactivateoffertargeting) super.setCallback(callback);
+        }
+
+        @Override
+        public Deactivateoffertargeting setFields(java.lang.String fields) {
+          return (Deactivateoffertargeting) super.setFields(fields);
+        }
+
+        @Override
+        public Deactivateoffertargeting setKey(java.lang.String key) {
+          return (Deactivateoffertargeting) super.setKey(key);
+        }
+
+        @Override
+        public Deactivateoffertargeting setOauthToken(java.lang.String oauthToken) {
+          return (Deactivateoffertargeting) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Deactivateoffertargeting setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Deactivateoffertargeting) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Deactivateoffertargeting setQuotaUser(java.lang.String quotaUser) {
+          return (Deactivateoffertargeting) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Deactivateoffertargeting setUploadType(java.lang.String uploadType) {
+          return (Deactivateoffertargeting) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Deactivateoffertargeting setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Deactivateoffertargeting) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The package of the application for which this subscription was purchased.
+         * Required.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String packageName;
+
+        /** Required. The package of the application for which this subscription was purchased. Required.
+         */
+        public java.lang.String getPackageName() {
+          return packageName;
+        }
+
+        /**
+         * Required. The package of the application for which this subscription was purchased.
+         * Required.
+         */
+        public Deactivateoffertargeting setPackageName(java.lang.String packageName) {
+          this.packageName = packageName;
+          return this;
+        }
+
+        /**
+         * Required. The purchase token provided to the user's device when the subscription was
+         * purchased. Required.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String purchaseToken;
+
+        /** Required. The purchase token provided to the user's device when the subscription was purchased.
+       Required.
+         */
+        public java.lang.String getPurchaseToken() {
+          return purchaseToken;
+        }
+
+        /**
+         * Required. The purchase token provided to the user's device when the subscription was
+         * purchased. Required.
+         */
+        public Deactivateoffertargeting setPurchaseToken(java.lang.String purchaseToken) {
+          this.purchaseToken = purchaseToken;
+          return this;
+        }
+
+        @Override
+        public Deactivateoffertargeting set(String parameterName, Object value) {
+          return (Deactivateoffertargeting) super.set(parameterName, value);
         }
       }
       /**

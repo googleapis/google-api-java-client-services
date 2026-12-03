@@ -52,6 +52,19 @@ public final class SubscriptionPurchaseLineItem extends com.google.api.client.js
   private DeferredItemReplacement deferredItemReplacement;
 
   /**
+   * Optional. Details of developer-targeted offers registered for this line item.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<DeveloperTargetedOffer> developerTargetedOffers;
+
+  static {
+    // hack to force ProGuard to consider DeveloperTargetedOffer used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(DeveloperTargetedOffer.class);
+  }
+
+  /**
    * Time at which the subscription expired or will expire unless the access is extended (ex.
    * renews).
    * The value may be {@code null}.
@@ -158,6 +171,23 @@ public final class SubscriptionPurchaseLineItem extends com.google.api.client.js
    */
   public SubscriptionPurchaseLineItem setDeferredItemReplacement(DeferredItemReplacement deferredItemReplacement) {
     this.deferredItemReplacement = deferredItemReplacement;
+    return this;
+  }
+
+  /**
+   * Optional. Details of developer-targeted offers registered for this line item.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<DeveloperTargetedOffer> getDeveloperTargetedOffers() {
+    return developerTargetedOffers;
+  }
+
+  /**
+   * Optional. Details of developer-targeted offers registered for this line item.
+   * @param developerTargetedOffers developerTargetedOffers or {@code null} for none
+   */
+  public SubscriptionPurchaseLineItem setDeveloperTargetedOffers(java.util.List<DeveloperTargetedOffer> developerTargetedOffers) {
+    this.developerTargetedOffers = developerTargetedOffers;
     return this;
   }
 

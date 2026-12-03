@@ -31,6 +31,14 @@ package com.google.api.services.androidpublisher.model;
 public final class RevocationContext extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. The ETag representing the subscription state. If provided, the revocation will only
+   * proceed if it matches the current server state.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String etag;
+
+  /**
    * Optional. Used when users should be refunded the full amount of latest charge on each item in
    * the subscription.
    * The value may be {@code null}.
@@ -52,6 +60,25 @@ public final class RevocationContext extends com.google.api.client.json.GenericJ
    */
   @com.google.api.client.util.Key
   private RevocationContextProratedRefund proratedRefund;
+
+  /**
+   * Optional. The ETag representing the subscription state. If provided, the revocation will only
+   * proceed if it matches the current server state.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getEtag() {
+    return etag;
+  }
+
+  /**
+   * Optional. The ETag representing the subscription state. If provided, the revocation will only
+   * proceed if it matches the current server state.
+   * @param etag etag or {@code null} for none
+   */
+  public RevocationContext setEtag(java.lang.String etag) {
+    this.etag = etag;
+    return this;
+  }
 
   /**
    * Optional. Used when users should be refunded the full amount of latest charge on each item in

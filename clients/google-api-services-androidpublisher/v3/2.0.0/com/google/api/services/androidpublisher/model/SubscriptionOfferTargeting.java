@@ -38,6 +38,20 @@ public final class SubscriptionOfferTargeting extends com.google.api.client.json
   private AcquisitionTargetingRule acquisitionRule;
 
   /**
+   * Offer targeting rule for retaining existing users via Developer API.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private RetentionPerUserTargetingRule retentionPerUserRule;
+
+  /**
+   * Offer targeting rule for retaining existing users.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private RetentionTargetingRule retentionRule;
+
+  /**
    * Offer targeting rule for upgrading users' existing plans.
    * The value may be {@code null}.
    */
@@ -58,6 +72,40 @@ public final class SubscriptionOfferTargeting extends com.google.api.client.json
    */
   public SubscriptionOfferTargeting setAcquisitionRule(AcquisitionTargetingRule acquisitionRule) {
     this.acquisitionRule = acquisitionRule;
+    return this;
+  }
+
+  /**
+   * Offer targeting rule for retaining existing users via Developer API.
+   * @return value or {@code null} for none
+   */
+  public RetentionPerUserTargetingRule getRetentionPerUserRule() {
+    return retentionPerUserRule;
+  }
+
+  /**
+   * Offer targeting rule for retaining existing users via Developer API.
+   * @param retentionPerUserRule retentionPerUserRule or {@code null} for none
+   */
+  public SubscriptionOfferTargeting setRetentionPerUserRule(RetentionPerUserTargetingRule retentionPerUserRule) {
+    this.retentionPerUserRule = retentionPerUserRule;
+    return this;
+  }
+
+  /**
+   * Offer targeting rule for retaining existing users.
+   * @return value or {@code null} for none
+   */
+  public RetentionTargetingRule getRetentionRule() {
+    return retentionRule;
+  }
+
+  /**
+   * Offer targeting rule for retaining existing users.
+   * @param retentionRule retentionRule or {@code null} for none
+   */
+  public SubscriptionOfferTargeting setRetentionRule(RetentionTargetingRule retentionRule) {
+    this.retentionRule = retentionRule;
     return this;
   }
 

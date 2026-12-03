@@ -45,7 +45,8 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
   private java.lang.String body;
 
   /**
-   * Output only. The commit SHA the comment was actually applied to.
+   * Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose
+   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -137,7 +138,8 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
   }
 
   /**
-   * Output only. The commit SHA the comment was actually applied to.
+   * Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose
+   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.
    * @return value or {@code null} for none
    */
   public java.lang.String getCommitId() {
@@ -145,7 +147,8 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
   }
 
   /**
-   * Output only. The commit SHA the comment was actually applied to.
+   * Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose
+   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.
    * @param commitId commitId or {@code null} for none
    */
   public PullRequestReviewComment setCommitId(java.lang.String commitId) {

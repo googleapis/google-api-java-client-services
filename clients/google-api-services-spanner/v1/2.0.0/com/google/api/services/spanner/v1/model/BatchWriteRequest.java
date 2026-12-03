@@ -30,9 +30,14 @@ package com.google.api.services.spanner.v1.model;
 public final class BatchWriteRequest extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. If you don't set the `exclude_txn_from_change_streams` option or if it's set to
-   * `false`, then any change streams monitoring columns modified by transactions will capture the
-   * updates made within that transaction.
+   * Optional. For change streams monitoring columns modified by transactions, when
+   * `exclude_txn_from_change_streams` is set to `true`, two scenarios are possible: * If the DDL
+   * option `allow_txn_exclusion` is set to `true`, then the updates made within all transactions in
+   * this batch write aren't recorded in the change stream. * If you don't set the DDL option
+   * `allow_txn_exclusion` or if it's set to `false`, then the updates made within this transaction
+   * are recorded in the change stream. If you don't set the `exclude_txn_from_change_streams`
+   * option or if it's set to `false`, then any change streams monitoring columns modified by
+   * transactions will capture the updates made within that transaction.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -53,9 +58,14 @@ public final class BatchWriteRequest extends com.google.api.client.json.GenericJ
   private RequestOptions requestOptions;
 
   /**
-   * Optional. If you don't set the `exclude_txn_from_change_streams` option or if it's set to
-   * `false`, then any change streams monitoring columns modified by transactions will capture the
-   * updates made within that transaction.
+   * Optional. For change streams monitoring columns modified by transactions, when
+   * `exclude_txn_from_change_streams` is set to `true`, two scenarios are possible: * If the DDL
+   * option `allow_txn_exclusion` is set to `true`, then the updates made within all transactions in
+   * this batch write aren't recorded in the change stream. * If you don't set the DDL option
+   * `allow_txn_exclusion` or if it's set to `false`, then the updates made within this transaction
+   * are recorded in the change stream. If you don't set the `exclude_txn_from_change_streams`
+   * option or if it's set to `false`, then any change streams monitoring columns modified by
+   * transactions will capture the updates made within that transaction.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getExcludeTxnFromChangeStreams() {
@@ -63,9 +73,14 @@ public final class BatchWriteRequest extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Optional. If you don't set the `exclude_txn_from_change_streams` option or if it's set to
-   * `false`, then any change streams monitoring columns modified by transactions will capture the
-   * updates made within that transaction.
+   * Optional. For change streams monitoring columns modified by transactions, when
+   * `exclude_txn_from_change_streams` is set to `true`, two scenarios are possible: * If the DDL
+   * option `allow_txn_exclusion` is set to `true`, then the updates made within all transactions in
+   * this batch write aren't recorded in the change stream. * If you don't set the DDL option
+   * `allow_txn_exclusion` or if it's set to `false`, then the updates made within this transaction
+   * are recorded in the change stream. If you don't set the `exclude_txn_from_change_streams`
+   * option or if it's set to `false`, then any change streams monitoring columns modified by
+   * transactions will capture the updates made within that transaction.
    * @param excludeTxnFromChangeStreams excludeTxnFromChangeStreams or {@code null} for none
    */
   public BatchWriteRequest setExcludeTxnFromChangeStreams(java.lang.Boolean excludeTxnFromChangeStreams) {

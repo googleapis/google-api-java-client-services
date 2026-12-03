@@ -31,6 +31,27 @@ package com.google.api.services.spanner.v1.model;
 public final class InstanceConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Output only. Defines the ranges of allowed processing units supported by this instance
+   * configuration. If multiple ranges are specified, an instance using this configuration may use a
+   * valid increment in any of the given ranges. For example, an allowed_processing_units
+   * specification of `[{min_processing_units:100, max_processing_units:900,
+   * processing_unit_increment:100}, {min_processing_units:1000, processing_unit_increment:1000}]`
+   * specifies that the instance configuration supports instances with quantities of processing
+   * units in multiples of 100 processing units (100, 200, 300 and so on) up to and including 900
+   * processing units and quantities that are at least 1000 processing units and multiples of 1000
+   * processing units (1000, 2000, 3000 and so on).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<AllowedProcessingUnits> allowedProcessingUnits;
+
+  static {
+    // hack to force ProGuard to consider AllowedProcessingUnits used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(AllowedProcessingUnits.class);
+  }
+
+  /**
    * Base configuration name, e.g. projects//instanceConfigs/nam3, based on which this configuration
    * is created. Only set for user-managed configurations. `base_config` must refer to a
    * configuration of type `GOOGLE_MANAGED` in the same project as this configuration.
@@ -158,6 +179,39 @@ public final class InstanceConfig extends com.google.api.client.json.GenericJson
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long storageLimitPerProcessingUnit;
+
+  /**
+   * Output only. Defines the ranges of allowed processing units supported by this instance
+   * configuration. If multiple ranges are specified, an instance using this configuration may use a
+   * valid increment in any of the given ranges. For example, an allowed_processing_units
+   * specification of `[{min_processing_units:100, max_processing_units:900,
+   * processing_unit_increment:100}, {min_processing_units:1000, processing_unit_increment:1000}]`
+   * specifies that the instance configuration supports instances with quantities of processing
+   * units in multiples of 100 processing units (100, 200, 300 and so on) up to and including 900
+   * processing units and quantities that are at least 1000 processing units and multiples of 1000
+   * processing units (1000, 2000, 3000 and so on).
+   * @return value or {@code null} for none
+   */
+  public java.util.List<AllowedProcessingUnits> getAllowedProcessingUnits() {
+    return allowedProcessingUnits;
+  }
+
+  /**
+   * Output only. Defines the ranges of allowed processing units supported by this instance
+   * configuration. If multiple ranges are specified, an instance using this configuration may use a
+   * valid increment in any of the given ranges. For example, an allowed_processing_units
+   * specification of `[{min_processing_units:100, max_processing_units:900,
+   * processing_unit_increment:100}, {min_processing_units:1000, processing_unit_increment:1000}]`
+   * specifies that the instance configuration supports instances with quantities of processing
+   * units in multiples of 100 processing units (100, 200, 300 and so on) up to and including 900
+   * processing units and quantities that are at least 1000 processing units and multiples of 1000
+   * processing units (1000, 2000, 3000 and so on).
+   * @param allowedProcessingUnits allowedProcessingUnits or {@code null} for none
+   */
+  public InstanceConfig setAllowedProcessingUnits(java.util.List<AllowedProcessingUnits> allowedProcessingUnits) {
+    this.allowedProcessingUnits = allowedProcessingUnits;
+    return this;
+  }
 
   /**
    * Base configuration name, e.g. projects//instanceConfigs/nam3, based on which this configuration

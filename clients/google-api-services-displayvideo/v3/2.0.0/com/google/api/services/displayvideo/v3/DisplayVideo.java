@@ -1463,7 +1463,7 @@ public class DisplayVideo extends com.google.api.client.googleapis.services.json
     public class AdGroupAds {
 
       /**
-       * Creates an ad group ad.
+       * Creates an ad group ad. This method is only supported for Demand Gen and video performance ads.
        *
        * Create a request for the method "adGroupAds.create".
        *
@@ -1488,7 +1488,7 @@ public class DisplayVideo extends com.google.api.client.googleapis.services.json
             java.util.regex.Pattern.compile("^[^/]+$");
 
         /**
-         * Creates an ad group ad.
+         * Creates an ad group ad. This method is only supported for Demand Gen and video performance ads.
          *
          * Create a request for the method "adGroupAds.create".
          *
@@ -1584,7 +1584,7 @@ public class DisplayVideo extends com.google.api.client.googleapis.services.json
         }
       }
       /**
-       * Deletes an ad group ad.
+       * Deletes an ad group ad. This method is only supported for Demand Gen and video performance ads.
        *
        * Create a request for the method "adGroupAds.delete".
        *
@@ -1612,7 +1612,7 @@ public class DisplayVideo extends com.google.api.client.googleapis.services.json
             java.util.regex.Pattern.compile("^[^/]+$");
 
         /**
-         * Deletes an ad group ad.
+         * Deletes an ad group ad. This method is only supported for Demand Gen and video performance ads.
          *
          * Create a request for the method "adGroupAds.delete".
          *
@@ -2132,7 +2132,7 @@ public class DisplayVideo extends com.google.api.client.googleapis.services.json
         }
       }
       /**
-       * Updates an ad group ad.
+       * Updates an ad group ad. This method is only supported for Demand Gen and video performance ads.
        *
        * Create a request for the method "adGroupAds.patch".
        *
@@ -2161,7 +2161,7 @@ public class DisplayVideo extends com.google.api.client.googleapis.services.json
             java.util.regex.Pattern.compile("^[^/]+$");
 
         /**
-         * Updates an ad group ad.
+         * Updates an ad group ad. This method is only supported for Demand Gen and video performance ads.
          *
          * Create a request for the method "adGroupAds.patch".
          *

@@ -38,6 +38,14 @@ public final class FlightWithDetailedEmissions extends com.google.api.client.jso
   private EmissionsMetadata emissionsMetadata;
 
   /**
+   * Output only. Errors detailing why detailed emission estimates could not be returned for the
+   * flight. Empty when emission estimates are present.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<Status> errors;
+
+  /**
    * Output only. Matches the flight identifiers in the request. Note: all IATA codes are
    * capitalized.
    * The value may be {@code null}.
@@ -66,6 +74,25 @@ public final class FlightWithDetailedEmissions extends com.google.api.client.jso
    */
   public FlightWithDetailedEmissions setEmissionsMetadata(EmissionsMetadata emissionsMetadata) {
     this.emissionsMetadata = emissionsMetadata;
+    return this;
+  }
+
+  /**
+   * Output only. Errors detailing why detailed emission estimates could not be returned for the
+   * flight. Empty when emission estimates are present.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<Status> getErrors() {
+    return errors;
+  }
+
+  /**
+   * Output only. Errors detailing why detailed emission estimates could not be returned for the
+   * flight. Empty when emission estimates are present.
+   * @param errors errors or {@code null} for none
+   */
+  public FlightWithDetailedEmissions setErrors(java.util.List<Status> errors) {
+    this.errors = errors;
     return this;
   }
 

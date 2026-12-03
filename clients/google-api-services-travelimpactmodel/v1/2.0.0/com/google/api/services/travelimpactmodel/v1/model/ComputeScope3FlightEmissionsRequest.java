@@ -39,7 +39,11 @@ public final class ComputeScope3FlightEmissionsRequest extends com.google.api.cl
 
   /**
    * Optional. The model version under which emission estimates for all flights in this request were
-   * computed.
+   * computed. If not specified, the latest supported Scope 3 model version is used. Only the major
+   * version is used to match the Scope 3 model version (e.g. `{"major": 2}`); minor, patch, and
+   * dated fields are ignored. See [TIM versioning](https://github.com/google/travel-impact-
+   * model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning) for available Scope 3
+   * model versions.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -64,7 +68,11 @@ public final class ComputeScope3FlightEmissionsRequest extends com.google.api.cl
 
   /**
    * Optional. The model version under which emission estimates for all flights in this request were
-   * computed.
+   * computed. If not specified, the latest supported Scope 3 model version is used. Only the major
+   * version is used to match the Scope 3 model version (e.g. `{"major": 2}`); minor, patch, and
+   * dated fields are ignored. See [TIM versioning](https://github.com/google/travel-impact-
+   * model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning) for available Scope 3
+   * model versions.
    * @return value or {@code null} for none
    */
   public ModelVersion getModelVersion() {
@@ -73,7 +81,11 @@ public final class ComputeScope3FlightEmissionsRequest extends com.google.api.cl
 
   /**
    * Optional. The model version under which emission estimates for all flights in this request were
-   * computed.
+   * computed. If not specified, the latest supported Scope 3 model version is used. Only the major
+   * version is used to match the Scope 3 model version (e.g. `{"major": 2}`); minor, patch, and
+   * dated fields are ignored. See [TIM versioning](https://github.com/google/travel-impact-
+   * model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning) for available Scope 3
+   * model versions.
    * @param modelVersion modelVersion or {@code null} for none
    */
   public ComputeScope3FlightEmissionsRequest setModelVersion(ModelVersion modelVersion) {

@@ -37,7 +37,8 @@ public final class PrivatePoolV1Config extends com.google.api.client.json.Generi
   private NetworkConfig networkConfig;
 
   /**
-   * Immutable. Private Service Connect(PSC) Network configuration for the pool.
+   * Immutable. Deprecated: Private Service Connect is no longer supported. Private Service
+   * Connect(PSC) Network configuration for the pool.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -68,7 +69,8 @@ public final class PrivatePoolV1Config extends com.google.api.client.json.Generi
   }
 
   /**
-   * Immutable. Private Service Connect(PSC) Network configuration for the pool.
+   * Immutable. Deprecated: Private Service Connect is no longer supported. Private Service
+   * Connect(PSC) Network configuration for the pool.
    * @return value or {@code null} for none
    */
   public PrivateServiceConnect getPrivateServiceConnect() {
@@ -76,7 +78,8 @@ public final class PrivatePoolV1Config extends com.google.api.client.json.Generi
   }
 
   /**
-   * Immutable. Private Service Connect(PSC) Network configuration for the pool.
+   * Immutable. Deprecated: Private Service Connect is no longer supported. Private Service
+   * Connect(PSC) Network configuration for the pool.
    * @param privateServiceConnect privateServiceConnect or {@code null} for none
    */
   public PrivatePoolV1Config setPrivateServiceConnect(PrivateServiceConnect privateServiceConnect) {

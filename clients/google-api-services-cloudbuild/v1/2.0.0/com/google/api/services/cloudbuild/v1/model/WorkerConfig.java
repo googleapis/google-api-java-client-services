@@ -57,8 +57,9 @@ public final class WorkerConfig extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Ranked list (earlier items have higher priority) of Machine Series to consider when
-   * provisioning Worker VMs. A concrete machine type will be selected based on machine availability
-   * in the given region.
+   * provisioning worker VMs. The pool's requirements will be matched to a [pre-sized machine
+   * type](/compute/docs/general-purpose-machines) which is available in the pool's region. If left
+   * blank, Cloud Build will use a sensible default.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -135,8 +136,9 @@ public final class WorkerConfig extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Ranked list (earlier items have higher priority) of Machine Series to consider when
-   * provisioning Worker VMs. A concrete machine type will be selected based on machine availability
-   * in the given region.
+   * provisioning worker VMs. The pool's requirements will be matched to a [pre-sized machine
+   * type](/compute/docs/general-purpose-machines) which is available in the pool's region. If left
+   * blank, Cloud Build will use a sensible default.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getRankedMachineSeries() {
@@ -145,8 +147,9 @@ public final class WorkerConfig extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Ranked list (earlier items have higher priority) of Machine Series to consider when
-   * provisioning Worker VMs. A concrete machine type will be selected based on machine availability
-   * in the given region.
+   * provisioning worker VMs. The pool's requirements will be matched to a [pre-sized machine
+   * type](/compute/docs/general-purpose-machines) which is available in the pool's region. If left
+   * blank, Cloud Build will use a sensible default.
    * @param rankedMachineSeries rankedMachineSeries or {@code null} for none
    */
   public WorkerConfig setRankedMachineSeries(java.util.List<java.lang.String> rankedMachineSeries) {

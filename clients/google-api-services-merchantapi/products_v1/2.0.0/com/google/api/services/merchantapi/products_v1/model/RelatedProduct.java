@@ -30,30 +30,33 @@ package com.google.api.services.merchantapi.products_v1.model;
 public final class RelatedProduct extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. The identifier of the related product.
+   * Required. The [identifier](https://support.google.com/merchants/answer/17085213) of the related
+   * product.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * Required. The type of the identifier of the related product. For example,
-   * [GTIN](https://support.google.com/merchants/answer/6219078) or [product
-   * ID](https://support.google.com/merchants/answer/6324405).
+   * Required. The [type of the identifier](https://support.google.com/merchants/answer/17085213) of
+   * the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078)
+   * or [product ID](https://support.google.com/merchants/answer/6324405).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String idType;
 
   /**
-   * Required. The type of the relationship between this product and the related product.
+   * Required. The [type of the relationship](https://support.google.com/merchants/answer/17085213)
+   * between this product and the related product.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String relationshipType;
 
   /**
-   * Required. The identifier of the related product.
+   * Required. The [identifier](https://support.google.com/merchants/answer/17085213) of the related
+   * product.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -61,7 +64,8 @@ public final class RelatedProduct extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Required. The identifier of the related product.
+   * Required. The [identifier](https://support.google.com/merchants/answer/17085213) of the related
+   * product.
    * @param id id or {@code null} for none
    */
   public RelatedProduct setId(java.lang.String id) {
@@ -70,9 +74,9 @@ public final class RelatedProduct extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Required. The type of the identifier of the related product. For example,
-   * [GTIN](https://support.google.com/merchants/answer/6219078) or [product
-   * ID](https://support.google.com/merchants/answer/6324405).
+   * Required. The [type of the identifier](https://support.google.com/merchants/answer/17085213) of
+   * the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078)
+   * or [product ID](https://support.google.com/merchants/answer/6324405).
    * @return value or {@code null} for none
    */
   public java.lang.String getIdType() {
@@ -80,9 +84,9 @@ public final class RelatedProduct extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Required. The type of the identifier of the related product. For example,
-   * [GTIN](https://support.google.com/merchants/answer/6219078) or [product
-   * ID](https://support.google.com/merchants/answer/6324405).
+   * Required. The [type of the identifier](https://support.google.com/merchants/answer/17085213) of
+   * the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078)
+   * or [product ID](https://support.google.com/merchants/answer/6324405).
    * @param idType idType or {@code null} for none
    */
   public RelatedProduct setIdType(java.lang.String idType) {
@@ -91,7 +95,8 @@ public final class RelatedProduct extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Required. The type of the relationship between this product and the related product.
+   * Required. The [type of the relationship](https://support.google.com/merchants/answer/17085213)
+   * between this product and the related product.
    * @return value or {@code null} for none
    */
   public java.lang.String getRelationshipType() {
@@ -99,7 +104,8 @@ public final class RelatedProduct extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Required. The type of the relationship between this product and the related product.
+   * Required. The [type of the relationship](https://support.google.com/merchants/answer/17085213)
+   * between this product and the related product.
    * @param relationshipType relationshipType or {@code null} for none
    */
   public RelatedProduct setRelationshipType(java.lang.String relationshipType) {

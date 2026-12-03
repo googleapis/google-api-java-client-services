@@ -151,8 +151,9 @@ public final class ProductInput extends com.google.api.client.json.GenericJson {
   /**
    * Required. Immutable. Your unique identifier for the product. This is the same for the product
    * input and processed product. Leading and trailing whitespaces are stripped and multiple
-   * whitespaces are replaced by a single whitespace upon submission. See the [products data
-   * specification](https://support.google.com/merchants/answer/188494#id) for details.
+   * whitespaces are replaced by a single whitespace upon submission. This field corresponds to the
+   * [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data
+   * specification](https://support.google.com/merchants/answer/7052112).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -399,8 +400,9 @@ public final class ProductInput extends com.google.api.client.json.GenericJson {
   /**
    * Required. Immutable. Your unique identifier for the product. This is the same for the product
    * input and processed product. Leading and trailing whitespaces are stripped and multiple
-   * whitespaces are replaced by a single whitespace upon submission. See the [products data
-   * specification](https://support.google.com/merchants/answer/188494#id) for details.
+   * whitespaces are replaced by a single whitespace upon submission. This field corresponds to the
+   * [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data
+   * specification](https://support.google.com/merchants/answer/7052112).
    * @return value or {@code null} for none
    */
   public java.lang.String getOfferId() {
@@ -410,8 +412,9 @@ public final class ProductInput extends com.google.api.client.json.GenericJson {
   /**
    * Required. Immutable. Your unique identifier for the product. This is the same for the product
    * input and processed product. Leading and trailing whitespaces are stripped and multiple
-   * whitespaces are replaced by a single whitespace upon submission. See the [products data
-   * specification](https://support.google.com/merchants/answer/188494#id) for details.
+   * whitespaces are replaced by a single whitespace upon submission. This field corresponds to the
+   * [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data
+   * specification](https://support.google.com/merchants/answer/7052112).
    * @param offerId offerId or {@code null} for none
    */
   public ProductInput setOfferId(java.lang.String offerId) {

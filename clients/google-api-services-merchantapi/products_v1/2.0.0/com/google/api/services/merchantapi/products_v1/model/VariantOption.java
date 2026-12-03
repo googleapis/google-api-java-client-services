@@ -30,21 +30,24 @@ package com.google.api.services.merchantapi.products_v1.model;
 public final class VariantOption extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. The name of the variant. For example, "Color", "Memory", "Size", "Length"
+   * Required. The [name of the variant](https://support.google.com/merchants/answer/17085214). For
+   * example, "Color", "Memory", "Size", "Length"
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String name;
 
   /**
-   * Required. The value of the variant. For example, "Red", "128GB", "XL", "100cm"
+   * Required. The [value of the variant](https://support.google.com/merchants/answer/17085214). For
+   * example, "Red", "128GB", "XL", "100cm"
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String value;
 
   /**
-   * Required. The name of the variant. For example, "Color", "Memory", "Size", "Length"
+   * Required. The [name of the variant](https://support.google.com/merchants/answer/17085214). For
+   * example, "Color", "Memory", "Size", "Length"
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -52,7 +55,8 @@ public final class VariantOption extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Required. The name of the variant. For example, "Color", "Memory", "Size", "Length"
+   * Required. The [name of the variant](https://support.google.com/merchants/answer/17085214). For
+   * example, "Color", "Memory", "Size", "Length"
    * @param name name or {@code null} for none
    */
   public VariantOption setName(java.lang.String name) {
@@ -61,7 +65,8 @@ public final class VariantOption extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Required. The value of the variant. For example, "Red", "128GB", "XL", "100cm"
+   * Required. The [value of the variant](https://support.google.com/merchants/answer/17085214). For
+   * example, "Red", "128GB", "XL", "100cm"
    * @return value or {@code null} for none
    */
   public java.lang.String getValue() {
@@ -69,7 +74,8 @@ public final class VariantOption extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Required. The value of the variant. For example, "Red", "128GB", "XL", "100cm"
+   * Required. The [value of the variant](https://support.google.com/merchants/answer/17085214). For
+   * example, "Red", "128GB", "XL", "100cm"
    * @param value value or {@code null} for none
    */
   public VariantOption setValue(java.lang.String value) {

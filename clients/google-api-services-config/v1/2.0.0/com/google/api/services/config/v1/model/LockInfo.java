@@ -52,14 +52,14 @@ public final class LockInfo extends com.google.api.client.json.GenericJson {
   private java.lang.Long lockId;
 
   /**
-   * Terraform operation, provided by the caller.
+   * Actuation engine operation, provided by the caller.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String operation;
 
   /**
-   * Terraform version
+   * Actuation engine version
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -124,7 +124,7 @@ public final class LockInfo extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Terraform operation, provided by the caller.
+   * Actuation engine operation, provided by the caller.
    * @return value or {@code null} for none
    */
   public java.lang.String getOperation() {
@@ -132,7 +132,7 @@ public final class LockInfo extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Terraform operation, provided by the caller.
+   * Actuation engine operation, provided by the caller.
    * @param operation operation or {@code null} for none
    */
   public LockInfo setOperation(java.lang.String operation) {
@@ -141,7 +141,7 @@ public final class LockInfo extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Terraform version
+   * Actuation engine version
    * @return value or {@code null} for none
    */
   public java.lang.String getVersion() {
@@ -149,7 +149,7 @@ public final class LockInfo extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Terraform version
+   * Actuation engine version
    * @param version version or {@code null} for none
    */
   public LockInfo setVersion(java.lang.String version) {

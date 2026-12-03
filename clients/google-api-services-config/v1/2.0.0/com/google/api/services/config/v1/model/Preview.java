@@ -83,8 +83,8 @@ public final class Preview extends com.google.api.client.json.GenericJson {
   private java.lang.String errorCode;
 
   /**
-   * Output only. Link to tf-error.ndjson file, which contains the full list of the errors
-   * encountered during a Terraform preview. Format: `gs://{bucket}/{object}`.
+   * Output only. Link to the error log file, which contains the full list of the errors encountered
+   * during a preview. Format: `gs://{bucket}/{object}`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -317,8 +317,8 @@ public final class Preview extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Link to tf-error.ndjson file, which contains the full list of the errors
-   * encountered during a Terraform preview. Format: `gs://{bucket}/{object}`.
+   * Output only. Link to the error log file, which contains the full list of the errors encountered
+   * during a preview. Format: `gs://{bucket}/{object}`.
    * @return value or {@code null} for none
    */
   public java.lang.String getErrorLogs() {
@@ -326,8 +326,8 @@ public final class Preview extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Link to tf-error.ndjson file, which contains the full list of the errors
-   * encountered during a Terraform preview. Format: `gs://{bucket}/{object}`.
+   * Output only. Link to the error log file, which contains the full list of the errors encountered
+   * during a preview. Format: `gs://{bucket}/{object}`.
    * @param errorLogs errorLogs or {@code null} for none
    */
   public Preview setErrorLogs(java.lang.String errorLogs) {

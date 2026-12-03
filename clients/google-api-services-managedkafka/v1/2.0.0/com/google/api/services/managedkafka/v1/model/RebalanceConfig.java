@@ -32,7 +32,8 @@ public final class RebalanceConfig extends com.google.api.client.json.GenericJso
 
   /**
    * Optional. The rebalance behavior for the cluster. When not specified, defaults to
-   * `NO_REBALANCE`.
+   * `AUTO_REBALANCE_ON_SCALE_UP`. Clusters created before July 2026 defaulted to `NO_REBALANCE` if
+   * created without a gcloud, Terraform, or Cloud Console client.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -40,7 +41,8 @@ public final class RebalanceConfig extends com.google.api.client.json.GenericJso
 
   /**
    * Optional. The rebalance behavior for the cluster. When not specified, defaults to
-   * `NO_REBALANCE`.
+   * `AUTO_REBALANCE_ON_SCALE_UP`. Clusters created before July 2026 defaulted to `NO_REBALANCE` if
+   * created without a gcloud, Terraform, or Cloud Console client.
    * @return value or {@code null} for none
    */
   public java.lang.String getMode() {
@@ -49,7 +51,8 @@ public final class RebalanceConfig extends com.google.api.client.json.GenericJso
 
   /**
    * Optional. The rebalance behavior for the cluster. When not specified, defaults to
-   * `NO_REBALANCE`.
+   * `AUTO_REBALANCE_ON_SCALE_UP`. Clusters created before July 2026 defaulted to `NO_REBALANCE` if
+   * created without a gcloud, Terraform, or Cloud Console client.
    * @param mode mode or {@code null} for none
    */
   public RebalanceConfig setMode(java.lang.String mode) {

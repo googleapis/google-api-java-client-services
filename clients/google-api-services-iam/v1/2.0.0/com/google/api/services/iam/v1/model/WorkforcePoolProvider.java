@@ -93,7 +93,7 @@ public final class WorkforcePoolProvider extends com.google.api.client.json.Gene
    * be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the
    * Google Cloud session length policy is configured. When Google Cloud session length policy is
    * configured and `attribute_sync_interval` is not configured, attributes are synced after a
-   * default interval of 12 hours (43200 seconds).
+   * default interval of 30 minutes (1800s).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -335,7 +335,7 @@ public final class WorkforcePoolProvider extends com.google.api.client.json.Gene
    * be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the
    * Google Cloud session length policy is configured. When Google Cloud session length policy is
    * configured and `attribute_sync_interval` is not configured, attributes are synced after a
-   * default interval of 12 hours (43200 seconds).
+   * default interval of 30 minutes (1800s).
    * @return value or {@code null} for none
    */
   public String getAttributeSyncInterval() {
@@ -347,7 +347,7 @@ public final class WorkforcePoolProvider extends com.google.api.client.json.Gene
    * be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the
    * Google Cloud session length policy is configured. When Google Cloud session length policy is
    * configured and `attribute_sync_interval` is not configured, attributes are synced after a
-   * default interval of 12 hours (43200 seconds).
+   * default interval of 30 minutes (1800s).
    * @param attributeSyncInterval attributeSyncInterval or {@code null} for none
    */
   public WorkforcePoolProvider setAttributeSyncInterval(String attributeSyncInterval) {

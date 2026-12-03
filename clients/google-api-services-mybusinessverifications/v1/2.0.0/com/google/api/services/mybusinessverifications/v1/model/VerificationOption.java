@@ -53,6 +53,13 @@ public final class VerificationOption extends com.google.api.client.json.Generic
   private EmailVerificationData emailData;
 
   /**
+   * Set only if the method is `OFFLINE_VIDEO`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private OfflineVideoVerificationData offlineVideoData;
+
+  /**
    * Set only if the method is PHONE_CALL or SMS. Phone number that the PIN will be sent to.
    * The value may be {@code null}.
    */
@@ -114,6 +121,23 @@ public final class VerificationOption extends com.google.api.client.json.Generic
    */
   public VerificationOption setEmailData(EmailVerificationData emailData) {
     this.emailData = emailData;
+    return this;
+  }
+
+  /**
+   * Set only if the method is `OFFLINE_VIDEO`.
+   * @return value or {@code null} for none
+   */
+  public OfflineVideoVerificationData getOfflineVideoData() {
+    return offlineVideoData;
+  }
+
+  /**
+   * Set only if the method is `OFFLINE_VIDEO`.
+   * @param offlineVideoData offlineVideoData or {@code null} for none
+   */
+  public VerificationOption setOfflineVideoData(OfflineVideoVerificationData offlineVideoData) {
+    this.offlineVideoData = offlineVideoData;
     return this;
   }
 

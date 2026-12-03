@@ -31,6 +31,16 @@ package com.google.api.services.dataflow.model;
 public final class Job extends com.google.api.client.json.GenericJson {
 
   /**
+   * Output only. Indicates whether [Auto VM
+   * Selection](https://cloud.google.com/dataflow/docs/guides/auto-vm-selection) is enabled for the
+   * job. Set to `true` on a best-effort basis once any worker pool of the job was created with Auto
+   * VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean autoVmSelectionEnabled;
+
+  /**
    * The client's unique identifier of the job, re-used across retried attempts. If this field is
    * set, the service will ensure its uniqueness. The request to create a job will fail if the
    * service has knowledge of a previously submitted job with the same client's ID and job name. The
@@ -97,7 +107,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
 
   /**
    * This field is populated by the Dataflow service to support filtering jobs by the metadata
-   * values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher.
+   * values provided here. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -143,7 +153,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
   /**
    * Preliminary field: The format of this data may change at any time. A description of the user
    * pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only
-   * retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL.
+   * retrieved with `JOB_VIEW_DESCRIPTION` or `JOB_VIEW_ALL`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -241,7 +251,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
 
   /**
    * Exactly one of step or steps_location should be specified. The top-level steps that constitute
-   * the entire job. Only retrieved with JOB_VIEW_ALL.
+   * the entire job. Only retrieved with `JOB_VIEW_ALL`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -278,6 +288,29 @@ public final class Job extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
+
+  /**
+   * Output only. Indicates whether [Auto VM
+   * Selection](https://cloud.google.com/dataflow/docs/guides/auto-vm-selection) is enabled for the
+   * job. Set to `true` on a best-effort basis once any worker pool of the job was created with Auto
+   * VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getAutoVmSelectionEnabled() {
+    return autoVmSelectionEnabled;
+  }
+
+  /**
+   * Output only. Indicates whether [Auto VM
+   * Selection](https://cloud.google.com/dataflow/docs/guides/auto-vm-selection) is enabled for the
+   * job. Set to `true` on a best-effort basis once any worker pool of the job was created with Auto
+   * VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.
+   * @param autoVmSelectionEnabled autoVmSelectionEnabled or {@code null} for none
+   */
+  public Job setAutoVmSelectionEnabled(java.lang.Boolean autoVmSelectionEnabled) {
+    this.autoVmSelectionEnabled = autoVmSelectionEnabled;
+    return this;
+  }
 
   /**
    * The client's unique identifier of the job, re-used across retried attempts. If this field is
@@ -435,7 +468,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
 
   /**
    * This field is populated by the Dataflow service to support filtering jobs by the metadata
-   * values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher.
+   * values provided here. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.
    * @return value or {@code null} for none
    */
   public JobMetadata getJobMetadata() {
@@ -444,7 +477,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
 
   /**
    * This field is populated by the Dataflow service to support filtering jobs by the metadata
-   * values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher.
+   * values provided here. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher.
    * @param jobMetadata jobMetadata or {@code null} for none
    */
   public Job setJobMetadata(JobMetadata jobMetadata) {
@@ -541,7 +574,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
   /**
    * Preliminary field: The format of this data may change at any time. A description of the user
    * pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only
-   * retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL.
+   * retrieved with `JOB_VIEW_DESCRIPTION` or `JOB_VIEW_ALL`.
    * @return value or {@code null} for none
    */
   public PipelineDescription getPipelineDescription() {
@@ -551,7 +584,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
   /**
    * Preliminary field: The format of this data may change at any time. A description of the user
    * pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only
-   * retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL.
+   * retrieved with `JOB_VIEW_DESCRIPTION` or `JOB_VIEW_ALL`.
    * @param pipelineDescription pipelineDescription or {@code null} for none
    */
   public Job setPipelineDescription(PipelineDescription pipelineDescription) {
@@ -759,7 +792,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
 
   /**
    * Exactly one of step or steps_location should be specified. The top-level steps that constitute
-   * the entire job. Only retrieved with JOB_VIEW_ALL.
+   * the entire job. Only retrieved with `JOB_VIEW_ALL`.
    * @return value or {@code null} for none
    */
   public java.util.List<Step> getSteps() {
@@ -768,7 +801,7 @@ public final class Job extends com.google.api.client.json.GenericJson {
 
   /**
    * Exactly one of step or steps_location should be specified. The top-level steps that constitute
-   * the entire job. Only retrieved with JOB_VIEW_ALL.
+   * the entire job. Only retrieved with `JOB_VIEW_ALL`.
    * @param steps steps or {@code null} for none
    */
   public Job setSteps(java.util.List<Step> steps) {

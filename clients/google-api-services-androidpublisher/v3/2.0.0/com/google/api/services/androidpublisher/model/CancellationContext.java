@@ -38,6 +38,14 @@ public final class CancellationContext extends com.google.api.client.json.Generi
   private java.lang.String cancellationType;
 
   /**
+   * Optional. The ETag representing the subscription state. If provided, the cancellation will only
+   * proceed if it matches the current server state.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String etag;
+
+  /**
    * Required. The type of cancellation for the purchased subscription.
    * @return value or {@code null} for none
    */
@@ -51,6 +59,25 @@ public final class CancellationContext extends com.google.api.client.json.Generi
    */
   public CancellationContext setCancellationType(java.lang.String cancellationType) {
     this.cancellationType = cancellationType;
+    return this;
+  }
+
+  /**
+   * Optional. The ETag representing the subscription state. If provided, the cancellation will only
+   * proceed if it matches the current server state.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getEtag() {
+    return etag;
+  }
+
+  /**
+   * Optional. The ETag representing the subscription state. If provided, the cancellation will only
+   * proceed if it matches the current server state.
+   * @param etag etag or {@code null} for none
+   */
+  public CancellationContext setEtag(java.lang.String etag) {
+    this.etag = etag;
     return this;
   }
 

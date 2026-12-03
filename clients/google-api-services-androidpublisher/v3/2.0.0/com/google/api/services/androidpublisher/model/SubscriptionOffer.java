@@ -38,6 +38,14 @@ public final class SubscriptionOffer extends com.google.api.client.json.GenericJ
   private java.lang.String basePlanId;
 
   /**
+   * Optional. The timestamp when this subscription offer ceases to be available regardless of the
+   * state of the offer. If unset, the offer has no end date.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private String endTime;
+
+  /**
    * Required. Immutable. Unique ID of this subscription offer. Must be unique within the base plan.
    * The value may be {@code null}.
    */
@@ -101,6 +109,14 @@ public final class SubscriptionOffer extends com.google.api.client.json.GenericJ
   }
 
   /**
+   * Optional. The timestamp when this subscription offer becomes available to eligible users.
+   * Optional. If unset, it becomes active depending on the state of the offer.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private String startTime;
+
+  /**
    * Output only. The current state of this offer. Can be changed using Activate and Deactivate
    * actions. NB: the base plan state supersedes this state, so an active offer may not be available
    * if the base plan is not active.
@@ -132,6 +148,25 @@ public final class SubscriptionOffer extends com.google.api.client.json.GenericJ
    */
   public SubscriptionOffer setBasePlanId(java.lang.String basePlanId) {
     this.basePlanId = basePlanId;
+    return this;
+  }
+
+  /**
+   * Optional. The timestamp when this subscription offer ceases to be available regardless of the
+   * state of the offer. If unset, the offer has no end date.
+   * @return value or {@code null} for none
+   */
+  public String getEndTime() {
+    return endTime;
+  }
+
+  /**
+   * Optional. The timestamp when this subscription offer ceases to be available regardless of the
+   * state of the offer. If unset, the offer has no end date.
+   * @param endTime endTime or {@code null} for none
+   */
+  public SubscriptionOffer setEndTime(String endTime) {
+    this.endTime = endTime;
     return this;
   }
 
@@ -255,6 +290,25 @@ public final class SubscriptionOffer extends com.google.api.client.json.GenericJ
    */
   public SubscriptionOffer setRegionalConfigs(java.util.List<RegionalSubscriptionOfferConfig> regionalConfigs) {
     this.regionalConfigs = regionalConfigs;
+    return this;
+  }
+
+  /**
+   * Optional. The timestamp when this subscription offer becomes available to eligible users.
+   * Optional. If unset, it becomes active depending on the state of the offer.
+   * @return value or {@code null} for none
+   */
+  public String getStartTime() {
+    return startTime;
+  }
+
+  /**
+   * Optional. The timestamp when this subscription offer becomes available to eligible users.
+   * Optional. If unset, it becomes active depending on the state of the offer.
+   * @param startTime startTime or {@code null} for none
+   */
+  public SubscriptionOffer setStartTime(String startTime) {
+    this.startTime = startTime;
     return this;
   }
 

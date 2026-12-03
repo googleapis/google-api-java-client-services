@@ -33,7 +33,19 @@ package com.google.api.services.searchconsole.v1.model;
 public final class ApiDimensionFilterGroup extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. A list of single-value filters in this group.
+   * Optional. Unlike the `filters` field which only supports a single value per entry,
+   * `filter_lists` allows matching against a list of values for a single dimension in one filter.
+   * `filter_lists` supports `COUNTRY` and `DEVICE` dimensions only. The maximum number of
+   * `expressions` allowed in a single filter list is 1000.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<ApiDimensionFilterList> filterLists;
+
+  /**
+   * Optional. A list of single-value filters in this group. A list of multi-value dimension
+   * filters. A row matches if its value for the specified dimension matches any of the values in
+   * the filter list (implicit OR logic, e.g., `COUNTRY` is `'usa'` OR `'can'`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -53,7 +65,32 @@ public final class ApiDimensionFilterGroup extends com.google.api.client.json.Ge
   private java.lang.String groupType;
 
   /**
-   * Optional. A list of single-value filters in this group.
+   * Optional. Unlike the `filters` field which only supports a single value per entry,
+   * `filter_lists` allows matching against a list of values for a single dimension in one filter.
+   * `filter_lists` supports `COUNTRY` and `DEVICE` dimensions only. The maximum number of
+   * `expressions` allowed in a single filter list is 1000.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<ApiDimensionFilterList> getFilterLists() {
+    return filterLists;
+  }
+
+  /**
+   * Optional. Unlike the `filters` field which only supports a single value per entry,
+   * `filter_lists` allows matching against a list of values for a single dimension in one filter.
+   * `filter_lists` supports `COUNTRY` and `DEVICE` dimensions only. The maximum number of
+   * `expressions` allowed in a single filter list is 1000.
+   * @param filterLists filterLists or {@code null} for none
+   */
+  public ApiDimensionFilterGroup setFilterLists(java.util.List<ApiDimensionFilterList> filterLists) {
+    this.filterLists = filterLists;
+    return this;
+  }
+
+  /**
+   * Optional. A list of single-value filters in this group. A list of multi-value dimension
+   * filters. A row matches if its value for the specified dimension matches any of the values in
+   * the filter list (implicit OR logic, e.g., `COUNTRY` is `'usa'` OR `'can'`).
    * @return value or {@code null} for none
    */
   public java.util.List<ApiDimensionFilter> getFilters() {
@@ -61,7 +98,9 @@ public final class ApiDimensionFilterGroup extends com.google.api.client.json.Ge
   }
 
   /**
-   * Optional. A list of single-value filters in this group.
+   * Optional. A list of single-value filters in this group. A list of multi-value dimension
+   * filters. A row matches if its value for the specified dimension matches any of the values in
+   * the filter list (implicit OR logic, e.g., `COUNTRY` is `'usa'` OR `'can'`).
    * @param filters filters or {@code null} for none
    */
   public ApiDimensionFilterGroup setFilters(java.util.List<ApiDimensionFilter> filters) {

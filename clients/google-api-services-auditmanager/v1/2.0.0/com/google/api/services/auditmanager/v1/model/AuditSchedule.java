@@ -102,6 +102,14 @@ public final class AuditSchedule extends com.google.api.client.json.GenericJson 
   private java.util.Map<String, ParameterOverrides> parameterOverrides;
 
   /**
+   * Optional. Formats in which to export each scheduled audit report, in addition to the ODF
+   * report. Each format can be listed only once.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> reportExportFormats;
+
+  /**
    * Required. Format for the audit report.
    * The value may be {@code null}.
    */
@@ -295,6 +303,25 @@ public final class AuditSchedule extends com.google.api.client.json.GenericJson 
    */
   public AuditSchedule setParameterOverrides(java.util.Map<String, ParameterOverrides> parameterOverrides) {
     this.parameterOverrides = parameterOverrides;
+    return this;
+  }
+
+  /**
+   * Optional. Formats in which to export each scheduled audit report, in addition to the ODF
+   * report. Each format can be listed only once.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getReportExportFormats() {
+    return reportExportFormats;
+  }
+
+  /**
+   * Optional. Formats in which to export each scheduled audit report, in addition to the ODF
+   * report. Each format can be listed only once.
+   * @param reportExportFormats reportExportFormats or {@code null} for none
+   */
+  public AuditSchedule setReportExportFormats(java.util.List<java.lang.String> reportExportFormats) {
+    this.reportExportFormats = reportExportFormats;
     return this;
   }
 

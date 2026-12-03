@@ -65,6 +65,13 @@ public final class SlurmNodeSet extends com.google.api.client.json.GenericJson {
   private java.lang.Long maxDynamicNodeCount;
 
   /**
+   * Optional. Immutable. Service account to be used by instances in the nodeset.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ServiceAccount serviceAccount;
+
+  /**
    * Optional. Number of nodes to be statically created for this nodeset. The cluster will attempt
    * to ensure that at least this many nodes exist at all times.
    * The value may be {@code null}.
@@ -156,6 +163,23 @@ public final class SlurmNodeSet extends com.google.api.client.json.GenericJson {
    */
   public SlurmNodeSet setMaxDynamicNodeCount(java.lang.Long maxDynamicNodeCount) {
     this.maxDynamicNodeCount = maxDynamicNodeCount;
+    return this;
+  }
+
+  /**
+   * Optional. Immutable. Service account to be used by instances in the nodeset.
+   * @return value or {@code null} for none
+   */
+  public ServiceAccount getServiceAccount() {
+    return serviceAccount;
+  }
+
+  /**
+   * Optional. Immutable. Service account to be used by instances in the nodeset.
+   * @param serviceAccount serviceAccount or {@code null} for none
+   */
+  public SlurmNodeSet setServiceAccount(ServiceAccount serviceAccount) {
+    this.serviceAccount = serviceAccount;
     return this;
   }
 

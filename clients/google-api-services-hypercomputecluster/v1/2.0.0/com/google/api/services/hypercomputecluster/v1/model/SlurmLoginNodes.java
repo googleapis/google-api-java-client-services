@@ -92,6 +92,13 @@ public final class SlurmLoginNodes extends com.google.api.client.json.GenericJso
   private java.lang.String machineType;
 
   /**
+   * Optional. Service account to be used by login node instances.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ServiceAccount serviceAccount;
+
+  /**
    * Optional. [Startup script](https://cloud.google.com/compute/docs/instances/startup-
    * scripts/linux) to be run on each login node instance. Max 256KB. The script must complete
    * within the system-defined default timeout of 5 minutes. For tasks that require more time,
@@ -243,6 +250,23 @@ public final class SlurmLoginNodes extends com.google.api.client.json.GenericJso
    */
   public SlurmLoginNodes setMachineType(java.lang.String machineType) {
     this.machineType = machineType;
+    return this;
+  }
+
+  /**
+   * Optional. Service account to be used by login node instances.
+   * @return value or {@code null} for none
+   */
+  public ServiceAccount getServiceAccount() {
+    return serviceAccount;
+  }
+
+  /**
+   * Optional. Service account to be used by login node instances.
+   * @param serviceAccount serviceAccount or {@code null} for none
+   */
+  public SlurmLoginNodes setServiceAccount(ServiceAccount serviceAccount) {
+    this.serviceAccount = serviceAccount;
     return this;
   }
 

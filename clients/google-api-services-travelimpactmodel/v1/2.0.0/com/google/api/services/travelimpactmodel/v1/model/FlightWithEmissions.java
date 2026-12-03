@@ -56,6 +56,14 @@ public final class FlightWithEmissions extends com.google.api.client.json.Generi
   private EmissionsGramsPerPax emissionsGramsPerPax;
 
   /**
+   * Output only. Errors detailing why emission estimates could not be returned for the flight.
+   * Empty when emission estimates are present.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<Status> errors;
+
+  /**
    * Identifier. Matches the flight identifiers in the request. Note: all IATA codes are
    * capitalized.
    * The value may be {@code null}.
@@ -126,6 +134,25 @@ public final class FlightWithEmissions extends com.google.api.client.json.Generi
    */
   public FlightWithEmissions setEmissionsGramsPerPax(EmissionsGramsPerPax emissionsGramsPerPax) {
     this.emissionsGramsPerPax = emissionsGramsPerPax;
+    return this;
+  }
+
+  /**
+   * Output only. Errors detailing why emission estimates could not be returned for the flight.
+   * Empty when emission estimates are present.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<Status> getErrors() {
+    return errors;
+  }
+
+  /**
+   * Output only. Errors detailing why emission estimates could not be returned for the flight.
+   * Empty when emission estimates are present.
+   * @param errors errors or {@code null} for none
+   */
+  public FlightWithEmissions setErrors(java.util.List<Status> errors) {
+    this.errors = errors;
     return this;
   }
 

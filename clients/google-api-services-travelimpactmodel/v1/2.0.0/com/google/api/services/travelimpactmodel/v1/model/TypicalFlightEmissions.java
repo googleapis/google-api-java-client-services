@@ -41,6 +41,20 @@ public final class TypicalFlightEmissions extends com.google.api.client.json.Gen
   private EmissionsGramsPerPax emissionsGramsPerPax;
 
   /**
+   * Output only. Errors detailing why typical flight emission estimates could not be returned for
+   * the market. Empty when emission estimates are present.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<Status> errors;
+
+  static {
+    // hack to force ProGuard to consider Status used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(Status.class);
+  }
+
+  /**
    * Identifier. Matches the flight identifiers in the request. Note: all IATA codes are
    * capitalized.
    * The value may be {@code null}.
@@ -68,6 +82,25 @@ public final class TypicalFlightEmissions extends com.google.api.client.json.Gen
    */
   public TypicalFlightEmissions setEmissionsGramsPerPax(EmissionsGramsPerPax emissionsGramsPerPax) {
     this.emissionsGramsPerPax = emissionsGramsPerPax;
+    return this;
+  }
+
+  /**
+   * Output only. Errors detailing why typical flight emission estimates could not be returned for
+   * the market. Empty when emission estimates are present.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<Status> getErrors() {
+    return errors;
+  }
+
+  /**
+   * Output only. Errors detailing why typical flight emission estimates could not be returned for
+   * the market. Empty when emission estimates are present.
+   * @param errors errors or {@code null} for none
+   */
+  public TypicalFlightEmissions setErrors(java.util.List<Status> errors) {
+    this.errors = errors;
     return this;
   }
 

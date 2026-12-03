@@ -72,9 +72,11 @@ public final class Scope3FlightSegment extends com.google.api.client.json.Generi
   private java.lang.String destination;
 
   /**
-   * Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This is used to match a
+   * Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This is used to match a
    * flight to distance-based emissions when origin and destination are not provided or there are no
-   * matching typical flights.
+   * matching TIM-based or typical flight emissions. Note that distance is not computed from [origin
+   * and destination, so this field must be explicitly provided if you want to request or fall back
+   * to distance-based emissions.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -199,9 +201,11 @@ public final class Scope3FlightSegment extends com.google.api.client.json.Generi
   }
 
   /**
-   * Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This is used to match a
+   * Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This is used to match a
    * flight to distance-based emissions when origin and destination are not provided or there are no
-   * matching typical flights.
+   * matching TIM-based or typical flight emissions. Note that distance is not computed from [origin
+   * and destination, so this field must be explicitly provided if you want to request or fall back
+   * to distance-based emissions.
    * @return value or {@code null} for none
    */
   public java.lang.Long getDistanceKm() {
@@ -209,9 +213,11 @@ public final class Scope3FlightSegment extends com.google.api.client.json.Generi
   }
 
   /**
-   * Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This is used to match a
+   * Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This is used to match a
    * flight to distance-based emissions when origin and destination are not provided or there are no
-   * matching typical flights.
+   * matching TIM-based or typical flight emissions. Note that distance is not computed from [origin
+   * and destination, so this field must be explicitly provided if you want to request or fall back
+   * to distance-based emissions.
    * @param distanceKm distanceKm or {@code null} for none
    */
   public Scope3FlightSegment setDistanceKm(java.lang.Long distanceKm) {

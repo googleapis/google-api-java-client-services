@@ -37,6 +37,13 @@ public final class ProducerExtensionExtensionSettings extends com.google.api.cli
   private java.lang.String authority;
 
   /**
+   * Optional. Specifies how the extension is expected to act on events.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ProducerExtensionExtensionBehavior extensionBehavior;
+
+  /**
    * Optional. This field is not supported.
    * The value may be {@code null}.
    */
@@ -71,6 +78,23 @@ public final class ProducerExtensionExtensionSettings extends com.google.api.cli
    */
   public ProducerExtensionExtensionSettings setAuthority(java.lang.String authority) {
     this.authority = authority;
+    return this;
+  }
+
+  /**
+   * Optional. Specifies how the extension is expected to act on events.
+   * @return value or {@code null} for none
+   */
+  public ProducerExtensionExtensionBehavior getExtensionBehavior() {
+    return extensionBehavior;
+  }
+
+  /**
+   * Optional. Specifies how the extension is expected to act on events.
+   * @param extensionBehavior extensionBehavior or {@code null} for none
+   */
+  public ProducerExtensionExtensionSettings setExtensionBehavior(ProducerExtensionExtensionBehavior extensionBehavior) {
+    this.extensionBehavior = extensionBehavior;
     return this;
   }
 

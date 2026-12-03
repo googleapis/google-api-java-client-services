@@ -51,7 +51,9 @@ public final class GoogleCloudRunV2BuildConfiguration extends com.google.api.cli
   private java.util.List<GoogleCloudRunV2EnvVar> environmentVariables;
 
   /**
-   * Required. Artifact Registry URI to store the built image.
+   * Optional. Stores the built image in the given Artifact Registry repository. When not specified,
+   * Cloud Run will generate an Artifact Registry repository. The user is responsible for managing
+   * the repository, cleaning up images, and setting deletion policy.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -131,7 +133,9 @@ public final class GoogleCloudRunV2BuildConfiguration extends com.google.api.cli
   }
 
   /**
-   * Required. Artifact Registry URI to store the built image.
+   * Optional. Stores the built image in the given Artifact Registry repository. When not specified,
+   * Cloud Run will generate an Artifact Registry repository. The user is responsible for managing
+   * the repository, cleaning up images, and setting deletion policy.
    * @return value or {@code null} for none
    */
   public java.lang.String getImageRepositoryUri() {
@@ -139,7 +143,9 @@ public final class GoogleCloudRunV2BuildConfiguration extends com.google.api.cli
   }
 
   /**
-   * Required. Artifact Registry URI to store the built image.
+   * Optional. Stores the built image in the given Artifact Registry repository. When not specified,
+   * Cloud Run will generate an Artifact Registry repository. The user is responsible for managing
+   * the repository, cleaning up images, and setting deletion policy.
    * @param imageRepositoryUri imageRepositoryUri or {@code null} for none
    */
   public GoogleCloudRunV2BuildConfiguration setImageRepositoryUri(java.lang.String imageRepositoryUri) {

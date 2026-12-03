@@ -30,6 +30,14 @@ package com.google.api.services.aiplatform.v1.model;
 public final class GoogleCloudAiplatformV1ObservabilityConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Customer bucket (`gs://bucket`) the media of observed turns is written to; unset
+   * means media is not persisted.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String artifactGcsBucket;
+
+  /**
    * Optional. Enables observability for this agent's sessions: OpenTelemetry span emission covering
    * tool names, model names, token counts, latencies and status. If `false`, the other fields here
    * are ignored.
@@ -49,6 +57,25 @@ public final class GoogleCloudAiplatformV1ObservabilityConfig extends com.google
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean sensitiveLoggingEnabled;
+
+  /**
+   * Optional. Customer bucket (`gs://bucket`) the media of observed turns is written to; unset
+   * means media is not persisted.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getArtifactGcsBucket() {
+    return artifactGcsBucket;
+  }
+
+  /**
+   * Optional. Customer bucket (`gs://bucket`) the media of observed turns is written to; unset
+   * means media is not persisted.
+   * @param artifactGcsBucket artifactGcsBucket or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1ObservabilityConfig setArtifactGcsBucket(java.lang.String artifactGcsBucket) {
+    this.artifactGcsBucket = artifactGcsBucket;
+    return this;
+  }
 
   /**
    * Optional. Enables observability for this agent's sessions: OpenTelemetry span emission covering

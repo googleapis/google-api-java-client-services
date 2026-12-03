@@ -38,10 +38,8 @@ public final class GoogleCloudAiplatformV1FunctionResponseBlob extends com.googl
   private java.lang.String data;
 
   /**
-   * Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs.
-   * This field is only returned in PromptMessage for prompt management. It is currently used in the
-   * Gemini GenerateContent calls only when server side tools (code_execution, google_search, and
-   * url_context) are enabled.
+   * Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs,
+   * and to reference the blob from `FunctionResponse.response` (for example, via `{"$ref": ""}`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -100,10 +98,8 @@ public final class GoogleCloudAiplatformV1FunctionResponseBlob extends com.googl
   }
 
   /**
-   * Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs.
-   * This field is only returned in PromptMessage for prompt management. It is currently used in the
-   * Gemini GenerateContent calls only when server side tools (code_execution, google_search, and
-   * url_context) are enabled.
+   * Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs,
+   * and to reference the blob from `FunctionResponse.response` (for example, via `{"$ref": ""}`).
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayName() {
@@ -111,10 +107,8 @@ public final class GoogleCloudAiplatformV1FunctionResponseBlob extends com.googl
   }
 
   /**
-   * Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs.
-   * This field is only returned in PromptMessage for prompt management. It is currently used in the
-   * Gemini GenerateContent calls only when server side tools (code_execution, google_search, and
-   * url_context) are enabled.
+   * Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs,
+   * and to reference the blob from `FunctionResponse.response` (for example, via `{"$ref": ""}`).
    * @param displayName displayName or {@code null} for none
    */
   public GoogleCloudAiplatformV1FunctionResponseBlob setDisplayName(java.lang.String displayName) {

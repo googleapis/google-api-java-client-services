@@ -126,6 +126,23 @@ public final class GoogleCloudAiplatformV1Part extends com.google.api.client.jso
   private java.lang.String thoughtSignature;
 
   /**
+   * Optional. Server-side tool call. This field is populated when the model predicts a tool
+   * invocation that should be executed on the server. The client is expected to echo this message
+   * back to the API.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1PartToolCall toolCall;
+
+  /**
+   * Optional. The output from a server-side `ToolCall` execution. This field is populated by the
+   * client with the results of executing the corresponding `ToolCall`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1PartToolResponse toolResponse;
+
+  /**
    * Optional. Video metadata. The metadata should only be specified while the video data is
    * presented in inline_data or file_data.
    * The value may be {@code null}.
@@ -378,6 +395,46 @@ public final class GoogleCloudAiplatformV1Part extends com.google.api.client.jso
    */
   public GoogleCloudAiplatformV1Part encodeThoughtSignature(byte[] thoughtSignature) {
     this.thoughtSignature = com.google.api.client.util.Base64.encodeBase64URLSafeString(thoughtSignature);
+    return this;
+  }
+
+  /**
+   * Optional. Server-side tool call. This field is populated when the model predicts a tool
+   * invocation that should be executed on the server. The client is expected to echo this message
+   * back to the API.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1PartToolCall getToolCall() {
+    return toolCall;
+  }
+
+  /**
+   * Optional. Server-side tool call. This field is populated when the model predicts a tool
+   * invocation that should be executed on the server. The client is expected to echo this message
+   * back to the API.
+   * @param toolCall toolCall or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1Part setToolCall(GoogleCloudAiplatformV1PartToolCall toolCall) {
+    this.toolCall = toolCall;
+    return this;
+  }
+
+  /**
+   * Optional. The output from a server-side `ToolCall` execution. This field is populated by the
+   * client with the results of executing the corresponding `ToolCall`.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1PartToolResponse getToolResponse() {
+    return toolResponse;
+  }
+
+  /**
+   * Optional. The output from a server-side `ToolCall` execution. This field is populated by the
+   * client with the results of executing the corresponding `ToolCall`.
+   * @param toolResponse toolResponse or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1Part setToolResponse(GoogleCloudAiplatformV1PartToolResponse toolResponse) {
+    this.toolResponse = toolResponse;
     return this;
   }
 

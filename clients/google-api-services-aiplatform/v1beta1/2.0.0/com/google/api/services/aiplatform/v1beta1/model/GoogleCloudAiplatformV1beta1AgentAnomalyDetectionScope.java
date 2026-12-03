@@ -30,9 +30,10 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. When true, agents created in Agent Engine that share log and observability buckets
-   * with this scope are automatically enrolled as MonitoredAgents. When false, agents must be
-   * enrolled explicitly via MonitoredAgent operations.
+   * Optional. When `true`, newly discovered agents that share log and observability buckets with
+   * this scope are automatically enrolled as `ACTIVE` MonitoredAgents, up to the project's
+   * monitored agent quota. When `false`, newly discovered agents are added as `DISABLED`
+   * MonitoredAgents, and you must enable them explicitly through MonitoredAgent operations.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -55,7 +56,8 @@ public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extend
   private GoogleCloudAiplatformV1beta1EncryptionSpec encryptionSpec;
 
   /**
-   * Required. Customer-owned Cloud Logging bucket resource names attached to this scope. Format:
+   * Required. Customer-owned Cloud Logging bucket resource names attached to this scope. Specify
+   * exactly one bucket, in the same project as this scope. Format:
    * `projects/{project}/locations/{location}/buckets/{bucket}`.
    * The value may be {@code null}.
    */
@@ -71,8 +73,10 @@ public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extend
   private java.lang.String name;
 
   /**
-   * Required. Customer-owned Cloud Observability bucket resource names attached to this scope.
-   * Format: `projects/{project}/locations/{location}/observationBuckets/{observation_bucket}`.
+   * Required. Customer-owned Cloud Observability datasets attached to this scope. Each value is the
+   * resource name of a dataset in an Observability bucket, such as the `Spans` dataset in the
+   * `_Trace` bucket. Specify exactly one dataset, in the same project as this scope. Format:
+   * `projects/{project}/locations/{location}/buckets/{bucket}/datasets/{dataset}`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -86,9 +90,10 @@ public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extend
   private java.lang.String state;
 
   /**
-   * Optional. When true, agents created in Agent Engine that share log and observability buckets
-   * with this scope are automatically enrolled as MonitoredAgents. When false, agents must be
-   * enrolled explicitly via MonitoredAgent operations.
+   * Optional. When `true`, newly discovered agents that share log and observability buckets with
+   * this scope are automatically enrolled as `ACTIVE` MonitoredAgents, up to the project's
+   * monitored agent quota. When `false`, newly discovered agents are added as `DISABLED`
+   * MonitoredAgents, and you must enable them explicitly through MonitoredAgent operations.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getAutoEnroll() {
@@ -96,9 +101,10 @@ public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extend
   }
 
   /**
-   * Optional. When true, agents created in Agent Engine that share log and observability buckets
-   * with this scope are automatically enrolled as MonitoredAgents. When false, agents must be
-   * enrolled explicitly via MonitoredAgent operations.
+   * Optional. When `true`, newly discovered agents that share log and observability buckets with
+   * this scope are automatically enrolled as `ACTIVE` MonitoredAgents, up to the project's
+   * monitored agent quota. When `false`, newly discovered agents are added as `DISABLED`
+   * MonitoredAgents, and you must enable them explicitly through MonitoredAgent operations.
    * @param autoEnroll autoEnroll or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope setAutoEnroll(java.lang.Boolean autoEnroll) {
@@ -145,7 +151,8 @@ public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extend
   }
 
   /**
-   * Required. Customer-owned Cloud Logging bucket resource names attached to this scope. Format:
+   * Required. Customer-owned Cloud Logging bucket resource names attached to this scope. Specify
+   * exactly one bucket, in the same project as this scope. Format:
    * `projects/{project}/locations/{location}/buckets/{bucket}`.
    * @return value or {@code null} for none
    */
@@ -154,7 +161,8 @@ public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extend
   }
 
   /**
-   * Required. Customer-owned Cloud Logging bucket resource names attached to this scope. Format:
+   * Required. Customer-owned Cloud Logging bucket resource names attached to this scope. Specify
+   * exactly one bucket, in the same project as this scope. Format:
    * `projects/{project}/locations/{location}/buckets/{bucket}`.
    * @param logBuckets logBuckets or {@code null} for none
    */
@@ -183,8 +191,10 @@ public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extend
   }
 
   /**
-   * Required. Customer-owned Cloud Observability bucket resource names attached to this scope.
-   * Format: `projects/{project}/locations/{location}/observationBuckets/{observation_bucket}`.
+   * Required. Customer-owned Cloud Observability datasets attached to this scope. Each value is the
+   * resource name of a dataset in an Observability bucket, such as the `Spans` dataset in the
+   * `_Trace` bucket. Specify exactly one dataset, in the same project as this scope. Format:
+   * `projects/{project}/locations/{location}/buckets/{bucket}/datasets/{dataset}`.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getObservabilityBuckets() {
@@ -192,8 +202,10 @@ public final class GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope extend
   }
 
   /**
-   * Required. Customer-owned Cloud Observability bucket resource names attached to this scope.
-   * Format: `projects/{project}/locations/{location}/observationBuckets/{observation_bucket}`.
+   * Required. Customer-owned Cloud Observability datasets attached to this scope. Each value is the
+   * resource name of a dataset in an Observability bucket, such as the `Spans` dataset in the
+   * `_Trace` bucket. Specify exactly one dataset, in the same project as this scope. Format:
+   * `projects/{project}/locations/{location}/buckets/{bucket}/datasets/{dataset}`.
    * @param observabilityBuckets observabilityBuckets or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope setObservabilityBuckets(java.util.List<java.lang.String> observabilityBuckets) {

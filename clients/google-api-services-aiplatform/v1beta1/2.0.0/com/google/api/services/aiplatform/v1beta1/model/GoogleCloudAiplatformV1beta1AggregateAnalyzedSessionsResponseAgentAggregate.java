@@ -39,10 +39,7 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   /**
    * The resource name or identifier of the agent. Matches `AgentResource.agent` on the
    * corresponding `MonitoredAgent`, so the format depends on that agent's
-   * `AgentResource.agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * `AgentResource.agent_type`. For the format of each agent type, see AgentResource.agent.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -59,7 +56,7 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   /**
    * Output only. The runtime the agent is hosted on (for example, `CLOUD_RUN_SERVICE`).
    * `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to this service, which is distinct from
-   * `AGENT_TYPE_OTHER` (known, and not one of the enumerated Google Cloud runtimes).
+   * `AGENT_TYPE_OTHER` (known, and not one of the other enumerated runtimes).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -80,8 +77,8 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   private String latestSessionTime;
 
   /**
-   * Output only. The Google Cloud location (region) of the agent (for example, `us-central1`).
-   * Empty when the agent is not enrolled or its location is unknown.
+   * Output only. The region of the agent, in the same form as `AgentResource.location` (for
+   * example, `us-central1`). Empty when the agent is not enrolled or its location is unknown.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -132,10 +129,7 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   /**
    * The resource name or identifier of the agent. Matches `AgentResource.agent` on the
    * corresponding `MonitoredAgent`, so the format depends on that agent's
-   * `AgentResource.agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * `AgentResource.agent_type`. For the format of each agent type, see AgentResource.agent.
    * @return value or {@code null} for none
    */
   public java.lang.String getAgentResourceName() {
@@ -145,10 +139,7 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   /**
    * The resource name or identifier of the agent. Matches `AgentResource.agent` on the
    * corresponding `MonitoredAgent`, so the format depends on that agent's
-   * `AgentResource.agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * `AgentResource.agent_type`. For the format of each agent type, see AgentResource.agent.
    * @param agentResourceName agentResourceName or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponseAgentAggregate setAgentResourceName(java.lang.String agentResourceName) {
@@ -178,7 +169,7 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   /**
    * Output only. The runtime the agent is hosted on (for example, `CLOUD_RUN_SERVICE`).
    * `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to this service, which is distinct from
-   * `AGENT_TYPE_OTHER` (known, and not one of the enumerated Google Cloud runtimes).
+   * `AGENT_TYPE_OTHER` (known, and not one of the other enumerated runtimes).
    * @return value or {@code null} for none
    */
   public java.lang.String getAgentType() {
@@ -188,7 +179,7 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   /**
    * Output only. The runtime the agent is hosted on (for example, `CLOUD_RUN_SERVICE`).
    * `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to this service, which is distinct from
-   * `AGENT_TYPE_OTHER` (known, and not one of the enumerated Google Cloud runtimes).
+   * `AGENT_TYPE_OTHER` (known, and not one of the other enumerated runtimes).
    * @param agentType agentType or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponseAgentAggregate setAgentType(java.lang.String agentType) {
@@ -231,8 +222,8 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   }
 
   /**
-   * Output only. The Google Cloud location (region) of the agent (for example, `us-central1`).
-   * Empty when the agent is not enrolled or its location is unknown.
+   * Output only. The region of the agent, in the same form as `AgentResource.location` (for
+   * example, `us-central1`). Empty when the agent is not enrolled or its location is unknown.
    * @return value or {@code null} for none
    */
   public java.lang.String getLocation() {
@@ -240,8 +231,8 @@ public final class GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse
   }
 
   /**
-   * Output only. The Google Cloud location (region) of the agent (for example, `us-central1`).
-   * Empty when the agent is not enrolled or its location is unknown.
+   * Output only. The region of the agent, in the same form as `AgentResource.location` (for
+   * example, `us-central1`). Empty when the agent is not enrolled or its location is unknown.
    * @param location location or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponseAgentAggregate setLocation(java.lang.String location) {

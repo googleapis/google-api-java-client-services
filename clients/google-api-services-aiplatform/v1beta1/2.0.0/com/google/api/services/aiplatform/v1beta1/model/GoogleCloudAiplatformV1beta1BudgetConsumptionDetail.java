@@ -37,8 +37,8 @@ public final class GoogleCloudAiplatformV1beta1BudgetConsumptionDetail extends c
   private java.util.List<GoogleCloudAiplatformV1beta1BudgetConsumptionDetailAttribution> attributions;
 
   /**
-   * Output only. Token budget status. This is only populated if the Task has a token limit Budget
-   * set.
+   * Output only. Token budget status, counted as `Budget.max_total_tokens` describes. This is only
+   * populated if the Task has a token limit Budget set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -70,8 +70,8 @@ public final class GoogleCloudAiplatformV1beta1BudgetConsumptionDetail extends c
   }
 
   /**
-   * Output only. Token budget status. This is only populated if the Task has a token limit Budget
-   * set.
+   * Output only. Token budget status, counted as `Budget.max_total_tokens` describes. This is only
+   * populated if the Task has a token limit Budget set.
    * @return value or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1BudgetConsumptionDetailConsumption getTokenConsumption() {
@@ -79,8 +79,8 @@ public final class GoogleCloudAiplatformV1beta1BudgetConsumptionDetail extends c
   }
 
   /**
-   * Output only. Token budget status. This is only populated if the Task has a token limit Budget
-   * set.
+   * Output only. Token budget status, counted as `Budget.max_total_tokens` describes. This is only
+   * populated if the Task has a token limit Budget set.
    * @param tokenConsumption tokenConsumption or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1BudgetConsumptionDetail setTokenConsumption(GoogleCloudAiplatformV1beta1BudgetConsumptionDetailConsumption tokenConsumption) {

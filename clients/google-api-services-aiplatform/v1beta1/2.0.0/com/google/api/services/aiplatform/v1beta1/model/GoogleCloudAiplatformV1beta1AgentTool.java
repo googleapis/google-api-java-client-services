@@ -32,8 +32,7 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1AgentTool extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. The headers for the MCP server, such as for authentication. Only applicable when
-   * `type` is `mcp_server`.
+   * Optional. Not used; the tool is resolved from `name` via Agent Registry.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -50,27 +49,24 @@ public final class GoogleCloudAiplatformV1beta1AgentTool extends com.google.api.
   private java.lang.String name;
 
   /**
-   * Required. The type of the tool. Supported types: * `audio_generation` * `code_execution` *
-   * `endpoint` * `filesystem` * `google_search` * `image_generation` * `mcp_server` *
-   * `speech_generation` * `url_context` * `video_generation`
+   * Required. The type of the tool. Supported types: * `audio_generation` * `endpoint` *
+   * `google_search` * `image_generation` * `mcp_server` * `speech_generation` * `url_context` *
+   * `video_generation`
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
 
   /**
-   * Optional. Fallback for the tool's runtime reference, consumed by `CreateAgent` to create the
-   * downstream AI App. Applicable when `type` is `mcp_server` or `endpoint`, and optional: the
-   * Agent service derives the runtime reference from `name` via Agent Registry (`GetMcpServer` /
-   * `GetEndpoint`), and reads this only when that lookup yields none.
+   * Optional. The runtime reference is resolved from `name` via Agent Registry (`GetMcpServer` /
+   * `GetEndpoint`), so this is not required.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String url;
 
   /**
-   * Optional. The headers for the MCP server, such as for authentication. Only applicable when
-   * `type` is `mcp_server`.
+   * Optional. Not used; the tool is resolved from `name` via Agent Registry.
    * @return value or {@code null} for none
    */
   public java.util.Map<String, java.lang.String> getHeaders() {
@@ -78,8 +74,7 @@ public final class GoogleCloudAiplatformV1beta1AgentTool extends com.google.api.
   }
 
   /**
-   * Optional. The headers for the MCP server, such as for authentication. Only applicable when
-   * `type` is `mcp_server`.
+   * Optional. Not used; the tool is resolved from `name` via Agent Registry.
    * @param headers headers or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentTool setHeaders(java.util.Map<String, java.lang.String> headers) {
@@ -111,9 +106,9 @@ public final class GoogleCloudAiplatformV1beta1AgentTool extends com.google.api.
   }
 
   /**
-   * Required. The type of the tool. Supported types: * `audio_generation` * `code_execution` *
-   * `endpoint` * `filesystem` * `google_search` * `image_generation` * `mcp_server` *
-   * `speech_generation` * `url_context` * `video_generation`
+   * Required. The type of the tool. Supported types: * `audio_generation` * `endpoint` *
+   * `google_search` * `image_generation` * `mcp_server` * `speech_generation` * `url_context` *
+   * `video_generation`
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -121,9 +116,9 @@ public final class GoogleCloudAiplatformV1beta1AgentTool extends com.google.api.
   }
 
   /**
-   * Required. The type of the tool. Supported types: * `audio_generation` * `code_execution` *
-   * `endpoint` * `filesystem` * `google_search` * `image_generation` * `mcp_server` *
-   * `speech_generation` * `url_context` * `video_generation`
+   * Required. The type of the tool. Supported types: * `audio_generation` * `endpoint` *
+   * `google_search` * `image_generation` * `mcp_server` * `speech_generation` * `url_context` *
+   * `video_generation`
    * @param type type or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentTool setType(java.lang.String type) {
@@ -132,10 +127,8 @@ public final class GoogleCloudAiplatformV1beta1AgentTool extends com.google.api.
   }
 
   /**
-   * Optional. Fallback for the tool's runtime reference, consumed by `CreateAgent` to create the
-   * downstream AI App. Applicable when `type` is `mcp_server` or `endpoint`, and optional: the
-   * Agent service derives the runtime reference from `name` via Agent Registry (`GetMcpServer` /
-   * `GetEndpoint`), and reads this only when that lookup yields none.
+   * Optional. The runtime reference is resolved from `name` via Agent Registry (`GetMcpServer` /
+   * `GetEndpoint`), so this is not required.
    * @return value or {@code null} for none
    */
   public java.lang.String getUrl() {
@@ -143,10 +136,8 @@ public final class GoogleCloudAiplatformV1beta1AgentTool extends com.google.api.
   }
 
   /**
-   * Optional. Fallback for the tool's runtime reference, consumed by `CreateAgent` to create the
-   * downstream AI App. Applicable when `type` is `mcp_server` or `endpoint`, and optional: the
-   * Agent service derives the runtime reference from `name` via Agent Registry (`GetMcpServer` /
-   * `GetEndpoint`), and reads this only when that lookup yields none.
+   * Optional. The runtime reference is resolved from `name` via Agent Registry (`GetMcpServer` /
+   * `GetEndpoint`), so this is not required.
    * @param url url or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentTool setUrl(java.lang.String url) {

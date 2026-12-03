@@ -31,10 +31,28 @@ public final class GoogleCloudAiplatformV1beta1AgentResource extends com.google.
 
   /**
    * Required. The resource name or identifier of the agent to monitor. The format depends on
-   * `agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * `agent_type`: * `REASONING_ENGINE`: `//aiplatform.googleapis.com/projects/{project}/locations/{
+   * location}/reasoningEngines/{reasoning_engine}` * `CLOUD_RUN_SERVICE`: the full resource name of
+   * the Cloud Run service,
+   * `//run.googleapis.com/projects/{project}/locations/{location}/services/{service}` *
+   * `GKE_WORKLOAD`: the full resource name of the Google Kubernetes Engine cluster followed by the
+   * agent's OpenTelemetry `service.name`, `//container.googleapis.com/projects/{project}/locations/
+   * {location}/clusters/{cluster}/{service}`. For a zonal cluster, `zones/{zone}` replaces
+   * `locations/{location}`. Some names end in
+   * `k8s/namespaces/{namespace}/apps/deployments/{deployment}` instead of `{service}`. *
+   * `GCE_INSTANCE`: the full resource name of the Compute Engine instance followed by the agent's
+   * OpenTelemetry `service.name`,
+   * `//compute.googleapis.com/projects/{project}/zones/{zone}/instances/{instance}/{service}`,
+   * where `{instance}` is the numeric instance ID. * `AWS` and `AZURE`: an identifier built from
+   * the agent's OpenTelemetry resource attributes, usually `{platform}:{account}:{region}:{name}`.
+   * `{platform}` is the `cloud.platform` value. `{account}` is `cloud.account.id`, or the ID of the
+   * Google Cloud project that receives the telemetry if `cloud.account.id` isn't set. `{region}` is
+   * `cloud.region`. `{name}` is `faas.name`, or the Kubernetes cluster name followed by
+   * `/k8s/namespaces/{namespace}/apps/deployments/{deployment}` or `/{service}`. For example,
+   * `aws_lambda:123456789012:us-east-2:inventory-agent`. * `AGENT_TYPE_OTHER`: a stable identifier
+   * for the agent, such as the full resource name of its runtime or its OpenTelemetry
+   * `service.name`. * `CODING_HARNESS`: the agent name its capture plugin reports, such as
+   * `claude_code`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -55,8 +73,9 @@ public final class GoogleCloudAiplatformV1beta1AgentResource extends com.google.
   private java.lang.String agentType;
 
   /**
-   * Output only. The Google Cloud location (region) of the agent resource (for example, `us-
-   * central1`).
+   * Output only. The region of the agent resource: a Google Cloud location (for example, `us-
+   * central1`), or for an `AWS` or `AZURE` agent, the region in that cloud (for example, `us-
+   * east-2`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -64,10 +83,28 @@ public final class GoogleCloudAiplatformV1beta1AgentResource extends com.google.
 
   /**
    * Required. The resource name or identifier of the agent to monitor. The format depends on
-   * `agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * `agent_type`: * `REASONING_ENGINE`: `//aiplatform.googleapis.com/projects/{project}/locations/{
+   * location}/reasoningEngines/{reasoning_engine}` * `CLOUD_RUN_SERVICE`: the full resource name of
+   * the Cloud Run service,
+   * `//run.googleapis.com/projects/{project}/locations/{location}/services/{service}` *
+   * `GKE_WORKLOAD`: the full resource name of the Google Kubernetes Engine cluster followed by the
+   * agent's OpenTelemetry `service.name`, `//container.googleapis.com/projects/{project}/locations/
+   * {location}/clusters/{cluster}/{service}`. For a zonal cluster, `zones/{zone}` replaces
+   * `locations/{location}`. Some names end in
+   * `k8s/namespaces/{namespace}/apps/deployments/{deployment}` instead of `{service}`. *
+   * `GCE_INSTANCE`: the full resource name of the Compute Engine instance followed by the agent's
+   * OpenTelemetry `service.name`,
+   * `//compute.googleapis.com/projects/{project}/zones/{zone}/instances/{instance}/{service}`,
+   * where `{instance}` is the numeric instance ID. * `AWS` and `AZURE`: an identifier built from
+   * the agent's OpenTelemetry resource attributes, usually `{platform}:{account}:{region}:{name}`.
+   * `{platform}` is the `cloud.platform` value. `{account}` is `cloud.account.id`, or the ID of the
+   * Google Cloud project that receives the telemetry if `cloud.account.id` isn't set. `{region}` is
+   * `cloud.region`. `{name}` is `faas.name`, or the Kubernetes cluster name followed by
+   * `/k8s/namespaces/{namespace}/apps/deployments/{deployment}` or `/{service}`. For example,
+   * `aws_lambda:123456789012:us-east-2:inventory-agent`. * `AGENT_TYPE_OTHER`: a stable identifier
+   * for the agent, such as the full resource name of its runtime or its OpenTelemetry
+   * `service.name`. * `CODING_HARNESS`: the agent name its capture plugin reports, such as
+   * `claude_code`.
    * @return value or {@code null} for none
    */
   public java.lang.String getAgent() {
@@ -76,10 +113,28 @@ public final class GoogleCloudAiplatformV1beta1AgentResource extends com.google.
 
   /**
    * Required. The resource name or identifier of the agent to monitor. The format depends on
-   * `agent_type`: * `REASONING_ENGINE`:
-   * `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` *
-   * `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`: the resource name of the agent's runtime.
-   * * `AGENT_TYPE_OTHER`: a stable identifier for the agent.
+   * `agent_type`: * `REASONING_ENGINE`: `//aiplatform.googleapis.com/projects/{project}/locations/{
+   * location}/reasoningEngines/{reasoning_engine}` * `CLOUD_RUN_SERVICE`: the full resource name of
+   * the Cloud Run service,
+   * `//run.googleapis.com/projects/{project}/locations/{location}/services/{service}` *
+   * `GKE_WORKLOAD`: the full resource name of the Google Kubernetes Engine cluster followed by the
+   * agent's OpenTelemetry `service.name`, `//container.googleapis.com/projects/{project}/locations/
+   * {location}/clusters/{cluster}/{service}`. For a zonal cluster, `zones/{zone}` replaces
+   * `locations/{location}`. Some names end in
+   * `k8s/namespaces/{namespace}/apps/deployments/{deployment}` instead of `{service}`. *
+   * `GCE_INSTANCE`: the full resource name of the Compute Engine instance followed by the agent's
+   * OpenTelemetry `service.name`,
+   * `//compute.googleapis.com/projects/{project}/zones/{zone}/instances/{instance}/{service}`,
+   * where `{instance}` is the numeric instance ID. * `AWS` and `AZURE`: an identifier built from
+   * the agent's OpenTelemetry resource attributes, usually `{platform}:{account}:{region}:{name}`.
+   * `{platform}` is the `cloud.platform` value. `{account}` is `cloud.account.id`, or the ID of the
+   * Google Cloud project that receives the telemetry if `cloud.account.id` isn't set. `{region}` is
+   * `cloud.region`. `{name}` is `faas.name`, or the Kubernetes cluster name followed by
+   * `/k8s/namespaces/{namespace}/apps/deployments/{deployment}` or `/{service}`. For example,
+   * `aws_lambda:123456789012:us-east-2:inventory-agent`. * `AGENT_TYPE_OTHER`: a stable identifier
+   * for the agent, such as the full resource name of its runtime or its OpenTelemetry
+   * `service.name`. * `CODING_HARNESS`: the agent name its capture plugin reports, such as
+   * `claude_code`.
    * @param agent agent or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentResource setAgent(java.lang.String agent) {
@@ -122,8 +177,9 @@ public final class GoogleCloudAiplatformV1beta1AgentResource extends com.google.
   }
 
   /**
-   * Output only. The Google Cloud location (region) of the agent resource (for example, `us-
-   * central1`).
+   * Output only. The region of the agent resource: a Google Cloud location (for example, `us-
+   * central1`), or for an `AWS` or `AZURE` agent, the region in that cloud (for example, `us-
+   * east-2`).
    * @return value or {@code null} for none
    */
   public java.lang.String getLocation() {
@@ -131,8 +187,9 @@ public final class GoogleCloudAiplatformV1beta1AgentResource extends com.google.
   }
 
   /**
-   * Output only. The Google Cloud location (region) of the agent resource (for example, `us-
-   * central1`).
+   * Output only. The region of the agent resource: a Google Cloud location (for example, `us-
+   * central1`), or for an `AWS` or `AZURE` agent, the region in that cloud (for example, `us-
+   * east-2`).
    * @param location location or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentResource setLocation(java.lang.String location) {

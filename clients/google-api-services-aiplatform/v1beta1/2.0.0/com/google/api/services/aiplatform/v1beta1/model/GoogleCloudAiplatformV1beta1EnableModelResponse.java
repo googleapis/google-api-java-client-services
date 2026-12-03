@@ -45,6 +45,16 @@ public final class GoogleCloudAiplatformV1beta1EnableModelResponse extends com.g
   private java.lang.String publisherEndpoint;
 
   /**
+   * Output only. List of all per- sub region responses for enable model. If non-empty: - The
+   * publisher model is the multi-regional/global publisher model resource. - The enablement state
+   * is successful if all sub-regions succeeded; failure otherwise. This list is only populated for
+   * publisher models where enablement was delegated to sub-regions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudAiplatformV1beta1RegionalEnableModelResponse> regionalEnableModelResponses;
+
+  /**
    * Output only. The result of the model enablement.
    * @return value or {@code null} for none
    */
@@ -77,6 +87,29 @@ public final class GoogleCloudAiplatformV1beta1EnableModelResponse extends com.g
    */
   public GoogleCloudAiplatformV1beta1EnableModelResponse setPublisherEndpoint(java.lang.String publisherEndpoint) {
     this.publisherEndpoint = publisherEndpoint;
+    return this;
+  }
+
+  /**
+   * Output only. List of all per- sub region responses for enable model. If non-empty: - The
+   * publisher model is the multi-regional/global publisher model resource. - The enablement state
+   * is successful if all sub-regions succeeded; failure otherwise. This list is only populated for
+   * publisher models where enablement was delegated to sub-regions.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudAiplatformV1beta1RegionalEnableModelResponse> getRegionalEnableModelResponses() {
+    return regionalEnableModelResponses;
+  }
+
+  /**
+   * Output only. List of all per- sub region responses for enable model. If non-empty: - The
+   * publisher model is the multi-regional/global publisher model resource. - The enablement state
+   * is successful if all sub-regions succeeded; failure otherwise. This list is only populated for
+   * publisher models where enablement was delegated to sub-regions.
+   * @param regionalEnableModelResponses regionalEnableModelResponses or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1EnableModelResponse setRegionalEnableModelResponses(java.util.List<GoogleCloudAiplatformV1beta1RegionalEnableModelResponse> regionalEnableModelResponses) {
+    this.regionalEnableModelResponses = regionalEnableModelResponses;
     return this;
   }
 

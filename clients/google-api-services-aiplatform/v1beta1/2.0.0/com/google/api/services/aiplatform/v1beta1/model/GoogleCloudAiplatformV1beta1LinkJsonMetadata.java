@@ -85,6 +85,14 @@ public final class GoogleCloudAiplatformV1beta1LinkJsonMetadata extends com.goog
   private java.lang.String sourceArtifactId;
 
   /**
+   * Optional. The entity's title in its store, e.g. a GitHub issue's title, an email's subject or a
+   * file's name. At most 1024 characters.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String title;
+
+  /**
    * Output only. Last modification time of the link file at `path`, as
    * `ArtifactService.ListWorkspaceArtifacts` read it. Not part of a link file. It is what tells two
    * listings of one entity apart after the entity was updated in place. Such an update leaves every
@@ -215,6 +223,25 @@ public final class GoogleCloudAiplatformV1beta1LinkJsonMetadata extends com.goog
    */
   public GoogleCloudAiplatformV1beta1LinkJsonMetadata setSourceArtifactId(java.lang.String sourceArtifactId) {
     this.sourceArtifactId = sourceArtifactId;
+    return this;
+  }
+
+  /**
+   * Optional. The entity's title in its store, e.g. a GitHub issue's title, an email's subject or a
+   * file's name. At most 1024 characters.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getTitle() {
+    return title;
+  }
+
+  /**
+   * Optional. The entity's title in its store, e.g. a GitHub issue's title, an email's subject or a
+   * file's name. At most 1024 characters.
+   * @param title title or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1LinkJsonMetadata setTitle(java.lang.String title) {
+    this.title = title;
     return this;
   }
 

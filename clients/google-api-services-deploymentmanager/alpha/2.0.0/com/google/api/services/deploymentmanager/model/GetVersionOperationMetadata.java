@@ -34,7 +34,28 @@ public final class GetVersionOperationMetadata extends com.google.api.client.jso
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GetVersionOperationMetadataHbomInfo inlineHbomInfo;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private GetVersionOperationMetadataSbomInfo inlineSbomInfo;
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GetVersionOperationMetadataHbomInfo getInlineHbomInfo() {
+    return inlineHbomInfo;
+  }
+
+  /**
+   * @param inlineHbomInfo inlineHbomInfo or {@code null} for none
+   */
+  public GetVersionOperationMetadata setInlineHbomInfo(GetVersionOperationMetadataHbomInfo inlineHbomInfo) {
+    this.inlineHbomInfo = inlineHbomInfo;
+    return this;
+  }
 
   /**
    * @return value or {@code null} for none

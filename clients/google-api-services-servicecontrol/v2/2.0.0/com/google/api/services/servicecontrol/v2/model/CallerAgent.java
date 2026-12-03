@@ -29,63 +29,6 @@ package com.google.api.services.servicecontrol.v2.model;
 @SuppressWarnings("javadoc")
 public final class CallerAgent extends com.google.api.client.json.GenericJson {
 
-  /**
-   * The type of authority for the caller agent.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private java.lang.String authority;
-
-  /**
-   * The agent identifier of the caller agent. This is a globally unique, immutable name in Uniform
-   * Resource Name (URN) format. Example:
-   * 'urn:agent:projects-123456789:projects:123456789:locations:us-
-   * central1:aiplatform:reasoningEngines:987654321'
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private java.lang.String id;
-
-  /**
-   * The type of authority for the caller agent.
-   * @return value or {@code null} for none
-   */
-  public java.lang.String getAuthority() {
-    return authority;
-  }
-
-  /**
-   * The type of authority for the caller agent.
-   * @param authority authority or {@code null} for none
-   */
-  public CallerAgent setAuthority(java.lang.String authority) {
-    this.authority = authority;
-    return this;
-  }
-
-  /**
-   * The agent identifier of the caller agent. This is a globally unique, immutable name in Uniform
-   * Resource Name (URN) format. Example:
-   * 'urn:agent:projects-123456789:projects:123456789:locations:us-
-   * central1:aiplatform:reasoningEngines:987654321'
-   * @return value or {@code null} for none
-   */
-  public java.lang.String getId() {
-    return id;
-  }
-
-  /**
-   * The agent identifier of the caller agent. This is a globally unique, immutable name in Uniform
-   * Resource Name (URN) format. Example:
-   * 'urn:agent:projects-123456789:projects:123456789:locations:us-
-   * central1:aiplatform:reasoningEngines:987654321'
-   * @param id id or {@code null} for none
-   */
-  public CallerAgent setId(java.lang.String id) {
-    this.id = id;
-    return this;
-  }
-
   @Override
   public CallerAgent set(String fieldName, Object value) {
     return (CallerAgent) super.set(fieldName, value);

@@ -17,7 +17,8 @@
 package com.google.api.services.cloudbuild.v1.model;
 
 /**
- * Defines the Private Service Connect network configuration for the pool.
+ * Deprecated: Private Service Connect is no longer supported. Defines the Private Service Connect
+ * network configuration for the pool.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Cloud Build API. For a detailed explanation see:

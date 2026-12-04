@@ -69,6 +69,18 @@ public final class GoogleCloudDiscoveryengineV1alphaDataConnector extends com.go
   }
 
   /**
+   * Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP
+   * server instead of a Gemini Enterprise-managed provider. Supported only when `data_source` is
+   * `"custom_mcp"`. The `AuthProvider` must be in the same project and location as the
+   * `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the caller; Discovery
+   * Engine never mutates or deletes it. Format:
+   * `projects/{project}/locations/{location}/authProviders/{auth_provider}`
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String authProvider;
+
+  /**
    * Optional. Indicates whether the connector is disabled for auto run. It can be used to pause
    * periodical and real time sync. Update: with the introduction of incremental_sync_disabled,
    * auto_run_disabled is used to pause/disable only full syncs
@@ -500,6 +512,33 @@ public final class GoogleCloudDiscoveryengineV1alphaDataConnector extends com.go
    */
   public GoogleCloudDiscoveryengineV1alphaDataConnector setAlertPolicyConfigs(java.util.List<GoogleCloudDiscoveryengineV1alphaAlertPolicyConfig> alertPolicyConfigs) {
     this.alertPolicyConfigs = alertPolicyConfigs;
+    return this;
+  }
+
+  /**
+   * Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP
+   * server instead of a Gemini Enterprise-managed provider. Supported only when `data_source` is
+   * `"custom_mcp"`. The `AuthProvider` must be in the same project and location as the
+   * `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the caller; Discovery
+   * Engine never mutates or deletes it. Format:
+   * `projects/{project}/locations/{location}/authProviders/{auth_provider}`
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getAuthProvider() {
+    return authProvider;
+  }
+
+  /**
+   * Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP
+   * server instead of a Gemini Enterprise-managed provider. Supported only when `data_source` is
+   * `"custom_mcp"`. The `AuthProvider` must be in the same project and location as the
+   * `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the caller; Discovery
+   * Engine never mutates or deletes it. Format:
+   * `projects/{project}/locations/{location}/authProviders/{auth_provider}`
+   * @param authProvider authProvider or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1alphaDataConnector setAuthProvider(java.lang.String authProvider) {
+    this.authProvider = authProvider;
     return this;
   }
 

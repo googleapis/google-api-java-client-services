@@ -104,6 +104,15 @@ public final class GoogleCloudDiscoveryengineV1betaSearchResponse extends com.go
   private GoogleCloudDiscoveryengineV1betaSearchResponseQueryExpansionInfo queryExpansionInfo;
 
   /**
+   * Output only. Whether the query was enhanced with Google's knowledge graph before retrieval (see
+   * SearchRequest.query_knowledge_enhancement). True only if enhancement was actually applied to
+   * this request.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean queryKnowledgeEnhanced;
+
+  /**
    * The URI of a customer-defined redirect page. If redirect action is triggered, no search is
    * performed, and only redirect_uri and attribution_token are set in the response.
    * The value may be {@code null}.
@@ -347,6 +356,27 @@ public final class GoogleCloudDiscoveryengineV1betaSearchResponse extends com.go
    */
   public GoogleCloudDiscoveryengineV1betaSearchResponse setQueryExpansionInfo(GoogleCloudDiscoveryengineV1betaSearchResponseQueryExpansionInfo queryExpansionInfo) {
     this.queryExpansionInfo = queryExpansionInfo;
+    return this;
+  }
+
+  /**
+   * Output only. Whether the query was enhanced with Google's knowledge graph before retrieval (see
+   * SearchRequest.query_knowledge_enhancement). True only if enhancement was actually applied to
+   * this request.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getQueryKnowledgeEnhanced() {
+    return queryKnowledgeEnhanced;
+  }
+
+  /**
+   * Output only. Whether the query was enhanced with Google's knowledge graph before retrieval (see
+   * SearchRequest.query_knowledge_enhancement). True only if enhancement was actually applied to
+   * this request.
+   * @param queryKnowledgeEnhanced queryKnowledgeEnhanced or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1betaSearchResponse setQueryKnowledgeEnhanced(java.lang.Boolean queryKnowledgeEnhanced) {
+    this.queryKnowledgeEnhanced = queryKnowledgeEnhanced;
     return this;
   }
 

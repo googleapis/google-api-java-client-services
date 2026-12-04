@@ -82,6 +82,14 @@ public final class GoogleCloudDiscoveryengineV1Control extends com.google.api.cl
   private java.lang.String name;
 
   /**
+   * Treats specific term as a synonym with a group of terms. Group of terms will not be treated as
+   * synonyms with the specific term.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction onewaySynonymsAction;
+
+  /**
    * Promote certain links based on predefined trigger queries.
    * The value may be {@code null}.
    */
@@ -224,6 +232,25 @@ public final class GoogleCloudDiscoveryengineV1Control extends com.google.api.cl
    */
   public GoogleCloudDiscoveryengineV1Control setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * Treats specific term as a synonym with a group of terms. Group of terms will not be treated as
+   * synonyms with the specific term.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction getOnewaySynonymsAction() {
+    return onewaySynonymsAction;
+  }
+
+  /**
+   * Treats specific term as a synonym with a group of terms. Group of terms will not be treated as
+   * synonyms with the specific term.
+   * @param onewaySynonymsAction onewaySynonymsAction or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1Control setOnewaySynonymsAction(GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction onewaySynonymsAction) {
+    this.onewaySynonymsAction = onewaySynonymsAction;
     return this;
   }
 

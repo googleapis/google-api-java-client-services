@@ -38,7 +38,7 @@ public final class DriveResourceInfo extends com.google.api.client.json.GenericJ
 
   /**
    * Output only. Resource key required to access files shared via a shared link. Not required for
-   * all files. See also developers.google.com/drive/api/guides/resource-keys.
+   * all files. See also https://developers.google.com/drive/api/guides/resource-keys.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -63,7 +63,7 @@ public final class DriveResourceInfo extends com.google.api.client.json.GenericJ
 
   /**
    * Output only. Resource key required to access files shared via a shared link. Not required for
-   * all files. See also developers.google.com/drive/api/guides/resource-keys.
+   * all files. See also https://developers.google.com/drive/api/guides/resource-keys.
    * @return value or {@code null} for none
    */
   public java.lang.String getResourceKey() {
@@ -72,7 +72,7 @@ public final class DriveResourceInfo extends com.google.api.client.json.GenericJ
 
   /**
    * Output only. Resource key required to access files shared via a shared link. Not required for
-   * all files. See also developers.google.com/drive/api/guides/resource-keys.
+   * all files. See also https://developers.google.com/drive/api/guides/resource-keys.
    * @param resourceKey resourceKey or {@code null} for none
    */
   public DriveResourceInfo setResourceKey(java.lang.String resourceKey) {

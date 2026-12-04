@@ -30,6 +30,13 @@ package com.google.api.services.cloudbilling.v1beta.model;
 public final class GoogleCloudBillingBillingaccountpricesV1betaPriceReason extends com.google.api.client.json.GenericJson {
 
   /**
+   * Contracted price protection applicable during a billing model migration.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection contractedPriceProtection;
+
+  /**
    * Default price which is the current list price.
    * The value may be {@code null}.
    */
@@ -84,11 +91,28 @@ public final class GoogleCloudBillingBillingaccountpricesV1betaPriceReason exten
   /**
    * Type of the price reason. It can have values such as 'unspecified', 'default-price', 'fixed-
    * price', 'fixed-discount', 'floating-discount', 'migrated-price', 'merged-price', 'list-price-
-   * as-ceiling'.
+   * as-ceiling', 'contracted-price-protection'.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
+
+  /**
+   * Contracted price protection applicable during a billing model migration.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection getContractedPriceProtection() {
+    return contractedPriceProtection;
+  }
+
+  /**
+   * Contracted price protection applicable during a billing model migration.
+   * @param contractedPriceProtection contractedPriceProtection or {@code null} for none
+   */
+  public GoogleCloudBillingBillingaccountpricesV1betaPriceReason setContractedPriceProtection(GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection contractedPriceProtection) {
+    this.contractedPriceProtection = contractedPriceProtection;
+    return this;
+  }
 
   /**
    * Default price which is the current list price.
@@ -218,7 +242,7 @@ public final class GoogleCloudBillingBillingaccountpricesV1betaPriceReason exten
   /**
    * Type of the price reason. It can have values such as 'unspecified', 'default-price', 'fixed-
    * price', 'fixed-discount', 'floating-discount', 'migrated-price', 'merged-price', 'list-price-
-   * as-ceiling'.
+   * as-ceiling', 'contracted-price-protection'.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -228,7 +252,7 @@ public final class GoogleCloudBillingBillingaccountpricesV1betaPriceReason exten
   /**
    * Type of the price reason. It can have values such as 'unspecified', 'default-price', 'fixed-
    * price', 'fixed-discount', 'floating-discount', 'migrated-price', 'merged-price', 'list-price-
-   * as-ceiling'.
+   * as-ceiling', 'contracted-price-protection'.
    * @param type type or {@code null} for none
    */
   public GoogleCloudBillingBillingaccountpricesV1betaPriceReason setType(java.lang.String type) {

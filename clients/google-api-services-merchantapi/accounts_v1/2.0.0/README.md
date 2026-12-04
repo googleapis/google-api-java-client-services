@@ -1,6 +1,6 @@
 # Merchant API Client Library for Java
 
-Programmatically manage your Merchant Center Accounts.
+Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.
 
 This page contains information about getting started with the Merchant API
 using the Google API Client Library for Java. In addition, you may be interested
@@ -22,7 +22,7 @@ Add the following lines to your `pom.xml` file:
     <dependency>
       <groupId>com.google.apis</groupId>
       <artifactId>google-api-services-merchantapi</artifactId>
-      <version>accounts_v1-rev20261116-2.9.2</version>
+      <version>accounts_v1-rev20261201-2.9.2</version>
     </dependency>
   </dependencies>
 </project>
@@ -35,7 +35,7 @@ repositories {
   mavenCentral()
 }
 dependencies {
-  implementation 'com.google.apis:google-api-services-merchantapi:accounts_v1-rev20261116-2.9.2'
+  implementation 'com.google.apis:google-api-services-merchantapi:accounts_v1-rev20261201-2.9.2'
 }
 ```
 

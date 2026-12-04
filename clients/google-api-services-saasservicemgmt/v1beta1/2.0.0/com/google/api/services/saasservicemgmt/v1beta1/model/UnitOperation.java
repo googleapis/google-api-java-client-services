@@ -22,7 +22,7 @@ package com.google.api.services.saasservicemgmt.v1beta1.model;
  * scheduled in the future, however only one will be allowed to execute at a time (that can change
  * in the future for non-mutating operations). UnitOperations allow different actors interacting
  * with the same unit to focus only on the change they have requested. This is a base object that
- * contains the common fields in all unit operations. Next: 22
+ * contains the common fields in all unit operations.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the App Lifecycle Manager API. For a detailed explanation
@@ -100,6 +100,14 @@ public final class UnitOperation extends com.google.api.client.json.GenericJson 
    */
   @com.google.api.client.util.Key
   private java.lang.String engineState;
+
+  /**
+   * Optional. Output only. If the state is `FAILED`, the corresponding error code, message, and
+   * details. Unset when there is no error.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private Status error;
 
   /**
    * Optional. Output only. UnitOperationErrorCategory describe the error category.
@@ -365,6 +373,25 @@ public final class UnitOperation extends com.google.api.client.json.GenericJson 
    */
   public UnitOperation setEngineState(java.lang.String engineState) {
     this.engineState = engineState;
+    return this;
+  }
+
+  /**
+   * Optional. Output only. If the state is `FAILED`, the corresponding error code, message, and
+   * details. Unset when there is no error.
+   * @return value or {@code null} for none
+   */
+  public Status getError() {
+    return error;
+  }
+
+  /**
+   * Optional. Output only. If the state is `FAILED`, the corresponding error code, message, and
+   * details. Unset when there is no error.
+   * @param error error or {@code null} for none
+   */
+  public UnitOperation setError(Status error) {
+    this.error = error;
     return this;
   }
 

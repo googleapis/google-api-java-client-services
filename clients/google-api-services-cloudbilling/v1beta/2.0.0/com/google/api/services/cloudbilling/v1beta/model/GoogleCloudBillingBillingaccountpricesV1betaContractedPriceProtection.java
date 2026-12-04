@@ -17,7 +17,7 @@
 package com.google.api.services.cloudbilling.v1beta.model;
 
 /**
- * Represents a row in the query result.
+ * Encapsulates contracted price protection applicable during a billing model migration.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Cloud Billing API. For a detailed explanation see:
@@ -27,40 +27,16 @@ package com.google.api.services.cloudbilling.v1beta.model;
  * @author Google, Inc.
  */
 @SuppressWarnings("javadoc")
-public final class Row extends com.google.api.client.json.GenericJson {
+public final class GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection extends com.google.api.client.json.GenericJson {
 
-  /**
-   * Values for a row in the column order.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private java.util.List<ValueProto> values;
-
-  /**
-   * Values for a row in the column order.
-   * @return value or {@code null} for none
-   */
-  public java.util.List<ValueProto> getValues() {
-    return values;
-  }
-
-  /**
-   * Values for a row in the column order.
-   * @param values values or {@code null} for none
-   */
-  public Row setValues(java.util.List<ValueProto> values) {
-    this.values = values;
-    return this;
+  @Override
+  public GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection set(String fieldName, Object value) {
+    return (GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection) super.set(fieldName, value);
   }
 
   @Override
-  public Row set(String fieldName, Object value) {
-    return (Row) super.set(fieldName, value);
-  }
-
-  @Override
-  public Row clone() {
-    return (Row) super.clone();
+  public GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection clone() {
+    return (GoogleCloudBillingBillingaccountpricesV1betaContractedPriceProtection) super.clone();
   }
 
 }

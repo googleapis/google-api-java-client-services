@@ -71,6 +71,21 @@ public final class EmissionsProvenanceEntry extends com.google.api.client.json.G
   private java.lang.Integer estimatedFlightDistanceKm;
 
   /**
+   * Output only. The fuel burn correction factor data. If not set, the fuel burn correction factor
+   * value is not available.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double fuelBurnCorrectionFactorData;
+
+  /**
+   * Output only. Strategy for fuel burn correction.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String fuelBurnCorrectionStrategy;
+
+  /**
    * Output only. Strategy for EEA fuel burn.
    * The value may be {@code null}.
    */
@@ -114,6 +129,13 @@ public final class EmissionsProvenanceEntry extends com.google.api.client.json.G
   private java.lang.String seatAreaRatioIataStrategy;
 
   /**
+   * Output only. Strategy for short-lived climate pollutants.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String shortLivedClimatePollutantStrategy;
+
+  /**
    * Output only. The source of the data.
    * The value may be {@code null}.
    */
@@ -126,6 +148,13 @@ public final class EmissionsProvenanceEntry extends com.google.api.client.json.G
    */
   @com.google.api.client.util.Key
   private java.lang.String sourceVersion;
+
+  /**
+   * Output only. Strategy for SAF mandates.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String sustainableAviationFuelStrategy;
 
   /**
    * Output only. The cargo mass fraction value. If not set, the cargo mass fraction value is not
@@ -215,6 +244,42 @@ public final class EmissionsProvenanceEntry extends com.google.api.client.json.G
    */
   public EmissionsProvenanceEntry setEstimatedFlightDistanceKm(java.lang.Integer estimatedFlightDistanceKm) {
     this.estimatedFlightDistanceKm = estimatedFlightDistanceKm;
+    return this;
+  }
+
+  /**
+   * Output only. The fuel burn correction factor data. If not set, the fuel burn correction factor
+   * value is not available.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getFuelBurnCorrectionFactorData() {
+    return fuelBurnCorrectionFactorData;
+  }
+
+  /**
+   * Output only. The fuel burn correction factor data. If not set, the fuel burn correction factor
+   * value is not available.
+   * @param fuelBurnCorrectionFactorData fuelBurnCorrectionFactorData or {@code null} for none
+   */
+  public EmissionsProvenanceEntry setFuelBurnCorrectionFactorData(java.lang.Double fuelBurnCorrectionFactorData) {
+    this.fuelBurnCorrectionFactorData = fuelBurnCorrectionFactorData;
+    return this;
+  }
+
+  /**
+   * Output only. Strategy for fuel burn correction.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getFuelBurnCorrectionStrategy() {
+    return fuelBurnCorrectionStrategy;
+  }
+
+  /**
+   * Output only. Strategy for fuel burn correction.
+   * @param fuelBurnCorrectionStrategy fuelBurnCorrectionStrategy or {@code null} for none
+   */
+  public EmissionsProvenanceEntry setFuelBurnCorrectionStrategy(java.lang.String fuelBurnCorrectionStrategy) {
+    this.fuelBurnCorrectionStrategy = fuelBurnCorrectionStrategy;
     return this;
   }
 
@@ -323,6 +388,23 @@ public final class EmissionsProvenanceEntry extends com.google.api.client.json.G
   }
 
   /**
+   * Output only. Strategy for short-lived climate pollutants.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getShortLivedClimatePollutantStrategy() {
+    return shortLivedClimatePollutantStrategy;
+  }
+
+  /**
+   * Output only. Strategy for short-lived climate pollutants.
+   * @param shortLivedClimatePollutantStrategy shortLivedClimatePollutantStrategy or {@code null} for none
+   */
+  public EmissionsProvenanceEntry setShortLivedClimatePollutantStrategy(java.lang.String shortLivedClimatePollutantStrategy) {
+    this.shortLivedClimatePollutantStrategy = shortLivedClimatePollutantStrategy;
+    return this;
+  }
+
+  /**
    * Output only. The source of the data.
    * @return value or {@code null} for none
    */
@@ -353,6 +435,23 @@ public final class EmissionsProvenanceEntry extends com.google.api.client.json.G
    */
   public EmissionsProvenanceEntry setSourceVersion(java.lang.String sourceVersion) {
     this.sourceVersion = sourceVersion;
+    return this;
+  }
+
+  /**
+   * Output only. Strategy for SAF mandates.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getSustainableAviationFuelStrategy() {
+    return sustainableAviationFuelStrategy;
+  }
+
+  /**
+   * Output only. Strategy for SAF mandates.
+   * @param sustainableAviationFuelStrategy sustainableAviationFuelStrategy or {@code null} for none
+   */
+  public EmissionsProvenanceEntry setSustainableAviationFuelStrategy(java.lang.String sustainableAviationFuelStrategy) {
+    this.sustainableAviationFuelStrategy = sustainableAviationFuelStrategy;
     return this;
   }
 

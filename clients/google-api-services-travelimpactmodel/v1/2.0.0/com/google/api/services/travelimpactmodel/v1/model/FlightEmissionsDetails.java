@@ -47,9 +47,19 @@ public final class FlightEmissionsDetails extends com.google.api.client.json.Gen
   private EmissionsBreakdown emissionsBreakdown;
 
   /**
+   * Output only. Detailed breakdown of the well-to-tank and tank-to-wake emissions into their
+   * individual components. Not set when the emissions data source is EASA.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private EmissionsBreakdownDetails emissionsBreakdownDetails;
+
+  /**
    * Output only. Per-passenger emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeDetailedFlightEmissions
+   * ComputeDetailedFlightEmissions This value represents the sum of well-to-tank and tank-to-wake
+   * emissions. Both include the SAF adjustment when a SAF mandate applies to the flight, and tank-
+   * to-wake also includes SLCP emissions.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -101,9 +111,30 @@ public final class FlightEmissionsDetails extends com.google.api.client.json.Gen
   }
 
   /**
+   * Output only. Detailed breakdown of the well-to-tank and tank-to-wake emissions into their
+   * individual components. Not set when the emissions data source is EASA.
+   * @return value or {@code null} for none
+   */
+  public EmissionsBreakdownDetails getEmissionsBreakdownDetails() {
+    return emissionsBreakdownDetails;
+  }
+
+  /**
+   * Output only. Detailed breakdown of the well-to-tank and tank-to-wake emissions into their
+   * individual components. Not set when the emissions data source is EASA.
+   * @param emissionsBreakdownDetails emissionsBreakdownDetails or {@code null} for none
+   */
+  public FlightEmissionsDetails setEmissionsBreakdownDetails(EmissionsBreakdownDetails emissionsBreakdownDetails) {
+    this.emissionsBreakdownDetails = emissionsBreakdownDetails;
+    return this;
+  }
+
+  /**
    * Output only. Per-passenger emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeDetailedFlightEmissions
+   * ComputeDetailedFlightEmissions This value represents the sum of well-to-tank and tank-to-wake
+   * emissions. Both include the SAF adjustment when a SAF mandate applies to the flight, and tank-
+   * to-wake also includes SLCP emissions.
    * @return value or {@code null} for none
    */
   public EmissionsGramsPerPax getEmissionsGramsPerPax() {
@@ -113,7 +144,9 @@ public final class FlightEmissionsDetails extends com.google.api.client.json.Gen
   /**
    * Output only. Per-passenger emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeDetailedFlightEmissions
+   * ComputeDetailedFlightEmissions This value represents the sum of well-to-tank and tank-to-wake
+   * emissions. Both include the SAF adjustment when a SAF mandate applies to the flight, and tank-
+   * to-wake also includes SLCP emissions.
    * @param emissionsGramsPerPax emissionsGramsPerPax or {@code null} for none
    */
   public FlightEmissionsDetails setEmissionsGramsPerPax(EmissionsGramsPerPax emissionsGramsPerPax) {

@@ -331,6 +331,14 @@ public final class StorageObject extends com.google.api.client.json.GenericJson 
   private com.google.api.client.util.DateTime updated;
 
   /**
+   * Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field
+   * will only populate once the object is loaded into the cache.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ZonalAvailabilityInfo zonalAvailabilityInfo;
+
+  /**
    * Access controls on the object.
    * @return value or {@code null} for none
    */
@@ -1044,6 +1052,25 @@ public final class StorageObject extends com.google.api.client.json.GenericJson 
     return this;
   }
 
+  /**
+   * Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field
+   * will only populate once the object is loaded into the cache.
+   * @return value or {@code null} for none
+   */
+  public ZonalAvailabilityInfo getZonalAvailabilityInfo() {
+    return zonalAvailabilityInfo;
+  }
+
+  /**
+   * Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field
+   * will only populate once the object is loaded into the cache.
+   * @param zonalAvailabilityInfo zonalAvailabilityInfo or {@code null} for none
+   */
+  public StorageObject setZonalAvailabilityInfo(ZonalAvailabilityInfo zonalAvailabilityInfo) {
+    this.zonalAvailabilityInfo = zonalAvailabilityInfo;
+    return this;
+  }
+
   @Override
   public StorageObject set(String fieldName, Object value) {
     return (StorageObject) super.set(fieldName, value);
@@ -1292,4 +1319,48 @@ public final class StorageObject extends com.google.api.client.json.GenericJson 
 
   }
 
+  /**
+   * Information about the object's availability in Rapid Cache Ultra (RCU) zonal caches. This field
+   * will only populate once the object is loaded into the cache.
+   */
+  public static final class ZonalAvailabilityInfo extends com.google.api.client.json.GenericJson {
+
+    /**
+     * A list of zones where the object has a zonal copy. The zone names are expected to be in lower-
+     * dash case format (e.g., 'us-central1-a').
+     * The value may be {@code null}.
+     */
+    @com.google.api.client.util.Key
+    private java.util.List<java.lang.String> availableZones;
+
+    /**
+     * A list of zones where the object has a zonal copy. The zone names are expected to be in lower-
+     * dash case format (e.g., 'us-central1-a').
+     * @return value or {@code null} for none
+     */
+    public java.util.List<java.lang.String> getAvailableZones() {
+      return availableZones;
+    }
+
+    /**
+     * A list of zones where the object has a zonal copy. The zone names are expected to be in lower-
+     * dash case format (e.g., 'us-central1-a').
+     * @param availableZones availableZones or {@code null} for none
+     */
+    public ZonalAvailabilityInfo setAvailableZones(java.util.List<java.lang.String> availableZones) {
+      this.availableZones = availableZones;
+      return this;
+    }
+
+    @Override
+    public ZonalAvailabilityInfo set(String fieldName, Object value) {
+      return (ZonalAvailabilityInfo) super.set(fieldName, value);
+    }
+
+    @Override
+    public ZonalAvailabilityInfo clone() {
+      return (ZonalAvailabilityInfo) super.clone();
+    }
+
+  }
 }

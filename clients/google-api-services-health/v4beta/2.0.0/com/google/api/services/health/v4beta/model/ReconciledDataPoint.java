@@ -151,9 +151,7 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -209,6 +207,13 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
   private HydrationLog hydrationLog;
 
   /**
+   * Data for points in the `mindfulness-session` session data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private MindfulnessSession mindfulnessSession;
+
+  /**
    * Data for points in the `nutrition-log` session data type collection.
    * The value may be {@code null}.
    */
@@ -237,6 +242,13 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
   private RunVO2Max runVo2Max;
 
   /**
+   * Data for points in the `running-vertical-oscillation` sample data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private RunningVerticalOscillation runningVerticalOscillation;
+
+  /**
    * Data for points in the `sedentary-period` interval data type collection.
    * The value may be {@code null}.
    */
@@ -258,11 +270,32 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
   private Sleep sleep;
 
   /**
+   * Data for points in the `speed` sample data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private Speed speed;
+
+  /**
+   * Data for points in the `step-cadence` sample data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private StepCadence stepCadence;
+
+  /**
    * Data for points in the `steps` interval data type collection.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Steps steps;
+
+  /**
+   * Data for points in the `stride-length` sample data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private StrideLength strideLength;
 
   /**
    * Data for points in the `swim-lengths-data` interval data type collection.
@@ -575,9 +608,7 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * @return value or {@code null} for none
    */
   public java.lang.String getDataPointName() {
@@ -593,9 +624,7 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * @param dataPointName dataPointName or {@code null} for none
    */
   public ReconciledDataPoint setDataPointName(java.lang.String dataPointName) {
@@ -723,6 +752,23 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
   }
 
   /**
+   * Data for points in the `mindfulness-session` session data type collection.
+   * @return value or {@code null} for none
+   */
+  public MindfulnessSession getMindfulnessSession() {
+    return mindfulnessSession;
+  }
+
+  /**
+   * Data for points in the `mindfulness-session` session data type collection.
+   * @param mindfulnessSession mindfulnessSession or {@code null} for none
+   */
+  public ReconciledDataPoint setMindfulnessSession(MindfulnessSession mindfulnessSession) {
+    this.mindfulnessSession = mindfulnessSession;
+    return this;
+  }
+
+  /**
    * Data for points in the `nutrition-log` session data type collection.
    * @return value or {@code null} for none
    */
@@ -791,6 +837,23 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
   }
 
   /**
+   * Data for points in the `running-vertical-oscillation` sample data type collection.
+   * @return value or {@code null} for none
+   */
+  public RunningVerticalOscillation getRunningVerticalOscillation() {
+    return runningVerticalOscillation;
+  }
+
+  /**
+   * Data for points in the `running-vertical-oscillation` sample data type collection.
+   * @param runningVerticalOscillation runningVerticalOscillation or {@code null} for none
+   */
+  public ReconciledDataPoint setRunningVerticalOscillation(RunningVerticalOscillation runningVerticalOscillation) {
+    this.runningVerticalOscillation = runningVerticalOscillation;
+    return this;
+  }
+
+  /**
    * Data for points in the `sedentary-period` interval data type collection.
    * @return value or {@code null} for none
    */
@@ -842,6 +905,40 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
   }
 
   /**
+   * Data for points in the `speed` sample data type collection.
+   * @return value or {@code null} for none
+   */
+  public Speed getSpeed() {
+    return speed;
+  }
+
+  /**
+   * Data for points in the `speed` sample data type collection.
+   * @param speed speed or {@code null} for none
+   */
+  public ReconciledDataPoint setSpeed(Speed speed) {
+    this.speed = speed;
+    return this;
+  }
+
+  /**
+   * Data for points in the `step-cadence` sample data type collection.
+   * @return value or {@code null} for none
+   */
+  public StepCadence getStepCadence() {
+    return stepCadence;
+  }
+
+  /**
+   * Data for points in the `step-cadence` sample data type collection.
+   * @param stepCadence stepCadence or {@code null} for none
+   */
+  public ReconciledDataPoint setStepCadence(StepCadence stepCadence) {
+    this.stepCadence = stepCadence;
+    return this;
+  }
+
+  /**
    * Data for points in the `steps` interval data type collection.
    * @return value or {@code null} for none
    */
@@ -855,6 +952,23 @@ public final class ReconciledDataPoint extends com.google.api.client.json.Generi
    */
   public ReconciledDataPoint setSteps(Steps steps) {
     this.steps = steps;
+    return this;
+  }
+
+  /**
+   * Data for points in the `stride-length` sample data type collection.
+   * @return value or {@code null} for none
+   */
+  public StrideLength getStrideLength() {
+    return strideLength;
+  }
+
+  /**
+   * Data for points in the `stride-length` sample data type collection.
+   * @param strideLength strideLength or {@code null} for none
+   */
+  public ReconciledDataPoint setStrideLength(StrideLength strideLength) {
+    this.strideLength = strideLength;
     return this;
   }
 

@@ -250,9 +250,7 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -872,9 +870,7 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -890,9 +886,7 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * @param name name or {@code null} for none
    */
   public DataPoint setName(java.lang.String name) {

@@ -200,6 +200,13 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
   private HeartRate heartRate;
 
   /**
+   * Optional. Data for points in the `heart-rate-notification` interval data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private HeartRateNotification heartRateNotification;
+
+  /**
    * Optional. Data for points in the `heart-rate-variability` sample data type collection.
    * The value may be {@code null}.
    */
@@ -235,6 +242,13 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
   private MenstrualPeriod menstrualPeriod;
 
   /**
+   * Optional. Data for points in the `mindfulness-session` session data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private MindfulnessSession mindfulnessSession;
+
+  /**
    * Optional. Data for points in the `moods` sample data type collection.
    * The value may be {@code null}.
    */
@@ -250,9 +264,7 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -294,6 +306,13 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
   private RunVO2Max runVo2Max;
 
   /**
+   * Optional. Data for points in the `running-vertical-oscillation` sample data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private RunningVerticalOscillation runningVerticalOscillation;
+
+  /**
    * Optional. Data for points in the `sedentary-period` interval data type collection.
    * The value may be {@code null}.
    */
@@ -315,11 +334,32 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
   private Sleep sleep;
 
   /**
+   * Optional. Data for points in the `speed` sample data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private Speed speed;
+
+  /**
+   * Optional. Data for points in the `step-cadence` sample data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private StepCadence stepCadence;
+
+  /**
    * Optional. Data for points in the `steps` interval data type collection.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Steps steps;
+
+  /**
+   * Optional. Data for points in the `stride-length` sample data type collection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private StrideLength strideLength;
 
   /**
    * Optional. Data for points in the `swim-lengths-data` interval data type collection.
@@ -769,6 +809,23 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Optional. Data for points in the `heart-rate-notification` interval data type collection.
+   * @return value or {@code null} for none
+   */
+  public HeartRateNotification getHeartRateNotification() {
+    return heartRateNotification;
+  }
+
+  /**
+   * Optional. Data for points in the `heart-rate-notification` interval data type collection.
+   * @param heartRateNotification heartRateNotification or {@code null} for none
+   */
+  public DataPoint setHeartRateNotification(HeartRateNotification heartRateNotification) {
+    this.heartRateNotification = heartRateNotification;
+    return this;
+  }
+
+  /**
    * Optional. Data for points in the `heart-rate-variability` sample data type collection.
    * @return value or {@code null} for none
    */
@@ -854,6 +911,23 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Optional. Data for points in the `mindfulness-session` session data type collection.
+   * @return value or {@code null} for none
+   */
+  public MindfulnessSession getMindfulnessSession() {
+    return mindfulnessSession;
+  }
+
+  /**
+   * Optional. Data for points in the `mindfulness-session` session data type collection.
+   * @param mindfulnessSession mindfulnessSession or {@code null} for none
+   */
+  public DataPoint setMindfulnessSession(MindfulnessSession mindfulnessSession) {
+    this.mindfulnessSession = mindfulnessSession;
+    return this;
+  }
+
+  /**
    * Optional. Data for points in the `moods` sample data type collection.
    * @return value or {@code null} for none
    */
@@ -879,9 +953,7 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -897,9 +969,7 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
    * can be either the alias `me` or the authenticated user's numeric Health User ID, which can be
    * retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID
    * corresponds to the kebab-case version of the field names in the DataPoint data union field,
-   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can be client-provided or
-   * system-generated. If client-provided, it must be a string of 4-63 characters, containing only
-   * lowercase letters, numbers, and hyphens.
+   * e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated.
    * @param name name or {@code null} for none
    */
   public DataPoint setName(java.lang.String name) {
@@ -993,6 +1063,23 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Optional. Data for points in the `running-vertical-oscillation` sample data type collection.
+   * @return value or {@code null} for none
+   */
+  public RunningVerticalOscillation getRunningVerticalOscillation() {
+    return runningVerticalOscillation;
+  }
+
+  /**
+   * Optional. Data for points in the `running-vertical-oscillation` sample data type collection.
+   * @param runningVerticalOscillation runningVerticalOscillation or {@code null} for none
+   */
+  public DataPoint setRunningVerticalOscillation(RunningVerticalOscillation runningVerticalOscillation) {
+    this.runningVerticalOscillation = runningVerticalOscillation;
+    return this;
+  }
+
+  /**
    * Optional. Data for points in the `sedentary-period` interval data type collection.
    * @return value or {@code null} for none
    */
@@ -1044,6 +1131,40 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Optional. Data for points in the `speed` sample data type collection.
+   * @return value or {@code null} for none
+   */
+  public Speed getSpeed() {
+    return speed;
+  }
+
+  /**
+   * Optional. Data for points in the `speed` sample data type collection.
+   * @param speed speed or {@code null} for none
+   */
+  public DataPoint setSpeed(Speed speed) {
+    this.speed = speed;
+    return this;
+  }
+
+  /**
+   * Optional. Data for points in the `step-cadence` sample data type collection.
+   * @return value or {@code null} for none
+   */
+  public StepCadence getStepCadence() {
+    return stepCadence;
+  }
+
+  /**
+   * Optional. Data for points in the `step-cadence` sample data type collection.
+   * @param stepCadence stepCadence or {@code null} for none
+   */
+  public DataPoint setStepCadence(StepCadence stepCadence) {
+    this.stepCadence = stepCadence;
+    return this;
+  }
+
+  /**
    * Optional. Data for points in the `steps` interval data type collection.
    * @return value or {@code null} for none
    */
@@ -1057,6 +1178,23 @@ public final class DataPoint extends com.google.api.client.json.GenericJson {
    */
   public DataPoint setSteps(Steps steps) {
     this.steps = steps;
+    return this;
+  }
+
+  /**
+   * Optional. Data for points in the `stride-length` sample data type collection.
+   * @return value or {@code null} for none
+   */
+  public StrideLength getStrideLength() {
+    return strideLength;
+  }
+
+  /**
+   * Optional. Data for points in the `stride-length` sample data type collection.
+   * @param strideLength strideLength or {@code null} for none
+   */
+  public DataPoint setStrideLength(StrideLength strideLength) {
+    this.strideLength = strideLength;
     return this;
   }
 

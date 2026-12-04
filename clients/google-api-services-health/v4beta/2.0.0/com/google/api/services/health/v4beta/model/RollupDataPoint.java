@@ -142,6 +142,13 @@ public final class RollupDataPoint extends com.google.api.client.json.GenericJso
   private HydrationLogRollupValue hydrationLog;
 
   /**
+   * Returned by default when rolling up data points from the `mindfulness-session` data type.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private MindfulnessSessionRollupValue mindfulnessSession;
+
+  /**
    * Returned by default when rolling up data points from the `nutrition-log` data type, or when
    * requested explicitly using the `nutrition-log` rollup type identifier.
    * The value may be {@code null}.
@@ -158,12 +165,27 @@ public final class RollupDataPoint extends com.google.api.client.json.GenericJso
   private RunVO2MaxRollupValue runVo2Max;
 
   /**
+   * Returned by default when rolling up data points from the `running-vertical-oscillation` data
+   * type.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private RunningVerticalOscillationRollupValue runningVerticalOscillation;
+
+  /**
    * Returned by default when rolling up data points from the `sedentary-period` data type, or when
    * requested explicitly using the `sedentary-period` rollup type identifier.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private SedentaryPeriodRollupValue sedentaryPeriod;
+
+  /**
+   * Returned by default when rolling up data points from the `speed` data type.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private SpeedRollupValue speed;
 
   /**
    * Start time of the window this value aggregates over
@@ -173,12 +195,26 @@ public final class RollupDataPoint extends com.google.api.client.json.GenericJso
   private String startTime;
 
   /**
+   * Returned by default when rolling up data points from the `step-cadence` data type.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private StepCadenceRollupValue stepCadence;
+
+  /**
    * Returned by default when rolling up data points from the `steps` data type, or when requested
    * explicitly using the `steps` rollup type identifier.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private StepsRollupValue steps;
+
+  /**
+   * Returned by default when rolling up data points from the `stride-length` data type.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private StrideLengthRollupValue strideLength;
 
   /**
    * Returned by default when rolling up data points from the `swim-lengths-data` data type, or when
@@ -475,6 +511,23 @@ public final class RollupDataPoint extends com.google.api.client.json.GenericJso
   }
 
   /**
+   * Returned by default when rolling up data points from the `mindfulness-session` data type.
+   * @return value or {@code null} for none
+   */
+  public MindfulnessSessionRollupValue getMindfulnessSession() {
+    return mindfulnessSession;
+  }
+
+  /**
+   * Returned by default when rolling up data points from the `mindfulness-session` data type.
+   * @param mindfulnessSession mindfulnessSession or {@code null} for none
+   */
+  public RollupDataPoint setMindfulnessSession(MindfulnessSessionRollupValue mindfulnessSession) {
+    this.mindfulnessSession = mindfulnessSession;
+    return this;
+  }
+
+  /**
    * Returned by default when rolling up data points from the `nutrition-log` data type, or when
    * requested explicitly using the `nutrition-log` rollup type identifier.
    * @return value or {@code null} for none
@@ -513,6 +566,25 @@ public final class RollupDataPoint extends com.google.api.client.json.GenericJso
   }
 
   /**
+   * Returned by default when rolling up data points from the `running-vertical-oscillation` data
+   * type.
+   * @return value or {@code null} for none
+   */
+  public RunningVerticalOscillationRollupValue getRunningVerticalOscillation() {
+    return runningVerticalOscillation;
+  }
+
+  /**
+   * Returned by default when rolling up data points from the `running-vertical-oscillation` data
+   * type.
+   * @param runningVerticalOscillation runningVerticalOscillation or {@code null} for none
+   */
+  public RollupDataPoint setRunningVerticalOscillation(RunningVerticalOscillationRollupValue runningVerticalOscillation) {
+    this.runningVerticalOscillation = runningVerticalOscillation;
+    return this;
+  }
+
+  /**
    * Returned by default when rolling up data points from the `sedentary-period` data type, or when
    * requested explicitly using the `sedentary-period` rollup type identifier.
    * @return value or {@code null} for none
@@ -528,6 +600,23 @@ public final class RollupDataPoint extends com.google.api.client.json.GenericJso
    */
   public RollupDataPoint setSedentaryPeriod(SedentaryPeriodRollupValue sedentaryPeriod) {
     this.sedentaryPeriod = sedentaryPeriod;
+    return this;
+  }
+
+  /**
+   * Returned by default when rolling up data points from the `speed` data type.
+   * @return value or {@code null} for none
+   */
+  public SpeedRollupValue getSpeed() {
+    return speed;
+  }
+
+  /**
+   * Returned by default when rolling up data points from the `speed` data type.
+   * @param speed speed or {@code null} for none
+   */
+  public RollupDataPoint setSpeed(SpeedRollupValue speed) {
+    this.speed = speed;
     return this;
   }
 
@@ -549,6 +638,23 @@ public final class RollupDataPoint extends com.google.api.client.json.GenericJso
   }
 
   /**
+   * Returned by default when rolling up data points from the `step-cadence` data type.
+   * @return value or {@code null} for none
+   */
+  public StepCadenceRollupValue getStepCadence() {
+    return stepCadence;
+  }
+
+  /**
+   * Returned by default when rolling up data points from the `step-cadence` data type.
+   * @param stepCadence stepCadence or {@code null} for none
+   */
+  public RollupDataPoint setStepCadence(StepCadenceRollupValue stepCadence) {
+    this.stepCadence = stepCadence;
+    return this;
+  }
+
+  /**
    * Returned by default when rolling up data points from the `steps` data type, or when requested
    * explicitly using the `steps` rollup type identifier.
    * @return value or {@code null} for none
@@ -564,6 +670,23 @@ public final class RollupDataPoint extends com.google.api.client.json.GenericJso
    */
   public RollupDataPoint setSteps(StepsRollupValue steps) {
     this.steps = steps;
+    return this;
+  }
+
+  /**
+   * Returned by default when rolling up data points from the `stride-length` data type.
+   * @return value or {@code null} for none
+   */
+  public StrideLengthRollupValue getStrideLength() {
+    return strideLength;
+  }
+
+  /**
+   * Returned by default when rolling up data points from the `stride-length` data type.
+   * @param strideLength strideLength or {@code null} for none
+   */
+  public RollupDataPoint setStrideLength(StrideLengthRollupValue strideLength) {
+    this.strideLength = strideLength;
     return this;
   }
 

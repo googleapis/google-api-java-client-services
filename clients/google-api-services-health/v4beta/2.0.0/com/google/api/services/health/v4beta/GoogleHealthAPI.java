@@ -2847,7 +2847,8 @@ public class GoogleHealthAPI extends com.google.api.client.googleapis.services.j
       }
     }
     /**
-     * Updates the user's settings details.
+     * Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not
+     * supported and returns an `INVALID_ARGUMENT` error.
      *
      * Create a request for the method "users.updateSettings".
      *
@@ -2876,7 +2877,8 @@ public class GoogleHealthAPI extends com.google.api.client.googleapis.services.j
           java.util.regex.Pattern.compile("^users/[^/]+/settings$");
 
       /**
-       * Updates the user's settings details.
+       * Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not
+       * supported and returns an `INVALID_ARGUMENT` error.
        *
        * Create a request for the method "users.updateSettings".
        *
@@ -4409,9 +4411,8 @@ public class GoogleHealthAPI extends com.google.api.client.googleapis.services.j
          *        `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID,
          *        which can be retrieved by calling GetIdentity (see Identity.health_user_id). The
          *        `{data_type}` ID corresponds to the kebab-case version of the field names in the DataPoint
-         *        data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can
-         *        be client-provided or system-generated. If client-provided, it must be a string of 4-63
-         *        characters, containing only lowercase letters, numbers, and hyphens.
+         *        data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is
+         *        system-generated.
          * @param content the {@link com.google.api.services.health.v4beta.model.DataPoint}
          * @return the request
          */
@@ -4447,9 +4448,8 @@ public class GoogleHealthAPI extends com.google.api.client.googleapis.services.j
          *        `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID,
          *        which can be retrieved by calling GetIdentity (see Identity.health_user_id). The
          *        `{data_type}` ID corresponds to the kebab-case version of the field names in the DataPoint
-         *        data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID can
-         *        be client-provided or system-generated. If client-provided, it must be a string of 4-63
-         *        characters, containing only lowercase letters, numbers, and hyphens.
+         *        data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is
+         *        system-generated.
            * @param content the {@link com.google.api.services.health.v4beta.model.DataPoint}
            * @since 1.13
            */
@@ -4529,9 +4529,7 @@ public class GoogleHealthAPI extends com.google.api.client.googleapis.services.j
            * ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The
            * `{data_type}` ID corresponds to the kebab-case version of the field names in the
            * DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The
-           * `{data_point}` ID can be client-provided or system-generated. If client-provided, it
-           * must be a string of 4-63 characters, containing only lowercase letters, numbers, and
-           * hyphens.
+           * `{data_point}` ID is system-generated.
            */
           @com.google.api.client.util.Key
           private java.lang.String name;
@@ -4544,9 +4542,7 @@ public class GoogleHealthAPI extends com.google.api.client.googleapis.services.j
          be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved
          by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the
          kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the
-         `heart_rate` field. The `{data_point}` ID can be client-provided or system-generated. If client-
-         provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and
-         hyphens.
+         `heart_rate` field. The `{data_point}` ID is system-generated.
            */
           public java.lang.String getName() {
             return name;
@@ -4563,9 +4559,7 @@ public class GoogleHealthAPI extends com.google.api.client.googleapis.services.j
            * ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The
            * `{data_type}` ID corresponds to the kebab-case version of the field names in the
            * DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The
-           * `{data_point}` ID can be client-provided or system-generated. If client-provided, it
-           * must be a string of 4-63 characters, containing only lowercase letters, numbers, and
-           * hyphens.
+           * `{data_point}` ID is system-generated.
            */
           public Patch setName(java.lang.String name) {
             if (!getSuppressPatternChecks()) {

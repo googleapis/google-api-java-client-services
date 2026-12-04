@@ -34,7 +34,8 @@ public final class EmissionsBreakdown extends com.google.api.client.json.Generic
   /**
    * Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeFlightEmissions.
+   * ComputeFlightEmissions. This value includes SLCP emissions and the SAF adjustment when a SAF
+   * mandate applies to the flight.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -43,7 +44,8 @@ public final class EmissionsBreakdown extends com.google.api.client.json.Generic
   /**
    * Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeFlightEmissions.
+   * ComputeFlightEmissions. This value includes the SAF adjustment when a SAF mandate applies to
+   * the flight.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -52,7 +54,8 @@ public final class EmissionsBreakdown extends com.google.api.client.json.Generic
   /**
    * Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeFlightEmissions.
+   * ComputeFlightEmissions. This value includes SLCP emissions and the SAF adjustment when a SAF
+   * mandate applies to the flight.
    * @return value or {@code null} for none
    */
   public EmissionsGramsPerPax getTtwEmissionsGramsPerPax() {
@@ -62,7 +65,8 @@ public final class EmissionsBreakdown extends com.google.api.client.json.Generic
   /**
    * Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeFlightEmissions.
+   * ComputeFlightEmissions. This value includes SLCP emissions and the SAF adjustment when a SAF
+   * mandate applies to the flight.
    * @param ttwEmissionsGramsPerPax ttwEmissionsGramsPerPax or {@code null} for none
    */
   public EmissionsBreakdown setTtwEmissionsGramsPerPax(EmissionsGramsPerPax ttwEmissionsGramsPerPax) {
@@ -73,7 +77,8 @@ public final class EmissionsBreakdown extends com.google.api.client.json.Generic
   /**
    * Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeFlightEmissions.
+   * ComputeFlightEmissions. This value includes the SAF adjustment when a SAF mandate applies to
+   * the flight.
    * @return value or {@code null} for none
    */
   public EmissionsGramsPerPax getWttEmissionsGramsPerPax() {
@@ -83,7 +88,8 @@ public final class EmissionsBreakdown extends com.google.api.client.json.Generic
   /**
    * Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could
    * not be computed. For the list of reasons why emissions could not be computed, see
-   * ComputeFlightEmissions.
+   * ComputeFlightEmissions. This value includes the SAF adjustment when a SAF mandate applies to
+   * the flight.
    * @param wttEmissionsGramsPerPax wttEmissionsGramsPerPax or {@code null} for none
    */
   public EmissionsBreakdown setWttEmissionsGramsPerPax(EmissionsGramsPerPax wttEmissionsGramsPerPax) {

@@ -47,6 +47,14 @@ public final class EmissionsMetadata extends com.google.api.client.json.GenericJ
   private EmissionsProvenance emissionsProvenance;
 
   /**
+   * Output only. Metadata about the SAF mandate applied to the flight. Only set when a SAF mandate
+   * applies to the flight and the emissions data source is not EASA.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private SustainableAviationFuelMetadata sustainableAviationFuelMetadata;
+
+  /**
    * Output only. Link to the `travelimpactmodel.org` Emissions Calculator website. Example:
    * https://travelimpactmodel.org/lookup/flight?itinerary=ZRH-BOS-LX-52-20261225.
    * The value may be {@code null}.
@@ -89,6 +97,25 @@ public final class EmissionsMetadata extends com.google.api.client.json.GenericJ
    */
   public EmissionsMetadata setEmissionsProvenance(EmissionsProvenance emissionsProvenance) {
     this.emissionsProvenance = emissionsProvenance;
+    return this;
+  }
+
+  /**
+   * Output only. Metadata about the SAF mandate applied to the flight. Only set when a SAF mandate
+   * applies to the flight and the emissions data source is not EASA.
+   * @return value or {@code null} for none
+   */
+  public SustainableAviationFuelMetadata getSustainableAviationFuelMetadata() {
+    return sustainableAviationFuelMetadata;
+  }
+
+  /**
+   * Output only. Metadata about the SAF mandate applied to the flight. Only set when a SAF mandate
+   * applies to the flight and the emissions data source is not EASA.
+   * @param sustainableAviationFuelMetadata sustainableAviationFuelMetadata or {@code null} for none
+   */
+  public EmissionsMetadata setSustainableAviationFuelMetadata(SustainableAviationFuelMetadata sustainableAviationFuelMetadata) {
+    this.sustainableAviationFuelMetadata = sustainableAviationFuelMetadata;
     return this;
   }
 

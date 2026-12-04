@@ -37,7 +37,8 @@ public final class GoogleCloudDiscoveryengineV1EngineFeaturePolicy extends com.g
   private java.util.List<GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember> allowedMembers;
 
   /**
-   * Optional. Access for users who match neither list.
+   * Optional. Access for users who match neither list. If unset, a policy with `allowed_members`
+   * denies everyone else, and a policy with only `denied_members` allows everyone else.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -68,7 +69,8 @@ public final class GoogleCloudDiscoveryengineV1EngineFeaturePolicy extends com.g
   }
 
   /**
-   * Optional. Access for users who match neither list.
+   * Optional. Access for users who match neither list. If unset, a policy with `allowed_members`
+   * denies everyone else, and a policy with only `denied_members` allows everyone else.
    * @return value or {@code null} for none
    */
   public java.lang.String getDefaultAccess() {
@@ -76,7 +78,8 @@ public final class GoogleCloudDiscoveryengineV1EngineFeaturePolicy extends com.g
   }
 
   /**
-   * Optional. Access for users who match neither list.
+   * Optional. Access for users who match neither list. If unset, a policy with `allowed_members`
+   * denies everyone else, and a policy with only `denied_members` allows everyone else.
    * @param defaultAccess defaultAccess or {@code null} for none
    */
   public GoogleCloudDiscoveryengineV1EngineFeaturePolicy setDefaultAccess(java.lang.String defaultAccess) {

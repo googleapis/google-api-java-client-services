@@ -67,6 +67,27 @@ public final class GoogleCloudDiscoveryengineV1alphaProject extends com.google.a
   private java.lang.String name;
 
   /**
+   * Output only. Obfuscated Cloud Identity customer ID of the organization that owns this project,
+   * for example `C01abc23d`. This is the `directoryCustomerId` form used by organization policies
+   * (distinct from a decimal Google Workspace customer ID). Populated on `GetProject` responses;
+   * empty if not populated, if the organization has none, or if it cannot be resolved.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String ownerDirectoryCustomerId;
+
+  /**
+   * Output only. Numeric ID of the Google Cloud organization that owns this project, for example
+   * `123456789012`. Administrators of another organization need it to permit this project's
+   * principals under the Domain Restricted Sharing constraint, as
+   * `is:principalSet://iam.googleapis.com/organizations/{id}`. Populated on `GetProject` responses;
+   * empty if not populated or if the organization cannot be resolved.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String ownerOrganizationId;
+
+  /**
    * Output only. The timestamp when this project is successfully provisioned. Empty value means
    * this project is still provisioning and is not ready for use.
    * The value may be {@code null}.
@@ -167,6 +188,54 @@ public final class GoogleCloudDiscoveryengineV1alphaProject extends com.google.a
    */
   public GoogleCloudDiscoveryengineV1alphaProject setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * Output only. Obfuscated Cloud Identity customer ID of the organization that owns this project,
+   * for example `C01abc23d`. This is the `directoryCustomerId` form used by organization policies
+   * (distinct from a decimal Google Workspace customer ID). Populated on `GetProject` responses;
+   * empty if not populated, if the organization has none, or if it cannot be resolved.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getOwnerDirectoryCustomerId() {
+    return ownerDirectoryCustomerId;
+  }
+
+  /**
+   * Output only. Obfuscated Cloud Identity customer ID of the organization that owns this project,
+   * for example `C01abc23d`. This is the `directoryCustomerId` form used by organization policies
+   * (distinct from a decimal Google Workspace customer ID). Populated on `GetProject` responses;
+   * empty if not populated, if the organization has none, or if it cannot be resolved.
+   * @param ownerDirectoryCustomerId ownerDirectoryCustomerId or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1alphaProject setOwnerDirectoryCustomerId(java.lang.String ownerDirectoryCustomerId) {
+    this.ownerDirectoryCustomerId = ownerDirectoryCustomerId;
+    return this;
+  }
+
+  /**
+   * Output only. Numeric ID of the Google Cloud organization that owns this project, for example
+   * `123456789012`. Administrators of another organization need it to permit this project's
+   * principals under the Domain Restricted Sharing constraint, as
+   * `is:principalSet://iam.googleapis.com/organizations/{id}`. Populated on `GetProject` responses;
+   * empty if not populated or if the organization cannot be resolved.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getOwnerOrganizationId() {
+    return ownerOrganizationId;
+  }
+
+  /**
+   * Output only. Numeric ID of the Google Cloud organization that owns this project, for example
+   * `123456789012`. Administrators of another organization need it to permit this project's
+   * principals under the Domain Restricted Sharing constraint, as
+   * `is:principalSet://iam.googleapis.com/organizations/{id}`. Populated on `GetProject` responses;
+   * empty if not populated or if the organization cannot be resolved.
+   * @param ownerOrganizationId ownerOrganizationId or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1alphaProject setOwnerOrganizationId(java.lang.String ownerOrganizationId) {
+    this.ownerOrganizationId = ownerOrganizationId;
     return this;
   }
 

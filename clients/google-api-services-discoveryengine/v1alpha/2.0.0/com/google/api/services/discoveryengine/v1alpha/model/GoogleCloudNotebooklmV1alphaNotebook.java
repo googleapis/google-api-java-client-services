@@ -82,6 +82,13 @@ public final class GoogleCloudNotebooklmV1alphaNotebook extends com.google.api.c
   private java.lang.String title;
 
   /**
+   * Output only. The web URI for opening the notebook in the NotebookLM Enterprise UI.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String webUri;
+
+  /**
    * Output only. CMEK-related information for the Notebook.
    * @return value or {@code null} for none
    */
@@ -201,6 +208,23 @@ public final class GoogleCloudNotebooklmV1alphaNotebook extends com.google.api.c
    */
   public GoogleCloudNotebooklmV1alphaNotebook setTitle(java.lang.String title) {
     this.title = title;
+    return this;
+  }
+
+  /**
+   * Output only. The web URI for opening the notebook in the NotebookLM Enterprise UI.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getWebUri() {
+    return webUri;
+  }
+
+  /**
+   * Output only. The web URI for opening the notebook in the NotebookLM Enterprise UI.
+   * @param webUri webUri or {@code null} for none
+   */
+  public GoogleCloudNotebooklmV1alphaNotebook setWebUri(java.lang.String webUri) {
+    this.webUri = webUri;
     return this;
   }
 

@@ -270,6 +270,14 @@ public final class GoogleCloudDiscoveryengineV1SearchRequest extends com.google.
   private GoogleCloudDiscoveryengineV1SearchRequestQueryExpansionSpec queryExpansionSpec;
 
   /**
+   * Optional. Selects the category of KG knowledge used to enhance the query before retrieval.
+   * Defaults to UNSPECIFIED, which disables enhancement.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String queryKnowledgeEnhancement;
+
+  /**
    * Optional. The ranking expression controls the customized ranking on retrieval documents. This
    * overrides ServingConfig.ranking_expression. The syntax and supported features depend on the
    * `ranking_expression_backend` value. If `ranking_expression_backend` is not provided, it
@@ -996,6 +1004,25 @@ public final class GoogleCloudDiscoveryengineV1SearchRequest extends com.google.
    */
   public GoogleCloudDiscoveryengineV1SearchRequest setQueryExpansionSpec(GoogleCloudDiscoveryengineV1SearchRequestQueryExpansionSpec queryExpansionSpec) {
     this.queryExpansionSpec = queryExpansionSpec;
+    return this;
+  }
+
+  /**
+   * Optional. Selects the category of KG knowledge used to enhance the query before retrieval.
+   * Defaults to UNSPECIFIED, which disables enhancement.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getQueryKnowledgeEnhancement() {
+    return queryKnowledgeEnhancement;
+  }
+
+  /**
+   * Optional. Selects the category of KG knowledge used to enhance the query before retrieval.
+   * Defaults to UNSPECIFIED, which disables enhancement.
+   * @param queryKnowledgeEnhancement queryKnowledgeEnhancement or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1SearchRequest setQueryKnowledgeEnhancement(java.lang.String queryKnowledgeEnhancement) {
+    this.queryKnowledgeEnhancement = queryKnowledgeEnhancement;
     return this;
   }
 

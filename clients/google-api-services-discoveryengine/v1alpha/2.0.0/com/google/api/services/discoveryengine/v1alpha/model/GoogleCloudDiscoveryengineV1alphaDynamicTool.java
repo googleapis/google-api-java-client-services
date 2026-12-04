@@ -44,7 +44,9 @@ public final class GoogleCloudDiscoveryengineV1alphaDynamicTool extends com.goog
   private java.lang.String displayName;
 
   /**
-   * Optional. Whether the tool is enabled.
+   * Optional. Whether the tool is enabled. Because this is a proto3 `bool`, omitting it defaults to
+   * `false` (disabled), so callers declaring tools must pass `enabled: true` explicitly for the
+   * tool to be active.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -99,7 +101,9 @@ public final class GoogleCloudDiscoveryengineV1alphaDynamicTool extends com.goog
   }
 
   /**
-   * Optional. Whether the tool is enabled.
+   * Optional. Whether the tool is enabled. Because this is a proto3 `bool`, omitting it defaults to
+   * `false` (disabled), so callers declaring tools must pass `enabled: true` explicitly for the
+   * tool to be active.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getEnabled() {
@@ -107,7 +111,9 @@ public final class GoogleCloudDiscoveryengineV1alphaDynamicTool extends com.goog
   }
 
   /**
-   * Optional. Whether the tool is enabled.
+   * Optional. Whether the tool is enabled. Because this is a proto3 `bool`, omitting it defaults to
+   * `false` (disabled), so callers declaring tools must pass `enabled: true` explicitly for the
+   * tool to be active.
    * @param enabled enabled or {@code null} for none
    */
   public GoogleCloudDiscoveryengineV1alphaDynamicTool setEnabled(java.lang.Boolean enabled) {

@@ -106,6 +106,15 @@ public final class GoogleCloudDiscoveryengineV1betaAnswerQueryRequest extends co
   private java.lang.String session;
 
   /**
+   * Optional. Information about the end user. UserInfo.user_id is recorded in Cloud Audit Logs so
+   * that callers can correlate answer requests with their own user identifiers. It is not used to
+   * personalize the answer.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudDiscoveryengineV1betaUserInfo userInfo;
+
+  /**
    * The user labels applied to a resource must meet the following requirements: * Each resource can
    * have multiple labels, up to a maximum of 64. * Each label must be a key-value pair. * Keys have
    * a minimum length of 1 character and a maximum length of 63 characters and cannot be empty.
@@ -122,11 +131,12 @@ public final class GoogleCloudDiscoveryengineV1betaAnswerQueryRequest extends co
   private java.util.Map<String, java.lang.String> userLabels;
 
   /**
-   * A unique identifier for tracking visitors. For example, this could be implemented with an HTTP
-   * cookie, which should be able to uniquely identify a visitor on a single device. This unique
-   * identifier should not change if the visitor logs in or out of the website. This field should
-   * NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded string with
-   * a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned.
+   * Optional. A unique identifier for tracking visitors. For example, this could be implemented
+   * with an HTTP cookie, which should be able to uniquely identify a visitor on a single device.
+   * This unique identifier should not change if the visitor logs in or out of the website. This
+   * field should NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8
+   * encoded string with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is
+   * returned.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -315,6 +325,27 @@ public final class GoogleCloudDiscoveryengineV1betaAnswerQueryRequest extends co
   }
 
   /**
+   * Optional. Information about the end user. UserInfo.user_id is recorded in Cloud Audit Logs so
+   * that callers can correlate answer requests with their own user identifiers. It is not used to
+   * personalize the answer.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1betaUserInfo getUserInfo() {
+    return userInfo;
+  }
+
+  /**
+   * Optional. Information about the end user. UserInfo.user_id is recorded in Cloud Audit Logs so
+   * that callers can correlate answer requests with their own user identifiers. It is not used to
+   * personalize the answer.
+   * @param userInfo userInfo or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1betaAnswerQueryRequest setUserInfo(GoogleCloudDiscoveryengineV1betaUserInfo userInfo) {
+    this.userInfo = userInfo;
+    return this;
+  }
+
+  /**
    * The user labels applied to a resource must meet the following requirements: * Each resource can
    * have multiple labels, up to a maximum of 64. * Each label must be a key-value pair. * Keys have
    * a minimum length of 1 character and a maximum length of 63 characters and cannot be empty.
@@ -350,11 +381,12 @@ public final class GoogleCloudDiscoveryengineV1betaAnswerQueryRequest extends co
   }
 
   /**
-   * A unique identifier for tracking visitors. For example, this could be implemented with an HTTP
-   * cookie, which should be able to uniquely identify a visitor on a single device. This unique
-   * identifier should not change if the visitor logs in or out of the website. This field should
-   * NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded string with
-   * a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned.
+   * Optional. A unique identifier for tracking visitors. For example, this could be implemented
+   * with an HTTP cookie, which should be able to uniquely identify a visitor on a single device.
+   * This unique identifier should not change if the visitor logs in or out of the website. This
+   * field should NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8
+   * encoded string with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is
+   * returned.
    * @return value or {@code null} for none
    */
   public java.lang.String getUserPseudoId() {
@@ -362,11 +394,12 @@ public final class GoogleCloudDiscoveryengineV1betaAnswerQueryRequest extends co
   }
 
   /**
-   * A unique identifier for tracking visitors. For example, this could be implemented with an HTTP
-   * cookie, which should be able to uniquely identify a visitor on a single device. This unique
-   * identifier should not change if the visitor logs in or out of the website. This field should
-   * NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded string with
-   * a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned.
+   * Optional. A unique identifier for tracking visitors. For example, this could be implemented
+   * with an HTTP cookie, which should be able to uniquely identify a visitor on a single device.
+   * This unique identifier should not change if the visitor logs in or out of the website. This
+   * field should NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8
+   * encoded string with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is
+   * returned.
    * @param userPseudoId userPseudoId or {@code null} for none
    */
   public GoogleCloudDiscoveryengineV1betaAnswerQueryRequest setUserPseudoId(java.lang.String userPseudoId) {

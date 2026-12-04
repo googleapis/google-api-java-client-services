@@ -55,11 +55,13 @@ public final class GoogleCloudDiscoveryengineV1alphaProvisionProjectRequest exte
   private GoogleCloudDiscoveryengineV1alphaIdpConfig idpConfig;
 
   /**
-   * Optional. Runs only the common project-level pre-provisioning steps (service agents, agent
-   * identity pools, project-scoped extension bindings, App Hub registry, Sobi agent default
-   * identity, and Sobi default Model Armor template) without reading or writing the Customer,
-   * Collection, or UserStore tables, CapabilityConfig, tenant project, default engine, or trial
-   * licenses when `true`. Assumes no customer exists yet. Customer-level or non-SOBI fields
+   * Optional. Runs only the common project-level pre-provisioning steps (agent identity pools,
+   * project-scoped extension bindings, App Hub registry, and Sobi agent default identity) without
+   * reading or writing the Customer, Collection, or UserStore tables, CapabilityConfig, tenant
+   * project, default engine, or trial licenses when `true`. Assumes no customer exists yet unless
+   * `provision_intent` is `PROVISION_INTENT_AGENT_INFRA`, which also runs when a Customer row
+   * already exists and ensures the project's `AGENT_MANAGEMENT` `CapabilityConfig`, service agents,
+   * and Sobi default Model Armor template. Customer-level or non-SOBI fields
    * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`, and
    * `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the returned completed
    * `Operation` has an empty response.
@@ -143,11 +145,13 @@ public final class GoogleCloudDiscoveryengineV1alphaProvisionProjectRequest exte
   }
 
   /**
-   * Optional. Runs only the common project-level pre-provisioning steps (service agents, agent
-   * identity pools, project-scoped extension bindings, App Hub registry, Sobi agent default
-   * identity, and Sobi default Model Armor template) without reading or writing the Customer,
-   * Collection, or UserStore tables, CapabilityConfig, tenant project, default engine, or trial
-   * licenses when `true`. Assumes no customer exists yet. Customer-level or non-SOBI fields
+   * Optional. Runs only the common project-level pre-provisioning steps (agent identity pools,
+   * project-scoped extension bindings, App Hub registry, and Sobi agent default identity) without
+   * reading or writing the Customer, Collection, or UserStore tables, CapabilityConfig, tenant
+   * project, default engine, or trial licenses when `true`. Assumes no customer exists yet unless
+   * `provision_intent` is `PROVISION_INTENT_AGENT_INFRA`, which also runs when a Customer row
+   * already exists and ensures the project's `AGENT_MANAGEMENT` `CapabilityConfig`, service agents,
+   * and Sobi default Model Armor template. Customer-level or non-SOBI fields
    * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`, and
    * `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the returned completed
    * `Operation` has an empty response.
@@ -158,11 +162,13 @@ public final class GoogleCloudDiscoveryengineV1alphaProvisionProjectRequest exte
   }
 
   /**
-   * Optional. Runs only the common project-level pre-provisioning steps (service agents, agent
-   * identity pools, project-scoped extension bindings, App Hub registry, Sobi agent default
-   * identity, and Sobi default Model Armor template) without reading or writing the Customer,
-   * Collection, or UserStore tables, CapabilityConfig, tenant project, default engine, or trial
-   * licenses when `true`. Assumes no customer exists yet. Customer-level or non-SOBI fields
+   * Optional. Runs only the common project-level pre-provisioning steps (agent identity pools,
+   * project-scoped extension bindings, App Hub registry, and Sobi agent default identity) without
+   * reading or writing the Customer, Collection, or UserStore tables, CapabilityConfig, tenant
+   * project, default engine, or trial licenses when `true`. Assumes no customer exists yet unless
+   * `provision_intent` is `PROVISION_INTENT_AGENT_INFRA`, which also runs when a Customer row
+   * already exists and ensures the project's `AGENT_MANAGEMENT` `CapabilityConfig`, service agents,
+   * and Sobi default Model Armor template. Customer-level or non-SOBI fields
    * (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`, and
    * `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the returned completed
    * `Operation` has an empty response.

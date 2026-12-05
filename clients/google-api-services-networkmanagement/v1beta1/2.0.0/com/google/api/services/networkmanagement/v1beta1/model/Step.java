@@ -109,6 +109,13 @@ public final class Step extends com.google.api.client.json.GenericJson {
   private DirectVpcEgressConnectionInfo directVpcEgressConnection;
 
   /**
+   * Display information of a serverless direct VPC ingress connection.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private DirectVpcIngressConnectionInfo directVpcIngressConnection;
+
+  /**
    * Display information of a DMS Private Connection.
    * The value may be {@code null}.
    */
@@ -285,6 +292,13 @@ public final class Step extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private RouteInfo route;
+
+  /**
+   * Display information of a Serverless endpoint.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ServerlessEndpointInfo serverlessEndpoint;
 
   /**
    * Display information of a serverless public (external) connection.
@@ -527,6 +541,23 @@ public final class Step extends com.google.api.client.json.GenericJson {
    */
   public Step setDirectVpcEgressConnection(DirectVpcEgressConnectionInfo directVpcEgressConnection) {
     this.directVpcEgressConnection = directVpcEgressConnection;
+    return this;
+  }
+
+  /**
+   * Display information of a serverless direct VPC ingress connection.
+   * @return value or {@code null} for none
+   */
+  public DirectVpcIngressConnectionInfo getDirectVpcIngressConnection() {
+    return directVpcIngressConnection;
+  }
+
+  /**
+   * Display information of a serverless direct VPC ingress connection.
+   * @param directVpcIngressConnection directVpcIngressConnection or {@code null} for none
+   */
+  public Step setDirectVpcIngressConnection(DirectVpcIngressConnectionInfo directVpcIngressConnection) {
+    this.directVpcIngressConnection = directVpcIngressConnection;
     return this;
   }
 
@@ -958,6 +989,23 @@ public final class Step extends com.google.api.client.json.GenericJson {
    */
   public Step setRoute(RouteInfo route) {
     this.route = route;
+    return this;
+  }
+
+  /**
+   * Display information of a Serverless endpoint.
+   * @return value or {@code null} for none
+   */
+  public ServerlessEndpointInfo getServerlessEndpoint() {
+    return serverlessEndpoint;
+  }
+
+  /**
+   * Display information of a Serverless endpoint.
+   * @param serverlessEndpoint serverlessEndpoint or {@code null} for none
+   */
+  public Step setServerlessEndpoint(ServerlessEndpointInfo serverlessEndpoint) {
+    this.serverlessEndpoint = serverlessEndpoint;
     return this;
   }
 

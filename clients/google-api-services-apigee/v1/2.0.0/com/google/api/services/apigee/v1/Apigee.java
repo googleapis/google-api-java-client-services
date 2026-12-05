@@ -49,7 +49,7 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.2 of the Apigee API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.3 of the Apigee API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -15701,13 +15701,14 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
 
         /**
          * Optional. Flag that specifies whether to return an expanded list of apps for the
-         * organization. Defaults to `false`.
+         * organization. Defaults to `false`. **Note**: If set to `true`, the `apigee.apps.get`
+         * permission is required.
          */
         @com.google.api.client.util.Key
         private java.lang.Boolean expand;
 
         /** Optional. Flag that specifies whether to return an expanded list of apps for the organization.
-       Defaults to `false`.
+       Defaults to `false`. **Note**: If set to `true`, the `apigee.apps.get` permission is required.
          */
         public java.lang.Boolean getExpand() {
           return expand;
@@ -15715,7 +15716,8 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
 
         /**
          * Optional. Flag that specifies whether to return an expanded list of apps for the
-         * organization. Defaults to `false`.
+         * organization. Defaults to `false`. **Note**: If set to `true`, the `apigee.apps.get`
+         * permission is required.
          */
         public List setExpand(java.lang.Boolean expand) {
           this.expand = expand;
@@ -15726,7 +15728,8 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
          * Optional. The filter expression to be used to get the list of apps, where filtering can
          * be done on developerEmail, apiProduct, consumerKey, status, appId, appName, appType and
          * appGroup. Examples: "developerEmail=foo@bar.com", "appType=AppGroup", or
-         * "appType=Developer" "filter" is supported from ver 1.10.0 and above.
+         * "appType=Developer" "filter" is supported from ver 1.10.0 and above. **Note**: If set,
+         * the response contains expanded apps and the `apigee.apps.get` permission is required.
          */
         @com.google.api.client.util.Key
         private java.lang.String filter;
@@ -15734,7 +15737,8 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
         /** Optional. The filter expression to be used to get the list of apps, where filtering can be done on
        developerEmail, apiProduct, consumerKey, status, appId, appName, appType and appGroup. Examples:
        "developerEmail=foo@bar.com", "appType=AppGroup", or "appType=Developer" "filter" is supported from
-       ver 1.10.0 and above.
+       ver 1.10.0 and above. **Note**: If set, the response contains expanded apps and the
+       `apigee.apps.get` permission is required.
          */
         public java.lang.String getFilter() {
           return filter;
@@ -15744,7 +15748,8 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
          * Optional. The filter expression to be used to get the list of apps, where filtering can
          * be done on developerEmail, apiProduct, consumerKey, status, appId, appName, appType and
          * appGroup. Examples: "developerEmail=foo@bar.com", "appType=AppGroup", or
-         * "appType=Developer" "filter" is supported from ver 1.10.0 and above.
+         * "appType=Developer" "filter" is supported from ver 1.10.0 and above. **Note**: If set,
+         * the response contains expanded apps and the `apigee.apps.get` permission is required.
          */
         public List setFilter(java.lang.String filter) {
           this.filter = filter;
@@ -15767,17 +15772,24 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
           return this;
         }
 
-        /** Optional. Flag that specifies whether to include credentials in the response. */
+        /**
+         * Optional. Flag that specifies whether to include credentials in the response. **Note**:
+         * If set to `true`, the `apigee.apps.get` permission is required.
+         */
         @com.google.api.client.util.Key
         private java.lang.Boolean includeCred;
 
-        /** Optional. Flag that specifies whether to include credentials in the response.
+        /** Optional. Flag that specifies whether to include credentials in the response. **Note**: If set to
+       `true`, the `apigee.apps.get` permission is required.
          */
         public java.lang.Boolean getIncludeCred() {
           return includeCred;
         }
 
-        /** Optional. Flag that specifies whether to include credentials in the response. */
+        /**
+         * Optional. Flag that specifies whether to include credentials in the response. **Note**:
+         * If set to `true`, the `apigee.apps.get` permission is required.
+         */
         public List setIncludeCred(java.lang.Boolean includeCred) {
           this.includeCred = includeCred;
           return this;
@@ -15809,14 +15821,16 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
         /**
          * Optional. Count of apps a single page can have in the response. If unspecified, at most
          * 1000 apps will be returned. The maximum value is 1000; values above 1000 will be coerced
-         * to 1000. "page_size" is supported from ver 1.10.0 and above.
+         * to 1000. "page_size" is supported from ver 1.10.0 and above. **Note**: If set, the
+         * response contains expanded apps and the `apigee.apps.get` permission is required.
          */
         @com.google.api.client.util.Key
         private java.lang.Integer pageSize;
 
         /** Optional. Count of apps a single page can have in the response. If unspecified, at most 1000 apps
        will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. "page_size"
-       is supported from ver 1.10.0 and above.
+       is supported from ver 1.10.0 and above. **Note**: If set, the response contains expanded apps and
+       the `apigee.apps.get` permission is required.
          */
         public java.lang.Integer getPageSize() {
           return pageSize;
@@ -15825,7 +15839,8 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
         /**
          * Optional. Count of apps a single page can have in the response. If unspecified, at most
          * 1000 apps will be returned. The maximum value is 1000; values above 1000 will be coerced
-         * to 1000. "page_size" is supported from ver 1.10.0 and above.
+         * to 1000. "page_size" is supported from ver 1.10.0 and above. **Note**: If set, the
+         * response contains expanded apps and the `apigee.apps.get` permission is required.
          */
         public List setPageSize(java.lang.Integer pageSize) {
           this.pageSize = pageSize;
@@ -15834,13 +15849,15 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
 
         /**
          * Optional. The starting index record for listing the developers. "page_token" is supported
-         * from ver 1.10.0 and above.
+         * from ver 1.10.0 and above. **Note**: If set, the response contains expanded apps and the
+         * `apigee.apps.get` permission is required.
          */
         @com.google.api.client.util.Key
         private java.lang.String pageToken;
 
         /** Optional. The starting index record for listing the developers. "page_token" is supported from ver
-       1.10.0 and above.
+       1.10.0 and above. **Note**: If set, the response contains expanded apps and the `apigee.apps.get`
+       permission is required.
          */
         public java.lang.String getPageToken() {
           return pageToken;
@@ -15848,7 +15865,8 @@ public class Apigee extends com.google.api.client.googleapis.services.json.Abstr
 
         /**
          * Optional. The starting index record for listing the developers. "page_token" is supported
-         * from ver 1.10.0 and above.
+         * from ver 1.10.0 and above. **Note**: If set, the response contains expanded apps and the
+         * `apigee.apps.get` permission is required.
          */
         public List setPageToken(java.lang.String pageToken) {
           this.pageToken = pageToken;

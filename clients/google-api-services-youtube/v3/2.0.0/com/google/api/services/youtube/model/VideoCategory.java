@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *videoCategory* resource identifies a category that has been or could be associated with
+ * A `videoCategory` resource identifies a category that has been or could be associated with
  * uploaded videos.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
@@ -45,14 +45,14 @@ public final class VideoCategory extends com.google.api.client.json.GenericJson 
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoCategory".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#videoCategory"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the video category, including its title.
+   * The `snippet` object contains basic details about the video category, including its title.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -93,7 +93,7 @@ public final class VideoCategory extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoCategory".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#videoCategory"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -101,7 +101,7 @@ public final class VideoCategory extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoCategory".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#videoCategory"`.
    * @param kind kind or {@code null} for none
    */
   public VideoCategory setKind(java.lang.String kind) {
@@ -110,7 +110,7 @@ public final class VideoCategory extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The snippet object contains basic details about the video category, including its title.
+   * The `snippet` object contains basic details about the video category, including its title.
    * @return value or {@code null} for none
    */
   public VideoCategorySnippet getSnippet() {
@@ -118,7 +118,7 @@ public final class VideoCategory extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The snippet object contains basic details about the video category, including its title.
+   * The `snippet` object contains basic details about the video category, including its title.
    * @param snippet snippet or {@code null} for none
    */
   public VideoCategory setSnippet(VideoCategorySnippet snippet) {

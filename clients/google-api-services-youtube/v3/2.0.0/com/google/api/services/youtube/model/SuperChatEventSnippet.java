@@ -30,21 +30,23 @@ package com.google.api.services.youtube.model;
 public final class SuperChatEventSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The purchase amount, in micros of the purchase currency. e.g., 1 is represented as 1000000.
+   * The purchase amount, in micros of the purchase currency. For example, if the purchase amount is
+   * one dollar, the `snippet.amountMicros` property value is `1000000`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger amountMicros;
 
   /**
-   * Channel id where the event occurred.
+   * The YouTube channel ID that identifies the channel that broadcast the live stream associated
+   * with the Super Chat event.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * The text contents of the comment left by the user.
+   * The text content of the supporter's comment. This property is omitted for Super Sticker events.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,52 +60,66 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   private com.google.api.client.util.DateTime createdAt;
 
   /**
-   * The currency in which the purchase was made. ISO 4217.
+   * The currency in which the purchase was made. The value is an [ISO
+   * 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String currency;
 
   /**
-   * A rendered string that displays the purchase amount and currency (e.g., "$1.00"). The string is
-   * rendered for the given language.
+   * A string, such as `$1.00`, that displays the purchase amount and currency. The string is
+   * rendered using the conventions for the language specified by the [`hl`](https://developers.goog
+   * le.com/youtube/data/reference/rest/v3/superChatEvents/list#body.QUERY_PARAMETERS.hl) request
+   * parameter. By default, display strings use English (`en-US`) formatting (for example, `$1.00`
+   * rather than `1,00 $`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String displayString;
 
   /**
-   * True if this event is a Super Sticker event.
+   * Indicates whether the resource represents a Super Sticker, which is a Super Chat purchase with
+   * an associated sticker image. This property is set to `true` for Super Sticker events and
+   * omitted for Super Chat events; treat a missing value as `false`. When `true`,
+   * `snippet.superStickerMetadata` contains metadata describing the Super Sticker.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isSuperStickerEvent;
 
   /**
-   * The tier for the paid message, which is based on the amount of money spent to purchase the
-   * message.
+   * The tier for the paid message, based on the purchase amount. In a [`liveChatMessage`](https://d
+   * evelopers.google.com/youtube/data/reference/rest/v3/liveChatMessages) resource, this value
+   * appears in `snippet.superChatDetails.tier` (for Super Chats) or
+   * `snippet.superStickerDetails.tier` (for Super Stickers). The tier determines the highlight
+   * color in live chat, the maximum message length, and how long the message stays pinned in the
+   * ticker. For tier details, see the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9178268).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long messageType;
 
   /**
-   * If this event is a Super Sticker event, this field will contain metadata about the Super
-   * Sticker.
+   * Metadata about the Super Sticker. This object is only returned when
+   * `snippet.isSuperStickerEvent` is `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private SuperStickerMetadata superStickerMetadata;
 
   /**
-   * Details about the supporter.
+   * Details about the supporter's channel. In `superChatEvent` resources, `channelUrl` is returned
+   * as a relative path (for example, `/channel/`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ChannelProfileDetails supporterDetails;
 
   /**
-   * The purchase amount, in micros of the purchase currency. e.g., 1 is represented as 1000000.
+   * The purchase amount, in micros of the purchase currency. For example, if the purchase amount is
+   * one dollar, the `snippet.amountMicros` property value is `1000000`.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getAmountMicros() {
@@ -111,7 +127,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The purchase amount, in micros of the purchase currency. e.g., 1 is represented as 1000000.
+   * The purchase amount, in micros of the purchase currency. For example, if the purchase amount is
+   * one dollar, the `snippet.amountMicros` property value is `1000000`.
    * @param amountMicros amountMicros or {@code null} for none
    */
   public SuperChatEventSnippet setAmountMicros(java.math.BigInteger amountMicros) {
@@ -120,7 +137,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * Channel id where the event occurred.
+   * The YouTube channel ID that identifies the channel that broadcast the live stream associated
+   * with the Super Chat event.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -128,7 +146,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * Channel id where the event occurred.
+   * The YouTube channel ID that identifies the channel that broadcast the live stream associated
+   * with the Super Chat event.
    * @param channelId channelId or {@code null} for none
    */
   public SuperChatEventSnippet setChannelId(java.lang.String channelId) {
@@ -137,7 +156,7 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The text contents of the comment left by the user.
+   * The text content of the supporter's comment. This property is omitted for Super Sticker events.
    * @return value or {@code null} for none
    */
   public java.lang.String getCommentText() {
@@ -145,7 +164,7 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The text contents of the comment left by the user.
+   * The text content of the supporter's comment. This property is omitted for Super Sticker events.
    * @param commentText commentText or {@code null} for none
    */
   public SuperChatEventSnippet setCommentText(java.lang.String commentText) {
@@ -171,7 +190,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The currency in which the purchase was made. ISO 4217.
+   * The currency in which the purchase was made. The value is an [ISO
+   * 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
    * @return value or {@code null} for none
    */
   public java.lang.String getCurrency() {
@@ -179,7 +199,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The currency in which the purchase was made. ISO 4217.
+   * The currency in which the purchase was made. The value is an [ISO
+   * 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
    * @param currency currency or {@code null} for none
    */
   public SuperChatEventSnippet setCurrency(java.lang.String currency) {
@@ -188,8 +209,11 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * A rendered string that displays the purchase amount and currency (e.g., "$1.00"). The string is
-   * rendered for the given language.
+   * A string, such as `$1.00`, that displays the purchase amount and currency. The string is
+   * rendered using the conventions for the language specified by the [`hl`](https://developers.goog
+   * le.com/youtube/data/reference/rest/v3/superChatEvents/list#body.QUERY_PARAMETERS.hl) request
+   * parameter. By default, display strings use English (`en-US`) formatting (for example, `$1.00`
+   * rather than `1,00 $`).
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayString() {
@@ -197,8 +221,11 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * A rendered string that displays the purchase amount and currency (e.g., "$1.00"). The string is
-   * rendered for the given language.
+   * A string, such as `$1.00`, that displays the purchase amount and currency. The string is
+   * rendered using the conventions for the language specified by the [`hl`](https://developers.goog
+   * le.com/youtube/data/reference/rest/v3/superChatEvents/list#body.QUERY_PARAMETERS.hl) request
+   * parameter. By default, display strings use English (`en-US`) formatting (for example, `$1.00`
+   * rather than `1,00 $`).
    * @param displayString displayString or {@code null} for none
    */
   public SuperChatEventSnippet setDisplayString(java.lang.String displayString) {
@@ -207,7 +234,10 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * True if this event is a Super Sticker event.
+   * Indicates whether the resource represents a Super Sticker, which is a Super Chat purchase with
+   * an associated sticker image. This property is set to `true` for Super Sticker events and
+   * omitted for Super Chat events; treat a missing value as `false`. When `true`,
+   * `snippet.superStickerMetadata` contains metadata describing the Super Sticker.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsSuperStickerEvent() {
@@ -215,7 +245,10 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * True if this event is a Super Sticker event.
+   * Indicates whether the resource represents a Super Sticker, which is a Super Chat purchase with
+   * an associated sticker image. This property is set to `true` for Super Sticker events and
+   * omitted for Super Chat events; treat a missing value as `false`. When `true`,
+   * `snippet.superStickerMetadata` contains metadata describing the Super Sticker.
    * @param isSuperStickerEvent isSuperStickerEvent or {@code null} for none
    */
   public SuperChatEventSnippet setIsSuperStickerEvent(java.lang.Boolean isSuperStickerEvent) {
@@ -224,8 +257,13 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The tier for the paid message, which is based on the amount of money spent to purchase the
-   * message.
+   * The tier for the paid message, based on the purchase amount. In a [`liveChatMessage`](https://d
+   * evelopers.google.com/youtube/data/reference/rest/v3/liveChatMessages) resource, this value
+   * appears in `snippet.superChatDetails.tier` (for Super Chats) or
+   * `snippet.superStickerDetails.tier` (for Super Stickers). The tier determines the highlight
+   * color in live chat, the maximum message length, and how long the message stays pinned in the
+   * ticker. For tier details, see the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9178268).
    * @return value or {@code null} for none
    */
   public java.lang.Long getMessageType() {
@@ -233,8 +271,13 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The tier for the paid message, which is based on the amount of money spent to purchase the
-   * message.
+   * The tier for the paid message, based on the purchase amount. In a [`liveChatMessage`](https://d
+   * evelopers.google.com/youtube/data/reference/rest/v3/liveChatMessages) resource, this value
+   * appears in `snippet.superChatDetails.tier` (for Super Chats) or
+   * `snippet.superStickerDetails.tier` (for Super Stickers). The tier determines the highlight
+   * color in live chat, the maximum message length, and how long the message stays pinned in the
+   * ticker. For tier details, see the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9178268).
    * @param messageType messageType or {@code null} for none
    */
   public SuperChatEventSnippet setMessageType(java.lang.Long messageType) {
@@ -243,8 +286,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * If this event is a Super Sticker event, this field will contain metadata about the Super
-   * Sticker.
+   * Metadata about the Super Sticker. This object is only returned when
+   * `snippet.isSuperStickerEvent` is `true`.
    * @return value or {@code null} for none
    */
   public SuperStickerMetadata getSuperStickerMetadata() {
@@ -252,8 +295,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * If this event is a Super Sticker event, this field will contain metadata about the Super
-   * Sticker.
+   * Metadata about the Super Sticker. This object is only returned when
+   * `snippet.isSuperStickerEvent` is `true`.
    * @param superStickerMetadata superStickerMetadata or {@code null} for none
    */
   public SuperChatEventSnippet setSuperStickerMetadata(SuperStickerMetadata superStickerMetadata) {
@@ -262,7 +305,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * Details about the supporter.
+   * Details about the supporter's channel. In `superChatEvent` resources, `channelUrl` is returned
+   * as a relative path (for example, `/channel/`).
    * @return value or {@code null} for none
    */
   public ChannelProfileDetails getSupporterDetails() {
@@ -270,7 +314,8 @@ public final class SuperChatEventSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * Details about the supporter.
+   * Details about the supporter's channel. In `superChatEvent` resources, `channelUrl` is returned
+   * as a relative path (for example, `/channel/`).
    * @param supporterDetails supporterDetails or {@code null} for none
    */
   public SuperChatEventSnippet setSupporterDetails(ChannelProfileDetails supporterDetails) {

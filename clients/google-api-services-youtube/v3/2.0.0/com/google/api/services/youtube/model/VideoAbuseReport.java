@@ -37,30 +37,35 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   private java.lang.String comments;
 
   /**
-   * The language that the content was viewed in.
+   * Identifies a language spoken by the reporter (for example, `en-US`) or the language in which
+   * the content was viewed.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String language;
 
   /**
-   * The high-level, or primary, reason that the content is abusive. The value is an abuse report
-   * reason ID.
+   * Required. The high-level, or primary, reason that the content is abusive. The value is an abuse
+   * report reason ID from the `id` property of a resource returned by [`videoAbuseReportReasons.lis
+   * t`](https://developers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String reasonId;
 
   /**
-   * The specific, or secondary, reason that this content is abusive (if available). The value is an
-   * abuse report reason ID that is a valid secondary reason for the primary reason.
+   * The specific, or secondary, reason that this content is abusive (if available). The value is a
+   * `snippet.secondaryReasons[].id` value returned by [`videoAbuseReportReasons.list`](https://deve
+   * lopers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list) that is a valid
+   * secondary reason for the primary reason.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String secondaryReasonId;
 
   /**
-   * The ID that YouTube uses to uniquely identify the video.
+   * Required. The ID that YouTube uses to uniquely identify the video being reported for containing
+   * abusive content.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -84,7 +89,8 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The language that the content was viewed in.
+   * Identifies a language spoken by the reporter (for example, `en-US`) or the language in which
+   * the content was viewed.
    * @return value or {@code null} for none
    */
   public java.lang.String getLanguage() {
@@ -92,7 +98,8 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The language that the content was viewed in.
+   * Identifies a language spoken by the reporter (for example, `en-US`) or the language in which
+   * the content was viewed.
    * @param language language or {@code null} for none
    */
   public VideoAbuseReport setLanguage(java.lang.String language) {
@@ -101,8 +108,9 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The high-level, or primary, reason that the content is abusive. The value is an abuse report
-   * reason ID.
+   * Required. The high-level, or primary, reason that the content is abusive. The value is an abuse
+   * report reason ID from the `id` property of a resource returned by [`videoAbuseReportReasons.lis
+   * t`](https://developers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list).
    * @return value or {@code null} for none
    */
   public java.lang.String getReasonId() {
@@ -110,8 +118,9 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The high-level, or primary, reason that the content is abusive. The value is an abuse report
-   * reason ID.
+   * Required. The high-level, or primary, reason that the content is abusive. The value is an abuse
+   * report reason ID from the `id` property of a resource returned by [`videoAbuseReportReasons.lis
+   * t`](https://developers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list).
    * @param reasonId reasonId or {@code null} for none
    */
   public VideoAbuseReport setReasonId(java.lang.String reasonId) {
@@ -120,8 +129,10 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The specific, or secondary, reason that this content is abusive (if available). The value is an
-   * abuse report reason ID that is a valid secondary reason for the primary reason.
+   * The specific, or secondary, reason that this content is abusive (if available). The value is a
+   * `snippet.secondaryReasons[].id` value returned by [`videoAbuseReportReasons.list`](https://deve
+   * lopers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list) that is a valid
+   * secondary reason for the primary reason.
    * @return value or {@code null} for none
    */
   public java.lang.String getSecondaryReasonId() {
@@ -129,8 +140,10 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The specific, or secondary, reason that this content is abusive (if available). The value is an
-   * abuse report reason ID that is a valid secondary reason for the primary reason.
+   * The specific, or secondary, reason that this content is abusive (if available). The value is a
+   * `snippet.secondaryReasons[].id` value returned by [`videoAbuseReportReasons.list`](https://deve
+   * lopers.google.com/youtube/data/reference/rest/v3/videoAbuseReportReasons/list) that is a valid
+   * secondary reason for the primary reason.
    * @param secondaryReasonId secondaryReasonId or {@code null} for none
    */
   public VideoAbuseReport setSecondaryReasonId(java.lang.String secondaryReasonId) {
@@ -139,7 +152,8 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the video.
+   * Required. The ID that YouTube uses to uniquely identify the video being reported for containing
+   * abusive content.
    * @return value or {@code null} for none
    */
   public java.lang.String getVideoId() {
@@ -147,7 +161,8 @@ public final class VideoAbuseReport extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the video.
+   * Required. The ID that YouTube uses to uniquely identify the video being reported for containing
+   * abusive content.
    * @param videoId videoId or {@code null} for none
    */
   public VideoAbuseReport setVideoId(java.lang.String videoId) {

@@ -52,7 +52,7 @@ public final class VideoGetRatingResponse extends com.google.api.client.json.Gen
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoGetRatingResponse".
+   * `"youtube#videoGetRatingResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -118,7 +118,7 @@ public final class VideoGetRatingResponse extends com.google.api.client.json.Gen
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoGetRatingResponse".
+   * `"youtube#videoGetRatingResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -127,7 +127,7 @@ public final class VideoGetRatingResponse extends com.google.api.client.json.Gen
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoGetRatingResponse".
+   * `"youtube#videoGetRatingResponse"`.
    * @param kind kind or {@code null} for none
    */
   public VideoGetRatingResponse setKind(java.lang.String kind) {

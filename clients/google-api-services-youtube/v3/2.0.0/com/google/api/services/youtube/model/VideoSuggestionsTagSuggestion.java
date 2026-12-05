@@ -30,10 +30,10 @@ package com.google.api.services.youtube.model;
 public final class VideoSuggestionsTagSuggestion extends com.google.api.client.json.GenericJson {
 
   /**
-   * A set of video categories for which the tag is relevant. You can use this information to
-   * display appropriate tag suggestions based on the video category that the video uploader
-   * associates with the video. By default, tag suggestions are relevant for all categories if there
-   * are no restricts defined for the keyword.
+   * A set of category name strings (such as `MUSIC` or `GAMING`) for which the tag is relevant. You
+   * can use this information to display appropriate tag suggestions based on the video category
+   * that the video uploader associates with the video. By default, tag suggestions are relevant for
+   * all categories if there are no restricts defined for the keyword.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -47,10 +47,10 @@ public final class VideoSuggestionsTagSuggestion extends com.google.api.client.j
   private java.lang.String tag;
 
   /**
-   * A set of video categories for which the tag is relevant. You can use this information to
-   * display appropriate tag suggestions based on the video category that the video uploader
-   * associates with the video. By default, tag suggestions are relevant for all categories if there
-   * are no restricts defined for the keyword.
+   * A set of category name strings (such as `MUSIC` or `GAMING`) for which the tag is relevant. You
+   * can use this information to display appropriate tag suggestions based on the video category
+   * that the video uploader associates with the video. By default, tag suggestions are relevant for
+   * all categories if there are no restricts defined for the keyword.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getCategoryRestricts() {
@@ -58,10 +58,10 @@ public final class VideoSuggestionsTagSuggestion extends com.google.api.client.j
   }
 
   /**
-   * A set of video categories for which the tag is relevant. You can use this information to
-   * display appropriate tag suggestions based on the video category that the video uploader
-   * associates with the video. By default, tag suggestions are relevant for all categories if there
-   * are no restricts defined for the keyword.
+   * A set of category name strings (such as `MUSIC` or `GAMING`) for which the tag is relevant. You
+   * can use this information to display appropriate tag suggestions based on the video category
+   * that the video uploader associates with the video. By default, tag suggestions are relevant for
+   * all categories if there are no restricts defined for the keyword.
    * @param categoryRestricts categoryRestricts or {@code null} for none
    */
   public VideoSuggestionsTagSuggestion setCategoryRestricts(java.util.List<java.lang.String> categoryRestricts) {

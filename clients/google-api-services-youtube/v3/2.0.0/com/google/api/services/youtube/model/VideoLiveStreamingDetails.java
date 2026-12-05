@@ -30,11 +30,11 @@ package com.google.api.services.youtube.model;
 public final class VideoLiveStreamingDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID of the currently active live chat attached to this video. This field is filled only if
-   * the video is a currently live broadcast that has live chat. Once the broadcast transitions to
-   * complete this field will be removed and the live chat closed down. For persistent broadcasts
-   * that live chat id will no longer be tied to this video but rather to the new video being
-   * displayed at the persistent page.
+   * The ID of the active live chat attached to this video. This field is populated only if the
+   * video is an active live broadcast with live chat enabled. Once the broadcast transitions to
+   * complete, this field is removed and the live chat closes. For persistent broadcasts, the live
+   * chat ID is no longer tied to this video, and instead moves to the new video displayed on the
+   * persistent page.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -59,14 +59,12 @@ public final class VideoLiveStreamingDetails extends com.google.api.client.json.
   /**
    * The number of viewers watching the broadcast at the time of the request. This count includes
    * co-viewers when multiple people watch together on a television screen. The property and its
-   * value will be present if the broadcast has current viewers and the broadcast owner has not
-   * hidden the viewcount for the video. Note that YouTube stops tracking the number of concurrent
-   * viewers for a broadcast when the broadcast ends. So, this property would not identify the
-   * number of viewers watching an archived video of a live broadcast that already ended. The
-   * concurrent viewer counts that the YouTube Data API returns might differ from the processed,
-   * despammed concurrent viewer counts available through YouTube Analytics. Learn more about live
-   * streaming metrics in the [YouTube Help
-   * Center](https://support.google.com/youtube/answer/2853833).
+   * value are present if the broadcast has active viewers and the broadcast owner hasn't hidden the
+   * viewcount for the video. YouTube stops tracking concurrent viewers when a broadcast ends, so
+   * this property isn't present for archived videos of completed broadcasts. The concurrent viewer
+   * counts that the YouTube Data API returns might differ from the processed, despammed concurrent
+   * viewer counts available through YouTube Analytics. Learn more about live streaming metrics in
+   * the [YouTube Help Center](https://support.google.com/youtube/answer/2853833).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -88,11 +86,11 @@ public final class VideoLiveStreamingDetails extends com.google.api.client.json.
   private com.google.api.client.util.DateTime scheduledStartTime;
 
   /**
-   * The ID of the currently active live chat attached to this video. This field is filled only if
-   * the video is a currently live broadcast that has live chat. Once the broadcast transitions to
-   * complete this field will be removed and the live chat closed down. For persistent broadcasts
-   * that live chat id will no longer be tied to this video but rather to the new video being
-   * displayed at the persistent page.
+   * The ID of the active live chat attached to this video. This field is populated only if the
+   * video is an active live broadcast with live chat enabled. Once the broadcast transitions to
+   * complete, this field is removed and the live chat closes. For persistent broadcasts, the live
+   * chat ID is no longer tied to this video, and instead moves to the new video displayed on the
+   * persistent page.
    * @return value or {@code null} for none
    */
   public java.lang.String getActiveLiveChatId() {
@@ -100,11 +98,11 @@ public final class VideoLiveStreamingDetails extends com.google.api.client.json.
   }
 
   /**
-   * The ID of the currently active live chat attached to this video. This field is filled only if
-   * the video is a currently live broadcast that has live chat. Once the broadcast transitions to
-   * complete this field will be removed and the live chat closed down. For persistent broadcasts
-   * that live chat id will no longer be tied to this video but rather to the new video being
-   * displayed at the persistent page.
+   * The ID of the active live chat attached to this video. This field is populated only if the
+   * video is an active live broadcast with live chat enabled. Once the broadcast transitions to
+   * complete, this field is removed and the live chat closes. For persistent broadcasts, the live
+   * chat ID is no longer tied to this video, and instead moves to the new video displayed on the
+   * persistent page.
    * @param activeLiveChatId activeLiveChatId or {@code null} for none
    */
   public VideoLiveStreamingDetails setActiveLiveChatId(java.lang.String activeLiveChatId) {
@@ -153,14 +151,12 @@ public final class VideoLiveStreamingDetails extends com.google.api.client.json.
   /**
    * The number of viewers watching the broadcast at the time of the request. This count includes
    * co-viewers when multiple people watch together on a television screen. The property and its
-   * value will be present if the broadcast has current viewers and the broadcast owner has not
-   * hidden the viewcount for the video. Note that YouTube stops tracking the number of concurrent
-   * viewers for a broadcast when the broadcast ends. So, this property would not identify the
-   * number of viewers watching an archived video of a live broadcast that already ended. The
-   * concurrent viewer counts that the YouTube Data API returns might differ from the processed,
-   * despammed concurrent viewer counts available through YouTube Analytics. Learn more about live
-   * streaming metrics in the [YouTube Help
-   * Center](https://support.google.com/youtube/answer/2853833).
+   * value are present if the broadcast has active viewers and the broadcast owner hasn't hidden the
+   * viewcount for the video. YouTube stops tracking concurrent viewers when a broadcast ends, so
+   * this property isn't present for archived videos of completed broadcasts. The concurrent viewer
+   * counts that the YouTube Data API returns might differ from the processed, despammed concurrent
+   * viewer counts available through YouTube Analytics. Learn more about live streaming metrics in
+   * the [YouTube Help Center](https://support.google.com/youtube/answer/2853833).
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getConcurrentViewers() {
@@ -170,14 +166,12 @@ public final class VideoLiveStreamingDetails extends com.google.api.client.json.
   /**
    * The number of viewers watching the broadcast at the time of the request. This count includes
    * co-viewers when multiple people watch together on a television screen. The property and its
-   * value will be present if the broadcast has current viewers and the broadcast owner has not
-   * hidden the viewcount for the video. Note that YouTube stops tracking the number of concurrent
-   * viewers for a broadcast when the broadcast ends. So, this property would not identify the
-   * number of viewers watching an archived video of a live broadcast that already ended. The
-   * concurrent viewer counts that the YouTube Data API returns might differ from the processed,
-   * despammed concurrent viewer counts available through YouTube Analytics. Learn more about live
-   * streaming metrics in the [YouTube Help
-   * Center](https://support.google.com/youtube/answer/2853833).
+   * value are present if the broadcast has active viewers and the broadcast owner hasn't hidden the
+   * viewcount for the video. YouTube stops tracking concurrent viewers when a broadcast ends, so
+   * this property isn't present for archived videos of completed broadcasts. The concurrent viewer
+   * counts that the YouTube Data API returns might differ from the processed, despammed concurrent
+   * viewer counts available through YouTube Analytics. Learn more about live streaming metrics in
+   * the [YouTube Help Center](https://support.google.com/youtube/answer/2853833).
    * @param concurrentViewers concurrentViewers or {@code null} for none
    */
   public VideoLiveStreamingDetails setConcurrentViewers(java.math.BigInteger concurrentViewers) {

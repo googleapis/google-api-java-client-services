@@ -30,14 +30,24 @@ package com.google.api.services.youtube.model;
 public final class VideoRecordingDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The geolocation information associated with the video.
+   * Deprecated: Effective June 1, 2017 (`latitude` and `longitude`) and July 9, 2018 (`altitude`).
+   * See the [June 1,
+   * 2017](https://developers.google.com/youtube/data/revision_history#release_notes_06_01_2017) and
+   * [July 9,
+   * 2018](https://developers.google.com/youtube/data/revision_history#release_notes_07_09_2018)
+   * deprecation announcements for details. This field is cleared on `videos.insert` and
+   * `videos.update` requests, though legacy coordinates (with `altitude` set to `0`) can still
+   * appear in `videos.list` responses. The geolocation information associated with the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private GeoPoint location;
 
   /**
-   * The text description of the location where the video was recorded.
+   * Deprecated: Effective June 1, 2017. See the [deprecation announcement](https://developers.googl
+   * e.com/youtube/data/revision_history#release_notes_06_01_2017) for details. This field is
+   * cleared on `videos.insert` and `videos.update` requests, though legacy values can still appear
+   * in `videos.list` responses. The text description of the location where the video was recorded.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -51,7 +61,14 @@ public final class VideoRecordingDetails extends com.google.api.client.json.Gene
   private com.google.api.client.util.DateTime recordingDate;
 
   /**
-   * The geolocation information associated with the video.
+   * Deprecated: Effective June 1, 2017 (`latitude` and `longitude`) and July 9, 2018 (`altitude`).
+   * See the [June 1,
+   * 2017](https://developers.google.com/youtube/data/revision_history#release_notes_06_01_2017) and
+   * [July 9,
+   * 2018](https://developers.google.com/youtube/data/revision_history#release_notes_07_09_2018)
+   * deprecation announcements for details. This field is cleared on `videos.insert` and
+   * `videos.update` requests, though legacy coordinates (with `altitude` set to `0`) can still
+   * appear in `videos.list` responses. The geolocation information associated with the video.
    * @return value or {@code null} for none
    */
   public GeoPoint getLocation() {
@@ -59,7 +76,14 @@ public final class VideoRecordingDetails extends com.google.api.client.json.Gene
   }
 
   /**
-   * The geolocation information associated with the video.
+   * Deprecated: Effective June 1, 2017 (`latitude` and `longitude`) and July 9, 2018 (`altitude`).
+   * See the [June 1,
+   * 2017](https://developers.google.com/youtube/data/revision_history#release_notes_06_01_2017) and
+   * [July 9,
+   * 2018](https://developers.google.com/youtube/data/revision_history#release_notes_07_09_2018)
+   * deprecation announcements for details. This field is cleared on `videos.insert` and
+   * `videos.update` requests, though legacy coordinates (with `altitude` set to `0`) can still
+   * appear in `videos.list` responses. The geolocation information associated with the video.
    * @param location location or {@code null} for none
    */
   public VideoRecordingDetails setLocation(GeoPoint location) {
@@ -68,7 +92,10 @@ public final class VideoRecordingDetails extends com.google.api.client.json.Gene
   }
 
   /**
-   * The text description of the location where the video was recorded.
+   * Deprecated: Effective June 1, 2017. See the [deprecation announcement](https://developers.googl
+   * e.com/youtube/data/revision_history#release_notes_06_01_2017) for details. This field is
+   * cleared on `videos.insert` and `videos.update` requests, though legacy values can still appear
+   * in `videos.list` responses. The text description of the location where the video was recorded.
    * @return value or {@code null} for none
    */
   public java.lang.String getLocationDescription() {
@@ -76,7 +103,10 @@ public final class VideoRecordingDetails extends com.google.api.client.json.Gene
   }
 
   /**
-   * The text description of the location where the video was recorded.
+   * Deprecated: Effective June 1, 2017. See the [deprecation announcement](https://developers.googl
+   * e.com/youtube/data/revision_history#release_notes_06_01_2017) for details. This field is
+   * cleared on `videos.insert` and `videos.update` requests, though legacy values can still appear
+   * in `videos.list` responses. The text description of the location where the video was recorded.
    * @param locationDescription locationDescription or {@code null} for none
    */
   public VideoRecordingDetails setLocationDescription(java.lang.String locationDescription) {

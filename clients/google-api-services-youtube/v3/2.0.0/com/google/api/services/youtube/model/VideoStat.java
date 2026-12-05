@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *VideoStat* resource represents a YouTube video's stats.
+ * A `VideoStat` resource represents a YouTube video's stats.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,8 +30,8 @@ package com.google.api.services.youtube.model;
 public final class VideoStat extends com.google.api.client.json.GenericJson {
 
   /**
-   * Output only. The VideoStatsContentDetails object contains information about the video content,
-   * including the length of the video.
+   * Output only. The `VideoStatsContentDetails` object contains information about the video
+   * content, including the length of the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -53,30 +53,30 @@ public final class VideoStat extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoStats".
+   * `"youtube#videoStats"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * Output only. The VideoStatsSnippet object contains basic details about the video, such publish
-   * time.
+   * Output only. The `VideoStatsSnippet` object contains basic details about the video, such as
+   * publish time.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoStatsSnippet snippet;
 
   /**
-   * Output only. The VideoStatsStatistics object contains statistics about the video.
+   * Output only. The `VideoStatsStatistics` object contains statistics about the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoStatsStatistics statistics;
 
   /**
-   * Output only. The VideoStatsContentDetails object contains information about the video content,
-   * including the length of the video.
+   * Output only. The `VideoStatsContentDetails` object contains information about the video
+   * content, including the length of the video.
    * @return value or {@code null} for none
    */
   public VideoStatsContentDetails getContentDetails() {
@@ -84,8 +84,8 @@ public final class VideoStat extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The VideoStatsContentDetails object contains information about the video content,
-   * including the length of the video.
+   * Output only. The `VideoStatsContentDetails` object contains information about the video
+   * content, including the length of the video.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public VideoStat setContentDetails(VideoStatsContentDetails contentDetails) {
@@ -129,7 +129,7 @@ public final class VideoStat extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoStats".
+   * `"youtube#videoStats"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -138,7 +138,7 @@ public final class VideoStat extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoStats".
+   * `"youtube#videoStats"`.
    * @param kind kind or {@code null} for none
    */
   public VideoStat setKind(java.lang.String kind) {
@@ -147,8 +147,8 @@ public final class VideoStat extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The VideoStatsSnippet object contains basic details about the video, such publish
-   * time.
+   * Output only. The `VideoStatsSnippet` object contains basic details about the video, such as
+   * publish time.
    * @return value or {@code null} for none
    */
   public VideoStatsSnippet getSnippet() {
@@ -156,8 +156,8 @@ public final class VideoStat extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The VideoStatsSnippet object contains basic details about the video, such publish
-   * time.
+   * Output only. The `VideoStatsSnippet` object contains basic details about the video, such as
+   * publish time.
    * @param snippet snippet or {@code null} for none
    */
   public VideoStat setSnippet(VideoStatsSnippet snippet) {
@@ -166,7 +166,7 @@ public final class VideoStat extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The VideoStatsStatistics object contains statistics about the video.
+   * Output only. The `VideoStatsStatistics` object contains statistics about the video.
    * @return value or {@code null} for none
    */
   public VideoStatsStatistics getStatistics() {
@@ -174,7 +174,7 @@ public final class VideoStat extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The VideoStatsStatistics object contains statistics about the video.
+   * Output only. The `VideoStatsStatistics` object contains statistics about the video.
    * @param statistics statistics or {@code null} for none
    */
   public VideoStat setStatistics(VideoStatsStatistics statistics) {

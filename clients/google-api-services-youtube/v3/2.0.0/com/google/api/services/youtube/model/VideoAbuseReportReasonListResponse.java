@@ -44,7 +44,9 @@ public final class VideoAbuseReportReasonListResponse extends com.google.api.cli
   private java.lang.String eventId;
 
   /**
-   * A list of valid abuse reasons that are used with `video.ReportAbuse`.
+   * A list of `videoAbuseReportReason` resources that identify valid reasons for reporting abusive
+   * videos with the [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/res
+   * t/v3/videos/reportAbuse) method.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,7 +108,9 @@ public final class VideoAbuseReportReasonListResponse extends com.google.api.cli
   }
 
   /**
-   * A list of valid abuse reasons that are used with `video.ReportAbuse`.
+   * A list of `videoAbuseReportReason` resources that identify valid reasons for reporting abusive
+   * videos with the [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/res
+   * t/v3/videos/reportAbuse) method.
    * @return value or {@code null} for none
    */
   public java.util.List<VideoAbuseReportReason> getItems() {
@@ -114,7 +118,9 @@ public final class VideoAbuseReportReasonListResponse extends com.google.api.cli
   }
 
   /**
-   * A list of valid abuse reasons that are used with `video.ReportAbuse`.
+   * A list of `videoAbuseReportReason` resources that identify valid reasons for reporting abusive
+   * videos with the [`videos.reportAbuse`](https://developers.google.com/youtube/data/reference/res
+   * t/v3/videos/reportAbuse) method.
    * @param items items or {@code null} for none
    */
   public VideoAbuseReportReasonListResponse setItems(java.util.List<VideoAbuseReportReason> items) {

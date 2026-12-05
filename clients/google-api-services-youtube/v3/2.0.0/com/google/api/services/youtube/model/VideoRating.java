@@ -30,7 +30,8 @@ package com.google.api.services.youtube.model;
 public final class VideoRating extends com.google.api.client.json.GenericJson {
 
   /**
-   * Rating of a video.
+   * The rating that the authorized user gave to the video. A value of `none` indicates the user
+   * hasn't rated the video or removed a previous rating.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -44,7 +45,8 @@ public final class VideoRating extends com.google.api.client.json.GenericJson {
   private java.lang.String videoId;
 
   /**
-   * Rating of a video.
+   * The rating that the authorized user gave to the video. A value of `none` indicates the user
+   * hasn't rated the video or removed a previous rating.
    * @return value or {@code null} for none
    */
   public java.lang.String getRating() {
@@ -52,7 +54,8 @@ public final class VideoRating extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Rating of a video.
+   * The rating that the authorized user gave to the video. A value of `none` indicates the user
+   * hasn't rated the video or removed a previous rating.
    * @param rating rating or {@code null} for none
    */
   public VideoRating setRating(java.lang.String rating) {

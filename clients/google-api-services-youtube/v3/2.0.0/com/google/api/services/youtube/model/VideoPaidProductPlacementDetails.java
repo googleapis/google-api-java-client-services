@@ -17,9 +17,8 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Details about paid content, such as paid product placement, sponsorships or endorsement,
- * contained in a YouTube video and a method to inform viewers of paid promotion. This data can only
- * be retrieved by the video owner.
+ * Details about paid content, such as paid product placement, sponsorships, or endorsement,
+ * contained in a YouTube video and a method to inform viewers of paid promotion.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -32,16 +31,22 @@ package com.google.api.services.youtube.model;
 public final class VideoPaidProductPlacementDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * This boolean represents whether the video contains Paid Product Placement, Studio equivalent:
-   * https://screenshot.googleplex.com/4Me79DE6AfT2ktp.png
+   * Set to `true` if the content uses paid product placement. Set to `false` if the content doesn't
+   * use paid product placement. Omitting the `paidProductPlacementDetails` object leaves the
+   * declaration unset on `videos.insert` and unchanged on `videos.update`; sending
+   * `paidProductPlacementDetails` without this property sets the declaration to `false`. Linking a
+   * `brandPartner` on insert or update automatically sets this property to `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean hasPaidProductPlacement;
 
   /**
-   * This boolean represents whether the video contains Paid Product Placement, Studio equivalent:
-   * https://screenshot.googleplex.com/4Me79DE6AfT2ktp.png
+   * Set to `true` if the content uses paid product placement. Set to `false` if the content doesn't
+   * use paid product placement. Omitting the `paidProductPlacementDetails` object leaves the
+   * declaration unset on `videos.insert` and unchanged on `videos.update`; sending
+   * `paidProductPlacementDetails` without this property sets the declaration to `false`. Linking a
+   * `brandPartner` on insert or update automatically sets this property to `true`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getHasPaidProductPlacement() {
@@ -49,8 +54,11 @@ public final class VideoPaidProductPlacementDetails extends com.google.api.clien
   }
 
   /**
-   * This boolean represents whether the video contains Paid Product Placement, Studio equivalent:
-   * https://screenshot.googleplex.com/4Me79DE6AfT2ktp.png
+   * Set to `true` if the content uses paid product placement. Set to `false` if the content doesn't
+   * use paid product placement. Omitting the `paidProductPlacementDetails` object leaves the
+   * declaration unset on `videos.insert` and unchanged on `videos.update`; sending
+   * `paidProductPlacementDetails` without this property sets the declaration to `false`. Linking a
+   * `brandPartner` on insert or update automatically sets this property to `true`.
    * @param hasPaidProductPlacement hasPaidProductPlacement or {@code null} for none
    */
   public VideoPaidProductPlacementDetails setHasPaidProductPlacement(java.lang.Boolean hasPaidProductPlacement) {

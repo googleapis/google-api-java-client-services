@@ -30,26 +30,49 @@ package com.google.api.services.youtube.model;
 public final class VideoPlayer extends com.google.api.client.json.GenericJson {
 
   /**
+   * The height of the embedded player returned in `player.embedHtml`. Returned only if the request
+   * specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/lis
+   * t#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and
+   * the video's aspect ratio is known.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long embedHeight;
 
   /**
-   * An  tag that embeds a player that will play the video.
+   * An `` tag that embeds a player that plays the video. * If the request specifies [`maxHeight`](h
+   * ttps://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.m
+   * ax_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/
+   * list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), the
+   * embedded player scales proportionally to fit within those dimensions. * If the video's aspect
+   * ratio is unknown, the embedded player defaults to a 4:3 format.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String embedHtml;
 
   /**
-   * The embed width
+   * The width of the embedded player returned in `player.embedHtml`. Returned only if the request
+   * specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/lis
+   * t#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and
+   * the video's aspect ratio is known.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long embedWidth;
 
   /**
+   * The height of the embedded player returned in `player.embedHtml`. Returned only if the request
+   * specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/lis
+   * t#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and
+   * the video's aspect ratio is known.
    * @return value or {@code null} for none
    */
   public java.lang.Long getEmbedHeight() {
@@ -57,6 +80,12 @@ public final class VideoPlayer extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * The height of the embedded player returned in `player.embedHtml`. Returned only if the request
+   * specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/lis
+   * t#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and
+   * the video's aspect ratio is known.
    * @param embedHeight embedHeight or {@code null} for none
    */
   public VideoPlayer setEmbedHeight(java.lang.Long embedHeight) {
@@ -65,7 +94,13 @@ public final class VideoPlayer extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * An  tag that embeds a player that will play the video.
+   * An `` tag that embeds a player that plays the video. * If the request specifies [`maxHeight`](h
+   * ttps://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.m
+   * ax_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/
+   * list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), the
+   * embedded player scales proportionally to fit within those dimensions. * If the video's aspect
+   * ratio is unknown, the embedded player defaults to a 4:3 format.
    * @return value or {@code null} for none
    */
   public java.lang.String getEmbedHtml() {
@@ -73,7 +108,13 @@ public final class VideoPlayer extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * An  tag that embeds a player that will play the video.
+   * An `` tag that embeds a player that plays the video. * If the request specifies [`maxHeight`](h
+   * ttps://developers.google.com/youtube/data/reference/rest/v3/videos/list#body.QUERY_PARAMETERS.m
+   * ax_height) or [`maxWidth`](https://developers.google.com/youtube/data/reference/rest/v3/videos/
+   * list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), the
+   * embedded player scales proportionally to fit within those dimensions. * If the video's aspect
+   * ratio is unknown, the embedded player defaults to a 4:3 format.
    * @param embedHtml embedHtml or {@code null} for none
    */
   public VideoPlayer setEmbedHtml(java.lang.String embedHtml) {
@@ -82,7 +123,12 @@ public final class VideoPlayer extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The embed width
+   * The width of the embedded player returned in `player.embedHtml`. Returned only if the request
+   * specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/lis
+   * t#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and
+   * the video's aspect ratio is known.
    * @return value or {@code null} for none
    */
   public java.lang.Long getEmbedWidth() {
@@ -90,7 +136,12 @@ public final class VideoPlayer extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The embed width
+   * The width of the embedded player returned in `player.embedHtml`. Returned only if the request
+   * specifies [`maxHeight`](https://developers.google.com/youtube/data/reference/rest/v3/videos/lis
+   * t#body.QUERY_PARAMETERS.max_height) or [`maxWidth`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/videos/list#body.QUERY_PARAMETERS.max_width) in
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) and
+   * the video's aspect ratio is known.
    * @param embedWidth embedWidth or {@code null} for none
    */
   public VideoPlayer setEmbedWidth(java.lang.Long embedWidth) {

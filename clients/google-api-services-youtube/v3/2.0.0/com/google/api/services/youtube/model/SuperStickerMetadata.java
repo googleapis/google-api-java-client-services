@@ -31,22 +31,27 @@ public final class SuperStickerMetadata extends com.google.api.client.json.Gener
 
   /**
    * Internationalized alt text that describes the sticker image and any animation associated with
-   * it.
+   * it. The `altTextLanguage` field identifies the language of this text. Set the `hl` request
+   * parameter to retrieve the text in a specific language.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String altText;
 
   /**
-   * Specifies the localization language in which the alt text is returned.
+   * Specifies the localization language in which `altText` is returned. The value is derived from
+   * the `hl` request parameter.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String altTextLanguage;
 
   /**
-   * Unique identifier of the Super Sticker. This is a shorter form of the alt_text that includes
-   * pack name and a recognizable characteristic of the sticker.
+   * Unique identifier of the Super Sticker. This is a shorter form of `altText` that includes the
+   * pack name and a recognizable characteristic of the sticker. The sticker image is displayed in
+   * YouTube live chat, and the image URL isn't available through the API. For reference, see the
+   * [Super Sticker ID to URL mapping
+   * CSV](https://youtube.googleapis.com/super_stickers/sticker_ids_to_urls.csv).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -54,7 +59,8 @@ public final class SuperStickerMetadata extends com.google.api.client.json.Gener
 
   /**
    * Internationalized alt text that describes the sticker image and any animation associated with
-   * it.
+   * it. The `altTextLanguage` field identifies the language of this text. Set the `hl` request
+   * parameter to retrieve the text in a specific language.
    * @return value or {@code null} for none
    */
   public java.lang.String getAltText() {
@@ -63,7 +69,8 @@ public final class SuperStickerMetadata extends com.google.api.client.json.Gener
 
   /**
    * Internationalized alt text that describes the sticker image and any animation associated with
-   * it.
+   * it. The `altTextLanguage` field identifies the language of this text. Set the `hl` request
+   * parameter to retrieve the text in a specific language.
    * @param altText altText or {@code null} for none
    */
   public SuperStickerMetadata setAltText(java.lang.String altText) {
@@ -72,7 +79,8 @@ public final class SuperStickerMetadata extends com.google.api.client.json.Gener
   }
 
   /**
-   * Specifies the localization language in which the alt text is returned.
+   * Specifies the localization language in which `altText` is returned. The value is derived from
+   * the `hl` request parameter.
    * @return value or {@code null} for none
    */
   public java.lang.String getAltTextLanguage() {
@@ -80,7 +88,8 @@ public final class SuperStickerMetadata extends com.google.api.client.json.Gener
   }
 
   /**
-   * Specifies the localization language in which the alt text is returned.
+   * Specifies the localization language in which `altText` is returned. The value is derived from
+   * the `hl` request parameter.
    * @param altTextLanguage altTextLanguage or {@code null} for none
    */
   public SuperStickerMetadata setAltTextLanguage(java.lang.String altTextLanguage) {
@@ -89,8 +98,11 @@ public final class SuperStickerMetadata extends com.google.api.client.json.Gener
   }
 
   /**
-   * Unique identifier of the Super Sticker. This is a shorter form of the alt_text that includes
-   * pack name and a recognizable characteristic of the sticker.
+   * Unique identifier of the Super Sticker. This is a shorter form of `altText` that includes the
+   * pack name and a recognizable characteristic of the sticker. The sticker image is displayed in
+   * YouTube live chat, and the image URL isn't available through the API. For reference, see the
+   * [Super Sticker ID to URL mapping
+   * CSV](https://youtube.googleapis.com/super_stickers/sticker_ids_to_urls.csv).
    * @return value or {@code null} for none
    */
   public java.lang.String getStickerId() {
@@ -98,8 +110,11 @@ public final class SuperStickerMetadata extends com.google.api.client.json.Gener
   }
 
   /**
-   * Unique identifier of the Super Sticker. This is a shorter form of the alt_text that includes
-   * pack name and a recognizable characteristic of the sticker.
+   * Unique identifier of the Super Sticker. This is a shorter form of `altText` that includes the
+   * pack name and a recognizable characteristic of the sticker. The sticker image is displayed in
+   * YouTube live chat, and the image URL isn't available through the API. For reference, see the
+   * [Super Sticker ID to URL mapping
+   * CSV](https://youtube.googleapis.com/super_stickers/sticker_ids_to_urls.csv).
    * @param stickerId stickerId or {@code null} for none
    */
   public SuperStickerMetadata setStickerId(java.lang.String stickerId) {

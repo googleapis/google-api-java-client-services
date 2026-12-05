@@ -17,8 +17,11 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A `__videoAbuseReportReason__` resource identifies a reason that a video could be reported as
- * abusive. Video abuse report reasons are used with `video.ReportAbuse`.
+ * A `videoAbuseReportReason` resource contains information about a reason that a video can be
+ * reported for containing abusive content. When your application calls the [`videos.reportAbuse`](h
+ * ttps://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method to report
+ * an abusive video, the request uses the information from a `videoAbuseReportReason` resource to
+ * identify the reason that the video is being reported.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -38,7 +41,9 @@ public final class VideoAbuseReportReason extends com.google.api.client.json.Gen
   private java.lang.String etag;
 
   /**
-   * The ID of this abuse report reason.
+   * The ID that YouTube uses to identify the reason. When calling the [`videos.reportAbuse`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method, use this
+   * value to set the `reasonId` property.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -77,7 +82,9 @@ public final class VideoAbuseReportReason extends com.google.api.client.json.Gen
   }
 
   /**
-   * The ID of this abuse report reason.
+   * The ID that YouTube uses to identify the reason. When calling the [`videos.reportAbuse`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method, use this
+   * value to set the `reasonId` property.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -85,7 +92,9 @@ public final class VideoAbuseReportReason extends com.google.api.client.json.Gen
   }
 
   /**
-   * The ID of this abuse report reason.
+   * The ID that YouTube uses to identify the reason. When calling the [`videos.reportAbuse`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method, use this
+   * value to set the `reasonId` property.
    * @param id id or {@code null} for none
    */
   public VideoAbuseReportReason setId(java.lang.String id) {

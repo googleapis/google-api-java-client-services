@@ -30,45 +30,47 @@ package com.google.api.services.youtube.model;
 public final class VideoProcessingDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * This value indicates whether video editing suggestions, which might improve video quality or
-   * the playback experience, are available for the video. You can retrieve these suggestions by
-   * requesting the suggestions part in your videos.list() request.
+   * Indicates whether video editing suggestions, which might improve video quality or the playback
+   * experience, are available for the video. Valid values are `available` and `inProgress` (omitted
+   * if `processingStatus` is `terminated`). You can retrieve these suggestions by requesting the
+   * `suggestions` part in your `videos.list` request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String editorSuggestionsAvailability;
 
   /**
-   * This value indicates whether file details are available for the uploaded video. You can
-   * retrieve a video's file details by requesting the fileDetails part in your videos.list()
-   * request.
+   * Indicates whether file details are available for the uploaded video. Valid values are
+   * `available` and `inProgress` (omitted if `processingStatus` is `terminated`). You can retrieve
+   * a video's file details by requesting the `fileDetails` part in your `videos.list` request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String fileDetailsAvailability;
 
   /**
-   * The reason that YouTube failed to process the video. This property will only have a value if
-   * the processingStatus property's value is failed.
+   * The reason that YouTube failed to process the video. This property has a value only if the
+   * `processingStatus` property's value is `failed`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String processingFailureReason;
 
   /**
-   * This value indicates whether the video processing engine has generated suggestions that might
-   * improve YouTube's ability to process the the video, warnings that explain video processing
-   * problems, or errors that cause video processing problems. You can retrieve these suggestions by
-   * requesting the suggestions part in your videos.list() request.
+   * Indicates whether the video processing engine has generated suggestions that might improve
+   * YouTube's ability to process the video, warnings that explain video processing problems, or
+   * errors that cause video processing problems. Valid values are `available` and `inProgress`
+   * (omitted if `processingStatus` is `terminated`). You can retrieve these suggestions by
+   * requesting the `suggestions` part in your `videos.list` request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String processingIssuesAvailability;
 
   /**
-   * The processingProgress object contains information about the progress YouTube has made in
-   * processing the video. The values are really only relevant if the video's processing status is
-   * processing.
+   * The `processingProgress` object contains information about the progress YouTube has made in
+   * processing the video. The values are relevant only if the video's processing status is
+   * `processing`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -83,25 +85,28 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   private java.lang.String processingStatus;
 
   /**
-   * This value indicates whether keyword (tag) suggestions are available for the video. Tags can be
-   * added to a video's metadata to make it easier for other users to find the video. You can
-   * retrieve these suggestions by requesting the suggestions part in your videos.list() request.
+   * Indicates whether keyword (tag) suggestions are available for the video. Valid values are
+   * `available` and `inProgress` (omitted if `processingStatus` is `terminated`). Tags can be added
+   * to a video's metadata to make it easier for other users to find the video. You can retrieve
+   * these suggestions by requesting the `suggestions` part in your `videos.list` request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String tagSuggestionsAvailability;
 
   /**
-   * This value indicates whether thumbnail images have been generated for the video.
+   * Indicates whether thumbnail images have been generated for the video. Valid values are
+   * `available`, `inProgress`, and `notAvailable`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String thumbnailsAvailability;
 
   /**
-   * This value indicates whether video editing suggestions, which might improve video quality or
-   * the playback experience, are available for the video. You can retrieve these suggestions by
-   * requesting the suggestions part in your videos.list() request.
+   * Indicates whether video editing suggestions, which might improve video quality or the playback
+   * experience, are available for the video. Valid values are `available` and `inProgress` (omitted
+   * if `processingStatus` is `terminated`). You can retrieve these suggestions by requesting the
+   * `suggestions` part in your `videos.list` request.
    * @return value or {@code null} for none
    */
   public java.lang.String getEditorSuggestionsAvailability() {
@@ -109,9 +114,10 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether video editing suggestions, which might improve video quality or
-   * the playback experience, are available for the video. You can retrieve these suggestions by
-   * requesting the suggestions part in your videos.list() request.
+   * Indicates whether video editing suggestions, which might improve video quality or the playback
+   * experience, are available for the video. Valid values are `available` and `inProgress` (omitted
+   * if `processingStatus` is `terminated`). You can retrieve these suggestions by requesting the
+   * `suggestions` part in your `videos.list` request.
    * @param editorSuggestionsAvailability editorSuggestionsAvailability or {@code null} for none
    */
   public VideoProcessingDetails setEditorSuggestionsAvailability(java.lang.String editorSuggestionsAvailability) {
@@ -120,9 +126,9 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether file details are available for the uploaded video. You can
-   * retrieve a video's file details by requesting the fileDetails part in your videos.list()
-   * request.
+   * Indicates whether file details are available for the uploaded video. Valid values are
+   * `available` and `inProgress` (omitted if `processingStatus` is `terminated`). You can retrieve
+   * a video's file details by requesting the `fileDetails` part in your `videos.list` request.
    * @return value or {@code null} for none
    */
   public java.lang.String getFileDetailsAvailability() {
@@ -130,9 +136,9 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether file details are available for the uploaded video. You can
-   * retrieve a video's file details by requesting the fileDetails part in your videos.list()
-   * request.
+   * Indicates whether file details are available for the uploaded video. Valid values are
+   * `available` and `inProgress` (omitted if `processingStatus` is `terminated`). You can retrieve
+   * a video's file details by requesting the `fileDetails` part in your `videos.list` request.
    * @param fileDetailsAvailability fileDetailsAvailability or {@code null} for none
    */
   public VideoProcessingDetails setFileDetailsAvailability(java.lang.String fileDetailsAvailability) {
@@ -141,8 +147,8 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * The reason that YouTube failed to process the video. This property will only have a value if
-   * the processingStatus property's value is failed.
+   * The reason that YouTube failed to process the video. This property has a value only if the
+   * `processingStatus` property's value is `failed`.
    * @return value or {@code null} for none
    */
   public java.lang.String getProcessingFailureReason() {
@@ -150,8 +156,8 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * The reason that YouTube failed to process the video. This property will only have a value if
-   * the processingStatus property's value is failed.
+   * The reason that YouTube failed to process the video. This property has a value only if the
+   * `processingStatus` property's value is `failed`.
    * @param processingFailureReason processingFailureReason or {@code null} for none
    */
   public VideoProcessingDetails setProcessingFailureReason(java.lang.String processingFailureReason) {
@@ -160,10 +166,11 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether the video processing engine has generated suggestions that might
-   * improve YouTube's ability to process the the video, warnings that explain video processing
-   * problems, or errors that cause video processing problems. You can retrieve these suggestions by
-   * requesting the suggestions part in your videos.list() request.
+   * Indicates whether the video processing engine has generated suggestions that might improve
+   * YouTube's ability to process the video, warnings that explain video processing problems, or
+   * errors that cause video processing problems. Valid values are `available` and `inProgress`
+   * (omitted if `processingStatus` is `terminated`). You can retrieve these suggestions by
+   * requesting the `suggestions` part in your `videos.list` request.
    * @return value or {@code null} for none
    */
   public java.lang.String getProcessingIssuesAvailability() {
@@ -171,10 +178,11 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether the video processing engine has generated suggestions that might
-   * improve YouTube's ability to process the the video, warnings that explain video processing
-   * problems, or errors that cause video processing problems. You can retrieve these suggestions by
-   * requesting the suggestions part in your videos.list() request.
+   * Indicates whether the video processing engine has generated suggestions that might improve
+   * YouTube's ability to process the video, warnings that explain video processing problems, or
+   * errors that cause video processing problems. Valid values are `available` and `inProgress`
+   * (omitted if `processingStatus` is `terminated`). You can retrieve these suggestions by
+   * requesting the `suggestions` part in your `videos.list` request.
    * @param processingIssuesAvailability processingIssuesAvailability or {@code null} for none
    */
   public VideoProcessingDetails setProcessingIssuesAvailability(java.lang.String processingIssuesAvailability) {
@@ -183,9 +191,9 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * The processingProgress object contains information about the progress YouTube has made in
-   * processing the video. The values are really only relevant if the video's processing status is
-   * processing.
+   * The `processingProgress` object contains information about the progress YouTube has made in
+   * processing the video. The values are relevant only if the video's processing status is
+   * `processing`.
    * @return value or {@code null} for none
    */
   public VideoProcessingDetailsProcessingProgress getProcessingProgress() {
@@ -193,9 +201,9 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * The processingProgress object contains information about the progress YouTube has made in
-   * processing the video. The values are really only relevant if the video's processing status is
-   * processing.
+   * The `processingProgress` object contains information about the progress YouTube has made in
+   * processing the video. The values are relevant only if the video's processing status is
+   * `processing`.
    * @param processingProgress processingProgress or {@code null} for none
    */
   public VideoProcessingDetails setProcessingProgress(VideoProcessingDetailsProcessingProgress processingProgress) {
@@ -223,9 +231,10 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether keyword (tag) suggestions are available for the video. Tags can be
-   * added to a video's metadata to make it easier for other users to find the video. You can
-   * retrieve these suggestions by requesting the suggestions part in your videos.list() request.
+   * Indicates whether keyword (tag) suggestions are available for the video. Valid values are
+   * `available` and `inProgress` (omitted if `processingStatus` is `terminated`). Tags can be added
+   * to a video's metadata to make it easier for other users to find the video. You can retrieve
+   * these suggestions by requesting the `suggestions` part in your `videos.list` request.
    * @return value or {@code null} for none
    */
   public java.lang.String getTagSuggestionsAvailability() {
@@ -233,9 +242,10 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether keyword (tag) suggestions are available for the video. Tags can be
-   * added to a video's metadata to make it easier for other users to find the video. You can
-   * retrieve these suggestions by requesting the suggestions part in your videos.list() request.
+   * Indicates whether keyword (tag) suggestions are available for the video. Valid values are
+   * `available` and `inProgress` (omitted if `processingStatus` is `terminated`). Tags can be added
+   * to a video's metadata to make it easier for other users to find the video. You can retrieve
+   * these suggestions by requesting the `suggestions` part in your `videos.list` request.
    * @param tagSuggestionsAvailability tagSuggestionsAvailability or {@code null} for none
    */
   public VideoProcessingDetails setTagSuggestionsAvailability(java.lang.String tagSuggestionsAvailability) {
@@ -244,7 +254,8 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether thumbnail images have been generated for the video.
+   * Indicates whether thumbnail images have been generated for the video. Valid values are
+   * `available`, `inProgress`, and `notAvailable`.
    * @return value or {@code null} for none
    */
   public java.lang.String getThumbnailsAvailability() {
@@ -252,7 +263,8 @@ public final class VideoProcessingDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * This value indicates whether thumbnail images have been generated for the video.
+   * Indicates whether thumbnail images have been generated for the video. Valid values are
+   * `available`, `inProgress`, and `notAvailable`.
    * @param thumbnailsAvailability thumbnailsAvailability or {@code null} for none
    */
   public VideoProcessingDetails setThumbnailsAvailability(java.lang.String thumbnailsAvailability) {

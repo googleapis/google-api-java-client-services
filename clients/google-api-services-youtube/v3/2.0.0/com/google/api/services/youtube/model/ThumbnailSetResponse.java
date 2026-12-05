@@ -58,7 +58,7 @@ public final class ThumbnailSetResponse extends com.google.api.client.json.Gener
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#thumbnailSetResponse".
+   * `"youtube#thumbnailSetResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -124,7 +124,7 @@ public final class ThumbnailSetResponse extends com.google.api.client.json.Gener
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#thumbnailSetResponse".
+   * `"youtube#thumbnailSetResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -133,7 +133,7 @@ public final class ThumbnailSetResponse extends com.google.api.client.json.Gener
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#thumbnailSetResponse".
+   * `"youtube#thumbnailSetResponse"`.
    * @param kind kind or {@code null} for none
    */
   public ThumbnailSetResponse setKind(java.lang.String kind) {

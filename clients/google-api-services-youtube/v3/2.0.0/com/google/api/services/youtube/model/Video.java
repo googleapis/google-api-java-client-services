@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *video* resource represents a YouTube video.
+ * A `video` resource represents a YouTube video.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -37,14 +37,17 @@ public final class Video extends com.google.api.client.json.GenericJson {
   private VideoAgeGating ageGating;
 
   /**
+   * The `brandPartner` object contains details about the brand partner linked to the video for
+   * Creator Initiated Brand Partner Access (CI BPA). Linking a brand partner automatically sets
+   * `paidProductPlacementDetails.hasPaidProductPlacement` to `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private BrandPartner brandPartner;
 
   /**
-   * The contentDetails object contains information about the video content, including the length of
-   * the video and its aspect ratio.
+   * The `contentDetails` object contains information about the video content, including the length
+   * of the video and an indication of whether captions are available for the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,9 +61,11 @@ public final class Video extends com.google.api.client.json.GenericJson {
   private java.lang.String etag;
 
   /**
-   * The fileDetails object encapsulates information about the video file that was uploaded to
+   * The `fileDetails` object encapsulates information about the video file that was uploaded to
    * YouTube, including the file's resolution, duration, audio and video codecs, stream bitrates,
-   * and more. This data can only be retrieved by the video owner.
+   * and more. This data can only be retrieved by the video owner. Full file details are returned
+   * only when `processingDetails.fileDetailsAvailability` is `available` (basic fields such as
+   * `fileName` and `fileSize` can still appear from upload metadata).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -74,15 +79,15 @@ public final class Video extends com.google.api.client.json.GenericJson {
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#video".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#video"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The liveStreamingDetails object contains metadata about a live video broadcast. The object will
-   * only be present in a video resource if the video is an upcoming, live, or completed live
+   * The `liveStreamingDetails` object contains metadata about a live video broadcast. The object is
+   * only present in a `video` resource if the video is an upcoming, live, or completed live
    * broadcast.
    * The value may be {@code null}.
    */
@@ -90,15 +95,19 @@ public final class Video extends com.google.api.client.json.GenericJson {
   private VideoLiveStreamingDetails liveStreamingDetails;
 
   /**
-   * The localizations object contains localized versions of the basic details about the video, such
-   * as its title and description.
+   * The `localizations` object contains localized versions of the basic details about the video,
+   * such as its title and description. Each key is a [BCP-47](https://tools.ietf.org/html/bcp47)
+   * language code, and its value contains localized `title` and `description` properties. Setting
+   * non-empty `localizations` requires `snippet.defaultLanguage` (or an existing default language
+   * on update). On update, a non-empty `localizations` map replaces existing non-default
+   * localizations.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.Map<String, VideoLocalization> localizations;
 
   /**
-   * The monetizationDetails object encapsulates information about the monetization status of the
+   * The `monetizationDetails` object encapsulates information about the monetization status of the
    * video.
    * The value may be {@code null}.
    */
@@ -106,13 +115,15 @@ public final class Video extends com.google.api.client.json.GenericJson {
   private VideoMonetizationDetails monetizationDetails;
 
   /**
+   * The `paidProductPlacementDetails` object contains information about paid product placement in
+   * the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoPaidProductPlacementDetails paidProductPlacementDetails;
 
   /**
-   * The player object contains information that you would use to play the video in an embedded
+   * The `player` object contains information that you would use to play the video in an embedded
    * player.
    * The value may be {@code null}.
    */
@@ -120,12 +131,12 @@ public final class Video extends com.google.api.client.json.GenericJson {
   private VideoPlayer player;
 
   /**
-   * The processingDetails object encapsulates information about YouTube's progress in processing
-   * the uploaded video file. The properties in the object identify the current processing status
-   * and an estimate of the time remaining until YouTube finishes processing the video. This part
-   * also indicates whether different types of data or content, such as file details or thumbnail
-   * images, are available for the video. The processingProgress object is designed to be polled so
-   * that the video uploaded can track the progress that YouTube has made in processing the uploaded
+   * The `processingDetails` object encapsulates information about YouTube's progress in processing
+   * the uploaded video file. The properties in the object identify the processing status and an
+   * estimate of the time remaining until YouTube finishes processing the video. This part also
+   * indicates whether different types of data or content, such as file details or thumbnail images,
+   * are available for the video. The `processingProgress` object is designed to be polled so that
+   * the video uploader can track the progress that YouTube has made in processing the uploaded
    * video file. This data can only be retrieved by the video owner.
    * The value may be {@code null}.
    */
@@ -133,36 +144,38 @@ public final class Video extends com.google.api.client.json.GenericJson {
   private VideoProcessingDetails processingDetails;
 
   /**
+   * Deprecated: This part is never populated. The `projectDetails` object contains information
+   * about the project specific video metadata.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoProjectDetails projectDetails;
 
   /**
-   * The recordingDetails object encapsulates information about the location, date and address where
-   * the video was recorded.
+   * The `recordingDetails` object encapsulates information about the location, date, and address
+   * where the video was recorded.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoRecordingDetails recordingDetails;
 
   /**
-   * The snippet object contains basic details about the video, such as its title, description, and
-   * category.
+   * The `snippet` object contains basic details about the video, such as its title, description,
+   * and category.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoSnippet snippet;
 
   /**
-   * The statistics object contains statistics about the video.
+   * The `statistics` object contains statistics about the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoStatistics statistics;
 
   /**
-   * The status object contains information about the video's uploading, processing, and privacy
+   * The `status` object contains information about the video's uploading, processing, and privacy
    * statuses.
    * The value may be {@code null}.
    */
@@ -170,17 +183,19 @@ public final class Video extends com.google.api.client.json.GenericJson {
   private VideoStatus status;
 
   /**
-   * The suggestions object encapsulates suggestions that identify opportunities to improve the
+   * The `suggestions` object encapsulates suggestions that identify opportunities to improve the
    * video quality or the metadata for the uploaded video. This data can only be retrieved by the
-   * video owner.
+   * video owner. The `suggestions` object is returned when processing issues, tag suggestions, or
+   * editor suggestions are available (`processingDetails.processingIssuesAvailability`,
+   * `processingDetails.tagSuggestionsAvailability`, or
+   * `processingDetails.editorSuggestionsAvailability` is `available`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoSuggestions suggestions;
 
   /**
-   * The topicDetails object encapsulates information about [Freebase](http://www.freebase.com)
-   * topics associated with the video.
+   * The `topicDetails` object encapsulates information about topics associated with the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -204,6 +219,9 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * The `brandPartner` object contains details about the brand partner linked to the video for
+   * Creator Initiated Brand Partner Access (CI BPA). Linking a brand partner automatically sets
+   * `paidProductPlacementDetails.hasPaidProductPlacement` to `true`.
    * @return value or {@code null} for none
    */
   public BrandPartner getBrandPartner() {
@@ -211,6 +229,9 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * The `brandPartner` object contains details about the brand partner linked to the video for
+   * Creator Initiated Brand Partner Access (CI BPA). Linking a brand partner automatically sets
+   * `paidProductPlacementDetails.hasPaidProductPlacement` to `true`.
    * @param brandPartner brandPartner or {@code null} for none
    */
   public Video setBrandPartner(BrandPartner brandPartner) {
@@ -219,8 +240,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The contentDetails object contains information about the video content, including the length of
-   * the video and its aspect ratio.
+   * The `contentDetails` object contains information about the video content, including the length
+   * of the video and an indication of whether captions are available for the video.
    * @return value or {@code null} for none
    */
   public VideoContentDetails getContentDetails() {
@@ -228,8 +249,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The contentDetails object contains information about the video content, including the length of
-   * the video and its aspect ratio.
+   * The `contentDetails` object contains information about the video content, including the length
+   * of the video and an indication of whether captions are available for the video.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public Video setContentDetails(VideoContentDetails contentDetails) {
@@ -255,9 +276,11 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The fileDetails object encapsulates information about the video file that was uploaded to
+   * The `fileDetails` object encapsulates information about the video file that was uploaded to
    * YouTube, including the file's resolution, duration, audio and video codecs, stream bitrates,
-   * and more. This data can only be retrieved by the video owner.
+   * and more. This data can only be retrieved by the video owner. Full file details are returned
+   * only when `processingDetails.fileDetailsAvailability` is `available` (basic fields such as
+   * `fileName` and `fileSize` can still appear from upload metadata).
    * @return value or {@code null} for none
    */
   public VideoFileDetails getFileDetails() {
@@ -265,9 +288,11 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The fileDetails object encapsulates information about the video file that was uploaded to
+   * The `fileDetails` object encapsulates information about the video file that was uploaded to
    * YouTube, including the file's resolution, duration, audio and video codecs, stream bitrates,
-   * and more. This data can only be retrieved by the video owner.
+   * and more. This data can only be retrieved by the video owner. Full file details are returned
+   * only when `processingDetails.fileDetailsAvailability` is `available` (basic fields such as
+   * `fileName` and `fileSize` can still appear from upload metadata).
    * @param fileDetails fileDetails or {@code null} for none
    */
   public Video setFileDetails(VideoFileDetails fileDetails) {
@@ -293,7 +318,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#video".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#video"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -301,7 +326,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#video".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#video"`.
    * @param kind kind or {@code null} for none
    */
   public Video setKind(java.lang.String kind) {
@@ -310,8 +335,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The liveStreamingDetails object contains metadata about a live video broadcast. The object will
-   * only be present in a video resource if the video is an upcoming, live, or completed live
+   * The `liveStreamingDetails` object contains metadata about a live video broadcast. The object is
+   * only present in a `video` resource if the video is an upcoming, live, or completed live
    * broadcast.
    * @return value or {@code null} for none
    */
@@ -320,8 +345,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The liveStreamingDetails object contains metadata about a live video broadcast. The object will
-   * only be present in a video resource if the video is an upcoming, live, or completed live
+   * The `liveStreamingDetails` object contains metadata about a live video broadcast. The object is
+   * only present in a `video` resource if the video is an upcoming, live, or completed live
    * broadcast.
    * @param liveStreamingDetails liveStreamingDetails or {@code null} for none
    */
@@ -331,8 +356,12 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The localizations object contains localized versions of the basic details about the video, such
-   * as its title and description.
+   * The `localizations` object contains localized versions of the basic details about the video,
+   * such as its title and description. Each key is a [BCP-47](https://tools.ietf.org/html/bcp47)
+   * language code, and its value contains localized `title` and `description` properties. Setting
+   * non-empty `localizations` requires `snippet.defaultLanguage` (or an existing default language
+   * on update). On update, a non-empty `localizations` map replaces existing non-default
+   * localizations.
    * @return value or {@code null} for none
    */
   public java.util.Map<String, VideoLocalization> getLocalizations() {
@@ -340,8 +369,12 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The localizations object contains localized versions of the basic details about the video, such
-   * as its title and description.
+   * The `localizations` object contains localized versions of the basic details about the video,
+   * such as its title and description. Each key is a [BCP-47](https://tools.ietf.org/html/bcp47)
+   * language code, and its value contains localized `title` and `description` properties. Setting
+   * non-empty `localizations` requires `snippet.defaultLanguage` (or an existing default language
+   * on update). On update, a non-empty `localizations` map replaces existing non-default
+   * localizations.
    * @param localizations localizations or {@code null} for none
    */
   public Video setLocalizations(java.util.Map<String, VideoLocalization> localizations) {
@@ -350,7 +383,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The monetizationDetails object encapsulates information about the monetization status of the
+   * The `monetizationDetails` object encapsulates information about the monetization status of the
    * video.
    * @return value or {@code null} for none
    */
@@ -359,7 +392,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The monetizationDetails object encapsulates information about the monetization status of the
+   * The `monetizationDetails` object encapsulates information about the monetization status of the
    * video.
    * @param monetizationDetails monetizationDetails or {@code null} for none
    */
@@ -369,6 +402,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * The `paidProductPlacementDetails` object contains information about paid product placement in
+   * the video.
    * @return value or {@code null} for none
    */
   public VideoPaidProductPlacementDetails getPaidProductPlacementDetails() {
@@ -376,6 +411,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * The `paidProductPlacementDetails` object contains information about paid product placement in
+   * the video.
    * @param paidProductPlacementDetails paidProductPlacementDetails or {@code null} for none
    */
   public Video setPaidProductPlacementDetails(VideoPaidProductPlacementDetails paidProductPlacementDetails) {
@@ -384,7 +421,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The player object contains information that you would use to play the video in an embedded
+   * The `player` object contains information that you would use to play the video in an embedded
    * player.
    * @return value or {@code null} for none
    */
@@ -393,7 +430,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The player object contains information that you would use to play the video in an embedded
+   * The `player` object contains information that you would use to play the video in an embedded
    * player.
    * @param player player or {@code null} for none
    */
@@ -403,12 +440,12 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The processingDetails object encapsulates information about YouTube's progress in processing
-   * the uploaded video file. The properties in the object identify the current processing status
-   * and an estimate of the time remaining until YouTube finishes processing the video. This part
-   * also indicates whether different types of data or content, such as file details or thumbnail
-   * images, are available for the video. The processingProgress object is designed to be polled so
-   * that the video uploaded can track the progress that YouTube has made in processing the uploaded
+   * The `processingDetails` object encapsulates information about YouTube's progress in processing
+   * the uploaded video file. The properties in the object identify the processing status and an
+   * estimate of the time remaining until YouTube finishes processing the video. This part also
+   * indicates whether different types of data or content, such as file details or thumbnail images,
+   * are available for the video. The `processingProgress` object is designed to be polled so that
+   * the video uploader can track the progress that YouTube has made in processing the uploaded
    * video file. This data can only be retrieved by the video owner.
    * @return value or {@code null} for none
    */
@@ -417,12 +454,12 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The processingDetails object encapsulates information about YouTube's progress in processing
-   * the uploaded video file. The properties in the object identify the current processing status
-   * and an estimate of the time remaining until YouTube finishes processing the video. This part
-   * also indicates whether different types of data or content, such as file details or thumbnail
-   * images, are available for the video. The processingProgress object is designed to be polled so
-   * that the video uploaded can track the progress that YouTube has made in processing the uploaded
+   * The `processingDetails` object encapsulates information about YouTube's progress in processing
+   * the uploaded video file. The properties in the object identify the processing status and an
+   * estimate of the time remaining until YouTube finishes processing the video. This part also
+   * indicates whether different types of data or content, such as file details or thumbnail images,
+   * are available for the video. The `processingProgress` object is designed to be polled so that
+   * the video uploader can track the progress that YouTube has made in processing the uploaded
    * video file. This data can only be retrieved by the video owner.
    * @param processingDetails processingDetails or {@code null} for none
    */
@@ -432,6 +469,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Deprecated: This part is never populated. The `projectDetails` object contains information
+   * about the project specific video metadata.
    * @return value or {@code null} for none
    */
   public VideoProjectDetails getProjectDetails() {
@@ -439,6 +478,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Deprecated: This part is never populated. The `projectDetails` object contains information
+   * about the project specific video metadata.
    * @param projectDetails projectDetails or {@code null} for none
    */
   public Video setProjectDetails(VideoProjectDetails projectDetails) {
@@ -447,8 +488,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The recordingDetails object encapsulates information about the location, date and address where
-   * the video was recorded.
+   * The `recordingDetails` object encapsulates information about the location, date, and address
+   * where the video was recorded.
    * @return value or {@code null} for none
    */
   public VideoRecordingDetails getRecordingDetails() {
@@ -456,8 +497,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The recordingDetails object encapsulates information about the location, date and address where
-   * the video was recorded.
+   * The `recordingDetails` object encapsulates information about the location, date, and address
+   * where the video was recorded.
    * @param recordingDetails recordingDetails or {@code null} for none
    */
   public Video setRecordingDetails(VideoRecordingDetails recordingDetails) {
@@ -466,8 +507,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the video, such as its title, description, and
-   * category.
+   * The `snippet` object contains basic details about the video, such as its title, description,
+   * and category.
    * @return value or {@code null} for none
    */
   public VideoSnippet getSnippet() {
@@ -475,8 +516,8 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the video, such as its title, description, and
-   * category.
+   * The `snippet` object contains basic details about the video, such as its title, description,
+   * and category.
    * @param snippet snippet or {@code null} for none
    */
   public Video setSnippet(VideoSnippet snippet) {
@@ -485,7 +526,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The statistics object contains statistics about the video.
+   * The `statistics` object contains statistics about the video.
    * @return value or {@code null} for none
    */
   public VideoStatistics getStatistics() {
@@ -493,7 +534,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The statistics object contains statistics about the video.
+   * The `statistics` object contains statistics about the video.
    * @param statistics statistics or {@code null} for none
    */
   public Video setStatistics(VideoStatistics statistics) {
@@ -502,7 +543,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status object contains information about the video's uploading, processing, and privacy
+   * The `status` object contains information about the video's uploading, processing, and privacy
    * statuses.
    * @return value or {@code null} for none
    */
@@ -511,7 +552,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status object contains information about the video's uploading, processing, and privacy
+   * The `status` object contains information about the video's uploading, processing, and privacy
    * statuses.
    * @param status status or {@code null} for none
    */
@@ -521,9 +562,12 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The suggestions object encapsulates suggestions that identify opportunities to improve the
+   * The `suggestions` object encapsulates suggestions that identify opportunities to improve the
    * video quality or the metadata for the uploaded video. This data can only be retrieved by the
-   * video owner.
+   * video owner. The `suggestions` object is returned when processing issues, tag suggestions, or
+   * editor suggestions are available (`processingDetails.processingIssuesAvailability`,
+   * `processingDetails.tagSuggestionsAvailability`, or
+   * `processingDetails.editorSuggestionsAvailability` is `available`).
    * @return value or {@code null} for none
    */
   public VideoSuggestions getSuggestions() {
@@ -531,9 +575,12 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The suggestions object encapsulates suggestions that identify opportunities to improve the
+   * The `suggestions` object encapsulates suggestions that identify opportunities to improve the
    * video quality or the metadata for the uploaded video. This data can only be retrieved by the
-   * video owner.
+   * video owner. The `suggestions` object is returned when processing issues, tag suggestions, or
+   * editor suggestions are available (`processingDetails.processingIssuesAvailability`,
+   * `processingDetails.tagSuggestionsAvailability`, or
+   * `processingDetails.editorSuggestionsAvailability` is `available`).
    * @param suggestions suggestions or {@code null} for none
    */
   public Video setSuggestions(VideoSuggestions suggestions) {
@@ -542,8 +589,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The topicDetails object encapsulates information about [Freebase](http://www.freebase.com)
-   * topics associated with the video.
+   * The `topicDetails` object encapsulates information about topics associated with the video.
    * @return value or {@code null} for none
    */
   public VideoTopicDetails getTopicDetails() {
@@ -551,8 +597,7 @@ public final class Video extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The topicDetails object encapsulates information about [Freebase](http://www.freebase.com)
-   * topics associated with the video.
+   * The `topicDetails` object encapsulates information about topics associated with the video.
    * @param topicDetails topicDetails or {@code null} for none
    */
   public Video setTopicDetails(VideoTopicDetails topicDetails) {

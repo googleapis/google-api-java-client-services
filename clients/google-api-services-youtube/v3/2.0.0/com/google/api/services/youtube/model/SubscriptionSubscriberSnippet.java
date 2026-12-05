@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Basic details about a subscription's subscriber including title, description, channel ID and
+ * Basic details about a subscription's subscriber, including title, description, channel ID, and
  * thumbnails.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
@@ -31,35 +31,37 @@ package com.google.api.services.youtube.model;
 public final class SubscriptionSubscriberSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The channel ID of the subscriber.
+   * Output only. The ID that YouTube assigns to uniquely identify the subscriber's channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * The description of the subscriber.
+   * Output only. The description of the subscriber's channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
-   * Thumbnails for this subscriber.
+   * Output only. Thumbnail images for the subscriber's channel. Subscriptions populate only the
+   * `default` (88x88 px), `medium` (240x240 px), and `high` (800x800 px) `url` fields without
+   * `width` or `height` values.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ThumbnailDetails thumbnails;
 
   /**
-   * The title of the subscriber.
+   * Output only. The title of the subscriber's channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * The channel ID of the subscriber.
+   * Output only. The ID that YouTube assigns to uniquely identify the subscriber's channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -67,7 +69,7 @@ public final class SubscriptionSubscriberSnippet extends com.google.api.client.j
   }
 
   /**
-   * The channel ID of the subscriber.
+   * Output only. The ID that YouTube assigns to uniquely identify the subscriber's channel.
    * @param channelId channelId or {@code null} for none
    */
   public SubscriptionSubscriberSnippet setChannelId(java.lang.String channelId) {
@@ -76,7 +78,7 @@ public final class SubscriptionSubscriberSnippet extends com.google.api.client.j
   }
 
   /**
-   * The description of the subscriber.
+   * Output only. The description of the subscriber's channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -84,7 +86,7 @@ public final class SubscriptionSubscriberSnippet extends com.google.api.client.j
   }
 
   /**
-   * The description of the subscriber.
+   * Output only. The description of the subscriber's channel.
    * @param description description or {@code null} for none
    */
   public SubscriptionSubscriberSnippet setDescription(java.lang.String description) {
@@ -93,7 +95,9 @@ public final class SubscriptionSubscriberSnippet extends com.google.api.client.j
   }
 
   /**
-   * Thumbnails for this subscriber.
+   * Output only. Thumbnail images for the subscriber's channel. Subscriptions populate only the
+   * `default` (88x88 px), `medium` (240x240 px), and `high` (800x800 px) `url` fields without
+   * `width` or `height` values.
    * @return value or {@code null} for none
    */
   public ThumbnailDetails getThumbnails() {
@@ -101,7 +105,9 @@ public final class SubscriptionSubscriberSnippet extends com.google.api.client.j
   }
 
   /**
-   * Thumbnails for this subscriber.
+   * Output only. Thumbnail images for the subscriber's channel. Subscriptions populate only the
+   * `default` (88x88 px), `medium` (240x240 px), and `high` (800x800 px) `url` fields without
+   * `width` or `height` values.
    * @param thumbnails thumbnails or {@code null} for none
    */
   public SubscriptionSubscriberSnippet setThumbnails(ThumbnailDetails thumbnails) {
@@ -110,7 +116,7 @@ public final class SubscriptionSubscriberSnippet extends com.google.api.client.j
   }
 
   /**
-   * The title of the subscriber.
+   * Output only. The title of the subscriber's channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -118,7 +124,7 @@ public final class SubscriptionSubscriberSnippet extends com.google.api.client.j
   }
 
   /**
-   * The title of the subscriber.
+   * Output only. The title of the subscriber's channel.
    * @param title title or {@code null} for none
    */
   public SubscriptionSubscriberSnippet setTitle(java.lang.String title) {

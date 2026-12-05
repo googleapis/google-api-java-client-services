@@ -30,13 +30,15 @@ package com.google.api.services.youtube.model;
 public final class VideoCategorySnippet extends com.google.api.client.json.GenericJson {
 
   /**
+   * Indicates whether videos can be associated with the category.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean assignable;
 
   /**
-   * The YouTube channel that created the video category.
+   * The YouTube channel that created the video category. Value: the fixed string
+   * `"UCBR8-60-B28hp2BmDPdntcQ"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -50,6 +52,7 @@ public final class VideoCategorySnippet extends com.google.api.client.json.Gener
   private java.lang.String title;
 
   /**
+   * Indicates whether videos can be associated with the category.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getAssignable() {
@@ -57,6 +60,7 @@ public final class VideoCategorySnippet extends com.google.api.client.json.Gener
   }
 
   /**
+   * Indicates whether videos can be associated with the category.
    * @param assignable assignable or {@code null} for none
    */
   public VideoCategorySnippet setAssignable(java.lang.Boolean assignable) {
@@ -65,7 +69,8 @@ public final class VideoCategorySnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The YouTube channel that created the video category.
+   * The YouTube channel that created the video category. Value: the fixed string
+   * `"UCBR8-60-B28hp2BmDPdntcQ"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -73,7 +78,8 @@ public final class VideoCategorySnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The YouTube channel that created the video category.
+   * The YouTube channel that created the video category. Value: the fixed string
+   * `"UCBR8-60-B28hp2BmDPdntcQ"`.
    * @param channelId channelId or {@code null} for none
    */
   public VideoCategorySnippet setChannelId(java.lang.String channelId) {

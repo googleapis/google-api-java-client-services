@@ -32,7 +32,8 @@ public final class GoogleAppsCardV1GridItem extends com.google.api.client.json.G
 
   /**
    * A user-specified identifier for this grid item. This identifier is returned in the parent
-   * grid's `onClick` callback parameters.
+   * grid's `onClick` callback parameters under the key `"grid_item_identifier"`
+   * (`CommonEventObject.parameters["grid_item_identifier"]`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -68,7 +69,8 @@ public final class GoogleAppsCardV1GridItem extends com.google.api.client.json.G
 
   /**
    * A user-specified identifier for this grid item. This identifier is returned in the parent
-   * grid's `onClick` callback parameters.
+   * grid's `onClick` callback parameters under the key `"grid_item_identifier"`
+   * (`CommonEventObject.parameters["grid_item_identifier"]`).
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -77,7 +79,8 @@ public final class GoogleAppsCardV1GridItem extends com.google.api.client.json.G
 
   /**
    * A user-specified identifier for this grid item. This identifier is returned in the parent
-   * grid's `onClick` callback parameters.
+   * grid's `onClick` callback parameters under the key `"grid_item_identifier"`
+   * (`CommonEventObject.parameters["grid_item_identifier"]`).
    * @param id id or {@code null} for none
    */
   public GoogleAppsCardV1GridItem setId(java.lang.String id) {

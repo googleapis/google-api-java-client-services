@@ -17,7 +17,7 @@
 package com.google.api.services.drive.model;
 
 /**
- * An item with user information and settings.
+ * Information about the user, the user's Drive, and system capabilities.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Google Drive API. For a detailed explanation see:
@@ -116,7 +116,7 @@ public final class About extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The palette of allowable folder colors as RGB hex strings.
+   * The currently supported folder colors as RGB hex strings.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -143,7 +143,7 @@ public final class About extends com.google.api.client.json.GenericJson {
   private java.lang.Boolean isCurrentAppInstalled;
 
   /**
-   * This is always `drive#about`.
+   * Identifies what kind of resource this is. Value: the fixed string `"drive#about"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -429,7 +429,7 @@ public final class About extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The palette of allowable folder colors as RGB hex strings.
+   * The currently supported folder colors as RGB hex strings.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getFolderColorPalette() {
@@ -437,7 +437,7 @@ public final class About extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The palette of allowable folder colors as RGB hex strings.
+   * The currently supported folder colors as RGB hex strings.
    * @param folderColorPalette folderColorPalette or {@code null} for none
    */
   public About setFolderColorPalette(java.util.List<java.lang.String> folderColorPalette) {
@@ -480,7 +480,7 @@ public final class About extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This is always `drive#about`.
+   * Identifies what kind of resource this is. Value: the fixed string `"drive#about"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -488,7 +488,7 @@ public final class About extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This is always `drive#about`.
+   * Identifies what kind of resource this is. Value: the fixed string `"drive#about"`.
    * @param kind kind or {@code null} for none
    */
   public About setKind(java.lang.String kind) {

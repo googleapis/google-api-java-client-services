@@ -31,9 +31,7 @@ package com.google.api.services.drive.model;
 public final class Drive extends com.google.api.client.json.GenericJson {
 
   /**
-   * An image file and cropping parameters from which a background image for this shared drive is
-   * set. This is a write only field; it can only be set on `drive.drives.update` requests that
-   * don't set `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+   * An image file and cropping parameters from which a background image for a shared drive is set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -47,7 +45,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   private java.lang.String backgroundImageLink;
 
   /**
-   * Output only. Capabilities the current user has on this shared drive.
+   * Capabilities a user has on a shared drive.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -84,7 +82,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   private java.lang.String id;
 
   /**
-   * Output only. This is always `drive#drive`
+   * Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#drive"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,7 +104,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   private java.lang.String orgUnitId;
 
   /**
-   * A set of restrictions that apply to this shared drive or items inside this shared drive.
+   * A set of restrictions that apply to a shared drive or items inside a shared drive.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -115,7 +113,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   /**
    * The ID of the theme from which the background image and color will be set. The set of possible
    * `driveThemes` can be retrieved from a `drive.about.get` response. When not specified on a
-   * `drive.drives.insert` request, a random theme is chosen from which the background image and
+   * `drive.drives.create` request, a random theme is chosen from which the background image and
    * color are set. This is a write-only field; it can only be set on requests that don't set
    * `colorRgb` or `backgroundImageFile`.
    * The value may be {@code null}.
@@ -124,9 +122,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   private java.lang.String themeId;
 
   /**
-   * An image file and cropping parameters from which a background image for this shared drive is
-   * set. This is a write only field; it can only be set on `drive.drives.update` requests that
-   * don't set `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+   * An image file and cropping parameters from which a background image for a shared drive is set.
    * @return value or {@code null} for none
    */
   public BackgroundImageFile getBackgroundImageFile() {
@@ -134,9 +130,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * An image file and cropping parameters from which a background image for this shared drive is
-   * set. This is a write only field; it can only be set on `drive.drives.update` requests that
-   * don't set `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+   * An image file and cropping parameters from which a background image for a shared drive is set.
    * @param backgroundImageFile backgroundImageFile or {@code null} for none
    */
   public Drive setBackgroundImageFile(BackgroundImageFile backgroundImageFile) {
@@ -162,7 +156,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Capabilities the current user has on this shared drive.
+   * Capabilities a user has on a shared drive.
    * @return value or {@code null} for none
    */
   public Capabilities getCapabilities() {
@@ -170,7 +164,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Capabilities the current user has on this shared drive.
+   * Capabilities a user has on a shared drive.
    * @param capabilities capabilities or {@code null} for none
    */
   public Drive setCapabilities(Capabilities capabilities) {
@@ -251,7 +245,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. This is always `drive#drive`
+   * Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#drive"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -259,7 +253,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. This is always `drive#drive`
+   * Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#drive"`.
    * @param kind kind or {@code null} for none
    */
   public Drive setKind(java.lang.String kind) {
@@ -304,7 +298,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A set of restrictions that apply to this shared drive or items inside this shared drive.
+   * A set of restrictions that apply to a shared drive or items inside a shared drive.
    * @return value or {@code null} for none
    */
   public Restrictions getRestrictions() {
@@ -312,7 +306,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A set of restrictions that apply to this shared drive or items inside this shared drive.
+   * A set of restrictions that apply to a shared drive or items inside a shared drive.
    * @param restrictions restrictions or {@code null} for none
    */
   public Drive setRestrictions(Restrictions restrictions) {
@@ -323,7 +317,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   /**
    * The ID of the theme from which the background image and color will be set. The set of possible
    * `driveThemes` can be retrieved from a `drive.about.get` response. When not specified on a
-   * `drive.drives.insert` request, a random theme is chosen from which the background image and
+   * `drive.drives.create` request, a random theme is chosen from which the background image and
    * color are set. This is a write-only field; it can only be set on requests that don't set
    * `colorRgb` or `backgroundImageFile`.
    * @return value or {@code null} for none
@@ -335,7 +329,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   /**
    * The ID of the theme from which the background image and color will be set. The set of possible
    * `driveThemes` can be retrieved from a `drive.about.get` response. When not specified on a
-   * `drive.drives.insert` request, a random theme is chosen from which the background image and
+   * `drive.drives.create` request, a random theme is chosen from which the background image and
    * color are set. This is a write-only field; it can only be set on requests that don't set
    * `colorRgb` or `backgroundImageFile`.
    * @param themeId themeId or {@code null} for none
@@ -356,9 +350,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * An image file and cropping parameters from which a background image for this shared drive is set.
-   * This is a write only field; it can only be set on `drive.drives.update` requests that don't set
-   * `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+   * An image file and cropping parameters from which a background image for a shared drive is set.
    */
   public static final class BackgroundImageFile extends com.google.api.client.json.GenericJson {
 
@@ -498,7 +490,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Capabilities the current user has on this shared drive.
+   * Capabilities a user has on a shared drive.
    */
   public static final class Capabilities extends com.google.api.client.json.GenericJson {
 
@@ -1016,7 +1008,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A set of restrictions that apply to this shared drive or items inside this shared drive.
+   * A set of restrictions that apply to a shared drive or items inside a shared drive.
    */
   public static final class Restrictions extends com.google.api.client.json.GenericJson {
 

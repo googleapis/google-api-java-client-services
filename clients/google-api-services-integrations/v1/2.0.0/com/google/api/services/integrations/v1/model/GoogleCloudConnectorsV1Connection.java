@@ -233,7 +233,7 @@ public final class GoogleCloudConnectorsV1Connection extends com.google.api.clie
   private GoogleCloudConnectorsV1LogConfig logConfig;
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/connections/{connection}
    * The value may be {@code null}.
    */
@@ -768,7 +768,7 @@ public final class GoogleCloudConnectorsV1Connection extends com.google.api.clie
   }
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/connections/{connection}
    * @return value or {@code null} for none
    */
@@ -777,7 +777,7 @@ public final class GoogleCloudConnectorsV1Connection extends com.google.api.clie
   }
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/connections/{connection}
    * @param name name or {@code null} for none
    */

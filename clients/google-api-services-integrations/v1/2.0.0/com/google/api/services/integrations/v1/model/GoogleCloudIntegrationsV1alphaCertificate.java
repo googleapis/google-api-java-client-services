@@ -38,7 +38,8 @@ public final class GoogleCloudIntegrationsV1alphaCertificate extends com.google.
   private java.lang.String certificateStatus;
 
   /**
-   * Immutable. Credential id that will be used to register with trawler
+   * Output only. Server-generated credential ID used to register the certificate with trawler.
+   * Caller-supplied values are ignored.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -73,7 +74,8 @@ public final class GoogleCloudIntegrationsV1alphaCertificate extends com.google.
   private GoogleCloudIntegrationsV1alphaClientCertificate rawCertificate;
 
   /**
-   * Immutable. Requestor ID to be used to register certificate with trawler
+   * Output only. Server-generated requestor ID used to register the certificate with trawler.
+   * Caller-supplied values are ignored.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -111,7 +113,8 @@ public final class GoogleCloudIntegrationsV1alphaCertificate extends com.google.
   }
 
   /**
-   * Immutable. Credential id that will be used to register with trawler
+   * Output only. Server-generated credential ID used to register the certificate with trawler.
+   * Caller-supplied values are ignored.
    * @return value or {@code null} for none
    */
   public java.lang.String getCredentialId() {
@@ -119,7 +122,8 @@ public final class GoogleCloudIntegrationsV1alphaCertificate extends com.google.
   }
 
   /**
-   * Immutable. Credential id that will be used to register with trawler
+   * Output only. Server-generated credential ID used to register the certificate with trawler.
+   * Caller-supplied values are ignored.
    * @param credentialId credentialId or {@code null} for none
    */
   public GoogleCloudIntegrationsV1alphaCertificate setCredentialId(java.lang.String credentialId) {
@@ -196,7 +200,8 @@ public final class GoogleCloudIntegrationsV1alphaCertificate extends com.google.
   }
 
   /**
-   * Immutable. Requestor ID to be used to register certificate with trawler
+   * Output only. Server-generated requestor ID used to register the certificate with trawler.
+   * Caller-supplied values are ignored.
    * @return value or {@code null} for none
    */
   public java.lang.String getRequestorId() {
@@ -204,7 +209,8 @@ public final class GoogleCloudIntegrationsV1alphaCertificate extends com.google.
   }
 
   /**
-   * Immutable. Requestor ID to be used to register certificate with trawler
+   * Output only. Server-generated requestor ID used to register the certificate with trawler.
+   * Caller-supplied values are ignored.
    * @param requestorId requestorId or {@code null} for none
    */
   public GoogleCloudIntegrationsV1alphaCertificate setRequestorId(java.lang.String requestorId) {

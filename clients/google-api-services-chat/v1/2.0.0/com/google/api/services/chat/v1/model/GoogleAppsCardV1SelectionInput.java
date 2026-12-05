@@ -59,7 +59,9 @@ public final class GoogleAppsCardV1SelectionInput extends com.google.api.client.
   }
 
   /**
-   * An external data source, such as a relational database.
+   * An external data source, such as a relational database. When users type in the widget, the
+   * query string is passed to this action in
+   * `CommonEventObject.parameters["autocomplete_widget_query"]`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -176,7 +178,9 @@ public final class GoogleAppsCardV1SelectionInput extends com.google.api.client.
   }
 
   /**
-   * An external data source, such as a relational database.
+   * An external data source, such as a relational database. When users type in the widget, the
+   * query string is passed to this action in
+   * `CommonEventObject.parameters["autocomplete_widget_query"]`.
    * @return value or {@code null} for none
    */
   public GoogleAppsCardV1Action getExternalDataSource() {
@@ -184,7 +188,9 @@ public final class GoogleAppsCardV1SelectionInput extends com.google.api.client.
   }
 
   /**
-   * An external data source, such as a relational database.
+   * An external data source, such as a relational database. When users type in the widget, the
+   * query string is passed to this action in
+   * `CommonEventObject.parameters["autocomplete_widget_query"]`.
    * @param externalDataSource externalDataSource or {@code null} for none
    */
   public GoogleAppsCardV1SelectionInput setExternalDataSource(GoogleAppsCardV1Action externalDataSource) {

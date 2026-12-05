@@ -17,8 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * The auditDetails object encapsulates channel data that is relevant for YouTube Partners during
- * the audit process.
+ * Encapsulates channel data that is relevant for YouTube Partners during the audit process.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -31,28 +30,29 @@ package com.google.api.services.youtube.model;
 public final class ChannelAuditDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * Whether or not the channel respects the community guidelines.
+   * Whether the channel respects the community guidelines (`true` indicates good standing).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean communityGuidelinesGoodStanding;
 
   /**
-   * Whether or not the channel has any unresolved claims.
+   * Whether the channel has any unresolved Content ID claims (`true` indicates no unresolved
+   * claims). This property always returns `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean contentIdClaimsGoodStanding;
 
   /**
-   * Whether or not the channel has any copyright strikes.
+   * Whether the channel has any copyright strikes (`true` indicates no copyright strikes).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean copyrightStrikesGoodStanding;
 
   /**
-   * Whether or not the channel respects the community guidelines.
+   * Whether the channel respects the community guidelines (`true` indicates good standing).
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getCommunityGuidelinesGoodStanding() {
@@ -60,7 +60,7 @@ public final class ChannelAuditDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * Whether or not the channel respects the community guidelines.
+   * Whether the channel respects the community guidelines (`true` indicates good standing).
    * @param communityGuidelinesGoodStanding communityGuidelinesGoodStanding or {@code null} for none
    */
   public ChannelAuditDetails setCommunityGuidelinesGoodStanding(java.lang.Boolean communityGuidelinesGoodStanding) {
@@ -69,7 +69,8 @@ public final class ChannelAuditDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * Whether or not the channel has any unresolved claims.
+   * Whether the channel has any unresolved Content ID claims (`true` indicates no unresolved
+   * claims). This property always returns `true`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getContentIdClaimsGoodStanding() {
@@ -77,7 +78,8 @@ public final class ChannelAuditDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * Whether or not the channel has any unresolved claims.
+   * Whether the channel has any unresolved Content ID claims (`true` indicates no unresolved
+   * claims). This property always returns `true`.
    * @param contentIdClaimsGoodStanding contentIdClaimsGoodStanding or {@code null} for none
    */
   public ChannelAuditDetails setContentIdClaimsGoodStanding(java.lang.Boolean contentIdClaimsGoodStanding) {
@@ -86,7 +88,7 @@ public final class ChannelAuditDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * Whether or not the channel has any copyright strikes.
+   * Whether the channel has any copyright strikes (`true` indicates no copyright strikes).
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getCopyrightStrikesGoodStanding() {
@@ -94,7 +96,7 @@ public final class ChannelAuditDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * Whether or not the channel has any copyright strikes.
+   * Whether the channel has any copyright strikes (`true` indicates no copyright strikes).
    * @param copyrightStrikesGoodStanding copyrightStrikesGoodStanding or {@code null} for none
    */
   public ChannelAuditDetails setCopyrightStrikesGoodStanding(java.lang.Boolean copyrightStrikesGoodStanding) {

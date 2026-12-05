@@ -30,14 +30,14 @@ package com.google.api.services.youtube.model;
 public final class PlaylistPlayer extends com.google.api.client.json.GenericJson {
 
   /**
-   * An  tag that embeds a player that will play the playlist.
+   * Output only. An `` tag that embeds a player that plays the playlist.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String embedHtml;
 
   /**
-   * An  tag that embeds a player that will play the playlist.
+   * Output only. An `` tag that embeds a player that plays the playlist.
    * @return value or {@code null} for none
    */
   public java.lang.String getEmbedHtml() {
@@ -45,7 +45,7 @@ public final class PlaylistPlayer extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * An  tag that embeds a player that will play the playlist.
+   * Output only. An `` tag that embeds a player that plays the playlist.
    * @param embedHtml embedHtml or {@code null} for none
    */
   public PlaylistPlayer setEmbedHtml(java.lang.String embedHtml) {

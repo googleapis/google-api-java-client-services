@@ -17,7 +17,9 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Describes an invideo branding.
+ * A `watermark` resource (`InvideoBranding`) identifies an image that displays during playbacks of
+ * a channel's videos, along with the timing details that control when and how long it appears and
+ * an optional target channel that it links to.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,14 +32,16 @@ package com.google.api.services.youtube.model;
 public final class InvideoBranding extends com.google.api.client.json.GenericJson {
 
   /**
-   * The bytes the uploaded image. Only used in api to youtube communication.
+   * Ignored in API requests. To set a watermark image, upload the image as media content with
+   * `watermarks.set`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String imageBytes;
 
   /**
-   * The url of the uploaded image. Only used in apiary to api communication.
+   * The URL of the uploaded watermark image. Ignored in `watermarks.set` requests; upload the image
+   * as media content instead.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -51,21 +55,25 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   private InvideoPosition position;
 
   /**
-   * The channel to which this branding links. If not present it defaults to the current channel.
+   * The YouTube channel ID of the channel that the watermark image links to. If omitted, the
+   * watermark links to the channel specified by the `channelId` query parameter. If set to a
+   * different channel ID, the authenticated user must also have write permission on that target
+   * channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String targetChannelId;
 
   /**
-   * The temporal position within the video where watermark will be displayed.
+   * Required. The temporal position within a video where the watermark image displays.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private InvideoTiming timing;
 
   /**
-   * The bytes the uploaded image. Only used in api to youtube communication.
+   * Ignored in API requests. To set a watermark image, upload the image as media content with
+   * `watermarks.set`.
    * @see #decodeImageBytes()
    * @return value or {@code null} for none
    */
@@ -74,7 +82,8 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The bytes the uploaded image. Only used in api to youtube communication.
+   * Ignored in API requests. To set a watermark image, upload the image as media content with
+   * `watermarks.set`.
    * @see #getImageBytes()
    * @return Base64 decoded value or {@code null} for none
    *
@@ -85,7 +94,8 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The bytes the uploaded image. Only used in api to youtube communication.
+   * Ignored in API requests. To set a watermark image, upload the image as media content with
+   * `watermarks.set`.
    * @see #encodeImageBytes()
    * @param imageBytes imageBytes or {@code null} for none
    */
@@ -95,7 +105,8 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The bytes the uploaded image. Only used in api to youtube communication.
+   * Ignored in API requests. To set a watermark image, upload the image as media content with
+   * `watermarks.set`.
    * @see #setImageBytes()
    *
    * <p>
@@ -110,7 +121,8 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The url of the uploaded image. Only used in apiary to api communication.
+   * The URL of the uploaded watermark image. Ignored in `watermarks.set` requests; upload the image
+   * as media content instead.
    * @return value or {@code null} for none
    */
   public java.lang.String getImageUrl() {
@@ -118,7 +130,8 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The url of the uploaded image. Only used in apiary to api communication.
+   * The URL of the uploaded watermark image. Ignored in `watermarks.set` requests; upload the image
+   * as media content instead.
    * @param imageUrl imageUrl or {@code null} for none
    */
   public InvideoBranding setImageUrl(java.lang.String imageUrl) {
@@ -144,7 +157,10 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The channel to which this branding links. If not present it defaults to the current channel.
+   * The YouTube channel ID of the channel that the watermark image links to. If omitted, the
+   * watermark links to the channel specified by the `channelId` query parameter. If set to a
+   * different channel ID, the authenticated user must also have write permission on that target
+   * channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getTargetChannelId() {
@@ -152,7 +168,10 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The channel to which this branding links. If not present it defaults to the current channel.
+   * The YouTube channel ID of the channel that the watermark image links to. If omitted, the
+   * watermark links to the channel specified by the `channelId` query parameter. If set to a
+   * different channel ID, the authenticated user must also have write permission on that target
+   * channel.
    * @param targetChannelId targetChannelId or {@code null} for none
    */
   public InvideoBranding setTargetChannelId(java.lang.String targetChannelId) {
@@ -161,7 +180,7 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The temporal position within the video where watermark will be displayed.
+   * Required. The temporal position within a video where the watermark image displays.
    * @return value or {@code null} for none
    */
   public InvideoTiming getTiming() {
@@ -169,7 +188,7 @@ public final class InvideoBranding extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The temporal position within the video where watermark will be displayed.
+   * Required. The temporal position within a video where the watermark image displays.
    * @param timing timing or {@code null} for none
    */
   public InvideoBranding setTiming(InvideoTiming timing) {

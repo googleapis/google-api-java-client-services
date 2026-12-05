@@ -31,7 +31,7 @@ public final class ActivityContentDetailsBulletin extends com.google.api.client.
 
   /**
    * The `resourceId` object contains information that identifies the resource associated with a
-   * bulletin post. @mutable youtube.activities.insert
+   * bulletin post.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -39,7 +39,7 @@ public final class ActivityContentDetailsBulletin extends com.google.api.client.
 
   /**
    * The `resourceId` object contains information that identifies the resource associated with a
-   * bulletin post. @mutable youtube.activities.insert
+   * bulletin post.
    * @return value or {@code null} for none
    */
   public ResourceId getResourceId() {
@@ -48,7 +48,7 @@ public final class ActivityContentDetailsBulletin extends com.google.api.client.
 
   /**
    * The `resourceId` object contains information that identifies the resource associated with a
-   * bulletin post. @mutable youtube.activities.insert
+   * bulletin post.
    * @param resourceId resourceId or {@code null} for none
    */
   public ActivityContentDetailsBulletin setResourceId(ResourceId resourceId) {

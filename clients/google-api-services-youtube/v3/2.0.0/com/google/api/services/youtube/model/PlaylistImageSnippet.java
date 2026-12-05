@@ -17,21 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *playlistImage* resource identifies another resource, such as a image, that is associated with
- * a playlist. In addition, the playlistImage resource contains details about the included resource
- * that pertain specifically to how that resource is used in that playlist. YouTube uses playlists
- * to identify special collections of videos for a channel, such as: * uploaded videos * favorite
- * videos * positively rated (liked) videos * watch history To be more specific, these lists are
- * associated with a channel, which is a collection of a person, group, or company's videos,
- * playlists, and other YouTube information. You can retrieve the playlist IDs for each of these
- * lists from the [`channel
- * resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given
- * channel. You can then use the [`playlistImages.list`](https://developers.google.com/youtube/data/
- * reference/rest/v3/playlistImages/list) method to retrieve image data for any of those playlists.
- * You can also add or remove images from those lists by calling the [`playlistImages.insert`](https
- * ://developers.google.com/youtube/data/reference/rest/v3/playlistImages/insert) and [`playlistImag
- * es.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/delete)
- * methods.
+ * Basic details about a playlist image, including its associated playlist, type, and dimensions.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -44,35 +30,38 @@ package com.google.api.services.youtube.model;
 public final class PlaylistImageSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The image height.
+   * Read-only. The image height, in pixels. The server computes this value from the uploaded image
+   * and rejects requests that specify it on insert or update.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Integer height;
 
   /**
-   * The Playlist ID of the playlist this image is associated with.
+   * The ID of the playlist that this image is associated with.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String playlistId;
 
   /**
-   * The image type.
+   * The image type. `hero` identifies the main custom thumbnail image for the playlist.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
 
   /**
-   * The image width.
+   * Read-only. The image width, in pixels. The server computes this value from the uploaded image
+   * and rejects requests that specify it on insert or update.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Integer width;
 
   /**
-   * The image height.
+   * Read-only. The image height, in pixels. The server computes this value from the uploaded image
+   * and rejects requests that specify it on insert or update.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getHeight() {
@@ -80,7 +69,8 @@ public final class PlaylistImageSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The image height.
+   * Read-only. The image height, in pixels. The server computes this value from the uploaded image
+   * and rejects requests that specify it on insert or update.
    * @param height height or {@code null} for none
    */
   public PlaylistImageSnippet setHeight(java.lang.Integer height) {
@@ -89,7 +79,7 @@ public final class PlaylistImageSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The Playlist ID of the playlist this image is associated with.
+   * The ID of the playlist that this image is associated with.
    * @return value or {@code null} for none
    */
   public java.lang.String getPlaylistId() {
@@ -97,7 +87,7 @@ public final class PlaylistImageSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The Playlist ID of the playlist this image is associated with.
+   * The ID of the playlist that this image is associated with.
    * @param playlistId playlistId or {@code null} for none
    */
   public PlaylistImageSnippet setPlaylistId(java.lang.String playlistId) {
@@ -106,7 +96,7 @@ public final class PlaylistImageSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The image type.
+   * The image type. `hero` identifies the main custom thumbnail image for the playlist.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -114,7 +104,7 @@ public final class PlaylistImageSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The image type.
+   * The image type. `hero` identifies the main custom thumbnail image for the playlist.
    * @param type type or {@code null} for none
    */
   public PlaylistImageSnippet setType(java.lang.String type) {
@@ -123,7 +113,8 @@ public final class PlaylistImageSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The image width.
+   * Read-only. The image width, in pixels. The server computes this value from the uploaded image
+   * and rejects requests that specify it on insert or update.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getWidth() {
@@ -131,7 +122,8 @@ public final class PlaylistImageSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The image width.
+   * Read-only. The image width, in pixels. The server computes this value from the uploaded image
+   * and rejects requests that specify it on insert or update.
    * @param width width or {@code null} for none
    */
   public PlaylistImageSnippet setWidth(java.lang.Integer width) {

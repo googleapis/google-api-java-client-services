@@ -30,29 +30,36 @@ package com.google.api.services.youtube.model;
 public final class MembershipsDurationAtLevel extends com.google.api.client.json.GenericJson {
 
   /**
-   * Pricing level ID.
+   * The membership level ID. Corresponds to the
+   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
+   * property of a `membershipsLevel` resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String level;
 
   /**
-   * The date and time when the user became a continuous member for the given level.
+   * The date and time from which the member has continuously had access to the specified level,
+   * formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of access might
+   * have been spent at higher levels.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String memberSince;
 
   /**
-   * The cumulative time the user has been a member for the given level in complete months (the time
-   * is rounded down to the nearest integer).
+   * The cumulative number of complete months (rounded down to the nearest integer) that the user
+   * has had access to the specified level, including time spent at higher levels. This total
+   * doesn't imply continuous access for that entire duration.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Integer memberTotalDurationMonths;
 
   /**
-   * Pricing level ID.
+   * The membership level ID. Corresponds to the
+   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
+   * property of a `membershipsLevel` resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getLevel() {
@@ -60,7 +67,9 @@ public final class MembershipsDurationAtLevel extends com.google.api.client.json
   }
 
   /**
-   * Pricing level ID.
+   * The membership level ID. Corresponds to the
+   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
+   * property of a `membershipsLevel` resource.
    * @param level level or {@code null} for none
    */
   public MembershipsDurationAtLevel setLevel(java.lang.String level) {
@@ -69,7 +78,9 @@ public final class MembershipsDurationAtLevel extends com.google.api.client.json
   }
 
   /**
-   * The date and time when the user became a continuous member for the given level.
+   * The date and time from which the member has continuously had access to the specified level,
+   * formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of access might
+   * have been spent at higher levels.
    * @return value or {@code null} for none
    */
   public java.lang.String getMemberSince() {
@@ -77,7 +88,9 @@ public final class MembershipsDurationAtLevel extends com.google.api.client.json
   }
 
   /**
-   * The date and time when the user became a continuous member for the given level.
+   * The date and time from which the member has continuously had access to the specified level,
+   * formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of access might
+   * have been spent at higher levels.
    * @param memberSince memberSince or {@code null} for none
    */
   public MembershipsDurationAtLevel setMemberSince(java.lang.String memberSince) {
@@ -86,8 +99,9 @@ public final class MembershipsDurationAtLevel extends com.google.api.client.json
   }
 
   /**
-   * The cumulative time the user has been a member for the given level in complete months (the time
-   * is rounded down to the nearest integer).
+   * The cumulative number of complete months (rounded down to the nearest integer) that the user
+   * has had access to the specified level, including time spent at higher levels. This total
+   * doesn't imply continuous access for that entire duration.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getMemberTotalDurationMonths() {
@@ -95,8 +109,9 @@ public final class MembershipsDurationAtLevel extends com.google.api.client.json
   }
 
   /**
-   * The cumulative time the user has been a member for the given level in complete months (the time
-   * is rounded down to the nearest integer).
+   * The cumulative number of complete months (rounded down to the nearest integer) that the user
+   * has had access to the specified level, including time spent at higher levels. This total
+   * doesn't imply continuous access for that entire duration.
    * @param memberTotalDurationMonths memberTotalDurationMonths or {@code null} for none
    */
   public MembershipsDurationAtLevel setMemberTotalDurationMonths(java.lang.Integer memberTotalDurationMonths) {

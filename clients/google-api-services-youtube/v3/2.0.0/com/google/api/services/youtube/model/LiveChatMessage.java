@@ -17,7 +17,11 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *liveChatMessage* resource represents a chat message in a YouTube Live Chat.
+ * A `liveChatMessage` resource represents a chat message in a YouTube live chat. The resource can
+ * contain details about several types of messages, such as text messages, Super Chats, Super
+ * Stickers, membership events, live polls, and virtual gifts. Live chat is enabled by default for
+ * live broadcasts and is available while the live broadcast is active. After the broadcast ends,
+ * live chat is no longer available for that event.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,42 +34,47 @@ package com.google.api.services.youtube.model;
 public final class LiveChatMessage extends com.google.api.client.json.GenericJson {
 
   /**
-   * The authorDetails object contains basic details about the user that posted this message.
+   * Output only. The `authorDetails` object contains basic details about the user that posted this
+   * message.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatMessageAuthorDetails authorDetails;
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String etag;
 
   /**
-   * The ID that YouTube assigns to uniquely identify the message.
+   * Output only. The ID that YouTube assigns to uniquely identify the message. For `giftEvent`
+   * messages, the same ID can be reused across combo updates to increment
+   * `snippet.giftDetails.comboCount`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatMessage".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveChatMessage"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the message.
+   * The `snippet` object contains basic details about the message.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatMessageSnippet snippet;
 
   /**
-   * The authorDetails object contains basic details about the user that posted this message.
+   * Output only. The `authorDetails` object contains basic details about the user that posted this
+   * message.
    * @return value or {@code null} for none
    */
   public LiveChatMessageAuthorDetails getAuthorDetails() {
@@ -73,7 +82,8 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The authorDetails object contains basic details about the user that posted this message.
+   * Output only. The `authorDetails` object contains basic details about the user that posted this
+   * message.
    * @param authorDetails authorDetails or {@code null} for none
    */
   public LiveChatMessage setAuthorDetails(LiveChatMessageAuthorDetails authorDetails) {
@@ -82,7 +92,7 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -90,7 +100,7 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @param etag etag or {@code null} for none
    */
   public LiveChatMessage setEtag(java.lang.String etag) {
@@ -99,7 +109,9 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The ID that YouTube assigns to uniquely identify the message.
+   * Output only. The ID that YouTube assigns to uniquely identify the message. For `giftEvent`
+   * messages, the same ID can be reused across combo updates to increment
+   * `snippet.giftDetails.comboCount`.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -107,7 +119,9 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The ID that YouTube assigns to uniquely identify the message.
+   * Output only. The ID that YouTube assigns to uniquely identify the message. For `giftEvent`
+   * messages, the same ID can be reused across combo updates to increment
+   * `snippet.giftDetails.comboCount`.
    * @param id id or {@code null} for none
    */
   public LiveChatMessage setId(java.lang.String id) {
@@ -116,7 +130,8 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatMessage".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveChatMessage"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -124,7 +139,8 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatMessage".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveChatMessage"`.
    * @param kind kind or {@code null} for none
    */
   public LiveChatMessage setKind(java.lang.String kind) {
@@ -133,7 +149,7 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The snippet object contains basic details about the message.
+   * The `snippet` object contains basic details about the message.
    * @return value or {@code null} for none
    */
   public LiveChatMessageSnippet getSnippet() {
@@ -141,7 +157,7 @@ public final class LiveChatMessage extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The snippet object contains basic details about the message.
+   * The `snippet` object contains basic details about the message.
    * @param snippet snippet or {@code null} for none
    */
   public LiveChatMessage setSnippet(LiveChatMessageSnippet snippet) {

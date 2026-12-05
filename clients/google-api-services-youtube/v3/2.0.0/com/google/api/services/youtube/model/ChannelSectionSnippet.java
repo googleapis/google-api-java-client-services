@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Basic details about a channel section, including title, style and position.
+ * Basic details about a channel section, including title and position.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,7 +30,8 @@ package com.google.api.services.youtube.model;
 public final class ChannelSectionSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published the channel section.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that published the
+   * channel section.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -51,7 +52,12 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   private ChannelSectionLocalization localized;
 
   /**
-   * The position of the channel section in the channel.
+   * The section's position on the channel page. This property uses a 0-based index, where `0`
+   * identifies the first section, `1` identifies the second section, and so forth. When omitted in
+   * a `channelSections.insert` request, the new section is appended to the end of the channel's
+   * sections; however, if the channel already has sections, the insert response returns the first
+   * existing section (`position` `0`) instead of the newly created section. When omitted in a
+   * `channelSections.update` request, the section keeps its existing position.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -65,21 +71,25 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   private java.lang.String style;
 
   /**
-   * The channel section's title for multiple_playlists and multiple_channels.
+   * The section's title. This property should be set when `snippet.type` is `multiplePlaylists` or
+   * `multipleChannels` and has a maximum length of 100 bytes.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * The type of the channel section.
+   * The channel section's type. `channelsectionTypeUndefined` is returned in read responses for
+   * channel section types that the API doesn't represent and can't be set in
+   * `channelSections.insert` or `channelSections.update` requests.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published the channel section.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that published the
+   * channel section.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -87,7 +97,8 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published the channel section.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that published the
+   * channel section.
    * @param channelId channelId or {@code null} for none
    */
   public ChannelSectionSnippet setChannelId(java.lang.String channelId) {
@@ -130,7 +141,12 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The position of the channel section in the channel.
+   * The section's position on the channel page. This property uses a 0-based index, where `0`
+   * identifies the first section, `1` identifies the second section, and so forth. When omitted in
+   * a `channelSections.insert` request, the new section is appended to the end of the channel's
+   * sections; however, if the channel already has sections, the insert response returns the first
+   * existing section (`position` `0`) instead of the newly created section. When omitted in a
+   * `channelSections.update` request, the section keeps its existing position.
    * @return value or {@code null} for none
    */
   public java.lang.Long getPosition() {
@@ -138,7 +154,12 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The position of the channel section in the channel.
+   * The section's position on the channel page. This property uses a 0-based index, where `0`
+   * identifies the first section, `1` identifies the second section, and so forth. When omitted in
+   * a `channelSections.insert` request, the new section is appended to the end of the channel's
+   * sections; however, if the channel already has sections, the insert response returns the first
+   * existing section (`position` `0`) instead of the newly created section. When omitted in a
+   * `channelSections.update` request, the section keeps its existing position.
    * @param position position or {@code null} for none
    */
   public ChannelSectionSnippet setPosition(java.lang.Long position) {
@@ -164,7 +185,8 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The channel section's title for multiple_playlists and multiple_channels.
+   * The section's title. This property should be set when `snippet.type` is `multiplePlaylists` or
+   * `multipleChannels` and has a maximum length of 100 bytes.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -172,7 +194,8 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The channel section's title for multiple_playlists and multiple_channels.
+   * The section's title. This property should be set when `snippet.type` is `multiplePlaylists` or
+   * `multipleChannels` and has a maximum length of 100 bytes.
    * @param title title or {@code null} for none
    */
   public ChannelSectionSnippet setTitle(java.lang.String title) {
@@ -181,7 +204,9 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The type of the channel section.
+   * The channel section's type. `channelsectionTypeUndefined` is returned in read responses for
+   * channel section types that the API doesn't represent and can't be set in
+   * `channelSections.insert` or `channelSections.update` requests.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -189,7 +214,9 @@ public final class ChannelSectionSnippet extends com.google.api.client.json.Gene
   }
 
   /**
-   * The type of the channel section.
+   * The channel section's type. `channelsectionTypeUndefined` is returned in read responses for
+   * channel section types that the API doesn't represent and can't be set in
+   * `channelSections.insert` or `channelSections.update` requests.
    * @param type type or {@code null} for none
    */
   public ChannelSectionSnippet setType(java.lang.String type) {

@@ -30,35 +30,47 @@ package com.google.api.services.youtube.model;
 public final class LiveStreamConfigurationIssue extends com.google.api.client.json.GenericJson {
 
   /**
-   * The long-form description of the issue and how to resolve it.
+   * Output only. A detailed description of the issue and, when possible, how to resolve it. See
+   * [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/refe
+   * rence/rest/v3/liveStreams/health_status_messages) for details.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
-   * The short-form reason for this issue.
+   * Output only. A short description of the issue. See [Configuration Issues for LiveStream Resourc
+   * es](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_mess
+   * ages) for the reason associated with each issue type.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String reason;
 
   /**
-   * How severe this issue is to the stream.
+   * Output only. Indicates how severe the issue is to the stream. `info` means the video is
+   * broadcast to viewers with no adverse effect on performance; `warning` means the video is
+   * broadcast to viewers, but performance isn't optimal; `error` means the video can't be broadcast
+   * to viewers.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String severity;
 
   /**
-   * The kind of error happening.
+   * Output only. Identifies the type of configuration issue affecting the stream. See
+   * [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/refe
+   * rence/rest/v3/liveStreams/health_status_messages) for issue details. The
+   * `videoResolutionSuboptimal` enum value isn't emitted.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
 
   /**
-   * The long-form description of the issue and how to resolve it.
+   * Output only. A detailed description of the issue and, when possible, how to resolve it. See
+   * [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/refe
+   * rence/rest/v3/liveStreams/health_status_messages) for details.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -66,7 +78,9 @@ public final class LiveStreamConfigurationIssue extends com.google.api.client.js
   }
 
   /**
-   * The long-form description of the issue and how to resolve it.
+   * Output only. A detailed description of the issue and, when possible, how to resolve it. See
+   * [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/refe
+   * rence/rest/v3/liveStreams/health_status_messages) for details.
    * @param description description or {@code null} for none
    */
   public LiveStreamConfigurationIssue setDescription(java.lang.String description) {
@@ -75,7 +89,9 @@ public final class LiveStreamConfigurationIssue extends com.google.api.client.js
   }
 
   /**
-   * The short-form reason for this issue.
+   * Output only. A short description of the issue. See [Configuration Issues for LiveStream Resourc
+   * es](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_mess
+   * ages) for the reason associated with each issue type.
    * @return value or {@code null} for none
    */
   public java.lang.String getReason() {
@@ -83,7 +99,9 @@ public final class LiveStreamConfigurationIssue extends com.google.api.client.js
   }
 
   /**
-   * The short-form reason for this issue.
+   * Output only. A short description of the issue. See [Configuration Issues for LiveStream Resourc
+   * es](https://developers.google.com/youtube/data/reference/rest/v3/liveStreams/health_status_mess
+   * ages) for the reason associated with each issue type.
    * @param reason reason or {@code null} for none
    */
   public LiveStreamConfigurationIssue setReason(java.lang.String reason) {
@@ -92,7 +110,10 @@ public final class LiveStreamConfigurationIssue extends com.google.api.client.js
   }
 
   /**
-   * How severe this issue is to the stream.
+   * Output only. Indicates how severe the issue is to the stream. `info` means the video is
+   * broadcast to viewers with no adverse effect on performance; `warning` means the video is
+   * broadcast to viewers, but performance isn't optimal; `error` means the video can't be broadcast
+   * to viewers.
    * @return value or {@code null} for none
    */
   public java.lang.String getSeverity() {
@@ -100,7 +121,10 @@ public final class LiveStreamConfigurationIssue extends com.google.api.client.js
   }
 
   /**
-   * How severe this issue is to the stream.
+   * Output only. Indicates how severe the issue is to the stream. `info` means the video is
+   * broadcast to viewers with no adverse effect on performance; `warning` means the video is
+   * broadcast to viewers, but performance isn't optimal; `error` means the video can't be broadcast
+   * to viewers.
    * @param severity severity or {@code null} for none
    */
   public LiveStreamConfigurationIssue setSeverity(java.lang.String severity) {
@@ -109,7 +133,10 @@ public final class LiveStreamConfigurationIssue extends com.google.api.client.js
   }
 
   /**
-   * The kind of error happening.
+   * Output only. Identifies the type of configuration issue affecting the stream. See
+   * [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/refe
+   * rence/rest/v3/liveStreams/health_status_messages) for issue details. The
+   * `videoResolutionSuboptimal` enum value isn't emitted.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -117,7 +144,10 @@ public final class LiveStreamConfigurationIssue extends com.google.api.client.js
   }
 
   /**
-   * The kind of error happening.
+   * Output only. Identifies the type of configuration issue affecting the stream. See
+   * [Configuration Issues for LiveStream Resources](https://developers.google.com/youtube/data/refe
+   * rence/rest/v3/liveStreams/health_status_messages) for issue details. The
+   * `videoResolutionSuboptimal` enum value isn't emitted.
    * @param type type or {@code null} for none
    */
   public LiveStreamConfigurationIssue setType(java.lang.String type) {

@@ -30,14 +30,14 @@ package com.google.api.services.youtube.model;
 public final class PlaylistContentDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The number of videos in the playlist.
+   * Output only. The number of videos in the playlist.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long itemCount;
 
   /**
-   * The number of videos in the playlist.
+   * Output only. The number of videos in the playlist.
    * @return value or {@code null} for none
    */
   public java.lang.Long getItemCount() {
@@ -45,7 +45,7 @@ public final class PlaylistContentDetails extends com.google.api.client.json.Gen
   }
 
   /**
-   * The number of videos in the playlist.
+   * Output only. The number of videos in the playlist.
    * @param itemCount itemCount or {@code null} for none
    */
   public PlaylistContentDetails setItemCount(java.lang.Long itemCount) {

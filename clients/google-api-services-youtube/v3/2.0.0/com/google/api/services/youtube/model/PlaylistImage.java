@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Model definition for PlaylistImage.
+ * A `playlistImage` resource identifies a thumbnail image associated with a playlist.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,27 +30,32 @@ package com.google.api.services.youtube.model;
 public final class PlaylistImage extends com.google.api.client.json.GenericJson {
 
   /**
-   * Identifies this resource (playlist id and image type).
+   * The ID that YouTube uses to uniquely identify the playlist image (combines the playlist ID and
+   * image type).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlistImages".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlistImage"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
+   * The `snippet` object contains basic details about the playlist image, such as its associated
+   * playlist, type, and dimensions.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private PlaylistImageSnippet snippet;
 
   /**
-   * Identifies this resource (playlist id and image type).
+   * The ID that YouTube uses to uniquely identify the playlist image (combines the playlist ID and
+   * image type).
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -58,7 +63,8 @@ public final class PlaylistImage extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies this resource (playlist id and image type).
+   * The ID that YouTube uses to uniquely identify the playlist image (combines the playlist ID and
+   * image type).
    * @param id id or {@code null} for none
    */
   public PlaylistImage setId(java.lang.String id) {
@@ -67,7 +73,8 @@ public final class PlaylistImage extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlistImages".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlistImage"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -75,7 +82,8 @@ public final class PlaylistImage extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlistImages".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlistImage"`.
    * @param kind kind or {@code null} for none
    */
   public PlaylistImage setKind(java.lang.String kind) {
@@ -84,6 +92,8 @@ public final class PlaylistImage extends com.google.api.client.json.GenericJson 
   }
 
   /**
+   * The `snippet` object contains basic details about the playlist image, such as its associated
+   * playlist, type, and dimensions.
    * @return value or {@code null} for none
    */
   public PlaylistImageSnippet getSnippet() {
@@ -91,6 +101,8 @@ public final class PlaylistImage extends com.google.api.client.json.GenericJson 
   }
 
   /**
+   * The `snippet` object contains basic details about the playlist image, such as its associated
+   * playlist, type, and dimensions.
    * @param snippet snippet or {@code null} for none
    */
   public PlaylistImage setSnippet(PlaylistImageSnippet snippet) {

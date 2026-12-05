@@ -73,6 +73,7 @@ public final class LiveStreamListResponse extends com.google.api.client.json.Gen
   private java.lang.String nextPageToken;
 
   /**
+   * Encapsulates paging information for the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -189,6 +190,7 @@ public final class LiveStreamListResponse extends com.google.api.client.json.Gen
   }
 
   /**
+   * Encapsulates paging information for the result set.
    * @return value or {@code null} for none
    */
   public PageInfo getPageInfo() {
@@ -196,6 +198,7 @@ public final class LiveStreamListResponse extends com.google.api.client.json.Gen
   }
 
   /**
+   * Encapsulates paging information for the result set.
    * @param pageInfo pageInfo or {@code null} for none
    */
   public LiveStreamListResponse setPageInfo(PageInfo pageInfo) {

@@ -30,38 +30,39 @@ package com.google.api.services.youtube.model;
 public final class CommentThreadSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * Whether the current viewer of the thread can reply to it. This is viewer specific - other
-   * viewers may see a different value for this field.
+   * Indicates whether the viewer can reply to the thread. This value is viewer-specific; other
+   * viewers might see a different value.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean canReply;
 
   /**
-   * The YouTube channel the comments in the thread refer to or the channel with the video the
-   * comments refer to. If neither video_id nor post_id is set the comments refer to the channel
-   * itself.
+   * The YouTube channel associated with the comments in the thread. The `snippet.videoId` or
+   * `snippet.postId` property identifies the video or post.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * Whether the thread (and therefore all its comments) is visible to all YouTube users.
+   * Indicates whether the thread, including all of its comments and replies, is visible to all
+   * YouTube users. Always `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isPublic;
 
   /**
-   * The top level comment of this thread.
+   * The thread's top-level comment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Comment topLevelComment;
 
   /**
-   * The total number of replies (not including the top level comment).
+   * The total number of replies submitted in response to the top-level comment (excluding the top-
+   * level comment itself).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -75,8 +76,8 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   private java.lang.String videoId;
 
   /**
-   * Whether the current viewer of the thread can reply to it. This is viewer specific - other
-   * viewers may see a different value for this field.
+   * Indicates whether the viewer can reply to the thread. This value is viewer-specific; other
+   * viewers might see a different value.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getCanReply() {
@@ -84,8 +85,8 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * Whether the current viewer of the thread can reply to it. This is viewer specific - other
-   * viewers may see a different value for this field.
+   * Indicates whether the viewer can reply to the thread. This value is viewer-specific; other
+   * viewers might see a different value.
    * @param canReply canReply or {@code null} for none
    */
   public CommentThreadSnippet setCanReply(java.lang.Boolean canReply) {
@@ -94,9 +95,8 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The YouTube channel the comments in the thread refer to or the channel with the video the
-   * comments refer to. If neither video_id nor post_id is set the comments refer to the channel
-   * itself.
+   * The YouTube channel associated with the comments in the thread. The `snippet.videoId` or
+   * `snippet.postId` property identifies the video or post.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -104,9 +104,8 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The YouTube channel the comments in the thread refer to or the channel with the video the
-   * comments refer to. If neither video_id nor post_id is set the comments refer to the channel
-   * itself.
+   * The YouTube channel associated with the comments in the thread. The `snippet.videoId` or
+   * `snippet.postId` property identifies the video or post.
    * @param channelId channelId or {@code null} for none
    */
   public CommentThreadSnippet setChannelId(java.lang.String channelId) {
@@ -115,7 +114,8 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * Whether the thread (and therefore all its comments) is visible to all YouTube users.
+   * Indicates whether the thread, including all of its comments and replies, is visible to all
+   * YouTube users. Always `true`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsPublic() {
@@ -123,7 +123,8 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * Whether the thread (and therefore all its comments) is visible to all YouTube users.
+   * Indicates whether the thread, including all of its comments and replies, is visible to all
+   * YouTube users. Always `true`.
    * @param isPublic isPublic or {@code null} for none
    */
   public CommentThreadSnippet setIsPublic(java.lang.Boolean isPublic) {
@@ -132,7 +133,7 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The top level comment of this thread.
+   * The thread's top-level comment.
    * @return value or {@code null} for none
    */
   public Comment getTopLevelComment() {
@@ -140,7 +141,7 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The top level comment of this thread.
+   * The thread's top-level comment.
    * @param topLevelComment topLevelComment or {@code null} for none
    */
   public CommentThreadSnippet setTopLevelComment(Comment topLevelComment) {
@@ -149,7 +150,8 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The total number of replies (not including the top level comment).
+   * The total number of replies submitted in response to the top-level comment (excluding the top-
+   * level comment itself).
    * @return value or {@code null} for none
    */
   public java.lang.Long getTotalReplyCount() {
@@ -157,7 +159,8 @@ public final class CommentThreadSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The total number of replies (not including the top level comment).
+   * The total number of replies submitted in response to the top-level comment (excluding the top-
+   * level comment itself).
    * @param totalReplyCount totalReplyCount or {@code null} for none
    */
   public CommentThreadSnippet setTotalReplyCount(java.lang.Long totalReplyCount) {

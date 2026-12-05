@@ -30,9 +30,13 @@ package com.google.api.services.youtube.model;
 public final class LiveBroadcastStatus extends com.google.api.client.json.GenericJson {
 
   /**
-   * The broadcast's status. The status can be updated using the API's [`liveBroadcasts.transition`]
-   * (https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts/transition)
-   * method.
+   * Output only. The broadcast's status, updated using the [`liveBroadcasts.transition`](https://de
+   * velopers.google.com/youtube/data/reference/rest/v3/liveBroadcasts/transition) method. Valid
+   * values are `complete` (the broadcast is finished), `created` (incomplete settings, but
+   * otherwise valid), `live` (the broadcast is visible to its audience), `liveStarting` (moving
+   * into the `live` state), `ready` (complete settings, ready to start), `revoked` (removed by
+   * admin action), `testStarting` (moving into the `testing` state), and `testing` (visible only to
+   * the partner).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -46,43 +50,51 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   private java.lang.String liveBroadcastPriority;
 
   /**
-   * Whether the broadcast is made for kids or not, decided by YouTube instead of the creator. This
-   * field is read only.
+   * Whether YouTube designates the broadcast as made for kids. This field is read-only; setting it
+   * in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update` returns an error.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean madeForKids;
 
   /**
-   * The broadcast's privacy status. Note that the broadcast represents exactly one YouTube video,
-   * so the privacy settings are identical to those supported for videos. In addition, you can set
-   * this field by modifying the broadcast resource or by setting the [`privacyStatus`](https://deve
-   * lopers.google.com/youtube/data/reference/rest/v3/videos#status.privacyStatus) field of the
-   * corresponding video resource.
+   * The broadcast's privacy status. Each broadcast represents one YouTube video, so privacy
+   * settings match those supported for videos. You can set this field by modifying the broadcast
+   * resource or by setting the [`privacyStatus`](https://developers.google.com/youtube/data/referen
+   * ce/rest/v3/videos#Video.FIELDS.status) field of the corresponding video resource. Valid values
+   * are `private`, `public`, and `unlisted`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String privacyStatus;
 
   /**
-   * The broadcast's recording status.
+   * Output only. The broadcast's recording status. Valid values are `notRecording` (the recording
+   * has not started), `recorded` (the recording is complete and can't restart), and `recording`
+   * (the recording is active).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String recordingStatus;
 
   /**
-   * This field will be set to True if the creator declares the broadcast to be kids only: go/live-
-   * cw-work.
+   * Whether the creator declares the broadcast to be made for kids. You can set this value only
+   * when creating a broadcast with `liveBroadcasts.insert`; it can't be modified in
+   * `liveBroadcasts.update`. In `liveBroadcasts.list` responses, this property is returned only
+   * when the request is authorized by the channel owner.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean selfDeclaredMadeForKids;
 
   /**
-   * The broadcast's status. The status can be updated using the API's [`liveBroadcasts.transition`]
-   * (https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts/transition)
-   * method.
+   * Output only. The broadcast's status, updated using the [`liveBroadcasts.transition`](https://de
+   * velopers.google.com/youtube/data/reference/rest/v3/liveBroadcasts/transition) method. Valid
+   * values are `complete` (the broadcast is finished), `created` (incomplete settings, but
+   * otherwise valid), `live` (the broadcast is visible to its audience), `liveStarting` (moving
+   * into the `live` state), `ready` (complete settings, ready to start), `revoked` (removed by
+   * admin action), `testStarting` (moving into the `testing` state), and `testing` (visible only to
+   * the partner).
    * @return value or {@code null} for none
    */
   public java.lang.String getLifeCycleStatus() {
@@ -90,9 +102,13 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * The broadcast's status. The status can be updated using the API's [`liveBroadcasts.transition`]
-   * (https://developers.google.com/youtube/data/live/reference/rest/v3/liveBroadcasts/transition)
-   * method.
+   * Output only. The broadcast's status, updated using the [`liveBroadcasts.transition`](https://de
+   * velopers.google.com/youtube/data/reference/rest/v3/liveBroadcasts/transition) method. Valid
+   * values are `complete` (the broadcast is finished), `created` (incomplete settings, but
+   * otherwise valid), `live` (the broadcast is visible to its audience), `liveStarting` (moving
+   * into the `live` state), `ready` (complete settings, ready to start), `revoked` (removed by
+   * admin action), `testStarting` (moving into the `testing` state), and `testing` (visible only to
+   * the partner).
    * @param lifeCycleStatus lifeCycleStatus or {@code null} for none
    */
   public LiveBroadcastStatus setLifeCycleStatus(java.lang.String lifeCycleStatus) {
@@ -118,8 +134,8 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * Whether the broadcast is made for kids or not, decided by YouTube instead of the creator. This
-   * field is read only.
+   * Whether YouTube designates the broadcast as made for kids. This field is read-only; setting it
+   * in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update` returns an error.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getMadeForKids() {
@@ -127,8 +143,8 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * Whether the broadcast is made for kids or not, decided by YouTube instead of the creator. This
-   * field is read only.
+   * Whether YouTube designates the broadcast as made for kids. This field is read-only; setting it
+   * in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update` returns an error.
    * @param madeForKids madeForKids or {@code null} for none
    */
   public LiveBroadcastStatus setMadeForKids(java.lang.Boolean madeForKids) {
@@ -137,11 +153,11 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * The broadcast's privacy status. Note that the broadcast represents exactly one YouTube video,
-   * so the privacy settings are identical to those supported for videos. In addition, you can set
-   * this field by modifying the broadcast resource or by setting the [`privacyStatus`](https://deve
-   * lopers.google.com/youtube/data/reference/rest/v3/videos#status.privacyStatus) field of the
-   * corresponding video resource.
+   * The broadcast's privacy status. Each broadcast represents one YouTube video, so privacy
+   * settings match those supported for videos. You can set this field by modifying the broadcast
+   * resource or by setting the [`privacyStatus`](https://developers.google.com/youtube/data/referen
+   * ce/rest/v3/videos#Video.FIELDS.status) field of the corresponding video resource. Valid values
+   * are `private`, `public`, and `unlisted`.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrivacyStatus() {
@@ -149,11 +165,11 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * The broadcast's privacy status. Note that the broadcast represents exactly one YouTube video,
-   * so the privacy settings are identical to those supported for videos. In addition, you can set
-   * this field by modifying the broadcast resource or by setting the [`privacyStatus`](https://deve
-   * lopers.google.com/youtube/data/reference/rest/v3/videos#status.privacyStatus) field of the
-   * corresponding video resource.
+   * The broadcast's privacy status. Each broadcast represents one YouTube video, so privacy
+   * settings match those supported for videos. You can set this field by modifying the broadcast
+   * resource or by setting the [`privacyStatus`](https://developers.google.com/youtube/data/referen
+   * ce/rest/v3/videos#Video.FIELDS.status) field of the corresponding video resource. Valid values
+   * are `private`, `public`, and `unlisted`.
    * @param privacyStatus privacyStatus or {@code null} for none
    */
   public LiveBroadcastStatus setPrivacyStatus(java.lang.String privacyStatus) {
@@ -162,7 +178,9 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * The broadcast's recording status.
+   * Output only. The broadcast's recording status. Valid values are `notRecording` (the recording
+   * has not started), `recorded` (the recording is complete and can't restart), and `recording`
+   * (the recording is active).
    * @return value or {@code null} for none
    */
   public java.lang.String getRecordingStatus() {
@@ -170,7 +188,9 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * The broadcast's recording status.
+   * Output only. The broadcast's recording status. Valid values are `notRecording` (the recording
+   * has not started), `recorded` (the recording is complete and can't restart), and `recording`
+   * (the recording is active).
    * @param recordingStatus recordingStatus or {@code null} for none
    */
   public LiveBroadcastStatus setRecordingStatus(java.lang.String recordingStatus) {
@@ -179,8 +199,10 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * This field will be set to True if the creator declares the broadcast to be kids only: go/live-
-   * cw-work.
+   * Whether the creator declares the broadcast to be made for kids. You can set this value only
+   * when creating a broadcast with `liveBroadcasts.insert`; it can't be modified in
+   * `liveBroadcasts.update`. In `liveBroadcasts.list` responses, this property is returned only
+   * when the request is authorized by the channel owner.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getSelfDeclaredMadeForKids() {
@@ -188,8 +210,10 @@ public final class LiveBroadcastStatus extends com.google.api.client.json.Generi
   }
 
   /**
-   * This field will be set to True if the creator declares the broadcast to be kids only: go/live-
-   * cw-work.
+   * Whether the creator declares the broadcast to be made for kids. You can set this value only
+   * when creating a broadcast with `liveBroadcasts.insert`; it can't be modified in
+   * `liveBroadcasts.update`. In `liveBroadcasts.list` responses, this property is returned only
+   * when the request is authorized by the channel owner.
    * @param selfDeclaredMadeForKids selfDeclaredMadeForKids or {@code null} for none
    */
   public LiveBroadcastStatus setSelfDeclaredMadeForKids(java.lang.Boolean selfDeclaredMadeForKids) {

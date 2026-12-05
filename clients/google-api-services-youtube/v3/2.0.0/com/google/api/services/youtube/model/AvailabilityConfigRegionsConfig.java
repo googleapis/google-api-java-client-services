@@ -30,16 +30,16 @@ package com.google.api.services.youtube.model;
 public final class AvailabilityConfigRegionsConfig extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. List of regions and time windows where video is available. If a region is specified
-   * multiple times, the union of all intervals is used.
+   * Required. A list of regions and time windows where the video is available. If a region is
+   * specified multiple times, the union of all intervals is used.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<AvailabilityConfigRegionsConfigRegionInterval> regionIntervals;
 
   /**
-   * Required. List of regions and time windows where video is available. If a region is specified
-   * multiple times, the union of all intervals is used.
+   * Required. A list of regions and time windows where the video is available. If a region is
+   * specified multiple times, the union of all intervals is used.
    * @return value or {@code null} for none
    */
   public java.util.List<AvailabilityConfigRegionsConfigRegionInterval> getRegionIntervals() {
@@ -47,8 +47,8 @@ public final class AvailabilityConfigRegionsConfig extends com.google.api.client
   }
 
   /**
-   * Required. List of regions and time windows where video is available. If a region is specified
-   * multiple times, the union of all intervals is used.
+   * Required. A list of regions and time windows where the video is available. If a region is
+   * specified multiple times, the union of all intervals is used.
    * @param regionIntervals regionIntervals or {@code null} for none
    */
   public AvailabilityConfigRegionsConfig setRegionIntervals(java.util.List<AvailabilityConfigRegionsConfigRegionInterval> regionIntervals) {

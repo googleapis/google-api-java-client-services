@@ -30,7 +30,7 @@ package com.google.api.services.youtube.model;
 public final class LiveStreamHealthStatus extends com.google.api.client.json.GenericJson {
 
   /**
-   * The configurations issues on this stream
+   * Output only. A list of configuration issues affecting the stream.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -43,21 +43,27 @@ public final class LiveStreamHealthStatus extends com.google.api.client.json.Gen
   }
 
   /**
-   * The last time this status was updated (in seconds)
+   * Output only. The last time that the stream's health status was updated, as a UNIX timestamp in
+   * seconds. The API doesn't populate this field.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger lastUpdateTimeSeconds;
 
   /**
-   * The status code of this stream
+   * Output only. The health status code of the stream. Live health data is populated only when
+   * `status.streamStatus` is `active`; otherwise the value is `noData`. Valid values: `good` (no
+   * configuration issues with severity `warning` or worse), `ok` (one or more configuration issues
+   * with severity `warning`, and none with severity `error`), `bad` (one or more configuration
+   * issues with severity `error`), and `noData` (YouTube's live streaming servers have no health
+   * information for the stream). The `revoked` enum value isn't returned.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String status;
 
   /**
-   * The configurations issues on this stream
+   * Output only. A list of configuration issues affecting the stream.
    * @return value or {@code null} for none
    */
   public java.util.List<LiveStreamConfigurationIssue> getConfigurationIssues() {
@@ -65,7 +71,7 @@ public final class LiveStreamHealthStatus extends com.google.api.client.json.Gen
   }
 
   /**
-   * The configurations issues on this stream
+   * Output only. A list of configuration issues affecting the stream.
    * @param configurationIssues configurationIssues or {@code null} for none
    */
   public LiveStreamHealthStatus setConfigurationIssues(java.util.List<LiveStreamConfigurationIssue> configurationIssues) {
@@ -74,7 +80,8 @@ public final class LiveStreamHealthStatus extends com.google.api.client.json.Gen
   }
 
   /**
-   * The last time this status was updated (in seconds)
+   * Output only. The last time that the stream's health status was updated, as a UNIX timestamp in
+   * seconds. The API doesn't populate this field.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getLastUpdateTimeSeconds() {
@@ -82,7 +89,8 @@ public final class LiveStreamHealthStatus extends com.google.api.client.json.Gen
   }
 
   /**
-   * The last time this status was updated (in seconds)
+   * Output only. The last time that the stream's health status was updated, as a UNIX timestamp in
+   * seconds. The API doesn't populate this field.
    * @param lastUpdateTimeSeconds lastUpdateTimeSeconds or {@code null} for none
    */
   public LiveStreamHealthStatus setLastUpdateTimeSeconds(java.math.BigInteger lastUpdateTimeSeconds) {
@@ -91,7 +99,12 @@ public final class LiveStreamHealthStatus extends com.google.api.client.json.Gen
   }
 
   /**
-   * The status code of this stream
+   * Output only. The health status code of the stream. Live health data is populated only when
+   * `status.streamStatus` is `active`; otherwise the value is `noData`. Valid values: `good` (no
+   * configuration issues with severity `warning` or worse), `ok` (one or more configuration issues
+   * with severity `warning`, and none with severity `error`), `bad` (one or more configuration
+   * issues with severity `error`), and `noData` (YouTube's live streaming servers have no health
+   * information for the stream). The `revoked` enum value isn't returned.
    * @return value or {@code null} for none
    */
   public java.lang.String getStatus() {
@@ -99,7 +112,12 @@ public final class LiveStreamHealthStatus extends com.google.api.client.json.Gen
   }
 
   /**
-   * The status code of this stream
+   * Output only. The health status code of the stream. Live health data is populated only when
+   * `status.streamStatus` is `active`; otherwise the value is `noData`. Valid values: `good` (no
+   * configuration issues with severity `warning` or worse), `ok` (one or more configuration issues
+   * with severity `warning`, and none with severity `error`), `bad` (one or more configuration
+   * issues with severity `error`), and `noData` (YouTube's live streaming servers have no health
+   * information for the stream). The `revoked` enum value isn't returned.
    * @param status status or {@code null} for none
    */
   public LiveStreamHealthStatus setStatus(java.lang.String status) {

@@ -17,7 +17,12 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *i18nRegion* resource identifies a region where YouTube is available.
+ * An `i18nRegion` resource identifies a geographic area that a YouTube user can select as the
+ * preferred content region, also called a content locale. On the YouTube website, a content region
+ * can be selected automatically from heuristics such as the YouTube domain or the user's IP
+ * location, or manually from the YouTube site footer. Each `i18nRegion` resource identifies a
+ * region code and a name. Use the region code as the value of the `regionCode` parameter when
+ * calling API methods such as `search.list`, `videos.list`, and `videoCategories.list`.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -44,15 +49,15 @@ public final class I18nRegion extends com.google.api.client.json.GenericJson {
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#i18nRegion".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#i18nRegion"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the i18n region, such as region code and human-
-   * readable name.
+   * The `snippet` object contains basic details about the i18n region, such as region code and
+   * human-readable name.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -93,7 +98,7 @@ public final class I18nRegion extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#i18nRegion".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#i18nRegion"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -101,7 +106,7 @@ public final class I18nRegion extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#i18nRegion".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#i18nRegion"`.
    * @param kind kind or {@code null} for none
    */
   public I18nRegion setKind(java.lang.String kind) {
@@ -110,8 +115,8 @@ public final class I18nRegion extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the i18n region, such as region code and human-
-   * readable name.
+   * The `snippet` object contains basic details about the i18n region, such as region code and
+   * human-readable name.
    * @return value or {@code null} for none
    */
   public I18nRegionSnippet getSnippet() {
@@ -119,8 +124,8 @@ public final class I18nRegion extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the i18n region, such as region code and human-
-   * readable name.
+   * The `snippet` object contains basic details about the i18n region, such as region code and
+   * human-readable name.
    * @param snippet snippet or {@code null} for none
    */
   public I18nRegion setSnippet(I18nRegionSnippet snippet) {

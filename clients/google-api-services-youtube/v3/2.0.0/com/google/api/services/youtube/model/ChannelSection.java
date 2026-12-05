@@ -17,7 +17,9 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Model definition for ChannelSection.
+ * A `channelSection` resource contains information about a set of videos that a channel has chosen
+ * to feature. For example, a section can feature a channel's latest uploads, most popular uploads,
+ * or videos from one or more playlists. A channel can create a maximum of 10 channel sections.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,8 +32,8 @@ package com.google.api.services.youtube.model;
 public final class ChannelSection extends com.google.api.client.json.GenericJson {
 
   /**
-   * The contentDetails object contains details about the channel section content, such as a list of
-   * playlists or channels featured in the section.
+   * The `contentDetails` object contains details about the channel section's content, such as a
+   * list of playlists or channels featured in the section.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -52,7 +54,7 @@ public final class ChannelSection extends com.google.api.client.json.GenericJson
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#channelSection".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#channelSection"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -66,8 +68,8 @@ public final class ChannelSection extends com.google.api.client.json.GenericJson
   private java.util.Map<String, ChannelSectionLocalization> localizations;
 
   /**
-   * The snippet object contains basic details about the channel section, such as its type, style
-   * and title.
+   * The `snippet` object contains basic details about the channel section, such as its type, title,
+   * and position.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -81,8 +83,8 @@ public final class ChannelSection extends com.google.api.client.json.GenericJson
   private ChannelSectionTargeting targeting;
 
   /**
-   * The contentDetails object contains details about the channel section content, such as a list of
-   * playlists or channels featured in the section.
+   * The `contentDetails` object contains details about the channel section's content, such as a
+   * list of playlists or channels featured in the section.
    * @return value or {@code null} for none
    */
   public ChannelSectionContentDetails getContentDetails() {
@@ -90,8 +92,8 @@ public final class ChannelSection extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The contentDetails object contains details about the channel section content, such as a list of
-   * playlists or channels featured in the section.
+   * The `contentDetails` object contains details about the channel section's content, such as a
+   * list of playlists or channels featured in the section.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public ChannelSection setContentDetails(ChannelSectionContentDetails contentDetails) {
@@ -134,7 +136,7 @@ public final class ChannelSection extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#channelSection".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#channelSection"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -142,7 +144,7 @@ public final class ChannelSection extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#channelSection".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#channelSection"`.
    * @param kind kind or {@code null} for none
    */
   public ChannelSection setKind(java.lang.String kind) {
@@ -168,8 +170,8 @@ public final class ChannelSection extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The snippet object contains basic details about the channel section, such as its type, style
-   * and title.
+   * The `snippet` object contains basic details about the channel section, such as its type, title,
+   * and position.
    * @return value or {@code null} for none
    */
   public ChannelSectionSnippet getSnippet() {
@@ -177,8 +179,8 @@ public final class ChannelSection extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The snippet object contains basic details about the channel section, such as its type, style
-   * and title.
+   * The `snippet` object contains basic details about the channel section, such as its type, title,
+   * and position.
    * @param snippet snippet or {@code null} for none
    */
   public ChannelSection setSnippet(ChannelSectionSnippet snippet) {

@@ -17,10 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Response for the Videos.stats API. Returns VideoStat information about a batch of videos.
- * VideoStat contains a subset of the information in Video that is relevant to statistics and
- * content details. BatchGetStats is intentionally not atomic to provide a better user experience.
- * BatchGetStatsResponse returns a summary to help users understand the outcome of the operation.
+ * Returns video statistics for the requested videos.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -48,7 +45,7 @@ public final class BatchGetStatsResponse extends com.google.api.client.json.Gene
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#batchGetStatsResponse".
+   * `"youtube#batchGetStatsResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -90,7 +87,7 @@ public final class BatchGetStatsResponse extends com.google.api.client.json.Gene
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#batchGetStatsResponse".
+   * `"youtube#batchGetStatsResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -99,7 +96,7 @@ public final class BatchGetStatsResponse extends com.google.api.client.json.Gene
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#batchGetStatsResponse".
+   * `"youtube#batchGetStatsResponse"`.
    * @param kind kind or {@code null} for none
    */
   public BatchGetStatsResponse setKind(java.lang.String kind) {

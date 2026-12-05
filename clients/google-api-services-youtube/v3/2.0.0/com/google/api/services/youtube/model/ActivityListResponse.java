@@ -44,6 +44,7 @@ public final class ActivityListResponse extends com.google.api.client.json.Gener
   private java.lang.String eventId;
 
   /**
+   * A list of activities that match the request criteria.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -134,6 +135,7 @@ public final class ActivityListResponse extends com.google.api.client.json.Gener
   }
 
   /**
+   * A list of activities that match the request criteria.
    * @return value or {@code null} for none
    */
   public java.util.List<Activity> getItems() {
@@ -141,6 +143,7 @@ public final class ActivityListResponse extends com.google.api.client.json.Gener
   }
 
   /**
+   * A list of activities that match the request criteria.
    * @param items items or {@code null} for none
    */
   public ActivityListResponse setItems(java.util.List<Activity> items) {

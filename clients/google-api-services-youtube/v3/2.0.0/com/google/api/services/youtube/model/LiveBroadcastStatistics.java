@@ -17,8 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Statistics about the live broadcast. These represent a snapshot of the values at the time of the
- * request. Statistics are only returned for live broadcasts.
+ * Statistics about a live broadcast, representing a snapshot at the time of the request.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -31,22 +30,18 @@ package com.google.api.services.youtube.model;
 public final class LiveBroadcastStatistics extends com.google.api.client.json.GenericJson {
 
   /**
-   * The number of viewers currently watching the broadcast. The property and its value will be
-   * present if the broadcast has current viewers and the broadcast owner has not hidden the
-   * viewcount for the video. Note that YouTube stops tracking the number of concurrent viewers for
-   * a broadcast when the broadcast ends. So, this property would not identify the number of viewers
-   * watching an archived video of a live broadcast that already ended.
+   * Output only. Number of viewers watching the broadcast. Defaults to `0` when the broadcast isn't
+   * live or when view counts are hidden or unavailable. YouTube stops tracking concurrent viewers
+   * when the broadcast ends, so this property doesn't reflect viewers watching an archived replay.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger concurrentViewers;
 
   /**
-   * The number of viewers currently watching the broadcast. The property and its value will be
-   * present if the broadcast has current viewers and the broadcast owner has not hidden the
-   * viewcount for the video. Note that YouTube stops tracking the number of concurrent viewers for
-   * a broadcast when the broadcast ends. So, this property would not identify the number of viewers
-   * watching an archived video of a live broadcast that already ended.
+   * Output only. Number of viewers watching the broadcast. Defaults to `0` when the broadcast isn't
+   * live or when view counts are hidden or unavailable. YouTube stops tracking concurrent viewers
+   * when the broadcast ends, so this property doesn't reflect viewers watching an archived replay.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getConcurrentViewers() {
@@ -54,11 +49,9 @@ public final class LiveBroadcastStatistics extends com.google.api.client.json.Ge
   }
 
   /**
-   * The number of viewers currently watching the broadcast. The property and its value will be
-   * present if the broadcast has current viewers and the broadcast owner has not hidden the
-   * viewcount for the video. Note that YouTube stops tracking the number of concurrent viewers for
-   * a broadcast when the broadcast ends. So, this property would not identify the number of viewers
-   * watching an archived video of a live broadcast that already ended.
+   * Output only. Number of viewers watching the broadcast. Defaults to `0` when the broadcast isn't
+   * live or when view counts are hidden or unavailable. YouTube stops tracking concurrent viewers
+   * when the broadcast ends, so this property doesn't reflect viewers watching an archived replay.
    * @param concurrentViewers concurrentViewers or {@code null} for none
    */
   public LiveBroadcastStatistics setConcurrentViewers(java.math.BigInteger concurrentViewers) {

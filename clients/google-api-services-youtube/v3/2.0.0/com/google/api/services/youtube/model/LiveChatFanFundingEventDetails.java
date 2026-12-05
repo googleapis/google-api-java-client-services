@@ -30,21 +30,21 @@ package com.google.api.services.youtube.model;
 public final class LiveChatFanFundingEventDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * A rendered string that displays the fund amount and currency to the user.
+   * A rendered string that displays the contribution amount and currency to the user.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String amountDisplayString;
 
   /**
-   * The amount of the fund.
+   * The amount of the fan funding contribution, in micros of the contribution currency.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger amountMicros;
 
   /**
-   * The currency in which the fund was made.
+   * The currency in which the fan funding contribution was made.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,7 +58,7 @@ public final class LiveChatFanFundingEventDetails extends com.google.api.client.
   private java.lang.String userComment;
 
   /**
-   * A rendered string that displays the fund amount and currency to the user.
+   * A rendered string that displays the contribution amount and currency to the user.
    * @return value or {@code null} for none
    */
   public java.lang.String getAmountDisplayString() {
@@ -66,7 +66,7 @@ public final class LiveChatFanFundingEventDetails extends com.google.api.client.
   }
 
   /**
-   * A rendered string that displays the fund amount and currency to the user.
+   * A rendered string that displays the contribution amount and currency to the user.
    * @param amountDisplayString amountDisplayString or {@code null} for none
    */
   public LiveChatFanFundingEventDetails setAmountDisplayString(java.lang.String amountDisplayString) {
@@ -75,7 +75,7 @@ public final class LiveChatFanFundingEventDetails extends com.google.api.client.
   }
 
   /**
-   * The amount of the fund.
+   * The amount of the fan funding contribution, in micros of the contribution currency.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getAmountMicros() {
@@ -83,7 +83,7 @@ public final class LiveChatFanFundingEventDetails extends com.google.api.client.
   }
 
   /**
-   * The amount of the fund.
+   * The amount of the fan funding contribution, in micros of the contribution currency.
    * @param amountMicros amountMicros or {@code null} for none
    */
   public LiveChatFanFundingEventDetails setAmountMicros(java.math.BigInteger amountMicros) {
@@ -92,7 +92,7 @@ public final class LiveChatFanFundingEventDetails extends com.google.api.client.
   }
 
   /**
-   * The currency in which the fund was made.
+   * The currency in which the fan funding contribution was made.
    * @return value or {@code null} for none
    */
   public java.lang.String getCurrency() {
@@ -100,7 +100,7 @@ public final class LiveChatFanFundingEventDetails extends com.google.api.client.
   }
 
   /**
-   * The currency in which the fund was made.
+   * The currency in which the fan funding contribution was made.
    * @param currency currency or {@code null} for none
    */
   public LiveChatFanFundingEventDetails setCurrency(java.lang.String currency) {

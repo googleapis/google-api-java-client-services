@@ -38,7 +38,8 @@ public final class ImageSettings extends com.google.api.client.json.GenericJson 
   private LocalizedProperty backgroundImageUrl;
 
   /**
-   * This is generated when a ChannelBanner.Insert request has succeeded for the given channel.
+   * This value is generated when a [`channelBanners.insert`](https://developers.google.com/youtube/
+   * data/reference/rest/v3/channelBanners/insert) request succeeds for the channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -208,7 +209,8 @@ public final class ImageSettings extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * This is generated when a ChannelBanner.Insert request has succeeded for the given channel.
+   * This value is generated when a [`channelBanners.insert`](https://developers.google.com/youtube/
+   * data/reference/rest/v3/channelBanners/insert) request succeeds for the channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getBannerExternalUrl() {
@@ -216,7 +218,8 @@ public final class ImageSettings extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * This is generated when a ChannelBanner.Insert request has succeeded for the given channel.
+   * This value is generated when a [`channelBanners.insert`](https://developers.google.com/youtube/
+   * data/reference/rest/v3/channelBanners/insert) request succeeds for the channel.
    * @param bannerExternalUrl bannerExternalUrl or {@code null} for none
    */
   public ImageSettings setBannerExternalUrl(java.lang.String bannerExternalUrl) {

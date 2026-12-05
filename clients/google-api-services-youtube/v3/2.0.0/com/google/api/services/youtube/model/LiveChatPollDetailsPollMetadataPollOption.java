@@ -30,18 +30,23 @@ package com.google.api.services.youtube.model;
 public final class LiveChatPollDetailsPollMetadataPollOption extends com.google.api.client.json.GenericJson {
 
   /**
+   * The text displayed for this poll choice. Maximum length is 35 characters.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String optionText;
 
   /**
+   * Output only. The vote count for this poll option. For an active poll, present only when the
+   * request is authorized by the channel owner or a user who has voted; for a closed poll, present
+   * with the final vote count. Do not set this field when creating a poll.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long tally;
 
   /**
+   * The text displayed for this poll choice. Maximum length is 35 characters.
    * @return value or {@code null} for none
    */
   public java.lang.String getOptionText() {
@@ -49,6 +54,7 @@ public final class LiveChatPollDetailsPollMetadataPollOption extends com.google.
   }
 
   /**
+   * The text displayed for this poll choice. Maximum length is 35 characters.
    * @param optionText optionText or {@code null} for none
    */
   public LiveChatPollDetailsPollMetadataPollOption setOptionText(java.lang.String optionText) {
@@ -57,6 +63,9 @@ public final class LiveChatPollDetailsPollMetadataPollOption extends com.google.
   }
 
   /**
+   * Output only. The vote count for this poll option. For an active poll, present only when the
+   * request is authorized by the channel owner or a user who has voted; for a closed poll, present
+   * with the final vote count. Do not set this field when creating a poll.
    * @return value or {@code null} for none
    */
   public java.lang.Long getTally() {
@@ -64,6 +73,9 @@ public final class LiveChatPollDetailsPollMetadataPollOption extends com.google.
   }
 
   /**
+   * Output only. The vote count for this poll option. For an active poll, present only when the
+   * request is authorized by the channel owner or a user who has voted; for a closed poll, present
+   * with the final vote count. Do not set this field when creating a poll.
    * @param tally tally or {@code null} for none
    */
   public LiveChatPollDetailsPollMetadataPollOption setTally(java.lang.Long tally) {

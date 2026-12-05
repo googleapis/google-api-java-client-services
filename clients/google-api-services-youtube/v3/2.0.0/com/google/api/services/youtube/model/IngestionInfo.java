@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Describes information necessary for ingesting an RTMP, HTTP, or SRT stream.
+ * Describes information necessary for ingesting an RTMP, DASH, or HLS stream.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,49 +30,54 @@ package com.google.api.services.youtube.model;
 public final class IngestionInfo extends com.google.api.client.json.GenericJson {
 
   /**
-   * The backup ingestion URL that you should use to stream video to YouTube. You have the option of
-   * simultaneously streaming the content that you are sending to the ingestionAddress to this URL.
+   * Output only. The backup ingestion URL that you should use to stream video to YouTube if you use
+   * RTMP, DASH, or HLS. You have the option of simultaneously streaming the content that you are
+   * sending to `ingestionAddress` to this URL.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String backupIngestionAddress;
 
   /**
-   * The primary ingestion URL that you should use to stream video to YouTube. You must stream video
-   * to this URL. Depending on which application or tool you use to encode your video stream, you
-   * may need to enter the stream URL and stream name separately or you may need to concatenate them
-   * in the following format: *STREAM_URL/STREAM_NAME*
+   * Output only. The primary ingestion URL that you should use to stream video to YouTube if you
+   * use RTMP, DASH, or HLS. You must stream video to this URL. Depending on which application or
+   * tool you use to encode your video stream, you may need to enter the stream URL and stream name
+   * separately or concatenate them in the format `STREAM_URL/STREAM_NAME`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String ingestionAddress;
 
   /**
-   * This ingestion url may be used instead of backupIngestionAddress in order to stream via RTMPS.
-   * Not applicable to non-RTMP streams.
+   * Output only. The backup ingestion URL that you should use to stream video to YouTube instead of
+   * `backupIngestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String rtmpsBackupIngestionAddress;
 
   /**
-   * This ingestion url may be used instead of ingestionAddress in order to stream via RTMPS. Not
-   * applicable to non-RTMP streams.
+   * Output only. The primary ingestion URL that you should use to stream video to YouTube instead
+   * of `ingestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams. Depending
+   * on which application or tool you use to encode your video stream, you may need to enter the
+   * stream URL and stream name separately or concatenate them in the format
+   * `STREAM_URL/STREAM_NAME`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String rtmpsIngestionAddress;
 
   /**
-   * The stream name that YouTube assigns to the video stream.
+   * Output only. The stream name that YouTube assigns to the video stream.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String streamName;
 
   /**
-   * The backup ingestion URL that you should use to stream video to YouTube. You have the option of
-   * simultaneously streaming the content that you are sending to the ingestionAddress to this URL.
+   * Output only. The backup ingestion URL that you should use to stream video to YouTube if you use
+   * RTMP, DASH, or HLS. You have the option of simultaneously streaming the content that you are
+   * sending to `ingestionAddress` to this URL.
    * @return value or {@code null} for none
    */
   public java.lang.String getBackupIngestionAddress() {
@@ -80,8 +85,9 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The backup ingestion URL that you should use to stream video to YouTube. You have the option of
-   * simultaneously streaming the content that you are sending to the ingestionAddress to this URL.
+   * Output only. The backup ingestion URL that you should use to stream video to YouTube if you use
+   * RTMP, DASH, or HLS. You have the option of simultaneously streaming the content that you are
+   * sending to `ingestionAddress` to this URL.
    * @param backupIngestionAddress backupIngestionAddress or {@code null} for none
    */
   public IngestionInfo setBackupIngestionAddress(java.lang.String backupIngestionAddress) {
@@ -90,10 +96,10 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The primary ingestion URL that you should use to stream video to YouTube. You must stream video
-   * to this URL. Depending on which application or tool you use to encode your video stream, you
-   * may need to enter the stream URL and stream name separately or you may need to concatenate them
-   * in the following format: *STREAM_URL/STREAM_NAME*
+   * Output only. The primary ingestion URL that you should use to stream video to YouTube if you
+   * use RTMP, DASH, or HLS. You must stream video to this URL. Depending on which application or
+   * tool you use to encode your video stream, you may need to enter the stream URL and stream name
+   * separately or concatenate them in the format `STREAM_URL/STREAM_NAME`.
    * @return value or {@code null} for none
    */
   public java.lang.String getIngestionAddress() {
@@ -101,10 +107,10 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The primary ingestion URL that you should use to stream video to YouTube. You must stream video
-   * to this URL. Depending on which application or tool you use to encode your video stream, you
-   * may need to enter the stream URL and stream name separately or you may need to concatenate them
-   * in the following format: *STREAM_URL/STREAM_NAME*
+   * Output only. The primary ingestion URL that you should use to stream video to YouTube if you
+   * use RTMP, DASH, or HLS. You must stream video to this URL. Depending on which application or
+   * tool you use to encode your video stream, you may need to enter the stream URL and stream name
+   * separately or concatenate them in the format `STREAM_URL/STREAM_NAME`.
    * @param ingestionAddress ingestionAddress or {@code null} for none
    */
   public IngestionInfo setIngestionAddress(java.lang.String ingestionAddress) {
@@ -113,8 +119,8 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * This ingestion url may be used instead of backupIngestionAddress in order to stream via RTMPS.
-   * Not applicable to non-RTMP streams.
+   * Output only. The backup ingestion URL that you should use to stream video to YouTube instead of
+   * `backupIngestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams.
    * @return value or {@code null} for none
    */
   public java.lang.String getRtmpsBackupIngestionAddress() {
@@ -122,8 +128,8 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * This ingestion url may be used instead of backupIngestionAddress in order to stream via RTMPS.
-   * Not applicable to non-RTMP streams.
+   * Output only. The backup ingestion URL that you should use to stream video to YouTube instead of
+   * `backupIngestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams.
    * @param rtmpsBackupIngestionAddress rtmpsBackupIngestionAddress or {@code null} for none
    */
   public IngestionInfo setRtmpsBackupIngestionAddress(java.lang.String rtmpsBackupIngestionAddress) {
@@ -132,8 +138,11 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * This ingestion url may be used instead of ingestionAddress in order to stream via RTMPS. Not
-   * applicable to non-RTMP streams.
+   * Output only. The primary ingestion URL that you should use to stream video to YouTube instead
+   * of `ingestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams. Depending
+   * on which application or tool you use to encode your video stream, you may need to enter the
+   * stream URL and stream name separately or concatenate them in the format
+   * `STREAM_URL/STREAM_NAME`.
    * @return value or {@code null} for none
    */
   public java.lang.String getRtmpsIngestionAddress() {
@@ -141,8 +150,11 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * This ingestion url may be used instead of ingestionAddress in order to stream via RTMPS. Not
-   * applicable to non-RTMP streams.
+   * Output only. The primary ingestion URL that you should use to stream video to YouTube instead
+   * of `ingestionAddress` when streaming using RTMPS. Not applicable to non-RTMP streams. Depending
+   * on which application or tool you use to encode your video stream, you may need to enter the
+   * stream URL and stream name separately or concatenate them in the format
+   * `STREAM_URL/STREAM_NAME`.
    * @param rtmpsIngestionAddress rtmpsIngestionAddress or {@code null} for none
    */
   public IngestionInfo setRtmpsIngestionAddress(java.lang.String rtmpsIngestionAddress) {
@@ -151,7 +163,7 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The stream name that YouTube assigns to the video stream.
+   * Output only. The stream name that YouTube assigns to the video stream.
    * @return value or {@code null} for none
    */
   public java.lang.String getStreamName() {
@@ -159,7 +171,7 @@ public final class IngestionInfo extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The stream name that YouTube assigns to the video stream.
+   * Output only. The stream name that YouTube assigns to the video stream.
    * @param streamName streamName or {@code null} for none
    */
   public IngestionInfo setStreamName(java.lang.String streamName) {

@@ -57,21 +57,25 @@ public final class MemberListResponse extends com.google.api.client.json.Generic
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#memberListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#memberListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set. Tokens expire after a limited time and return HTTP 400 `invalidPageToken` if
+   * reused after expiration. If a token expires, discard it and call the API without `pageToken` to
+   * start a new request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String nextPageToken;
 
   /**
+   * The `pageInfo` object encapsulates paging information for the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -142,7 +146,8 @@ public final class MemberListResponse extends com.google.api.client.json.Generic
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#memberListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#memberListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -150,7 +155,8 @@ public final class MemberListResponse extends com.google.api.client.json.Generic
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#memberListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#memberListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public MemberListResponse setKind(java.lang.String kind) {
@@ -159,8 +165,10 @@ public final class MemberListResponse extends com.google.api.client.json.Generic
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set. Tokens expire after a limited time and return HTTP 400 `invalidPageToken` if
+   * reused after expiration. If a token expires, discard it and call the API without `pageToken` to
+   * start a new request.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -168,8 +176,10 @@ public final class MemberListResponse extends com.google.api.client.json.Generic
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set. Tokens expire after a limited time and return HTTP 400 `invalidPageToken` if
+   * reused after expiration. If a token expires, discard it and call the API without `pageToken` to
+   * start a new request.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public MemberListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -178,6 +188,7 @@ public final class MemberListResponse extends com.google.api.client.json.Generic
   }
 
   /**
+   * The `pageInfo` object encapsulates paging information for the result set.
    * @return value or {@code null} for none
    */
   public PageInfo getPageInfo() {
@@ -185,6 +196,7 @@ public final class MemberListResponse extends com.google.api.client.json.Generic
   }
 
   /**
+   * The `pageInfo` object encapsulates paging information for the result set.
    * @param pageInfo pageInfo or {@code null} for none
    */
   public MemberListResponse setPageInfo(PageInfo pageInfo) {

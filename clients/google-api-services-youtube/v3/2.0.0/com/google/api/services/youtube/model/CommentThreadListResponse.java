@@ -58,22 +58,25 @@ public final class CommentThreadListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentThreadListResponse".
+   * `"youtube#commentThreadListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String nextPageToken;
 
   /**
-   * General pagination information.
+   * Encapsulates paging information for the result set. In `commentThreads.list` responses,
+   * `pageInfo.totalResults` is the number of items in the current response, not the total number of
+   * matching comment threads, and `pageInfo.resultsPerPage` is the `maxResults` value clamped to
+   * the range 1 to 100.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -145,7 +148,7 @@ public final class CommentThreadListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentThreadListResponse".
+   * `"youtube#commentThreadListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -154,7 +157,7 @@ public final class CommentThreadListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentThreadListResponse".
+   * `"youtube#commentThreadListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public CommentThreadListResponse setKind(java.lang.String kind) {
@@ -163,8 +166,8 @@ public final class CommentThreadListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -172,8 +175,8 @@ public final class CommentThreadListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public CommentThreadListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -182,7 +185,10 @@ public final class CommentThreadListResponse extends com.google.api.client.json.
   }
 
   /**
-   * General pagination information.
+   * Encapsulates paging information for the result set. In `commentThreads.list` responses,
+   * `pageInfo.totalResults` is the number of items in the current response, not the total number of
+   * matching comment threads, and `pageInfo.resultsPerPage` is the `maxResults` value clamped to
+   * the range 1 to 100.
    * @return value or {@code null} for none
    */
   public PageInfo getPageInfo() {
@@ -190,7 +196,10 @@ public final class CommentThreadListResponse extends com.google.api.client.json.
   }
 
   /**
-   * General pagination information.
+   * Encapsulates paging information for the result set. In `commentThreads.list` responses,
+   * `pageInfo.totalResults` is the number of items in the current response, not the total number of
+   * matching comment threads, and `pageInfo.resultsPerPage` is the `maxResults` value clamped to
+   * the range 1 to 100.
    * @param pageInfo pageInfo or {@code null} for none
    */
   public CommentThreadListResponse setPageInfo(PageInfo pageInfo) {

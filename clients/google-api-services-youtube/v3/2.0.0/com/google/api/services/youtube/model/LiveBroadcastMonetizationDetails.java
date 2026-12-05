@@ -30,12 +30,20 @@ package com.google.api.services.youtube.model;
 public final class LiveBroadcastMonetizationDetails extends com.google.api.client.json.GenericJson {
 
   /**
+   * Automated midroll ad cuepoint schedule for the broadcast. Required when `adsMonetizationStatus`
+   * is `on`, and must be omitted when `adsMonetizationStatus` is `off`. Pause-only updates can set
+   * only `cuepointSchedule.pauseAdsUntil` without specifying `adsMonetizationStatus` or
+   * `cuepointSchedule.enabled`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private CuepointSchedule cuepointSchedule;
 
   /**
+   * Automated midroll ad cuepoint schedule for the broadcast. Required when `adsMonetizationStatus`
+   * is `on`, and must be omitted when `adsMonetizationStatus` is `off`. Pause-only updates can set
+   * only `cuepointSchedule.pauseAdsUntil` without specifying `adsMonetizationStatus` or
+   * `cuepointSchedule.enabled`.
    * @return value or {@code null} for none
    */
   public CuepointSchedule getCuepointSchedule() {
@@ -43,6 +51,10 @@ public final class LiveBroadcastMonetizationDetails extends com.google.api.clien
   }
 
   /**
+   * Automated midroll ad cuepoint schedule for the broadcast. Required when `adsMonetizationStatus`
+   * is `on`, and must be omitted when `adsMonetizationStatus` is `off`. Pause-only updates can set
+   * only `cuepointSchedule.pauseAdsUntil` without specifying `adsMonetizationStatus` or
+   * `cuepointSchedule.enabled`.
    * @param cuepointSchedule cuepointSchedule or {@code null} for none
    */
   public LiveBroadcastMonetizationDetails setCuepointSchedule(CuepointSchedule cuepointSchedule) {

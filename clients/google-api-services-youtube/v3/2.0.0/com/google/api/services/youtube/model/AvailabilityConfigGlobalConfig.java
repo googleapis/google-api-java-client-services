@@ -30,24 +30,27 @@ package com.google.api.services.youtube.model;
 public final class AvailabilityConfigGlobalConfig extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. Regions where video is blocked
+   * Optional. Regions where the video is blocked, specified as uppercase two-letter ISO 3166-1
+   * alpha-2 country codes.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<java.lang.String> excludedRegionCodes;
 
   /**
-   * Default time window where video is available for all non-blocked regions Not supported for
-   * upcoming / active live broadcasts. If start time is unspecified, video is already available If
-   * end time is unspecified, video is available forever Specified start and end times cannot be
-   * more than five years in the future.
+   * Default time window when the video is available for all non-blocked regions. Required for VODs
+   * and completed live broadcasts (pass an empty `{}` object for immediate, indefinite
+   * availability); not supported for upcoming or active live broadcasts. If the start time is
+   * unspecified, the video is available immediately. If the end time is unspecified, the video is
+   * available indefinitely. Start and end times can't be more than five years in the future.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Interval interval;
 
   /**
-   * Optional. Regions where video is blocked
+   * Optional. Regions where the video is blocked, specified as uppercase two-letter ISO 3166-1
+   * alpha-2 country codes.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getExcludedRegionCodes() {
@@ -55,7 +58,8 @@ public final class AvailabilityConfigGlobalConfig extends com.google.api.client.
   }
 
   /**
-   * Optional. Regions where video is blocked
+   * Optional. Regions where the video is blocked, specified as uppercase two-letter ISO 3166-1
+   * alpha-2 country codes.
    * @param excludedRegionCodes excludedRegionCodes or {@code null} for none
    */
   public AvailabilityConfigGlobalConfig setExcludedRegionCodes(java.util.List<java.lang.String> excludedRegionCodes) {
@@ -64,10 +68,11 @@ public final class AvailabilityConfigGlobalConfig extends com.google.api.client.
   }
 
   /**
-   * Default time window where video is available for all non-blocked regions Not supported for
-   * upcoming / active live broadcasts. If start time is unspecified, video is already available If
-   * end time is unspecified, video is available forever Specified start and end times cannot be
-   * more than five years in the future.
+   * Default time window when the video is available for all non-blocked regions. Required for VODs
+   * and completed live broadcasts (pass an empty `{}` object for immediate, indefinite
+   * availability); not supported for upcoming or active live broadcasts. If the start time is
+   * unspecified, the video is available immediately. If the end time is unspecified, the video is
+   * available indefinitely. Start and end times can't be more than five years in the future.
    * @return value or {@code null} for none
    */
   public Interval getInterval() {
@@ -75,10 +80,11 @@ public final class AvailabilityConfigGlobalConfig extends com.google.api.client.
   }
 
   /**
-   * Default time window where video is available for all non-blocked regions Not supported for
-   * upcoming / active live broadcasts. If start time is unspecified, video is already available If
-   * end time is unspecified, video is available forever Specified start and end times cannot be
-   * more than five years in the future.
+   * Default time window when the video is available for all non-blocked regions. Required for VODs
+   * and completed live broadcasts (pass an empty `{}` object for immediate, indefinite
+   * availability); not supported for upcoming or active live broadcasts. If the start time is
+   * unspecified, the video is available immediately. If the end time is unspecified, the video is
+   * available indefinitely. Start and end times can't be more than five years in the future.
    * @param interval interval or {@code null} for none
    */
   public AvailabilityConfigGlobalConfig setInterval(Interval interval) {

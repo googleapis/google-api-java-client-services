@@ -30,13 +30,15 @@ package com.google.api.services.youtube.model;
 public final class ChannelSettings extends com.google.api.client.json.GenericJson {
 
   /**
-   * The country of the channel.
+   * The country with which the channel is associated.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String country;
 
   /**
+   * The default language of the channel's title and description. When updating `brandingSettings`,
+   * omitting this property sets the default language to `"en"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -50,7 +52,7 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   private java.lang.String defaultTab;
 
   /**
-   * Specifies the channel description.
+   * Specifies the channel description. The property value has a maximum length of 1,000 characters.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -71,7 +73,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   private java.util.List<java.lang.String> featuredChannelsUrls;
 
   /**
-   * Lists keywords associated with the channel, comma-separated.
+   * Lists keywords associated with the channel, separated by spaces. Use quotation marks around
+   * multi-word keywords. The property value has a maximum length of 500 characters.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -107,28 +110,31 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   private java.lang.Boolean showRelatedChannels;
 
   /**
-   * Specifies the channel title.
+   * The channel's title. When updating `brandingSettings`, the API ignores this field; update the
+   * title in YouTube Studio instead.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * The ID for a Google Analytics account to track and measure traffic to the channels.
+   * The ID for a [Google Analytics](https://marketingplatform.google.com/about/analytics/) account
+   * to track and measure traffic to the channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String trackingAnalyticsAccountId;
 
   /**
-   * The trailer of the channel, for users that are not subscribers.
+   * The video ID of the trailer that plays on the channel page for users who aren't subscribed to
+   * the channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String unsubscribedTrailer;
 
   /**
-   * The country of the channel.
+   * The country with which the channel is associated.
    * @return value or {@code null} for none
    */
   public java.lang.String getCountry() {
@@ -136,7 +142,7 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The country of the channel.
+   * The country with which the channel is associated.
    * @param country country or {@code null} for none
    */
   public ChannelSettings setCountry(java.lang.String country) {
@@ -145,6 +151,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
+   * The default language of the channel's title and description. When updating `brandingSettings`,
+   * omitting this property sets the default language to `"en"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getDefaultLanguage() {
@@ -152,6 +160,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
+   * The default language of the channel's title and description. When updating `brandingSettings`,
+   * omitting this property sets the default language to `"en"`.
    * @param defaultLanguage defaultLanguage or {@code null} for none
    */
   public ChannelSettings setDefaultLanguage(java.lang.String defaultLanguage) {
@@ -177,7 +187,7 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Specifies the channel description.
+   * Specifies the channel description. The property value has a maximum length of 1,000 characters.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -185,7 +195,7 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Specifies the channel description.
+   * Specifies the channel description. The property value has a maximum length of 1,000 characters.
    * @param description description or {@code null} for none
    */
   public ChannelSettings setDescription(java.lang.String description) {
@@ -228,7 +238,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Lists keywords associated with the channel, comma-separated.
+   * Lists keywords associated with the channel, separated by spaces. Use quotation marks around
+   * multi-word keywords. The property value has a maximum length of 500 characters.
    * @return value or {@code null} for none
    */
   public java.lang.String getKeywords() {
@@ -236,7 +247,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Lists keywords associated with the channel, comma-separated.
+   * Lists keywords associated with the channel, separated by spaces. Use quotation marks around
+   * multi-word keywords. The property value has a maximum length of 500 characters.
    * @param keywords keywords or {@code null} for none
    */
   public ChannelSettings setKeywords(java.lang.String keywords) {
@@ -315,7 +327,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Specifies the channel title.
+   * The channel's title. When updating `brandingSettings`, the API ignores this field; update the
+   * title in YouTube Studio instead.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -323,7 +336,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Specifies the channel title.
+   * The channel's title. When updating `brandingSettings`, the API ignores this field; update the
+   * title in YouTube Studio instead.
    * @param title title or {@code null} for none
    */
   public ChannelSettings setTitle(java.lang.String title) {
@@ -332,7 +346,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The ID for a Google Analytics account to track and measure traffic to the channels.
+   * The ID for a [Google Analytics](https://marketingplatform.google.com/about/analytics/) account
+   * to track and measure traffic to the channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getTrackingAnalyticsAccountId() {
@@ -340,7 +355,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The ID for a Google Analytics account to track and measure traffic to the channels.
+   * The ID for a [Google Analytics](https://marketingplatform.google.com/about/analytics/) account
+   * to track and measure traffic to the channel.
    * @param trackingAnalyticsAccountId trackingAnalyticsAccountId or {@code null} for none
    */
   public ChannelSettings setTrackingAnalyticsAccountId(java.lang.String trackingAnalyticsAccountId) {
@@ -349,7 +365,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The trailer of the channel, for users that are not subscribers.
+   * The video ID of the trailer that plays on the channel page for users who aren't subscribed to
+   * the channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getUnsubscribedTrailer() {
@@ -357,7 +374,8 @@ public final class ChannelSettings extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The trailer of the channel, for users that are not subscribers.
+   * The video ID of the trailer that plays on the channel page for users who aren't subscribed to
+   * the channel.
    * @param unsubscribedTrailer unsubscribedTrailer or {@code null} for none
    */
   public ChannelSettings setUnsubscribedTrailer(java.lang.String unsubscribedTrailer) {

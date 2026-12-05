@@ -17,9 +17,8 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Note that there may be a 5-second end-point resolution issue. For instance, if a cuepoint comes
- * in for 22:03:27, we may stuff the cuepoint into 22:03:25 or 22:03:30, depending. This is an
- * artifact of HLS.
+ * Represents an ad cuepoint inserted into a live broadcast. Because of HLS segment boundaries, the
+ * actual insertion point can shift by up to 5 seconds from the requested time.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -32,47 +31,57 @@ package com.google.api.services.youtube.model;
 public final class Cuepoint extends com.google.api.client.json.GenericJson {
 
   /**
+   * Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad break).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String cueType;
 
   /**
-   * The duration of this cuepoint.
+   * Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with fixed-duration ad
+   * breaks and `60` otherwise.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long durationSecs;
 
   /**
+   * Etag of this resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String etag;
 
   /**
-   * The identifier for cuepoint resource.
+   * Output only. Unique identifier assigned by YouTube for the inserted cuepoint resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * The time when the cuepoint should be inserted by offset to the broadcast actual start time.
+   * Non-negative offset in milliseconds from the beginning of the broadcast's monitor stream
+   * (including the `testing` phase, if applicable) at which to insert the cuepoint; see [Setting
+   * time offsets](https://developers.google.com/youtube/data/live/getting-
+   * started#Setting_Time_Offsets). Setting this field (including `0`) requires
+   * `enableMonitorStream` to be `true`. Omit both `insertionOffsetTimeMs` and `walltimeMs` to
+   * insert the cuepoint immediately without requiring a monitor stream. Mutually exclusive with
+   * `walltimeMs`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long insertionOffsetTimeMs;
 
   /**
-   * The wall clock time at which the cuepoint should be inserted. Only one of
-   * insertion_offset_time_ms and walltime_ms may be set at a time.
+   * Unix epoch time in milliseconds (`> 0`) at which to insert the cuepoint. Mutually exclusive
+   * with `insertionOffsetTimeMs`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger walltimeMs;
 
   /**
+   * Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad break).
    * @return value or {@code null} for none
    */
   public java.lang.String getCueType() {
@@ -80,6 +89,7 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Required. The cuepoint type. Valid value is `cueTypeAd` (inserts an ad break).
    * @param cueType cueType or {@code null} for none
    */
   public Cuepoint setCueType(java.lang.String cueType) {
@@ -88,7 +98,8 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The duration of this cuepoint.
+   * Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with fixed-duration ad
+   * breaks and `60` otherwise.
    * @return value or {@code null} for none
    */
   public java.lang.Long getDurationSecs() {
@@ -96,7 +107,8 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The duration of this cuepoint.
+   * Duration of the cuepoint in seconds. Defaults to `30` for broadcasts with fixed-duration ad
+   * breaks and `60` otherwise.
    * @param durationSecs durationSecs or {@code null} for none
    */
   public Cuepoint setDurationSecs(java.lang.Long durationSecs) {
@@ -105,6 +117,7 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Etag of this resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -112,6 +125,7 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Etag of this resource.
    * @param etag etag or {@code null} for none
    */
   public Cuepoint setEtag(java.lang.String etag) {
@@ -120,7 +134,7 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The identifier for cuepoint resource.
+   * Output only. Unique identifier assigned by YouTube for the inserted cuepoint resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -128,7 +142,7 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The identifier for cuepoint resource.
+   * Output only. Unique identifier assigned by YouTube for the inserted cuepoint resource.
    * @param id id or {@code null} for none
    */
   public Cuepoint setId(java.lang.String id) {
@@ -137,7 +151,13 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The time when the cuepoint should be inserted by offset to the broadcast actual start time.
+   * Non-negative offset in milliseconds from the beginning of the broadcast's monitor stream
+   * (including the `testing` phase, if applicable) at which to insert the cuepoint; see [Setting
+   * time offsets](https://developers.google.com/youtube/data/live/getting-
+   * started#Setting_Time_Offsets). Setting this field (including `0`) requires
+   * `enableMonitorStream` to be `true`. Omit both `insertionOffsetTimeMs` and `walltimeMs` to
+   * insert the cuepoint immediately without requiring a monitor stream. Mutually exclusive with
+   * `walltimeMs`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getInsertionOffsetTimeMs() {
@@ -145,7 +165,13 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The time when the cuepoint should be inserted by offset to the broadcast actual start time.
+   * Non-negative offset in milliseconds from the beginning of the broadcast's monitor stream
+   * (including the `testing` phase, if applicable) at which to insert the cuepoint; see [Setting
+   * time offsets](https://developers.google.com/youtube/data/live/getting-
+   * started#Setting_Time_Offsets). Setting this field (including `0`) requires
+   * `enableMonitorStream` to be `true`. Omit both `insertionOffsetTimeMs` and `walltimeMs` to
+   * insert the cuepoint immediately without requiring a monitor stream. Mutually exclusive with
+   * `walltimeMs`.
    * @param insertionOffsetTimeMs insertionOffsetTimeMs or {@code null} for none
    */
   public Cuepoint setInsertionOffsetTimeMs(java.lang.Long insertionOffsetTimeMs) {
@@ -154,8 +180,8 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The wall clock time at which the cuepoint should be inserted. Only one of
-   * insertion_offset_time_ms and walltime_ms may be set at a time.
+   * Unix epoch time in milliseconds (`> 0`) at which to insert the cuepoint. Mutually exclusive
+   * with `insertionOffsetTimeMs`.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getWalltimeMs() {
@@ -163,8 +189,8 @@ public final class Cuepoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The wall clock time at which the cuepoint should be inserted. Only one of
-   * insertion_offset_time_ms and walltime_ms may be set at a time.
+   * Unix epoch time in milliseconds (`> 0`) at which to insert the cuepoint. Mutually exclusive
+   * with `insertionOffsetTimeMs`.
    * @param walltimeMs walltimeMs or {@code null} for none
    */
   public Cuepoint setWalltimeMs(java.math.BigInteger walltimeMs) {

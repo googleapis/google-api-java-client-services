@@ -17,8 +17,13 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *member* resource represents a member for a YouTube channel. A member provides recurring
- * monetary support to a creator and receives special benefits.
+ * A `member` resource represents a channel member for a YouTube channel. A member provides
+ * recurring monetary support to a creator and receives special benefits. For example, members can
+ * chat when the creator turns on members-only mode for a chat. The following access restrictions
+ * apply: * Access to the `members` endpoint is limited to YouTube creators who have a dedicated
+ * YouTube Partner Manager. * Access requires allowlisting through your YouTube Partner Manager.
+ * Because of this allowlisting process, the `youtube.channel-memberships.creator` OAuth scope
+ * doesn't go through the standard Google Cloud OAuth verification process.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -38,14 +43,14 @@ public final class Member extends com.google.api.client.json.GenericJson {
   private java.lang.String etag;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#member".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#member"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the member.
+   * The `snippet` object contains basic details about the member.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -69,7 +74,7 @@ public final class Member extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#member".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#member"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -77,7 +82,7 @@ public final class Member extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#member".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#member"`.
    * @param kind kind or {@code null} for none
    */
   public Member setKind(java.lang.String kind) {
@@ -86,7 +91,7 @@ public final class Member extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the member.
+   * The `snippet` object contains basic details about the member.
    * @return value or {@code null} for none
    */
   public MemberSnippet getSnippet() {
@@ -94,7 +99,7 @@ public final class Member extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the member.
+   * The `snippet` object contains basic details about the member.
    * @param snippet snippet or {@code null} for none
    */
   public Member setSnippet(MemberSnippet snippet) {

@@ -44,7 +44,7 @@ public final class ChannelSectionListResponse extends com.google.api.client.json
   private java.lang.String eventId;
 
   /**
-   * A list of ChannelSections that match the request criteria.
+   * A list of channel sections that match the request criteria.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,7 +58,7 @@ public final class ChannelSectionListResponse extends com.google.api.client.json
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#channelSectionListResponse".
+   * `"youtube#channelSectionListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,7 +106,7 @@ public final class ChannelSectionListResponse extends com.google.api.client.json
   }
 
   /**
-   * A list of ChannelSections that match the request criteria.
+   * A list of channel sections that match the request criteria.
    * @return value or {@code null} for none
    */
   public java.util.List<ChannelSection> getItems() {
@@ -114,7 +114,7 @@ public final class ChannelSectionListResponse extends com.google.api.client.json
   }
 
   /**
-   * A list of ChannelSections that match the request criteria.
+   * A list of channel sections that match the request criteria.
    * @param items items or {@code null} for none
    */
   public ChannelSectionListResponse setItems(java.util.List<ChannelSection> items) {
@@ -124,7 +124,7 @@ public final class ChannelSectionListResponse extends com.google.api.client.json
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#channelSectionListResponse".
+   * `"youtube#channelSectionListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -133,7 +133,7 @@ public final class ChannelSectionListResponse extends com.google.api.client.json
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#channelSectionListResponse".
+   * `"youtube#channelSectionListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public ChannelSectionListResponse setKind(java.lang.String kind) {

@@ -30,18 +30,22 @@ package com.google.api.services.youtube.model;
 public final class LiveChatPollDetails extends com.google.api.client.json.GenericJson {
 
   /**
+   * Metadata for the live poll, including the question and options.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatPollDetailsPollMetadata metadata;
 
   /**
+   * Output only. The poll's lifecycle status: `active` while open for voting, or `closed` once
+   * ended. Do not set this field when creating a poll.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String status;
 
   /**
+   * Metadata for the live poll, including the question and options.
    * @return value or {@code null} for none
    */
   public LiveChatPollDetailsPollMetadata getMetadata() {
@@ -49,6 +53,7 @@ public final class LiveChatPollDetails extends com.google.api.client.json.Generi
   }
 
   /**
+   * Metadata for the live poll, including the question and options.
    * @param metadata metadata or {@code null} for none
    */
   public LiveChatPollDetails setMetadata(LiveChatPollDetailsPollMetadata metadata) {
@@ -57,6 +62,8 @@ public final class LiveChatPollDetails extends com.google.api.client.json.Generi
   }
 
   /**
+   * Output only. The poll's lifecycle status: `active` while open for voting, or `closed` once
+   * ended. Do not set this field when creating a poll.
    * @return value or {@code null} for none
    */
   public java.lang.String getStatus() {
@@ -64,6 +71,8 @@ public final class LiveChatPollDetails extends com.google.api.client.json.Generi
   }
 
   /**
+   * Output only. The poll's lifecycle status: `active` while open for voting, or `closed` once
+   * ended. Do not set this field when creating a poll.
    * @param status status or {@code null} for none
    */
   public LiveChatPollDetails setStatus(java.lang.String status) {

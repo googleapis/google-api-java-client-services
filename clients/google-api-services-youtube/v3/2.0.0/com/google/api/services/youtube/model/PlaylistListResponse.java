@@ -44,7 +44,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   private java.lang.String eventId;
 
   /**
-   * A list of playlists that match the request criteria
+   * A list of playlists that match the request criteria.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,29 +58,29 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistListResponse".
+   * `"youtube#playlistListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String nextPageToken;
 
   /**
-   * General pagination information.
+   * Encapsulates paging information for the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private PageInfo pageInfo;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * The value may be {@code null}.
    */
@@ -94,7 +94,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   private TokenPagination tokenPagination;
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -135,7 +135,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * A list of playlists that match the request criteria
+   * A list of playlists that match the request criteria.
    * @return value or {@code null} for none
    */
   public java.util.List<Playlist> getItems() {
@@ -143,7 +143,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * A list of playlists that match the request criteria
+   * A list of playlists that match the request criteria.
    * @param items items or {@code null} for none
    */
   public PlaylistListResponse setItems(java.util.List<Playlist> items) {
@@ -153,7 +153,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistListResponse".
+   * `"youtube#playlistListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -162,7 +162,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistListResponse".
+   * `"youtube#playlistListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public PlaylistListResponse setKind(java.lang.String kind) {
@@ -171,8 +171,8 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -180,8 +180,8 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public PlaylistListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -190,7 +190,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * General pagination information.
+   * Encapsulates paging information for the result set.
    * @return value or {@code null} for none
    */
   public PageInfo getPageInfo() {
@@ -198,7 +198,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * General pagination information.
+   * Encapsulates paging information for the result set.
    * @param pageInfo pageInfo or {@code null} for none
    */
   public PlaylistListResponse setPageInfo(PageInfo pageInfo) {
@@ -207,7 +207,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @return value or {@code null} for none
    */
@@ -216,7 +216,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @param prevPageToken prevPageToken or {@code null} for none
    */
@@ -241,7 +241,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @return value or {@code null} for none
    */
   public java.lang.String getVisitorId() {
@@ -249,7 +249,7 @@ public final class PlaylistListResponse extends com.google.api.client.json.Gener
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @param visitorId visitorId or {@code null} for none
    */
   public PlaylistListResponse setVisitorId(java.lang.String visitorId) {

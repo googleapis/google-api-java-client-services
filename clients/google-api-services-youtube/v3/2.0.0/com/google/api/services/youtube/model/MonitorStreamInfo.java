@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Settings and Info of the monitor stream
+ * Settings and details of the monitor stream.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,37 +30,40 @@ package com.google.api.services.youtube.model;
 public final class MonitorStreamInfo extends com.google.api.client.json.GenericJson {
 
   /**
-   * If you have set the [`enableMonitorStream`](https://developers.google.com/youtube/data/live/ref
-   * erence/rest/v3/liveBroadcasts#contentDetails.monitorStream.enableMonitorStream) property to
-   * true, then this property determines the length of the live broadcast delay.
+   * Length of the live broadcast delay in milliseconds when `enableMonitorStream` is `true`. The
+   * default value is `0`. Nonzero delays aren't supported with `low` or `ultraLow` latency. This
+   * property is required in `liveBroadcasts.update` when `part` includes `contentDetails` and
+   * `enableMonitorStream` is `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long broadcastStreamDelayMs;
 
   /**
-   * HTML code that embeds a player that plays the monitor stream.
+   * Output only. HTML code that embeds a player for the monitor stream, populated when
+   * `enableMonitorStream` is `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String embedHtml;
 
   /**
-   * This value determines whether the monitor stream is enabled for the broadcast. If the monitor
-   * stream is enabled, then YouTube will broadcast the event content on a special stream intended
-   * only for the broadcaster's consumption. The broadcaster can use the stream to review the event
-   * content and also to identify the optimal times to insert cuepoints. You need to set this value
-   * to true if you intend to have a broadcast delay for your event. *Note:* This property cannot be
-   * updated once the broadcast is in the testing or live state.
+   * Whether the monitor stream is enabled for the broadcast. When `true` (the default), YouTube
+   * streams event content to a special stream visible only to the broadcaster so you can review the
+   * video before going live, and you must change the broadcast status to `testing` before moving to
+   * `live`. Set this to `true` to use `broadcastStreamDelayMs`. When `false`, you can move directly
+   * to `live`. This property is required in `liveBroadcasts.update` when `part` includes
+   * `contentDetails`, and can't be modified once `testing` or `live` starts.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean enableMonitorStream;
 
   /**
-   * If you have set the [`enableMonitorStream`](https://developers.google.com/youtube/data/live/ref
-   * erence/rest/v3/liveBroadcasts#contentDetails.monitorStream.enableMonitorStream) property to
-   * true, then this property determines the length of the live broadcast delay.
+   * Length of the live broadcast delay in milliseconds when `enableMonitorStream` is `true`. The
+   * default value is `0`. Nonzero delays aren't supported with `low` or `ultraLow` latency. This
+   * property is required in `liveBroadcasts.update` when `part` includes `contentDetails` and
+   * `enableMonitorStream` is `true`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getBroadcastStreamDelayMs() {
@@ -68,9 +71,10 @@ public final class MonitorStreamInfo extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * If you have set the [`enableMonitorStream`](https://developers.google.com/youtube/data/live/ref
-   * erence/rest/v3/liveBroadcasts#contentDetails.monitorStream.enableMonitorStream) property to
-   * true, then this property determines the length of the live broadcast delay.
+   * Length of the live broadcast delay in milliseconds when `enableMonitorStream` is `true`. The
+   * default value is `0`. Nonzero delays aren't supported with `low` or `ultraLow` latency. This
+   * property is required in `liveBroadcasts.update` when `part` includes `contentDetails` and
+   * `enableMonitorStream` is `true`.
    * @param broadcastStreamDelayMs broadcastStreamDelayMs or {@code null} for none
    */
   public MonitorStreamInfo setBroadcastStreamDelayMs(java.lang.Long broadcastStreamDelayMs) {
@@ -79,7 +83,8 @@ public final class MonitorStreamInfo extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * HTML code that embeds a player that plays the monitor stream.
+   * Output only. HTML code that embeds a player for the monitor stream, populated when
+   * `enableMonitorStream` is `true`.
    * @return value or {@code null} for none
    */
   public java.lang.String getEmbedHtml() {
@@ -87,7 +92,8 @@ public final class MonitorStreamInfo extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * HTML code that embeds a player that plays the monitor stream.
+   * Output only. HTML code that embeds a player for the monitor stream, populated when
+   * `enableMonitorStream` is `true`.
    * @param embedHtml embedHtml or {@code null} for none
    */
   public MonitorStreamInfo setEmbedHtml(java.lang.String embedHtml) {
@@ -96,12 +102,12 @@ public final class MonitorStreamInfo extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * This value determines whether the monitor stream is enabled for the broadcast. If the monitor
-   * stream is enabled, then YouTube will broadcast the event content on a special stream intended
-   * only for the broadcaster's consumption. The broadcaster can use the stream to review the event
-   * content and also to identify the optimal times to insert cuepoints. You need to set this value
-   * to true if you intend to have a broadcast delay for your event. *Note:* This property cannot be
-   * updated once the broadcast is in the testing or live state.
+   * Whether the monitor stream is enabled for the broadcast. When `true` (the default), YouTube
+   * streams event content to a special stream visible only to the broadcaster so you can review the
+   * video before going live, and you must change the broadcast status to `testing` before moving to
+   * `live`. Set this to `true` to use `broadcastStreamDelayMs`. When `false`, you can move directly
+   * to `live`. This property is required in `liveBroadcasts.update` when `part` includes
+   * `contentDetails`, and can't be modified once `testing` or `live` starts.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getEnableMonitorStream() {
@@ -109,12 +115,12 @@ public final class MonitorStreamInfo extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * This value determines whether the monitor stream is enabled for the broadcast. If the monitor
-   * stream is enabled, then YouTube will broadcast the event content on a special stream intended
-   * only for the broadcaster's consumption. The broadcaster can use the stream to review the event
-   * content and also to identify the optimal times to insert cuepoints. You need to set this value
-   * to true if you intend to have a broadcast delay for your event. *Note:* This property cannot be
-   * updated once the broadcast is in the testing or live state.
+   * Whether the monitor stream is enabled for the broadcast. When `true` (the default), YouTube
+   * streams event content to a special stream visible only to the broadcaster so you can review the
+   * video before going live, and you must change the broadcast status to `testing` before moving to
+   * `live`. Set this to `true` to use `broadcastStreamDelayMs`. When `false`, you can move directly
+   * to `live`. This property is required in `liveBroadcasts.update` when `part` includes
+   * `contentDetails`, and can't be modified once `testing` or `live` starts.
    * @param enableMonitorStream enableMonitorStream or {@code null} for none
    */
   public MonitorStreamInfo setEnableMonitorStream(java.lang.Boolean enableMonitorStream) {

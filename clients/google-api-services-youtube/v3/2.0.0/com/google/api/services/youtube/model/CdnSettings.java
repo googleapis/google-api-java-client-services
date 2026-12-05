@@ -30,43 +30,53 @@ package com.google.api.services.youtube.model;
 public final class CdnSettings extends com.google.api.client.json.GenericJson {
 
   /**
-   * The format of the video stream that you are sending to Youtube.
+   * Deprecated: No longer supported; any supplied value is ignored. Use `cdn.frameRate` and
+   * `cdn.resolution` instead to specify the frame rate and resolution separately.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String format;
 
   /**
-   * The frame rate of the inbound video data.
+   * The frame rate of the inbound video data. Set this property to `variable` to have YouTube
+   * automatically detect your streamed video's frame rate; when using `variable`, you must also set
+   * `cdn.resolution` to `variable`. The `60fps` value is only valid when `cdn.resolution` is
+   * `720p`, `1080p`, `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String frameRate;
 
   /**
-   * The ingestionInfo object contains information that YouTube provides that you need to transmit
-   * your RTMP or HTTP stream to YouTube.
+   * Output only. The `ingestionInfo` object contains information that YouTube provides that you
+   * need to transmit your stream to YouTube.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private IngestionInfo ingestionInfo;
 
   /**
-   * The method or protocol used to transmit the video stream.
+   * The method or protocol used to transmit the video stream. The `rtmp` value includes RTMPS.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String ingestionType;
 
   /**
-   * The resolution of the inbound video data.
+   * The resolution of the inbound video data. Set this property to `variable` to have YouTube
+   * automatically detect your streamed video's resolution; when using `variable`, you must also set
+   * `cdn.frameRate` to `variable`. Setting `cdn.frameRate` to `60fps` requires a resolution of
+   * `720p`, `1080p`, `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String resolution;
 
   /**
-   * The format of the video stream that you are sending to Youtube.
+   * Deprecated: No longer supported; any supplied value is ignored. Use `cdn.frameRate` and
+   * `cdn.resolution` instead to specify the frame rate and resolution separately.
    * @return value or {@code null} for none
    */
   public java.lang.String getFormat() {
@@ -74,7 +84,8 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The format of the video stream that you are sending to Youtube.
+   * Deprecated: No longer supported; any supplied value is ignored. Use `cdn.frameRate` and
+   * `cdn.resolution` instead to specify the frame rate and resolution separately.
    * @param format format or {@code null} for none
    */
   public CdnSettings setFormat(java.lang.String format) {
@@ -83,7 +94,11 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The frame rate of the inbound video data.
+   * The frame rate of the inbound video data. Set this property to `variable` to have YouTube
+   * automatically detect your streamed video's frame rate; when using `variable`, you must also set
+   * `cdn.resolution` to `variable`. The `60fps` value is only valid when `cdn.resolution` is
+   * `720p`, `1080p`, `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    * @return value or {@code null} for none
    */
   public java.lang.String getFrameRate() {
@@ -91,7 +106,11 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The frame rate of the inbound video data.
+   * The frame rate of the inbound video data. Set this property to `variable` to have YouTube
+   * automatically detect your streamed video's frame rate; when using `variable`, you must also set
+   * `cdn.resolution` to `variable`. The `60fps` value is only valid when `cdn.resolution` is
+   * `720p`, `1080p`, `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    * @param frameRate frameRate or {@code null} for none
    */
   public CdnSettings setFrameRate(java.lang.String frameRate) {
@@ -100,8 +119,8 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ingestionInfo object contains information that YouTube provides that you need to transmit
-   * your RTMP or HTTP stream to YouTube.
+   * Output only. The `ingestionInfo` object contains information that YouTube provides that you
+   * need to transmit your stream to YouTube.
    * @return value or {@code null} for none
    */
   public IngestionInfo getIngestionInfo() {
@@ -109,8 +128,8 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ingestionInfo object contains information that YouTube provides that you need to transmit
-   * your RTMP or HTTP stream to YouTube.
+   * Output only. The `ingestionInfo` object contains information that YouTube provides that you
+   * need to transmit your stream to YouTube.
    * @param ingestionInfo ingestionInfo or {@code null} for none
    */
   public CdnSettings setIngestionInfo(IngestionInfo ingestionInfo) {
@@ -119,7 +138,7 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The method or protocol used to transmit the video stream.
+   * The method or protocol used to transmit the video stream. The `rtmp` value includes RTMPS.
    * @return value or {@code null} for none
    */
   public java.lang.String getIngestionType() {
@@ -127,7 +146,7 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The method or protocol used to transmit the video stream.
+   * The method or protocol used to transmit the video stream. The `rtmp` value includes RTMPS.
    * @param ingestionType ingestionType or {@code null} for none
    */
   public CdnSettings setIngestionType(java.lang.String ingestionType) {
@@ -136,7 +155,11 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The resolution of the inbound video data.
+   * The resolution of the inbound video data. Set this property to `variable` to have YouTube
+   * automatically detect your streamed video's resolution; when using `variable`, you must also set
+   * `cdn.frameRate` to `variable`. Setting `cdn.frameRate` to `60fps` requires a resolution of
+   * `720p`, `1080p`, `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    * @return value or {@code null} for none
    */
   public java.lang.String getResolution() {
@@ -144,7 +167,11 @@ public final class CdnSettings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The resolution of the inbound video data.
+   * The resolution of the inbound video data. Set this property to `variable` to have YouTube
+   * automatically detect your streamed video's resolution; when using `variable`, you must also set
+   * `cdn.frameRate` to `variable`. Setting `cdn.frameRate` to `60fps` requires a resolution of
+   * `720p`, `1080p`, `1440p`, or `2160p`. See the YouTube Help Center for [recommended encoder
+   * settings](https://support.google.com/youtube/answer/2853702).
    * @param resolution resolution or {@code null} for none
    */
   public CdnSettings setResolution(java.lang.String resolution) {

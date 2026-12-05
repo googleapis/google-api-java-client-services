@@ -30,22 +30,27 @@ package com.google.api.services.youtube.model;
 public final class MembershipsDuration extends com.google.api.client.json.GenericJson {
 
   /**
-   * The date and time when the user became a continuous member across all levels.
+   * The date and time when the member's continuous active membership started across all levels,
+   * formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of that continuous
+   * membership might have been spent at different levels.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String memberSince;
 
   /**
-   * The cumulative time the user has been a member across all levels in complete months (the time
-   * is rounded down to the nearest integer).
+   * The cumulative number of complete months (rounded down to the nearest integer) that the user
+   * has been a member across all levels. This total doesn't imply that the membership was
+   * continuous for that entire duration.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Integer memberTotalDurationMonths;
 
   /**
-   * The date and time when the user became a continuous member across all levels.
+   * The date and time when the member's continuous active membership started across all levels,
+   * formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of that continuous
+   * membership might have been spent at different levels.
    * @return value or {@code null} for none
    */
   public java.lang.String getMemberSince() {
@@ -53,7 +58,9 @@ public final class MembershipsDuration extends com.google.api.client.json.Generi
   }
 
   /**
-   * The date and time when the user became a continuous member across all levels.
+   * The date and time when the member's continuous active membership started across all levels,
+   * formatted in UTC ISO 8601 (`YYYY-MM-DDThh:mm:ss.ssssssZ`). Different periods of that continuous
+   * membership might have been spent at different levels.
    * @param memberSince memberSince or {@code null} for none
    */
   public MembershipsDuration setMemberSince(java.lang.String memberSince) {
@@ -62,8 +69,9 @@ public final class MembershipsDuration extends com.google.api.client.json.Generi
   }
 
   /**
-   * The cumulative time the user has been a member across all levels in complete months (the time
-   * is rounded down to the nearest integer).
+   * The cumulative number of complete months (rounded down to the nearest integer) that the user
+   * has been a member across all levels. This total doesn't imply that the membership was
+   * continuous for that entire duration.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getMemberTotalDurationMonths() {
@@ -71,8 +79,9 @@ public final class MembershipsDuration extends com.google.api.client.json.Generi
   }
 
   /**
-   * The cumulative time the user has been a member across all levels in complete months (the time
-   * is rounded down to the nearest integer).
+   * The cumulative number of complete months (rounded down to the nearest integer) that the user
+   * has been a member across all levels. This total doesn't imply that the membership was
+   * continuous for that entire duration.
    * @param memberTotalDurationMonths memberTotalDurationMonths or {@code null} for none
    */
   public MembershipsDuration setMemberTotalDurationMonths(java.lang.Integer memberTotalDurationMonths) {

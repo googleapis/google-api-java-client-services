@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Freebase topic information related to the channel.
+ * Wikipedia topic information related to the channel.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -37,8 +37,10 @@ public final class ChannelTopicDetails extends com.google.api.client.json.Generi
   private java.util.List<java.lang.String> topicCategories;
 
   /**
-   * A list of Freebase topic IDs associated with the channel. You can retrieve information about
-   * each topic using the Freebase Topic API.
+   * Deprecated: A list of Freebase topic IDs associated with the channel. Freebase topic IDs were
+   * deprecated on November 10, 2016, as announced in the [API revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016);
+   * use `topicCategories` instead.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -62,8 +64,10 @@ public final class ChannelTopicDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * A list of Freebase topic IDs associated with the channel. You can retrieve information about
-   * each topic using the Freebase Topic API.
+   * Deprecated: A list of Freebase topic IDs associated with the channel. Freebase topic IDs were
+   * deprecated on November 10, 2016, as announced in the [API revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016);
+   * use `topicCategories` instead.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getTopicIds() {
@@ -71,8 +75,10 @@ public final class ChannelTopicDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * A list of Freebase topic IDs associated with the channel. You can retrieve information about
-   * each topic using the Freebase Topic API.
+   * Deprecated: A list of Freebase topic IDs associated with the channel. Freebase topic IDs were
+   * deprecated on November 10, 2016, as announced in the [API revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016);
+   * use `topicCategories` instead.
    * @param topicIds topicIds or {@code null} for none
    */
   public ChannelTopicDetails setTopicIds(java.util.List<java.lang.String> topicIds) {

@@ -30,6 +30,7 @@ package com.google.api.services.youtube.model;
 public final class PlaylistImageListResponse extends com.google.api.client.json.GenericJson {
 
   /**
+   * A list of playlist images that match the request criteria.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -43,15 +44,15 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistImageListResponse".
+   * `"youtube#playlistImageListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -65,7 +66,7 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
   private PageInfo pageInfo;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * The value may be {@code null}.
    */
@@ -73,6 +74,7 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
   private java.lang.String prevPageToken;
 
   /**
+   * A list of playlist images that match the request criteria.
    * @return value or {@code null} for none
    */
   public java.util.List<PlaylistImage> getItems() {
@@ -80,6 +82,7 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
   }
 
   /**
+   * A list of playlist images that match the request criteria.
    * @param items items or {@code null} for none
    */
   public PlaylistImageListResponse setItems(java.util.List<PlaylistImage> items) {
@@ -89,7 +92,7 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistImageListResponse".
+   * `"youtube#playlistImageListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -98,7 +101,7 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistImageListResponse".
+   * `"youtube#playlistImageListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public PlaylistImageListResponse setKind(java.lang.String kind) {
@@ -107,8 +110,8 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -116,8 +119,8 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public PlaylistImageListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -143,7 +146,7 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @return value or {@code null} for none
    */
@@ -152,7 +155,7 @@ public final class PlaylistImageListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @param prevPageToken prevPageToken or {@code null} for none
    */

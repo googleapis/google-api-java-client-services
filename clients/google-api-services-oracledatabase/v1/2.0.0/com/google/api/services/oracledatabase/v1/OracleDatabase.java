@@ -49,7 +49,7 @@ public class OracleDatabase extends com.google.api.client.googleapis.services.js
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.2 of the Oracle Database@Google Cloud API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.3 of the Oracle Database@Google Cloud API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -2392,34 +2392,34 @@ public class OracleDatabase extends com.google.api.client.googleapis.services.js
           }
 
           /**
-           * Optional. Field mask is used to specify the fields to be overwritten in the Exadata
-           * resource by the update. The fields specified in the `update_mask` are relative to the
-           * resource, not the full request. A field will be overwritten if it is in the mask. If
-           * the user does not provide a mask then the service treats this as an implied field mask
-           * equivalent to all fields that are populated (have a non-empty value). To clear or unset
-           * a field, the field must be explicitly specified in the `update_mask`.
+           * Optional. Field mask is used to specify the fields to be overwritten in the Autonomous
+           * Database resource by the update. The fields specified in the `update_mask` are relative
+           * to the resource, not the full request. A field will be overwritten if it is in the
+           * mask. If the user does not provide a mask then the service treats this as an implied
+           * field mask equivalent to all fields that are populated (have a non-empty value). To
+           * clear or unset a field, the field must be explicitly specified in the `update_mask`.
            */
           @com.google.api.client.util.Key
           private String updateMask;
 
-          /** Optional. Field mask is used to specify the fields to be overwritten in the Exadata resource by the
-         update. The fields specified in the `update_mask` are relative to the resource, not the full
-         request. A field will be overwritten if it is in the mask. If the user does not provide a mask then
-         the service treats this as an implied field mask equivalent to all fields that are populated (have
-         a non-empty value). To clear or unset a field, the field must be explicitly specified in the
-         `update_mask`.
+          /** Optional. Field mask is used to specify the fields to be overwritten in the Autonomous Database
+         resource by the update. The fields specified in the `update_mask` are relative to the resource, not
+         the full request. A field will be overwritten if it is in the mask. If the user does not provide a
+         mask then the service treats this as an implied field mask equivalent to all fields that are
+         populated (have a non-empty value). To clear or unset a field, the field must be explicitly
+         specified in the `update_mask`.
            */
           public String getUpdateMask() {
             return updateMask;
           }
 
           /**
-           * Optional. Field mask is used to specify the fields to be overwritten in the Exadata
-           * resource by the update. The fields specified in the `update_mask` are relative to the
-           * resource, not the full request. A field will be overwritten if it is in the mask. If
-           * the user does not provide a mask then the service treats this as an implied field mask
-           * equivalent to all fields that are populated (have a non-empty value). To clear or unset
-           * a field, the field must be explicitly specified in the `update_mask`.
+           * Optional. Field mask is used to specify the fields to be overwritten in the Autonomous
+           * Database resource by the update. The fields specified in the `update_mask` are relative
+           * to the resource, not the full request. A field will be overwritten if it is in the
+           * mask. If the user does not provide a mask then the service treats this as an implied
+           * field mask equivalent to all fields that are populated (have a non-empty value). To
+           * clear or unset a field, the field must be explicitly specified in the `update_mask`.
            */
           public Patch setUpdateMask(String updateMask) {
             this.updateMask = updateMask;

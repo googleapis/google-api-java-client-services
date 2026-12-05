@@ -17,7 +17,12 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A `__superChatEvent__` resource represents a Super Chat purchase on a YouTube channel.
+ * A `superChatEvent` resource represents a Super Chat or Super Sticker purchase during a YouTube
+ * live stream. In live chat, Super Chats stand out from other messages in two ways: * Super Chats
+ * are highlighted with a color. * Super Chats stay pinned in the ticker for a set period of time.
+ * The highlight color, pin duration, and maximum message length depend on the purchase amount. See
+ * the [YouTube Help Center](https://support.google.com/youtube/answer/9178268) to learn more about
+ * Super Chats and Super Stickers.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:

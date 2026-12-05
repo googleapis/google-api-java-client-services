@@ -18,10 +18,10 @@ package com.google.api.services.youtube.model;
 
 /**
  * An `activity` resource contains information about an action that a particular channel, or user,
- * has taken on YouTube. The actions reported in activity feeds include sharing a video, uploading a
- * video, and so forth. Each `activity` resource identifies the type of action, the channel
- * associated with the action, and the resource(s) associated with the action, such as the video
- * that was rated or uploaded.
+ * has taken on YouTube. The actions reported in activity feeds include uploading a video,
+ * subscribing to a channel, and adding a video to a playlist. Each `activity` resource identifies
+ * the type of action, the channel associated with the action, and the resource(s) associated with
+ * the action, such as the uploaded video or subscribed channel.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -35,8 +35,8 @@ public final class Activity extends com.google.api.client.json.GenericJson {
 
   /**
    * The `contentDetails` object contains information about the content associated with the
-   * activity. For example, if the `snippet.type` value is `videoRated`, then the `contentDetails`
-   * object's content identifies the rated video.
+   * activity. For example, if the `snippet.type` value is `upload`, then the `contentDetails`
+   * object identifies the uploaded video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -64,8 +64,8 @@ public final class Activity extends com.google.api.client.json.GenericJson {
   private java.lang.String kind;
 
   /**
-   * The `snippet` object contains basic details about the activity, including the activity's type
-   * and group ID.
+   * The `snippet` object contains basic details about the activity, including the activity's type,
+   * title, description, and thumbnails.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -73,8 +73,8 @@ public final class Activity extends com.google.api.client.json.GenericJson {
 
   /**
    * The `contentDetails` object contains information about the content associated with the
-   * activity. For example, if the `snippet.type` value is `videoRated`, then the `contentDetails`
-   * object's content identifies the rated video.
+   * activity. For example, if the `snippet.type` value is `upload`, then the `contentDetails`
+   * object identifies the uploaded video.
    * @return value or {@code null} for none
    */
   public ActivityContentDetails getContentDetails() {
@@ -83,8 +83,8 @@ public final class Activity extends com.google.api.client.json.GenericJson {
 
   /**
    * The `contentDetails` object contains information about the content associated with the
-   * activity. For example, if the `snippet.type` value is `videoRated`, then the `contentDetails`
-   * object's content identifies the rated video.
+   * activity. For example, if the `snippet.type` value is `upload`, then the `contentDetails`
+   * object identifies the uploaded video.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public Activity setContentDetails(ActivityContentDetails contentDetails) {
@@ -144,8 +144,8 @@ public final class Activity extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The `snippet` object contains basic details about the activity, including the activity's type
-   * and group ID.
+   * The `snippet` object contains basic details about the activity, including the activity's type,
+   * title, description, and thumbnails.
    * @return value or {@code null} for none
    */
   public ActivitySnippet getSnippet() {
@@ -153,8 +153,8 @@ public final class Activity extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The `snippet` object contains basic details about the activity, including the activity's type
-   * and group ID.
+   * The `snippet` object contains basic details about the activity, including the activity's type,
+   * title, description, and thumbnails.
    * @param snippet snippet or {@code null} for none
    */
   public Activity setSnippet(ActivitySnippet snippet) {

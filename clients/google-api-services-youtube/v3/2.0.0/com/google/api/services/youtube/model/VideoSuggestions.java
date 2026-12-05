@@ -39,9 +39,9 @@ public final class VideoSuggestions extends com.google.api.client.json.GenericJs
   private java.util.List<java.lang.String> editorSuggestions;
 
   /**
-   * A list of errors that will prevent YouTube from successfully processing the uploaded video
-   * video. These errors indicate that, regardless of the video's current processing status,
-   * eventually, that status will almost certainly be failed.
+   * A list of errors that will prevent YouTube from successfully processing the uploaded video.
+   * These errors indicate that, regardless of the video's `processingDetails.processingStatus`
+   * value, that status will almost certainly become `failed`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -55,11 +55,11 @@ public final class VideoSuggestions extends com.google.api.client.json.GenericJs
   private java.util.List<java.lang.String> processingHints;
 
   /**
-   * A list of reasons why YouTube may have difficulty transcoding the uploaded video or that might
-   * result in an erroneous transcoding. These warnings are generated before YouTube actually
-   * processes the uploaded video file. In addition, they identify issues that are unlikely to cause
-   * the video processing to fail but that might cause problems such as sync issues, video
-   * artifacts, or a missing audio track.
+   * A list of reasons why YouTube might have difficulty transcoding the uploaded video or that
+   * might result in an erroneous transcoding. These warnings are generated before YouTube processes
+   * the uploaded video file, and identify issues that don't necessarily indicate that video
+   * processing will fail, though they might cause problems such as sync issues, video artifacts, or
+   * a missing audio track.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -93,9 +93,9 @@ public final class VideoSuggestions extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * A list of errors that will prevent YouTube from successfully processing the uploaded video
-   * video. These errors indicate that, regardless of the video's current processing status,
-   * eventually, that status will almost certainly be failed.
+   * A list of errors that will prevent YouTube from successfully processing the uploaded video.
+   * These errors indicate that, regardless of the video's `processingDetails.processingStatus`
+   * value, that status will almost certainly become `failed`.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getProcessingErrors() {
@@ -103,9 +103,9 @@ public final class VideoSuggestions extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * A list of errors that will prevent YouTube from successfully processing the uploaded video
-   * video. These errors indicate that, regardless of the video's current processing status,
-   * eventually, that status will almost certainly be failed.
+   * A list of errors that will prevent YouTube from successfully processing the uploaded video.
+   * These errors indicate that, regardless of the video's `processingDetails.processingStatus`
+   * value, that status will almost certainly become `failed`.
    * @param processingErrors processingErrors or {@code null} for none
    */
   public VideoSuggestions setProcessingErrors(java.util.List<java.lang.String> processingErrors) {
@@ -131,11 +131,11 @@ public final class VideoSuggestions extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * A list of reasons why YouTube may have difficulty transcoding the uploaded video or that might
-   * result in an erroneous transcoding. These warnings are generated before YouTube actually
-   * processes the uploaded video file. In addition, they identify issues that are unlikely to cause
-   * the video processing to fail but that might cause problems such as sync issues, video
-   * artifacts, or a missing audio track.
+   * A list of reasons why YouTube might have difficulty transcoding the uploaded video or that
+   * might result in an erroneous transcoding. These warnings are generated before YouTube processes
+   * the uploaded video file, and identify issues that don't necessarily indicate that video
+   * processing will fail, though they might cause problems such as sync issues, video artifacts, or
+   * a missing audio track.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getProcessingWarnings() {
@@ -143,11 +143,11 @@ public final class VideoSuggestions extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * A list of reasons why YouTube may have difficulty transcoding the uploaded video or that might
-   * result in an erroneous transcoding. These warnings are generated before YouTube actually
-   * processes the uploaded video file. In addition, they identify issues that are unlikely to cause
-   * the video processing to fail but that might cause problems such as sync issues, video
-   * artifacts, or a missing audio track.
+   * A list of reasons why YouTube might have difficulty transcoding the uploaded video or that
+   * might result in an erroneous transcoding. These warnings are generated before YouTube processes
+   * the uploaded video file, and identify issues that don't necessarily indicate that video
+   * processing will fail, though they might cause problems such as sync issues, video artifacts, or
+   * a missing audio track.
    * @param processingWarnings processingWarnings or {@code null} for none
    */
   public VideoSuggestions setProcessingWarnings(java.util.List<java.lang.String> processingWarnings) {

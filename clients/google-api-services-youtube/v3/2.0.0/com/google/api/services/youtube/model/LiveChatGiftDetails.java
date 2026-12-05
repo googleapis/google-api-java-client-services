@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Details about the gift event, this is only set if the type is `giftEvent`.
+ * Details about the gift event. Only set if `snippet.type` is `giftEvent`.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,21 +30,22 @@ package com.google.api.services.youtube.model;
 public final class LiveChatGiftDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The alternative text to be used for accessibility.
+   * The alternative text to use for accessibility.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String altText;
 
   /**
-   * The number of times the gift has been sent in a row.
+   * The number of times the gift has been sent in a row. Omitted when the gift is not part of a
+   * combo.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Integer comboCount;
 
   /**
-   * The duration of the gift.
+   * The duration to display the gift.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,7 +59,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   private java.lang.String giftName;
 
   /**
-   * The URL of the gift image.
+   * The URL of the gift asset.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -72,21 +73,21 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   private java.lang.Boolean hasVisualEffect;
 
   /**
-   * The value of the gift in jewels.
+   * The number of Jewels redeemed for the gift.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Integer jewelsAmount;
 
   /**
-   * The BCP-47 language code of the gift.
+   * The BCP-47 language code of `altText` and `giftName`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String language;
 
   /**
-   * The alternative text to be used for accessibility.
+   * The alternative text to use for accessibility.
    * @return value or {@code null} for none
    */
   public java.lang.String getAltText() {
@@ -94,7 +95,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The alternative text to be used for accessibility.
+   * The alternative text to use for accessibility.
    * @param altText altText or {@code null} for none
    */
   public LiveChatGiftDetails setAltText(java.lang.String altText) {
@@ -103,7 +104,8 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The number of times the gift has been sent in a row.
+   * The number of times the gift has been sent in a row. Omitted when the gift is not part of a
+   * combo.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getComboCount() {
@@ -111,7 +113,8 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The number of times the gift has been sent in a row.
+   * The number of times the gift has been sent in a row. Omitted when the gift is not part of a
+   * combo.
    * @param comboCount comboCount or {@code null} for none
    */
   public LiveChatGiftDetails setComboCount(java.lang.Integer comboCount) {
@@ -120,7 +123,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The duration of the gift.
+   * The duration to display the gift.
    * @return value or {@code null} for none
    */
   public String getGiftDuration() {
@@ -128,7 +131,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The duration of the gift.
+   * The duration to display the gift.
    * @param giftDuration giftDuration or {@code null} for none
    */
   public LiveChatGiftDetails setGiftDuration(String giftDuration) {
@@ -154,7 +157,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The URL of the gift image.
+   * The URL of the gift asset.
    * @return value or {@code null} for none
    */
   public java.lang.String getGiftUrl() {
@@ -162,7 +165,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The URL of the gift image.
+   * The URL of the gift asset.
    * @param giftUrl giftUrl or {@code null} for none
    */
   public LiveChatGiftDetails setGiftUrl(java.lang.String giftUrl) {
@@ -188,7 +191,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of the gift in jewels.
+   * The number of Jewels redeemed for the gift.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getJewelsAmount() {
@@ -196,7 +199,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of the gift in jewels.
+   * The number of Jewels redeemed for the gift.
    * @param jewelsAmount jewelsAmount or {@code null} for none
    */
   public LiveChatGiftDetails setJewelsAmount(java.lang.Integer jewelsAmount) {
@@ -205,7 +208,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The BCP-47 language code of the gift.
+   * The BCP-47 language code of `altText` and `giftName`.
    * @return value or {@code null} for none
    */
   public java.lang.String getLanguage() {
@@ -213,7 +216,7 @@ public final class LiveChatGiftDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The BCP-47 language code of the gift.
+   * The BCP-47 language code of `altText` and `giftName`.
    * @param language language or {@code null} for none
    */
   public LiveChatGiftDetails setLanguage(java.lang.String language) {

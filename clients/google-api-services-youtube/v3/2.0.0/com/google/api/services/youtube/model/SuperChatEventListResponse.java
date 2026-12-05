@@ -37,14 +37,13 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   private java.lang.String etag;
 
   /**
-   * Serialized EventId of the request which produced this response.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String eventId;
 
   /**
-   * A list of Super Chat purchases that match the request criteria.
+   * A list of Super Chat and Super Sticker purchases that match the request criteria.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,21 +57,24 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#superChatEventListResponse".
+   * `"youtube#superChatEventListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String nextPageToken;
 
   /**
+   * The `pageInfo` object encapsulates paging information for the result set. `totalResults` counts
+   * at most the 50 most recent matching events, and both `totalResults` and `resultsPerPage`
+   * include removed events and events from blocked users that are omitted from `items`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -85,7 +87,6 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   private TokenPagination tokenPagination;
 
   /**
-   * The visitorId identifies the visitor.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -109,7 +110,6 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
-   * Serialized EventId of the request which produced this response.
    * @return value or {@code null} for none
    */
   public java.lang.String getEventId() {
@@ -117,7 +117,6 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
-   * Serialized EventId of the request which produced this response.
    * @param eventId eventId or {@code null} for none
    */
   public SuperChatEventListResponse setEventId(java.lang.String eventId) {
@@ -126,7 +125,7 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
-   * A list of Super Chat purchases that match the request criteria.
+   * A list of Super Chat and Super Sticker purchases that match the request criteria.
    * @return value or {@code null} for none
    */
   public java.util.List<SuperChatEvent> getItems() {
@@ -134,7 +133,7 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
-   * A list of Super Chat purchases that match the request criteria.
+   * A list of Super Chat and Super Sticker purchases that match the request criteria.
    * @param items items or {@code null} for none
    */
   public SuperChatEventListResponse setItems(java.util.List<SuperChatEvent> items) {
@@ -144,7 +143,7 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#superChatEventListResponse".
+   * `"youtube#superChatEventListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -153,7 +152,7 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#superChatEventListResponse".
+   * `"youtube#superChatEventListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public SuperChatEventListResponse setKind(java.lang.String kind) {
@@ -162,8 +161,8 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -171,8 +170,8 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public SuperChatEventListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -181,6 +180,9 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
+   * The `pageInfo` object encapsulates paging information for the result set. `totalResults` counts
+   * at most the 50 most recent matching events, and both `totalResults` and `resultsPerPage`
+   * include removed events and events from blocked users that are omitted from `items`.
    * @return value or {@code null} for none
    */
   public PageInfo getPageInfo() {
@@ -188,6 +190,9 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
+   * The `pageInfo` object encapsulates paging information for the result set. `totalResults` counts
+   * at most the 50 most recent matching events, and both `totalResults` and `resultsPerPage`
+   * include removed events and events from blocked users that are omitted from `items`.
    * @param pageInfo pageInfo or {@code null} for none
    */
   public SuperChatEventListResponse setPageInfo(PageInfo pageInfo) {
@@ -211,7 +216,6 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
-   * The visitorId identifies the visitor.
    * @return value or {@code null} for none
    */
   public java.lang.String getVisitorId() {
@@ -219,7 +223,6 @@ public final class SuperChatEventListResponse extends com.google.api.client.json
   }
 
   /**
-   * The visitorId identifies the visitor.
    * @param visitorId visitorId or {@code null} for none
    */
   public SuperChatEventListResponse setVisitorId(java.lang.String visitorId) {

@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Freebase topic information related to the video.
+ * Topic information related to the video.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,9 +30,8 @@ package com.google.api.services.youtube.model;
 public final class VideoTopicDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * Similar to topic_id, except that these topics are merely relevant to the video. These are
-   * topics that may be mentioned in, or appear in the video. You can retrieve information about
-   * each topic using Freebase Topic API.
+   * Deprecated: Announced November 10, 2016, and supported until November 10, 2017. The API no
+   * longer returns values for this property; use `topicDetails.topicCategories` instead.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -46,19 +45,16 @@ public final class VideoTopicDetails extends com.google.api.client.json.GenericJ
   private java.util.List<java.lang.String> topicCategories;
 
   /**
-   * A list of Freebase topic IDs that are centrally associated with the video. These are topics
-   * that are centrally featured in the video, and it can be said that the video is mainly about
-   * each of these. You can retrieve information about each topic using the < a
-   * href="http://wiki.freebase.com/wiki/Topic_API">Freebase Topic API.
+   * Deprecated: Announced November 10, 2016; the API stopped returning values for this property
+   * after February 10, 2017. Use `topicDetails.topicCategories` instead.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<java.lang.String> topicIds;
 
   /**
-   * Similar to topic_id, except that these topics are merely relevant to the video. These are
-   * topics that may be mentioned in, or appear in the video. You can retrieve information about
-   * each topic using Freebase Topic API.
+   * Deprecated: Announced November 10, 2016, and supported until November 10, 2017. The API no
+   * longer returns values for this property; use `topicDetails.topicCategories` instead.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getRelevantTopicIds() {
@@ -66,9 +62,8 @@ public final class VideoTopicDetails extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Similar to topic_id, except that these topics are merely relevant to the video. These are
-   * topics that may be mentioned in, or appear in the video. You can retrieve information about
-   * each topic using Freebase Topic API.
+   * Deprecated: Announced November 10, 2016, and supported until November 10, 2017. The API no
+   * longer returns values for this property; use `topicDetails.topicCategories` instead.
    * @param relevantTopicIds relevantTopicIds or {@code null} for none
    */
   public VideoTopicDetails setRelevantTopicIds(java.util.List<java.lang.String> relevantTopicIds) {
@@ -94,10 +89,8 @@ public final class VideoTopicDetails extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * A list of Freebase topic IDs that are centrally associated with the video. These are topics
-   * that are centrally featured in the video, and it can be said that the video is mainly about
-   * each of these. You can retrieve information about each topic using the < a
-   * href="http://wiki.freebase.com/wiki/Topic_API">Freebase Topic API.
+   * Deprecated: Announced November 10, 2016; the API stopped returning values for this property
+   * after February 10, 2017. Use `topicDetails.topicCategories` instead.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getTopicIds() {
@@ -105,10 +98,8 @@ public final class VideoTopicDetails extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * A list of Freebase topic IDs that are centrally associated with the video. These are topics
-   * that are centrally featured in the video, and it can be said that the video is mainly about
-   * each of these. You can retrieve information about each topic using the < a
-   * href="http://wiki.freebase.com/wiki/Topic_API">Freebase Topic API.
+   * Deprecated: Announced November 10, 2016; the API stopped returning values for this property
+   * after February 10, 2017. Use `topicDetails.topicCategories` instead.
    * @param topicIds topicIds or {@code null} for none
    */
   public VideoTopicDetails setTopicIds(java.util.List<java.lang.String> topicIds) {

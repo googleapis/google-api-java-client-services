@@ -48,37 +48,46 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   /**
    * The YouTube [video
    * category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list)
-   * associated with the video broadcast.
+   * associated with the broadcast. If omitted when creating a broadcast, YouTube assigns the
+   * Entertainment category.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String categoryId;
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that is publishing the broadcast.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that is publishing the
+   * broadcast.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * The broadcast's description. As with the title, you can set this field by modifying the
-   * broadcast resource or by setting the [`description`](https://developers.google.com/youtube/data
-   * /reference/rest/v3/videos#snippet.description) field of the corresponding video resource.
+   * The broadcast's description, up to 5000 characters long. You can set this field by modifying
+   * the broadcast resource or by setting the [`description`](https://developers.google.com/youtube/
+   * data/reference/rest/v3/videos#Video.FIELDS.snippet) field of the corresponding video resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
-   * Indicates whether this broadcast is the default broadcast. Internal only.
+   * Whether this broadcast is the channel's default broadcast for the deprecated Stream Now
+   * workflow. See the [YouTube Live Streaming API revision history](https://developers.google.com/y
+   * outube/data/live/revision_history#release_notes_04_16_2020) for details. This field is read-
+   * only; setting it to `true` in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update`
+   * returns an error.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isDefaultBroadcast;
 
   /**
-   * The id of the live chat for this broadcast.
+   * Output only. The ID of the live chat bound to this broadcast. You can use this value with
+   * `liveChatMessages`, `liveChatModerators`, and `liveChatBans` methods to manage live chat
+   * messages (see the [`liveChatMessage`](https://developers.google.com/youtube/data/reference/rest
+   * /v3/liveChatMessages#LiveChatMessage) resource).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,19 +115,19 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   private com.google.api.client.util.DateTime scheduledStartTime;
 
   /**
-   * A map of thumbnail images associated with the broadcast. For each nested object in this object,
-   * the key is the name of the thumbnail image, and the value is an object that contains other
-   * information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the broadcast. For each nested object in
+   * this object, the key is the name of the thumbnail image, and the value is an object that
+   * contains other information about the thumbnail.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ThumbnailDetails thumbnails;
 
   /**
-   * The broadcast's title. Note that the broadcast represents exactly one YouTube video. You can
-   * set this field by modifying the broadcast resource or by setting the
-   * [`title`](https://developers.google.com/youtube/data/reference/rest/v3/videos#snippet.title)
-   * field of the corresponding video resource.
+   * The broadcast's title, up to 100 characters long. Required when creating a broadcast. Each
+   * broadcast represents one YouTube video, so you can set this field by modifying the broadcast
+   * resource or by setting the [`title`](https://developers.google.com/youtube/data/reference/rest/
+   * v3/videos#Video.FIELDS.snippet) field of the corresponding video resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -165,7 +174,8 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   /**
    * The YouTube [video
    * category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list)
-   * associated with the video broadcast.
+   * associated with the broadcast. If omitted when creating a broadcast, YouTube assigns the
+   * Entertainment category.
    * @return value or {@code null} for none
    */
   public java.lang.String getCategoryId() {
@@ -175,7 +185,8 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   /**
    * The YouTube [video
    * category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list)
-   * associated with the video broadcast.
+   * associated with the broadcast. If omitted when creating a broadcast, YouTube assigns the
+   * Entertainment category.
    * @param categoryId categoryId or {@code null} for none
    */
   public LiveBroadcastSnippet setCategoryId(java.lang.String categoryId) {
@@ -184,7 +195,8 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that is publishing the broadcast.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that is publishing the
+   * broadcast.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -192,7 +204,8 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that is publishing the broadcast.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that is publishing the
+   * broadcast.
    * @param channelId channelId or {@code null} for none
    */
   public LiveBroadcastSnippet setChannelId(java.lang.String channelId) {
@@ -201,9 +214,9 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The broadcast's description. As with the title, you can set this field by modifying the
-   * broadcast resource or by setting the [`description`](https://developers.google.com/youtube/data
-   * /reference/rest/v3/videos#snippet.description) field of the corresponding video resource.
+   * The broadcast's description, up to 5000 characters long. You can set this field by modifying
+   * the broadcast resource or by setting the [`description`](https://developers.google.com/youtube/
+   * data/reference/rest/v3/videos#Video.FIELDS.snippet) field of the corresponding video resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -211,9 +224,9 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The broadcast's description. As with the title, you can set this field by modifying the
-   * broadcast resource or by setting the [`description`](https://developers.google.com/youtube/data
-   * /reference/rest/v3/videos#snippet.description) field of the corresponding video resource.
+   * The broadcast's description, up to 5000 characters long. You can set this field by modifying
+   * the broadcast resource or by setting the [`description`](https://developers.google.com/youtube/
+   * data/reference/rest/v3/videos#Video.FIELDS.snippet) field of the corresponding video resource.
    * @param description description or {@code null} for none
    */
   public LiveBroadcastSnippet setDescription(java.lang.String description) {
@@ -222,7 +235,11 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * Indicates whether this broadcast is the default broadcast. Internal only.
+   * Whether this broadcast is the channel's default broadcast for the deprecated Stream Now
+   * workflow. See the [YouTube Live Streaming API revision history](https://developers.google.com/y
+   * outube/data/live/revision_history#release_notes_04_16_2020) for details. This field is read-
+   * only; setting it to `true` in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update`
+   * returns an error.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsDefaultBroadcast() {
@@ -230,7 +247,11 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * Indicates whether this broadcast is the default broadcast. Internal only.
+   * Whether this broadcast is the channel's default broadcast for the deprecated Stream Now
+   * workflow. See the [YouTube Live Streaming API revision history](https://developers.google.com/y
+   * outube/data/live/revision_history#release_notes_04_16_2020) for details. This field is read-
+   * only; setting it to `true` in `liveBroadcasts.insert` or changing it in `liveBroadcasts.update`
+   * returns an error.
    * @param isDefaultBroadcast isDefaultBroadcast or {@code null} for none
    */
   public LiveBroadcastSnippet setIsDefaultBroadcast(java.lang.Boolean isDefaultBroadcast) {
@@ -239,7 +260,10 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The id of the live chat for this broadcast.
+   * Output only. The ID of the live chat bound to this broadcast. You can use this value with
+   * `liveChatMessages`, `liveChatModerators`, and `liveChatBans` methods to manage live chat
+   * messages (see the [`liveChatMessage`](https://developers.google.com/youtube/data/reference/rest
+   * /v3/liveChatMessages#LiveChatMessage) resource).
    * @return value or {@code null} for none
    */
   public java.lang.String getLiveChatId() {
@@ -247,7 +271,10 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The id of the live chat for this broadcast.
+   * Output only. The ID of the live chat bound to this broadcast. You can use this value with
+   * `liveChatMessages`, `liveChatModerators`, and `liveChatBans` methods to manage live chat
+   * messages (see the [`liveChatMessage`](https://developers.google.com/youtube/data/reference/rest
+   * /v3/liveChatMessages#LiveChatMessage) resource).
    * @param liveChatId liveChatId or {@code null} for none
    */
   public LiveBroadcastSnippet setLiveChatId(java.lang.String liveChatId) {
@@ -307,9 +334,9 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * A map of thumbnail images associated with the broadcast. For each nested object in this object,
-   * the key is the name of the thumbnail image, and the value is an object that contains other
-   * information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the broadcast. For each nested object in
+   * this object, the key is the name of the thumbnail image, and the value is an object that
+   * contains other information about the thumbnail.
    * @return value or {@code null} for none
    */
   public ThumbnailDetails getThumbnails() {
@@ -317,9 +344,9 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * A map of thumbnail images associated with the broadcast. For each nested object in this object,
-   * the key is the name of the thumbnail image, and the value is an object that contains other
-   * information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the broadcast. For each nested object in
+   * this object, the key is the name of the thumbnail image, and the value is an object that
+   * contains other information about the thumbnail.
    * @param thumbnails thumbnails or {@code null} for none
    */
   public LiveBroadcastSnippet setThumbnails(ThumbnailDetails thumbnails) {
@@ -328,10 +355,10 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The broadcast's title. Note that the broadcast represents exactly one YouTube video. You can
-   * set this field by modifying the broadcast resource or by setting the
-   * [`title`](https://developers.google.com/youtube/data/reference/rest/v3/videos#snippet.title)
-   * field of the corresponding video resource.
+   * The broadcast's title, up to 100 characters long. Required when creating a broadcast. Each
+   * broadcast represents one YouTube video, so you can set this field by modifying the broadcast
+   * resource or by setting the [`title`](https://developers.google.com/youtube/data/reference/rest/
+   * v3/videos#Video.FIELDS.snippet) field of the corresponding video resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -339,10 +366,10 @@ public final class LiveBroadcastSnippet extends com.google.api.client.json.Gener
   }
 
   /**
-   * The broadcast's title. Note that the broadcast represents exactly one YouTube video. You can
-   * set this field by modifying the broadcast resource or by setting the
-   * [`title`](https://developers.google.com/youtube/data/reference/rest/v3/videos#snippet.title)
-   * field of the corresponding video resource.
+   * The broadcast's title, up to 100 characters long. Required when creating a broadcast. Each
+   * broadcast represents one YouTube video, so you can set this field by modifying the broadcast
+   * resource or by setting the [`title`](https://developers.google.com/youtube/data/reference/rest/
+   * v3/videos#Video.FIELDS.snippet) field of the corresponding video resource.
    * @param title title or {@code null} for none
    */
   public LiveBroadcastSnippet setTitle(java.lang.String title) {

@@ -17,8 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Basic details about a video. This is a subset of the information in VideoSnippet specifically for
- * the Videos.stats API.
+ * Basic details about a video. This is a subset of the information in VideoSnippet.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -31,18 +30,14 @@ package com.google.api.services.youtube.model;
 public final class VideoStatsSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * Output only. The date and time that the video was uploaded. The property value is a
-   * [`google.protobuf.Timestamp`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#timestamp) object.
+   * Output only. The date and time that the video was published (or uploaded, if never published).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String publishTime;
 
   /**
-   * Output only. The date and time that the video was uploaded. The property value is a
-   * [`google.protobuf.Timestamp`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#timestamp) object.
+   * Output only. The date and time that the video was published (or uploaded, if never published).
    * @return value or {@code null} for none
    */
   public String getPublishTime() {
@@ -50,9 +45,7 @@ public final class VideoStatsSnippet extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Output only. The date and time that the video was uploaded. The property value is a
-   * [`google.protobuf.Timestamp`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#timestamp) object.
+   * Output only. The date and time that the video was published (or uploaded, if never published).
    * @param publishTime publishTime or {@code null} for none
    */
   public VideoStatsSnippet setPublishTime(String publishTime) {

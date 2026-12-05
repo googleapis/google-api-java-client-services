@@ -30,21 +30,32 @@ package com.google.api.services.youtube.model;
 public final class PlaylistStatus extends com.google.api.client.json.GenericJson {
 
   /**
-   * The playlist's podcast status.
+   * The playlist's podcast status. When set to `enabled`, the playlist is marked as a podcast show.
+   * This property is writable only in [`playlists.update`](https://developers.google.com/youtube/da
+   * ta/reference/rest/v3/playlists/update) requests. Before setting `podcastStatus` to `enabled`,
+   * the playlist must have a square [playlist
+   * image](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/insert)
+   * (aspect ratio within 5% of 1:1), or the API returns `400 failedPrecondition`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String podcastStatus;
 
   /**
-   * The playlist's privacy status.
+   * The playlist's privacy status. Defaults to `private` when omitted in a `playlists.insert`
+   * request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String privacyStatus;
 
   /**
-   * The playlist's podcast status.
+   * The playlist's podcast status. When set to `enabled`, the playlist is marked as a podcast show.
+   * This property is writable only in [`playlists.update`](https://developers.google.com/youtube/da
+   * ta/reference/rest/v3/playlists/update) requests. Before setting `podcastStatus` to `enabled`,
+   * the playlist must have a square [playlist
+   * image](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/insert)
+   * (aspect ratio within 5% of 1:1), or the API returns `400 failedPrecondition`.
    * @return value or {@code null} for none
    */
   public java.lang.String getPodcastStatus() {
@@ -52,7 +63,12 @@ public final class PlaylistStatus extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The playlist's podcast status.
+   * The playlist's podcast status. When set to `enabled`, the playlist is marked as a podcast show.
+   * This property is writable only in [`playlists.update`](https://developers.google.com/youtube/da
+   * ta/reference/rest/v3/playlists/update) requests. Before setting `podcastStatus` to `enabled`,
+   * the playlist must have a square [playlist
+   * image](https://developers.google.com/youtube/data/reference/rest/v3/playlistImages/insert)
+   * (aspect ratio within 5% of 1:1), or the API returns `400 failedPrecondition`.
    * @param podcastStatus podcastStatus or {@code null} for none
    */
   public PlaylistStatus setPodcastStatus(java.lang.String podcastStatus) {
@@ -61,7 +77,8 @@ public final class PlaylistStatus extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The playlist's privacy status.
+   * The playlist's privacy status. Defaults to `private` when omitted in a `playlists.insert`
+   * request.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrivacyStatus() {
@@ -69,7 +86,8 @@ public final class PlaylistStatus extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The playlist's privacy status.
+   * The playlist's privacy status. Defaults to `private` when omitted in a `playlists.insert`
+   * request.
    * @param privacyStatus privacyStatus or {@code null} for none
    */
   public PlaylistStatus setPrivacyStatus(java.lang.String privacyStatus) {

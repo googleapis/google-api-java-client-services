@@ -58,15 +58,15 @@ public final class LiveBroadcastListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveBroadcastListResponse".
+   * `"youtube#liveBroadcastListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -80,7 +80,7 @@ public final class LiveBroadcastListResponse extends com.google.api.client.json.
   private PageInfo pageInfo;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * The value may be {@code null}.
    */
@@ -153,7 +153,7 @@ public final class LiveBroadcastListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveBroadcastListResponse".
+   * `"youtube#liveBroadcastListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -162,7 +162,7 @@ public final class LiveBroadcastListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#liveBroadcastListResponse".
+   * `"youtube#liveBroadcastListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public LiveBroadcastListResponse setKind(java.lang.String kind) {
@@ -171,8 +171,8 @@ public final class LiveBroadcastListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -180,8 +180,8 @@ public final class LiveBroadcastListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public LiveBroadcastListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -207,7 +207,7 @@ public final class LiveBroadcastListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @return value or {@code null} for none
    */
@@ -216,7 +216,7 @@ public final class LiveBroadcastListResponse extends com.google.api.client.json.
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @param prevPageToken prevPageToken or {@code null} for none
    */

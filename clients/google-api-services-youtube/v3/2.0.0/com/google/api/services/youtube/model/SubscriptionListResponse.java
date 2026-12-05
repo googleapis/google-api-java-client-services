@@ -58,28 +58,29 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#subscriptionListResponse".
+   * `"youtube#SubscriptionListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String nextPageToken;
 
   /**
+   * General pagination information for the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private PageInfo pageInfo;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * The value may be {@code null}.
    */
@@ -152,7 +153,7 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#subscriptionListResponse".
+   * `"youtube#SubscriptionListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -161,7 +162,7 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#subscriptionListResponse".
+   * `"youtube#SubscriptionListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public SubscriptionListResponse setKind(java.lang.String kind) {
@@ -170,8 +171,8 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -179,8 +180,8 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public SubscriptionListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -189,6 +190,7 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
   }
 
   /**
+   * General pagination information for the result set.
    * @return value or {@code null} for none
    */
   public PageInfo getPageInfo() {
@@ -196,6 +198,7 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
   }
 
   /**
+   * General pagination information for the result set.
    * @param pageInfo pageInfo or {@code null} for none
    */
   public SubscriptionListResponse setPageInfo(PageInfo pageInfo) {
@@ -204,7 +207,7 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @return value or {@code null} for none
    */
@@ -213,7 +216,7 @@ public final class SubscriptionListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @param prevPageToken prevPageToken or {@code null} for none
    */

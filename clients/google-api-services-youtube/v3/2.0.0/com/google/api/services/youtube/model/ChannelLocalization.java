@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Channel localization setting
+ * Channel localization setting.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,21 +30,21 @@ package com.google.api.services.youtube.model;
 public final class ChannelLocalization extends com.google.api.client.json.GenericJson {
 
   /**
-   * The localized strings for channel's description.
+   * The localized channel description.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
-   * The localized strings for channel's title.
+   * The localized channel title.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * The localized strings for channel's description.
+   * The localized channel description.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -52,7 +52,7 @@ public final class ChannelLocalization extends com.google.api.client.json.Generi
   }
 
   /**
-   * The localized strings for channel's description.
+   * The localized channel description.
    * @param description description or {@code null} for none
    */
   public ChannelLocalization setDescription(java.lang.String description) {
@@ -61,7 +61,7 @@ public final class ChannelLocalization extends com.google.api.client.json.Generi
   }
 
   /**
-   * The localized strings for channel's title.
+   * The localized channel title.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -69,7 +69,7 @@ public final class ChannelLocalization extends com.google.api.client.json.Generi
   }
 
   /**
-   * The localized strings for channel's title.
+   * The localized channel title.
    * @param title title or {@code null} for none
    */
   public ChannelLocalization setTitle(java.lang.String title) {

@@ -30,20 +30,25 @@ package com.google.api.services.youtube.model;
 public final class LiveStreamSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that is transmitting the stream.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that is transmitting the
+   * stream.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * The stream's description. The value cannot be longer than 10000 characters.
+   * The stream's description. The value can't exceed 10,000 bytes (UTF-8 encoded) and can't contain
+   * `<` or `>` characters. Leading and trailing whitespace is trimmed.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
+   * Output only. Deprecated: Indicates whether this stream is the channel's default stream. YouTube
+   * stopped creating default streams in October 2020, so this value is `false` for streams created
+   * after that time.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -57,14 +62,16 @@ public final class LiveStreamSnippet extends com.google.api.client.json.GenericJ
   private com.google.api.client.util.DateTime publishedAt;
 
   /**
-   * The stream's title. The value must be between 1 and 128 characters long.
+   * The stream's title. The value must be between 1 and 128 characters long and can't contain `<`
+   * or `>` characters. Leading and trailing whitespace is trimmed.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that is transmitting the stream.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that is transmitting the
+   * stream.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -72,7 +79,8 @@ public final class LiveStreamSnippet extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that is transmitting the stream.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that is transmitting the
+   * stream.
    * @param channelId channelId or {@code null} for none
    */
   public LiveStreamSnippet setChannelId(java.lang.String channelId) {
@@ -81,7 +89,8 @@ public final class LiveStreamSnippet extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The stream's description. The value cannot be longer than 10000 characters.
+   * The stream's description. The value can't exceed 10,000 bytes (UTF-8 encoded) and can't contain
+   * `<` or `>` characters. Leading and trailing whitespace is trimmed.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -89,7 +98,8 @@ public final class LiveStreamSnippet extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The stream's description. The value cannot be longer than 10000 characters.
+   * The stream's description. The value can't exceed 10,000 bytes (UTF-8 encoded) and can't contain
+   * `<` or `>` characters. Leading and trailing whitespace is trimmed.
    * @param description description or {@code null} for none
    */
   public LiveStreamSnippet setDescription(java.lang.String description) {
@@ -98,6 +108,9 @@ public final class LiveStreamSnippet extends com.google.api.client.json.GenericJ
   }
 
   /**
+   * Output only. Deprecated: Indicates whether this stream is the channel's default stream. YouTube
+   * stopped creating default streams in October 2020, so this value is `false` for streams created
+   * after that time.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsDefaultStream() {
@@ -105,6 +118,9 @@ public final class LiveStreamSnippet extends com.google.api.client.json.GenericJ
   }
 
   /**
+   * Output only. Deprecated: Indicates whether this stream is the channel's default stream. YouTube
+   * stopped creating default streams in October 2020, so this value is `false` for streams created
+   * after that time.
    * @param isDefaultStream isDefaultStream or {@code null} for none
    */
   public LiveStreamSnippet setIsDefaultStream(java.lang.Boolean isDefaultStream) {
@@ -130,7 +146,8 @@ public final class LiveStreamSnippet extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The stream's title. The value must be between 1 and 128 characters long.
+   * The stream's title. The value must be between 1 and 128 characters long and can't contain `<`
+   * or `>` characters. Leading and trailing whitespace is trimmed.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -138,7 +155,8 @@ public final class LiveStreamSnippet extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The stream's title. The value must be between 1 and 128 characters long.
+   * The stream's title. The value must be between 1 and 128 characters long and can't contain `<`
+   * or `>` characters. Leading and trailing whitespace is trimmed.
    * @param title title or {@code null} for none
    */
   public LiveStreamSnippet setTitle(java.lang.String title) {

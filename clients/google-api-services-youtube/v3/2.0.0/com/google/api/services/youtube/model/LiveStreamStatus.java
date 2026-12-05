@@ -30,20 +30,26 @@ package com.google.api.services.youtube.model;
 public final class LiveStreamStatus extends com.google.api.client.json.GenericJson {
 
   /**
-   * The health status of the stream.
+   * Output only. Contains information about the live stream's health status, which helps identify,
+   * diagnose, and resolve streaming problems.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveStreamHealthStatus healthStatus;
 
   /**
+   * Output only. The stream's status. The API returns `ready` (the stream has valid CDN settings),
+   * `active` (YouTube is receiving data on the stream), or `inactive` (YouTube isn't receiving data
+   * on the stream). Legacy enum values `created` (stream created without valid CDN settings) and
+   * `error` (an error condition exists on the stream) aren't returned.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String streamStatus;
 
   /**
-   * The health status of the stream.
+   * Output only. Contains information about the live stream's health status, which helps identify,
+   * diagnose, and resolve streaming problems.
    * @return value or {@code null} for none
    */
   public LiveStreamHealthStatus getHealthStatus() {
@@ -51,7 +57,8 @@ public final class LiveStreamStatus extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The health status of the stream.
+   * Output only. Contains information about the live stream's health status, which helps identify,
+   * diagnose, and resolve streaming problems.
    * @param healthStatus healthStatus or {@code null} for none
    */
   public LiveStreamStatus setHealthStatus(LiveStreamHealthStatus healthStatus) {
@@ -60,6 +67,10 @@ public final class LiveStreamStatus extends com.google.api.client.json.GenericJs
   }
 
   /**
+   * Output only. The stream's status. The API returns `ready` (the stream has valid CDN settings),
+   * `active` (YouTube is receiving data on the stream), or `inactive` (YouTube isn't receiving data
+   * on the stream). Legacy enum values `created` (stream created without valid CDN settings) and
+   * `error` (an error condition exists on the stream) aren't returned.
    * @return value or {@code null} for none
    */
   public java.lang.String getStreamStatus() {
@@ -67,6 +78,10 @@ public final class LiveStreamStatus extends com.google.api.client.json.GenericJs
   }
 
   /**
+   * Output only. The stream's status. The API returns `ready` (the stream has valid CDN settings),
+   * `active` (YouTube is receiving data on the stream), or `inactive` (YouTube isn't receiving data
+   * on the stream). Legacy enum values `created` (stream created without valid CDN settings) and
+   * `error` (an error condition exists on the stream) aren't returned.
    * @param streamStatus streamStatus or {@code null} for none
    */
   public LiveStreamStatus setStreamStatus(java.lang.String streamStatus) {

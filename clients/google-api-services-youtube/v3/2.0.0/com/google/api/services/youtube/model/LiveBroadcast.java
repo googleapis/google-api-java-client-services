@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *liveBroadcast* resource represents an event that will be streamed, via live video, on YouTube.
+ * A `liveBroadcast` resource represents an event that is streamed as live video on YouTube.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,9 +30,9 @@ package com.google.api.services.youtube.model;
 public final class LiveBroadcast extends com.google.api.client.json.GenericJson {
 
   /**
-   * The contentDetails object contains information about the event's video content, such as whether
-   * the content can be shown in an embedded video player or if it will be archived and therefore
-   * available for viewing after the event has concluded.
+   * The `contentDetails` object contains information about the event's video content, such as
+   * whether the content can play in an embedded player or is recorded so viewers can watch it after
+   * the event ends.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -53,21 +53,24 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveBroadcast".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveBroadcast"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The monetizationDetails object contains information about the event's monetization details.
+   * The `monetizationDetails` object contains monetization details for the broadcast. This object
+   * is available only to channels eligible for monetization through the YouTube Partner Program
+   * (YPP).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveBroadcastMonetizationDetails monetizationDetails;
 
   /**
-   * The snippet object contains basic details about the event, including its title, description,
+   * The `snippet` object contains basic details about the event, including its title, description,
    * start time, and end time.
    * The value may be {@code null}.
    */
@@ -75,25 +78,25 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   private LiveBroadcastSnippet snippet;
 
   /**
-   * The statistics object contains info about the event's current stats. These include concurrent
-   * viewers and total chat count. Statistics can change (in either direction) during the lifetime
-   * of an event. Statistics are only returned while the event is live.
+   * Output only. The `statistics` object contains snapshot statistics for the broadcast, such as
+   * the number of concurrent viewers. Statistics can increase or decrease over the lifetime of an
+   * event.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveBroadcastStatistics statistics;
 
   /**
-   * The status object contains information about the event's status.
+   * The `status` object contains information about the event's status.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveBroadcastStatus status;
 
   /**
-   * The contentDetails object contains information about the event's video content, such as whether
-   * the content can be shown in an embedded video player or if it will be archived and therefore
-   * available for viewing after the event has concluded.
+   * The `contentDetails` object contains information about the event's video content, such as
+   * whether the content can play in an embedded player or is recorded so viewers can watch it after
+   * the event ends.
    * @return value or {@code null} for none
    */
   public LiveBroadcastContentDetails getContentDetails() {
@@ -101,9 +104,9 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The contentDetails object contains information about the event's video content, such as whether
-   * the content can be shown in an embedded video player or if it will be archived and therefore
-   * available for viewing after the event has concluded.
+   * The `contentDetails` object contains information about the event's video content, such as
+   * whether the content can play in an embedded player or is recorded so viewers can watch it after
+   * the event ends.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public LiveBroadcast setContentDetails(LiveBroadcastContentDetails contentDetails) {
@@ -146,7 +149,8 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveBroadcast".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveBroadcast"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -154,7 +158,8 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveBroadcast".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveBroadcast"`.
    * @param kind kind or {@code null} for none
    */
   public LiveBroadcast setKind(java.lang.String kind) {
@@ -163,7 +168,9 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The monetizationDetails object contains information about the event's monetization details.
+   * The `monetizationDetails` object contains monetization details for the broadcast. This object
+   * is available only to channels eligible for monetization through the YouTube Partner Program
+   * (YPP).
    * @return value or {@code null} for none
    */
   public LiveBroadcastMonetizationDetails getMonetizationDetails() {
@@ -171,7 +178,9 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The monetizationDetails object contains information about the event's monetization details.
+   * The `monetizationDetails` object contains monetization details for the broadcast. This object
+   * is available only to channels eligible for monetization through the YouTube Partner Program
+   * (YPP).
    * @param monetizationDetails monetizationDetails or {@code null} for none
    */
   public LiveBroadcast setMonetizationDetails(LiveBroadcastMonetizationDetails monetizationDetails) {
@@ -180,7 +189,7 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The snippet object contains basic details about the event, including its title, description,
+   * The `snippet` object contains basic details about the event, including its title, description,
    * start time, and end time.
    * @return value or {@code null} for none
    */
@@ -189,7 +198,7 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The snippet object contains basic details about the event, including its title, description,
+   * The `snippet` object contains basic details about the event, including its title, description,
    * start time, and end time.
    * @param snippet snippet or {@code null} for none
    */
@@ -199,9 +208,9 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The statistics object contains info about the event's current stats. These include concurrent
-   * viewers and total chat count. Statistics can change (in either direction) during the lifetime
-   * of an event. Statistics are only returned while the event is live.
+   * Output only. The `statistics` object contains snapshot statistics for the broadcast, such as
+   * the number of concurrent viewers. Statistics can increase or decrease over the lifetime of an
+   * event.
    * @return value or {@code null} for none
    */
   public LiveBroadcastStatistics getStatistics() {
@@ -209,9 +218,9 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The statistics object contains info about the event's current stats. These include concurrent
-   * viewers and total chat count. Statistics can change (in either direction) during the lifetime
-   * of an event. Statistics are only returned while the event is live.
+   * Output only. The `statistics` object contains snapshot statistics for the broadcast, such as
+   * the number of concurrent viewers. Statistics can increase or decrease over the lifetime of an
+   * event.
    * @param statistics statistics or {@code null} for none
    */
   public LiveBroadcast setStatistics(LiveBroadcastStatistics statistics) {
@@ -220,7 +229,7 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The status object contains information about the event's status.
+   * The `status` object contains information about the event's status.
    * @return value or {@code null} for none
    */
   public LiveBroadcastStatus getStatus() {
@@ -228,7 +237,7 @@ public final class LiveBroadcast extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The status object contains information about the event's status.
+   * The `status` object contains information about the event's status.
    * @param status status or {@code null} for none
    */
   public LiveBroadcast setStatus(LiveBroadcastStatus status) {

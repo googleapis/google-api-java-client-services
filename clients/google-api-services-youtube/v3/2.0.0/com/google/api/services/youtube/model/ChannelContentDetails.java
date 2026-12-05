@@ -30,12 +30,22 @@ package com.google.api.services.youtube.model;
 public final class ChannelContentDetails extends com.google.api.client.json.GenericJson {
 
   /**
+   * Encapsulates information about the playlists associated with the channel, such as its uploaded
+   * or liked videos. Retrieve playlist metadata with
+   * [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list)
+   * or the videos in a playlist with [`playlistItems.list`](https://developers.google.com/youtube/d
+   * ata/reference/rest/v3/playlistItems/list).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private RelatedPlaylists relatedPlaylists;
 
   /**
+   * Encapsulates information about the playlists associated with the channel, such as its uploaded
+   * or liked videos. Retrieve playlist metadata with
+   * [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list)
+   * or the videos in a playlist with [`playlistItems.list`](https://developers.google.com/youtube/d
+   * ata/reference/rest/v3/playlistItems/list).
    * @return value or {@code null} for none
    */
   public RelatedPlaylists getRelatedPlaylists() {
@@ -43,6 +53,11 @@ public final class ChannelContentDetails extends com.google.api.client.json.Gene
   }
 
   /**
+   * Encapsulates information about the playlists associated with the channel, such as its uploaded
+   * or liked videos. Retrieve playlist metadata with
+   * [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list)
+   * or the videos in a playlist with [`playlistItems.list`](https://developers.google.com/youtube/d
+   * ata/reference/rest/v3/playlistItems/list).
    * @param relatedPlaylists relatedPlaylists or {@code null} for none
    */
   public ChannelContentDetails setRelatedPlaylists(RelatedPlaylists relatedPlaylists) {
@@ -61,7 +76,11 @@ public final class ChannelContentDetails extends com.google.api.client.json.Gene
   }
 
   /**
-   * Model definition for ChannelContentDetailsRelatedPlaylists.
+   * Encapsulates information about the playlists associated with the channel, such as its uploaded or
+   * liked videos. Retrieve playlist metadata with
+   * [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list)
+   * or the videos in a playlist with [`playlistItems.list`](https://developers.google.com/youtube/dat
+   * a/reference/rest/v3/playlistItems/list).
    */
   public static final class RelatedPlaylists extends com.google.api.client.json.GenericJson {
 
@@ -76,17 +95,18 @@ public final class ChannelContentDetails extends com.google.api.client.json.Gene
     private java.lang.String favorites;
 
     /**
-     * The ID of the playlist that contains the channel"s liked videos. Use the [`playlistItems.insert
+     * The ID of the playlist that contains the channel's liked videos. Use the [`playlistItems.insert
      * `](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`pla
      * ylistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/
-     * delete) to add or remove items from that list.
+     * delete) methods to add or remove items from that list. Populated with `"LL"` only for the
+     * channel owner (empty string for other callers).
      * The value may be {@code null}.
      */
     @com.google.api.client.util.Key
     private java.lang.String likes;
 
     /**
-     * The ID of the playlist that contains the channel"s uploaded videos. Use the
+     * The ID of the playlist that contains the channel's uploaded videos. Use the
      * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
      * method to upload new videos and the
      * [`videos.delete`](https://developers.google.com/youtube/data/reference/rest/v3/videos/delete)
@@ -140,10 +160,11 @@ public final class ChannelContentDetails extends com.google.api.client.json.Gene
     }
 
     /**
-     * The ID of the playlist that contains the channel"s liked videos. Use the [`playlistItems.insert
+     * The ID of the playlist that contains the channel's liked videos. Use the [`playlistItems.insert
      * `](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`pla
      * ylistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/
-     * delete) to add or remove items from that list.
+     * delete) methods to add or remove items from that list. Populated with `"LL"` only for the
+     * channel owner (empty string for other callers).
      * @return value or {@code null} for none
      */
     public java.lang.String getLikes() {
@@ -151,10 +172,11 @@ public final class ChannelContentDetails extends com.google.api.client.json.Gene
     }
 
     /**
-     * The ID of the playlist that contains the channel"s liked videos. Use the [`playlistItems.insert
+     * The ID of the playlist that contains the channel's liked videos. Use the [`playlistItems.insert
      * `](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert) and [`pla
      * ylistItems.delete`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/
-     * delete) to add or remove items from that list.
+     * delete) methods to add or remove items from that list. Populated with `"LL"` only for the
+     * channel owner (empty string for other callers).
      * @param likes likes or {@code null} for none
      */
     public RelatedPlaylists setLikes(java.lang.String likes) {
@@ -163,7 +185,7 @@ public final class ChannelContentDetails extends com.google.api.client.json.Gene
     }
 
     /**
-     * The ID of the playlist that contains the channel"s uploaded videos. Use the
+     * The ID of the playlist that contains the channel's uploaded videos. Use the
      * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
      * method to upload new videos and the
      * [`videos.delete`](https://developers.google.com/youtube/data/reference/rest/v3/videos/delete)
@@ -175,7 +197,7 @@ public final class ChannelContentDetails extends com.google.api.client.json.Gene
     }
 
     /**
-     * The ID of the playlist that contains the channel"s uploaded videos. Use the
+     * The ID of the playlist that contains the channel's uploaded videos. Use the
      * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
      * method to upload new videos and the
      * [`videos.delete`](https://developers.google.com/youtube/data/reference/rest/v3/videos/delete)

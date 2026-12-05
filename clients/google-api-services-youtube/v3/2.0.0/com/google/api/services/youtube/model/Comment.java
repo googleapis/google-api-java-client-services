@@ -17,7 +17,10 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *comment* represents a single YouTube comment.
+ * A `comment` resource contains information about a single YouTube comment on a video or a post.
+ * The comment can be a top-level comment or a reply to a top-level comment. Comments on posts are
+ * in a pilot phase with access limited to select launch partners (approved Google Cloud projects).
+ * Broader public API access is planned for General Availability in 2027.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -44,14 +47,14 @@ public final class Comment extends com.google.api.client.json.GenericJson {
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#comment".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#comment"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the comment.
+   * The `snippet` object contains basic details about the comment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -92,7 +95,7 @@ public final class Comment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#comment".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#comment"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -100,7 +103,7 @@ public final class Comment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#comment".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#comment"`.
    * @param kind kind or {@code null} for none
    */
   public Comment setKind(java.lang.String kind) {
@@ -109,7 +112,7 @@ public final class Comment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the comment.
+   * The `snippet` object contains basic details about the comment.
    * @return value or {@code null} for none
    */
   public CommentSnippet getSnippet() {
@@ -117,7 +120,7 @@ public final class Comment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the comment.
+   * The `snippet` object contains basic details about the comment.
    * @param snippet snippet or {@code null} for none
    */
   public Comment setSnippet(CommentSnippet snippet) {

@@ -17,21 +17,18 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *playlist* resource represents a YouTube playlist. A playlist is a collection of videos that
- * can be viewed sequentially and shared with other users. A playlist can contain up to 200 videos,
- * and YouTube does not limit the number of playlists that each user creates. By default, playlists
- * are publicly visible to other users, but playlists can be public or private. YouTube also uses
- * playlists to identify special collections of videos for a channel, such as: * uploaded videos *
- * favorite videos * positively rated (liked) videos * watch history * watch later To be more
- * specific, these lists are associated with a channel, which is a collection of a person, group, or
- * company's videos, playlists, and other YouTube information. You can retrieve the playlist IDs for
- * each of these lists from the [`channel
- * resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given
- * channel. You can then use the [`playlistItems.list`](https://developers.google.com/youtube/data/r
- * eference/rest/v3/playlistItems/list) method to retrieve any of those lists. You can also add or
- * remove items from those lists by calling the [`playlistItems.insert`](https://developers.google.c
- * om/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://deve
- * lopers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods.
+ * A `playlist` resource represents a YouTube playlist. A playlist is a collection of videos that
+ * can be viewed sequentially and shared with other users. Playlists can be `public`, `private`, or
+ * `unlisted`; playlists created with the API default to `private`. YouTube also uses playlists to
+ * identify special collections of videos for a channel, such as uploaded videos and positively
+ * rated (liked) videos. These lists are associated with a channel, and you can retrieve their
+ * playlist IDs from the [channel
+ * resource](https://developers.google.com/youtube/data/reference/rest/v3/channels). You can call [`
+ * playlistItems.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/l
+ * ist) to retrieve any of those lists, and [`playlistItems.insert`](https://developers.google.com/y
+ * outube/data/reference/rest/v3/playlistItems/insert) or [`playlistItems.delete`](https://developer
+ * s.google.com/youtube/data/reference/rest/v3/playlistItems/delete) to add or remove items from
+ * supported lists.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -44,7 +41,8 @@ package com.google.api.services.youtube.model;
 public final class Playlist extends com.google.api.client.json.GenericJson {
 
   /**
-   * The contentDetails object contains information like video count.
+   * Output only. The `contentDetails` object contains information about the playlist content,
+   * including the number of videos in the playlist.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -65,29 +63,33 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlist".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlist"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * Localizations for different languages
+   * The `localizations` object encapsulates translations of the playlist's metadata. Each map key
+   * is a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code identifying the language of
+   * the localized title and description. Read responses include this object only when the playlist
+   * has a `defaultLanguage` or translations set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.Map<String, PlaylistLocalization> localizations;
 
   /**
-   * The player object contains information that you would use to play the playlist in an embedded
-   * player.
+   * Output only. The `player` object contains information that you use to play the playlist in an
+   * embedded player.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private PlaylistPlayer player;
 
   /**
-   * The snippet object contains basic details about the playlist, such as its title and
+   * The `snippet` object contains basic details about the playlist, such as its title and
    * description.
    * The value may be {@code null}.
    */
@@ -95,14 +97,15 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   private PlaylistSnippet snippet;
 
   /**
-   * The status object contains status information for the playlist.
+   * The `status` object contains status information for the playlist.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private PlaylistStatus status;
 
   /**
-   * The contentDetails object contains information like video count.
+   * Output only. The `contentDetails` object contains information about the playlist content,
+   * including the number of videos in the playlist.
    * @return value or {@code null} for none
    */
   public PlaylistContentDetails getContentDetails() {
@@ -110,7 +113,8 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The contentDetails object contains information like video count.
+   * Output only. The `contentDetails` object contains information about the playlist content,
+   * including the number of videos in the playlist.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public Playlist setContentDetails(PlaylistContentDetails contentDetails) {
@@ -153,7 +157,8 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlist".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlist"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -161,7 +166,8 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlist".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlist"`.
    * @param kind kind or {@code null} for none
    */
   public Playlist setKind(java.lang.String kind) {
@@ -170,7 +176,10 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Localizations for different languages
+   * The `localizations` object encapsulates translations of the playlist's metadata. Each map key
+   * is a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code identifying the language of
+   * the localized title and description. Read responses include this object only when the playlist
+   * has a `defaultLanguage` or translations set.
    * @return value or {@code null} for none
    */
   public java.util.Map<String, PlaylistLocalization> getLocalizations() {
@@ -178,7 +187,10 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Localizations for different languages
+   * The `localizations` object encapsulates translations of the playlist's metadata. Each map key
+   * is a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code identifying the language of
+   * the localized title and description. Read responses include this object only when the playlist
+   * has a `defaultLanguage` or translations set.
    * @param localizations localizations or {@code null} for none
    */
   public Playlist setLocalizations(java.util.Map<String, PlaylistLocalization> localizations) {
@@ -187,8 +199,8 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The player object contains information that you would use to play the playlist in an embedded
-   * player.
+   * Output only. The `player` object contains information that you use to play the playlist in an
+   * embedded player.
    * @return value or {@code null} for none
    */
   public PlaylistPlayer getPlayer() {
@@ -196,8 +208,8 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The player object contains information that you would use to play the playlist in an embedded
-   * player.
+   * Output only. The `player` object contains information that you use to play the playlist in an
+   * embedded player.
    * @param player player or {@code null} for none
    */
   public Playlist setPlayer(PlaylistPlayer player) {
@@ -206,7 +218,7 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the playlist, such as its title and
+   * The `snippet` object contains basic details about the playlist, such as its title and
    * description.
    * @return value or {@code null} for none
    */
@@ -215,7 +227,7 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the playlist, such as its title and
+   * The `snippet` object contains basic details about the playlist, such as its title and
    * description.
    * @param snippet snippet or {@code null} for none
    */
@@ -225,7 +237,7 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status object contains status information for the playlist.
+   * The `status` object contains status information for the playlist.
    * @return value or {@code null} for none
    */
   public PlaylistStatus getStatus() {
@@ -233,7 +245,7 @@ public final class Playlist extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status object contains status information for the playlist.
+   * The `status` object contains status information for the playlist.
    * @param status status or {@code null} for none
    */
   public Playlist setStatus(PlaylistStatus status) {

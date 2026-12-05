@@ -30,21 +30,33 @@ package com.google.api.services.youtube.model;
 public final class LiveChatModeratorSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID of the live chat this moderator can act on.
+   * Required. Input only. The ID of a live chat on the channel that the moderator has privileges to
+   * administer. The moderator role applies to all live chats on that channel. The live chat ID
+   * associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/yo
+   * utube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId`
+   * property. Specify this property in `liveChatModerators.insert` requests. API responses don't
+   * populate this property.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String liveChatId;
 
   /**
-   * Details about the moderator.
+   * Required. Details about the moderator. In `liveChatModerators.insert` requests, set only
+   * `channelId`; the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the
+   * response.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ChannelProfileDetails moderatorDetails;
 
   /**
-   * The ID of the live chat this moderator can act on.
+   * Required. Input only. The ID of a live chat on the channel that the moderator has privileges to
+   * administer. The moderator role applies to all live chats on that channel. The live chat ID
+   * associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/yo
+   * utube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId`
+   * property. Specify this property in `liveChatModerators.insert` requests. API responses don't
+   * populate this property.
    * @return value or {@code null} for none
    */
   public java.lang.String getLiveChatId() {
@@ -52,7 +64,12 @@ public final class LiveChatModeratorSnippet extends com.google.api.client.json.G
   }
 
   /**
-   * The ID of the live chat this moderator can act on.
+   * Required. Input only. The ID of a live chat on the channel that the moderator has privileges to
+   * administer. The moderator role applies to all live chats on that channel. The live chat ID
+   * associated with a broadcast is returned in the [liveBroadcast](https://developers.google.com/yo
+   * utube/data/reference/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId`
+   * property. Specify this property in `liveChatModerators.insert` requests. API responses don't
+   * populate this property.
    * @param liveChatId liveChatId or {@code null} for none
    */
   public LiveChatModeratorSnippet setLiveChatId(java.lang.String liveChatId) {
@@ -61,7 +78,9 @@ public final class LiveChatModeratorSnippet extends com.google.api.client.json.G
   }
 
   /**
-   * Details about the moderator.
+   * Required. Details about the moderator. In `liveChatModerators.insert` requests, set only
+   * `channelId`; the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the
+   * response.
    * @return value or {@code null} for none
    */
   public ChannelProfileDetails getModeratorDetails() {
@@ -69,7 +88,9 @@ public final class LiveChatModeratorSnippet extends com.google.api.client.json.G
   }
 
   /**
-   * Details about the moderator.
+   * Required. Details about the moderator. In `liveChatModerators.insert` requests, set only
+   * `channelId`; the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the
+   * response.
    * @param moderatorDetails moderatorDetails or {@code null} for none
    */
   public LiveChatModeratorSnippet setModeratorDetails(ChannelProfileDetails moderatorDetails) {

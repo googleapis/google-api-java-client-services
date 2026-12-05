@@ -30,20 +30,23 @@ package com.google.api.services.youtube.model;
 public final class LiveChatPollDetailsPollMetadata extends com.google.api.client.json.GenericJson {
 
   /**
-   * The options will be returned in the order that is displayed in 1P
+   * The list of poll choices, returned in display order. When creating a poll, provide between 2
+   * and 4 options.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<LiveChatPollDetailsPollMetadataPollOption> options;
 
   /**
+   * The question text for the live poll. Maximum length is 100 characters.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String questionText;
 
   /**
-   * The options will be returned in the order that is displayed in 1P
+   * The list of poll choices, returned in display order. When creating a poll, provide between 2
+   * and 4 options.
    * @return value or {@code null} for none
    */
   public java.util.List<LiveChatPollDetailsPollMetadataPollOption> getOptions() {
@@ -51,7 +54,8 @@ public final class LiveChatPollDetailsPollMetadata extends com.google.api.client
   }
 
   /**
-   * The options will be returned in the order that is displayed in 1P
+   * The list of poll choices, returned in display order. When creating a poll, provide between 2
+   * and 4 options.
    * @param options options or {@code null} for none
    */
   public LiveChatPollDetailsPollMetadata setOptions(java.util.List<LiveChatPollDetailsPollMetadataPollOption> options) {
@@ -60,6 +64,7 @@ public final class LiveChatPollDetailsPollMetadata extends com.google.api.client
   }
 
   /**
+   * The question text for the live poll. Maximum length is 100 characters.
    * @return value or {@code null} for none
    */
   public java.lang.String getQuestionText() {
@@ -67,6 +72,7 @@ public final class LiveChatPollDetailsPollMetadata extends com.google.api.client
   }
 
   /**
+   * The question text for the live poll. Maximum length is 100 characters.
    * @param questionText questionText or {@code null} for none
    */
   public LiveChatPollDetailsPollMetadata setQuestionText(java.lang.String questionText) {

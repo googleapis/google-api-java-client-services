@@ -17,8 +17,8 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Details about the content of a YouTube Video. This is a subset of the information in
- * VideoContentDetails specifically for the Videos.stats API.
+ * Details about the content of a YouTube video. This is a subset of the information in
+ * VideoContentDetails.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -31,18 +31,14 @@ package com.google.api.services.youtube.model;
 public final class VideoStatsContentDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * Output only. The length of the video. The property value is a
-   * [`google.protobuf.Duration`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#duration) object.
+   * Output only. The length of the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String duration;
 
   /**
-   * Output only. The length of the video. The property value is a
-   * [`google.protobuf.Duration`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#duration) object.
+   * Output only. The length of the video.
    * @return value or {@code null} for none
    */
   public String getDuration() {
@@ -50,9 +46,7 @@ public final class VideoStatsContentDetails extends com.google.api.client.json.G
   }
 
   /**
-   * Output only. The length of the video. The property value is a
-   * [`google.protobuf.Duration`](https://developers.google.com/protocol-
-   * buffers/docs/reference/google.protobuf#duration) object.
+   * Output only. The length of the video.
    * @param duration duration or {@code null} for none
    */
   public VideoStatsContentDetails setDuration(String duration) {

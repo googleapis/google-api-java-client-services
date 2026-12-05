@@ -31,11 +31,10 @@ public final class VideoProcessingDetailsProcessingProgress extends com.google.a
 
   /**
    * The number of parts of the video that YouTube has already processed. You can estimate the
-   * percentage of the video that YouTube has already processed by calculating: 100 *
-   * parts_processed / parts_total Note that since the estimated number of parts could increase
-   * without a corresponding increase in the number of parts that have already been processed, it is
-   * possible that the calculated progress could periodically decrease while YouTube processes a
-   * video.
+   * percentage of the video that YouTube has already processed by calculating `100 * partsProcessed
+   * / partsTotal`. Since the estimated number of parts could increase without a corresponding
+   * increase in the number of parts that have already been processed, the calculated progress could
+   * periodically decrease while YouTube processes a video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -50,7 +49,7 @@ public final class VideoProcessingDetailsProcessingProgress extends com.google.a
   private java.math.BigInteger partsTotal;
 
   /**
-   * An estimate of the amount of time, in millseconds, that YouTube needs to finish processing the
+   * An estimate of the amount of time, in milliseconds, that YouTube needs to finish processing the
    * video.
    * The value may be {@code null}.
    */
@@ -59,11 +58,10 @@ public final class VideoProcessingDetailsProcessingProgress extends com.google.a
 
   /**
    * The number of parts of the video that YouTube has already processed. You can estimate the
-   * percentage of the video that YouTube has already processed by calculating: 100 *
-   * parts_processed / parts_total Note that since the estimated number of parts could increase
-   * without a corresponding increase in the number of parts that have already been processed, it is
-   * possible that the calculated progress could periodically decrease while YouTube processes a
-   * video.
+   * percentage of the video that YouTube has already processed by calculating `100 * partsProcessed
+   * / partsTotal`. Since the estimated number of parts could increase without a corresponding
+   * increase in the number of parts that have already been processed, the calculated progress could
+   * periodically decrease while YouTube processes a video.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getPartsProcessed() {
@@ -72,11 +70,10 @@ public final class VideoProcessingDetailsProcessingProgress extends com.google.a
 
   /**
    * The number of parts of the video that YouTube has already processed. You can estimate the
-   * percentage of the video that YouTube has already processed by calculating: 100 *
-   * parts_processed / parts_total Note that since the estimated number of parts could increase
-   * without a corresponding increase in the number of parts that have already been processed, it is
-   * possible that the calculated progress could periodically decrease while YouTube processes a
-   * video.
+   * percentage of the video that YouTube has already processed by calculating `100 * partsProcessed
+   * / partsTotal`. Since the estimated number of parts could increase without a corresponding
+   * increase in the number of parts that have already been processed, the calculated progress could
+   * periodically decrease while YouTube processes a video.
    * @param partsProcessed partsProcessed or {@code null} for none
    */
   public VideoProcessingDetailsProcessingProgress setPartsProcessed(java.math.BigInteger partsProcessed) {
@@ -104,7 +101,7 @@ public final class VideoProcessingDetailsProcessingProgress extends com.google.a
   }
 
   /**
-   * An estimate of the amount of time, in millseconds, that YouTube needs to finish processing the
+   * An estimate of the amount of time, in milliseconds, that YouTube needs to finish processing the
    * video.
    * @return value or {@code null} for none
    */
@@ -113,7 +110,7 @@ public final class VideoProcessingDetailsProcessingProgress extends com.google.a
   }
 
   /**
-   * An estimate of the amount of time, in millseconds, that YouTube needs to finish processing the
+   * An estimate of the amount of time, in milliseconds, that YouTube needs to finish processing the
    * video.
    * @param timeLeftMs timeLeftMs or {@code null} for none
    */

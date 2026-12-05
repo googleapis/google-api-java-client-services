@@ -30,20 +30,21 @@ package com.google.api.services.youtube.model;
 public final class CommentSnippet extends com.google.api.client.json.GenericJson {
 
   /**
+   * Encapsulates information about the comment author's YouTube channel, if available.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private CommentSnippetAuthorChannelId authorChannelId;
 
   /**
-   * Link to the author's YouTube channel, if any.
+   * The URL of the comment author's YouTube channel, if available.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String authorChannelUrl;
 
   /**
-   * The name of the user who posted the comment.
+   * The display name of the user who posted the comment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -57,15 +58,15 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   private java.lang.String authorProfileImageUrl;
 
   /**
-   * Whether the current viewer can rate this comment.
+   * Indicates whether the viewer can rate the comment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean canRate;
 
   /**
-   * The id of the corresponding YouTube channel. In case of a channel comment this is the channel
-   * the comment refers to. In case of a video or post comment it's the video/post's channel.
+   * The ID of the YouTube channel associated with the comment (the channel that owns the video or
+   * post the comment refers to).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -81,22 +82,24 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   private java.lang.String imageUrl;
 
   /**
-   * The total number of likes this comment has received.
+   * The total number of likes (positive ratings) the comment has received.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long likeCount;
 
   /**
-   * The comment's moderation status. Will not be set if the comments were requested through the id
-   * filter.
+   * The comment's moderation status. This property is populated whenever a returned comment is held
+   * for review (`heldForReview`) or flagged as spam (`likelySpam`), and is omitted for published
+   * comments.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String moderationStatus;
 
   /**
-   * The unique id of the top-level comment, only set for replies.
+   * The unique ID of the parent top-level comment. This property is only set if the comment was
+   * submitted as a reply to another comment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -110,18 +113,16 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   private com.google.api.client.util.DateTime publishedAt;
 
   /**
-   * The comment's text. The format is either plain text or HTML dependent on what has been
-   * requested. Even the plain text representation may differ from the text originally posted in
-   * that it may replace video links with video titles etc.
+   * The comment's text, formatted as either HTML or plain text depending on the `textFormat`
+   * parameter in `comments.list` and `commentThreads.list` requests (or plain text in
+   * `comments.insert` and `comments.update` responses).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String textDisplay;
 
   /**
-   * The comment's original raw text as initially posted or last updated. The original text will
-   * only be returned if it is accessible to the viewer, which is only guaranteed if the viewer is
-   * the comment's author.
+   * The original, raw text of the comment as initially posted or last updated.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -135,21 +136,22 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   private com.google.api.client.util.DateTime updatedAt;
 
   /**
-   * The ID of the video the comment refers to, if any.
+   * The ID of the video the comment refers to, if any. The API returns this field only for comments
+   * in a `commentThread` resource, in `snippet.topLevelComment` and `replies.comments[]`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String videoId;
 
   /**
-   * The rating the viewer has given to this comment. For the time being this will never return
-   * RATE_TYPE_DISLIKE and instead return RATE_TYPE_NONE. This may change in the future.
+   * The rating the viewer has given to this comment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String viewerRating;
 
   /**
+   * Encapsulates information about the comment author's YouTube channel, if available.
    * @return value or {@code null} for none
    */
   public CommentSnippetAuthorChannelId getAuthorChannelId() {
@@ -157,6 +159,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
+   * Encapsulates information about the comment author's YouTube channel, if available.
    * @param authorChannelId authorChannelId or {@code null} for none
    */
   public CommentSnippet setAuthorChannelId(CommentSnippetAuthorChannelId authorChannelId) {
@@ -165,7 +168,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Link to the author's YouTube channel, if any.
+   * The URL of the comment author's YouTube channel, if available.
    * @return value or {@code null} for none
    */
   public java.lang.String getAuthorChannelUrl() {
@@ -173,7 +176,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Link to the author's YouTube channel, if any.
+   * The URL of the comment author's YouTube channel, if available.
    * @param authorChannelUrl authorChannelUrl or {@code null} for none
    */
   public CommentSnippet setAuthorChannelUrl(java.lang.String authorChannelUrl) {
@@ -182,7 +185,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The name of the user who posted the comment.
+   * The display name of the user who posted the comment.
    * @return value or {@code null} for none
    */
   public java.lang.String getAuthorDisplayName() {
@@ -190,7 +193,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The name of the user who posted the comment.
+   * The display name of the user who posted the comment.
    * @param authorDisplayName authorDisplayName or {@code null} for none
    */
   public CommentSnippet setAuthorDisplayName(java.lang.String authorDisplayName) {
@@ -216,7 +219,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Whether the current viewer can rate this comment.
+   * Indicates whether the viewer can rate the comment.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getCanRate() {
@@ -224,7 +227,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Whether the current viewer can rate this comment.
+   * Indicates whether the viewer can rate the comment.
    * @param canRate canRate or {@code null} for none
    */
   public CommentSnippet setCanRate(java.lang.Boolean canRate) {
@@ -233,8 +236,8 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The id of the corresponding YouTube channel. In case of a channel comment this is the channel
-   * the comment refers to. In case of a video or post comment it's the video/post's channel.
+   * The ID of the YouTube channel associated with the comment (the channel that owns the video or
+   * post the comment refers to).
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -242,8 +245,8 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The id of the corresponding YouTube channel. In case of a channel comment this is the channel
-   * the comment refers to. In case of a video or post comment it's the video/post's channel.
+   * The ID of the YouTube channel associated with the comment (the channel that owns the video or
+   * post the comment refers to).
    * @param channelId channelId or {@code null} for none
    */
   public CommentSnippet setChannelId(java.lang.String channelId) {
@@ -273,7 +276,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The total number of likes this comment has received.
+   * The total number of likes (positive ratings) the comment has received.
    * @return value or {@code null} for none
    */
   public java.lang.Long getLikeCount() {
@@ -281,7 +284,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The total number of likes this comment has received.
+   * The total number of likes (positive ratings) the comment has received.
    * @param likeCount likeCount or {@code null} for none
    */
   public CommentSnippet setLikeCount(java.lang.Long likeCount) {
@@ -290,8 +293,9 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The comment's moderation status. Will not be set if the comments were requested through the id
-   * filter.
+   * The comment's moderation status. This property is populated whenever a returned comment is held
+   * for review (`heldForReview`) or flagged as spam (`likelySpam`), and is omitted for published
+   * comments.
    * @return value or {@code null} for none
    */
   public java.lang.String getModerationStatus() {
@@ -299,8 +303,9 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The comment's moderation status. Will not be set if the comments were requested through the id
-   * filter.
+   * The comment's moderation status. This property is populated whenever a returned comment is held
+   * for review (`heldForReview`) or flagged as spam (`likelySpam`), and is omitted for published
+   * comments.
    * @param moderationStatus moderationStatus or {@code null} for none
    */
   public CommentSnippet setModerationStatus(java.lang.String moderationStatus) {
@@ -309,7 +314,8 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The unique id of the top-level comment, only set for replies.
+   * The unique ID of the parent top-level comment. This property is only set if the comment was
+   * submitted as a reply to another comment.
    * @return value or {@code null} for none
    */
   public java.lang.String getParentId() {
@@ -317,7 +323,8 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The unique id of the top-level comment, only set for replies.
+   * The unique ID of the parent top-level comment. This property is only set if the comment was
+   * submitted as a reply to another comment.
    * @param parentId parentId or {@code null} for none
    */
   public CommentSnippet setParentId(java.lang.String parentId) {
@@ -343,9 +350,9 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The comment's text. The format is either plain text or HTML dependent on what has been
-   * requested. Even the plain text representation may differ from the text originally posted in
-   * that it may replace video links with video titles etc.
+   * The comment's text, formatted as either HTML or plain text depending on the `textFormat`
+   * parameter in `comments.list` and `commentThreads.list` requests (or plain text in
+   * `comments.insert` and `comments.update` responses).
    * @return value or {@code null} for none
    */
   public java.lang.String getTextDisplay() {
@@ -353,9 +360,9 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The comment's text. The format is either plain text or HTML dependent on what has been
-   * requested. Even the plain text representation may differ from the text originally posted in
-   * that it may replace video links with video titles etc.
+   * The comment's text, formatted as either HTML or plain text depending on the `textFormat`
+   * parameter in `comments.list` and `commentThreads.list` requests (or plain text in
+   * `comments.insert` and `comments.update` responses).
    * @param textDisplay textDisplay or {@code null} for none
    */
   public CommentSnippet setTextDisplay(java.lang.String textDisplay) {
@@ -364,9 +371,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The comment's original raw text as initially posted or last updated. The original text will
-   * only be returned if it is accessible to the viewer, which is only guaranteed if the viewer is
-   * the comment's author.
+   * The original, raw text of the comment as initially posted or last updated.
    * @return value or {@code null} for none
    */
   public java.lang.String getTextOriginal() {
@@ -374,9 +379,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The comment's original raw text as initially posted or last updated. The original text will
-   * only be returned if it is accessible to the viewer, which is only guaranteed if the viewer is
-   * the comment's author.
+   * The original, raw text of the comment as initially posted or last updated.
    * @param textOriginal textOriginal or {@code null} for none
    */
   public CommentSnippet setTextOriginal(java.lang.String textOriginal) {
@@ -402,7 +405,8 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The ID of the video the comment refers to, if any.
+   * The ID of the video the comment refers to, if any. The API returns this field only for comments
+   * in a `commentThread` resource, in `snippet.topLevelComment` and `replies.comments[]`.
    * @return value or {@code null} for none
    */
   public java.lang.String getVideoId() {
@@ -410,7 +414,8 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The ID of the video the comment refers to, if any.
+   * The ID of the video the comment refers to, if any. The API returns this field only for comments
+   * in a `commentThread` resource, in `snippet.topLevelComment` and `replies.comments[]`.
    * @param videoId videoId or {@code null} for none
    */
   public CommentSnippet setVideoId(java.lang.String videoId) {
@@ -419,8 +424,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The rating the viewer has given to this comment. For the time being this will never return
-   * RATE_TYPE_DISLIKE and instead return RATE_TYPE_NONE. This may change in the future.
+   * The rating the viewer has given to this comment.
    * @return value or {@code null} for none
    */
   public java.lang.String getViewerRating() {
@@ -428,8 +432,7 @@ public final class CommentSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The rating the viewer has given to this comment. For the time being this will never return
-   * RATE_TYPE_DISLIKE and instead return RATE_TYPE_NONE. This may change in the future.
+   * The rating the viewer has given to this comment.
    * @param viewerRating viewerRating or {@code null} for none
    */
   public CommentSnippet setViewerRating(java.lang.String viewerRating) {

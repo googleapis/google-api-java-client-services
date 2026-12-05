@@ -30,28 +30,34 @@ package com.google.api.services.youtube.model;
 public final class ChannelStatistics extends com.google.api.client.json.GenericJson {
 
   /**
-   * The number of comments for the channel.
+   * Deprecated: This property isn't populated.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger commentCount;
 
   /**
-   * Whether or not the number of subscribers is shown for this user.
+   * Indicates whether the channel's subscriber count is hidden from public view (`true` means the
+   * subscriber count is hidden).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean hiddenSubscriberCount;
 
   /**
-   * The number of subscribers that the channel has.
+   * The number of subscribers that the channel has. This value is rounded down to three significant
+   * figures, as explained in the [API revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_09_10_2019)
+   * and the [YouTube Help Center](https://support.google.com/youtube/answer/6051134). If
+   * `hiddenSubscriberCount` is `true`, this value is returned only to the channel owner.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger subscriberCount;
 
   /**
-   * The number of videos uploaded to the channel.
+   * The number of public videos uploaded to the channel. Private and unlisted videos aren't
+   * included, even when requested by the channel owner.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -69,7 +75,7 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   private java.math.BigInteger viewCount;
 
   /**
-   * The number of comments for the channel.
+   * Deprecated: This property isn't populated.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getCommentCount() {
@@ -77,7 +83,7 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The number of comments for the channel.
+   * Deprecated: This property isn't populated.
    * @param commentCount commentCount or {@code null} for none
    */
   public ChannelStatistics setCommentCount(java.math.BigInteger commentCount) {
@@ -86,7 +92,8 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Whether or not the number of subscribers is shown for this user.
+   * Indicates whether the channel's subscriber count is hidden from public view (`true` means the
+   * subscriber count is hidden).
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getHiddenSubscriberCount() {
@@ -94,7 +101,8 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Whether or not the number of subscribers is shown for this user.
+   * Indicates whether the channel's subscriber count is hidden from public view (`true` means the
+   * subscriber count is hidden).
    * @param hiddenSubscriberCount hiddenSubscriberCount or {@code null} for none
    */
   public ChannelStatistics setHiddenSubscriberCount(java.lang.Boolean hiddenSubscriberCount) {
@@ -103,7 +111,11 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The number of subscribers that the channel has.
+   * The number of subscribers that the channel has. This value is rounded down to three significant
+   * figures, as explained in the [API revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_09_10_2019)
+   * and the [YouTube Help Center](https://support.google.com/youtube/answer/6051134). If
+   * `hiddenSubscriberCount` is `true`, this value is returned only to the channel owner.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getSubscriberCount() {
@@ -111,7 +123,11 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The number of subscribers that the channel has.
+   * The number of subscribers that the channel has. This value is rounded down to three significant
+   * figures, as explained in the [API revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_09_10_2019)
+   * and the [YouTube Help Center](https://support.google.com/youtube/answer/6051134). If
+   * `hiddenSubscriberCount` is `true`, this value is returned only to the channel owner.
    * @param subscriberCount subscriberCount or {@code null} for none
    */
   public ChannelStatistics setSubscriberCount(java.math.BigInteger subscriberCount) {
@@ -120,7 +136,8 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The number of videos uploaded to the channel.
+   * The number of public videos uploaded to the channel. Private and unlisted videos aren't
+   * included, even when requested by the channel owner.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getVideoCount() {
@@ -128,7 +145,8 @@ public final class ChannelStatistics extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The number of videos uploaded to the channel.
+   * The number of public videos uploaded to the channel. Private and unlisted videos aren't
+   * included, even when requested by the channel owner.
    * @param videoCount videoCount or {@code null} for none
    */
   public ChannelStatistics setVideoCount(java.math.BigInteger videoCount) {

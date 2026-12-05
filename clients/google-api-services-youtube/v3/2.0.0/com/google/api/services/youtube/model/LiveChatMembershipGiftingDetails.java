@@ -37,9 +37,8 @@ public final class LiveChatMembershipGiftingDetails extends com.google.api.clien
   private java.lang.Integer giftMembershipsCount;
 
   /**
-   * The name of the level of the gift memberships purchased by the user. The Level names are
-   * defined by the YouTube channel offering the Membership. In some situations this field isn't
-   * filled.
+   * The name of the level of the gift memberships purchased by the user. Level names are defined by
+   * the YouTube channel offering the membership. In some situations this field isn't filled.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -63,9 +62,8 @@ public final class LiveChatMembershipGiftingDetails extends com.google.api.clien
   }
 
   /**
-   * The name of the level of the gift memberships purchased by the user. The Level names are
-   * defined by the YouTube channel offering the Membership. In some situations this field isn't
-   * filled.
+   * The name of the level of the gift memberships purchased by the user. Level names are defined by
+   * the YouTube channel offering the membership. In some situations this field isn't filled.
    * @return value or {@code null} for none
    */
   public java.lang.String getGiftMembershipsLevelName() {
@@ -73,9 +71,8 @@ public final class LiveChatMembershipGiftingDetails extends com.google.api.clien
   }
 
   /**
-   * The name of the level of the gift memberships purchased by the user. The Level names are
-   * defined by the YouTube channel offering the Membership. In some situations this field isn't
-   * filled.
+   * The name of the level of the gift memberships purchased by the user. Level names are defined by
+   * the YouTube channel offering the membership. In some situations this field isn't filled.
    * @param giftMembershipsLevelName giftMembershipsLevelName or {@code null} for none
    */
   public LiveChatMembershipGiftingDetails setGiftMembershipsLevelName(java.lang.String giftMembershipsLevelName) {

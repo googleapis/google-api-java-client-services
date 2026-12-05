@@ -44,6 +44,7 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   private java.lang.String eventId;
 
   /**
+   * A list of videos that match the request criteria.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -56,15 +57,16 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#videoListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the next page in the result
+   * set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -78,8 +80,8 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   private PageInfo pageInfo;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
-   * page in the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the previous page in the
+   * result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -133,6 +135,7 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
+   * A list of videos that match the request criteria.
    * @return value or {@code null} for none
    */
   public java.util.List<Video> getItems() {
@@ -140,6 +143,7 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
+   * A list of videos that match the request criteria.
    * @param items items or {@code null} for none
    */
   public VideoListResponse setItems(java.util.List<Video> items) {
@@ -148,7 +152,8 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#videoListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -156,7 +161,8 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#videoListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public VideoListResponse setKind(java.lang.String kind) {
@@ -165,8 +171,8 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the next page in the result
+   * set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -174,8 +180,8 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the next page in the result
+   * set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public VideoListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -201,8 +207,8 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
-   * page in the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the previous page in the
+   * result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrevPageToken() {
@@ -210,8 +216,8 @@ public final class VideoListResponse extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
-   * page in the result set.
+   * The token that can be used as the value of `pageToken` to retrieve the previous page in the
+   * result set.
    * @param prevPageToken prevPageToken or {@code null} for none
    */
   public VideoListResponse setPrevPageToken(java.lang.String prevPageToken) {

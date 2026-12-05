@@ -30,21 +30,21 @@ package com.google.api.services.youtube.model;
 public final class PlaylistLocalization extends com.google.api.client.json.GenericJson {
 
   /**
-   * The localized strings for playlist's description.
+   * The localized playlist description.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
-   * The localized strings for playlist's title.
+   * The localized playlist title.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * The localized strings for playlist's description.
+   * The localized playlist description.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -52,7 +52,7 @@ public final class PlaylistLocalization extends com.google.api.client.json.Gener
   }
 
   /**
-   * The localized strings for playlist's description.
+   * The localized playlist description.
    * @param description description or {@code null} for none
    */
   public PlaylistLocalization setDescription(java.lang.String description) {
@@ -61,7 +61,7 @@ public final class PlaylistLocalization extends com.google.api.client.json.Gener
   }
 
   /**
-   * The localized strings for playlist's title.
+   * The localized playlist title.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -69,7 +69,7 @@ public final class PlaylistLocalization extends com.google.api.client.json.Gener
   }
 
   /**
-   * The localized strings for playlist's title.
+   * The localized playlist title.
    * @param title title or {@code null} for none
    */
   public PlaylistLocalization setTitle(java.lang.String title) {

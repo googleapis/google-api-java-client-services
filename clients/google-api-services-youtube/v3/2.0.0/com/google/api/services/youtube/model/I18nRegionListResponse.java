@@ -37,15 +37,13 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
   private java.lang.String etag;
 
   /**
-   * Serialized EventId of the request which produced this response.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String eventId;
 
   /**
-   * A list of regions where YouTube is available. In this map, the i18n region ID is the map key,
-   * and its value is the corresponding i18nRegion resource.
+   * A list of regions where YouTube is available.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -59,14 +57,14 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#i18nRegionListResponse".
+   * `"youtube#i18nRegionListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -90,7 +88,6 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
   }
 
   /**
-   * Serialized EventId of the request which produced this response.
    * @return value or {@code null} for none
    */
   public java.lang.String getEventId() {
@@ -98,7 +95,6 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
   }
 
   /**
-   * Serialized EventId of the request which produced this response.
    * @param eventId eventId or {@code null} for none
    */
   public I18nRegionListResponse setEventId(java.lang.String eventId) {
@@ -107,8 +103,7 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
   }
 
   /**
-   * A list of regions where YouTube is available. In this map, the i18n region ID is the map key,
-   * and its value is the corresponding i18nRegion resource.
+   * A list of regions where YouTube is available.
    * @return value or {@code null} for none
    */
   public java.util.List<I18nRegion> getItems() {
@@ -116,8 +111,7 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
   }
 
   /**
-   * A list of regions where YouTube is available. In this map, the i18n region ID is the map key,
-   * and its value is the corresponding i18nRegion resource.
+   * A list of regions where YouTube is available.
    * @param items items or {@code null} for none
    */
   public I18nRegionListResponse setItems(java.util.List<I18nRegion> items) {
@@ -127,7 +121,7 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#i18nRegionListResponse".
+   * `"youtube#i18nRegionListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -136,7 +130,7 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#i18nRegionListResponse".
+   * `"youtube#i18nRegionListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public I18nRegionListResponse setKind(java.lang.String kind) {
@@ -145,7 +139,7 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @return value or {@code null} for none
    */
   public java.lang.String getVisitorId() {
@@ -153,7 +147,7 @@ public final class I18nRegionListResponse extends com.google.api.client.json.Gen
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @param visitorId visitorId or {@code null} for none
    */
   public I18nRegionListResponse setVisitorId(java.lang.String visitorId) {

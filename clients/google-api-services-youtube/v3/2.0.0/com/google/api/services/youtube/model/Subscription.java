@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *subscription* resource contains information about a YouTube user subscription. A subscription
+ * A `subscription` resource contains information about a YouTube user subscription. A subscription
  * notifies a user when new videos are added to a channel or when another user takes one of several
  * actions on YouTube, such as uploading a video, rating a video, or commenting on a video.
  *
@@ -32,35 +32,36 @@ package com.google.api.services.youtube.model;
 public final class Subscription extends com.google.api.client.json.GenericJson {
 
   /**
-   * The contentDetails object contains basic statistics about the subscription.
+   * The `contentDetails` object contains basic statistics about the subscription.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private SubscriptionContentDetails contentDetails;
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String etag;
 
   /**
-   * The ID that YouTube uses to uniquely identify the subscription.
+   * Output only. The ID that YouTube uses to uniquely identify the subscription.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#subscription".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#subscription"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the subscription, including its title and the
+   * The `snippet` object contains basic details about the subscription, including its title and the
    * channel that the user subscribed to.
    * The value may be {@code null}.
    */
@@ -68,14 +69,15 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   private SubscriptionSnippet snippet;
 
   /**
-   * The subscriberSnippet object contains basic details about the subscriber.
+   * Output only. The `subscriberSnippet` object contains basic details about the subscriber. This
+   * object is empty (`{}`) if the subscriber doesn't have a YouTube channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private SubscriptionSubscriberSnippet subscriberSnippet;
 
   /**
-   * The contentDetails object contains basic statistics about the subscription.
+   * The `contentDetails` object contains basic statistics about the subscription.
    * @return value or {@code null} for none
    */
   public SubscriptionContentDetails getContentDetails() {
@@ -83,7 +85,7 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The contentDetails object contains basic statistics about the subscription.
+   * The `contentDetails` object contains basic statistics about the subscription.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public Subscription setContentDetails(SubscriptionContentDetails contentDetails) {
@@ -92,7 +94,7 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -100,7 +102,7 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @param etag etag or {@code null} for none
    */
   public Subscription setEtag(java.lang.String etag) {
@@ -109,7 +111,7 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the subscription.
+   * Output only. The ID that YouTube uses to uniquely identify the subscription.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -117,7 +119,7 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the subscription.
+   * Output only. The ID that YouTube uses to uniquely identify the subscription.
    * @param id id or {@code null} for none
    */
   public Subscription setId(java.lang.String id) {
@@ -126,7 +128,8 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#subscription".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#subscription"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -134,7 +137,8 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#subscription".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#subscription"`.
    * @param kind kind or {@code null} for none
    */
   public Subscription setKind(java.lang.String kind) {
@@ -143,7 +147,7 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the subscription, including its title and the
+   * The `snippet` object contains basic details about the subscription, including its title and the
    * channel that the user subscribed to.
    * @return value or {@code null} for none
    */
@@ -152,7 +156,7 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the subscription, including its title and the
+   * The `snippet` object contains basic details about the subscription, including its title and the
    * channel that the user subscribed to.
    * @param snippet snippet or {@code null} for none
    */
@@ -162,7 +166,8 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The subscriberSnippet object contains basic details about the subscriber.
+   * Output only. The `subscriberSnippet` object contains basic details about the subscriber. This
+   * object is empty (`{}`) if the subscriber doesn't have a YouTube channel.
    * @return value or {@code null} for none
    */
   public SubscriptionSubscriberSnippet getSubscriberSnippet() {
@@ -170,7 +175,8 @@ public final class Subscription extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The subscriberSnippet object contains basic details about the subscriber.
+   * Output only. The `subscriberSnippet` object contains basic details about the subscriber. This
+   * object is empty (`{}`) if the subscriber doesn't have a YouTube channel.
    * @param subscriberSnippet subscriberSnippet or {@code null} for none
    */
   public Subscription setSubscriberSnippet(SubscriptionSubscriberSnippet subscriberSnippet) {

@@ -30,28 +30,34 @@ package com.google.api.services.youtube.model;
 public final class MemberSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The id of the channel that's offering memberships.
+   * The YouTube channel ID of the creator that offers memberships.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String creatorChannelId;
 
   /**
-   * Details about the member.
+   * Profile data about the YouTube channel paying for the membership. A channel can have members
+   * whose profile data is unavailable (for example, members who deleted their channels while still
+   * paying for memberships). API responses include `member` resources for those members to keep
+   * counts accurate, omitting `memberDetails` (so `channelId` isn't available as a unique
+   * identifier) while still populating `membershipsDetails`. When populated,
+   * `memberDetails.displayName` returns the member channel's `@handle`, and
+   * `memberDetails.channelId` uniquely identifies the member.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ChannelProfileDetails memberDetails;
 
   /**
-   * Details about the user's membership.
+   * Membership details for the member channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private MembershipsDetails membershipsDetails;
 
   /**
-   * The id of the channel that's offering memberships.
+   * The YouTube channel ID of the creator that offers memberships.
    * @return value or {@code null} for none
    */
   public java.lang.String getCreatorChannelId() {
@@ -59,7 +65,7 @@ public final class MemberSnippet extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The id of the channel that's offering memberships.
+   * The YouTube channel ID of the creator that offers memberships.
    * @param creatorChannelId creatorChannelId or {@code null} for none
    */
   public MemberSnippet setCreatorChannelId(java.lang.String creatorChannelId) {
@@ -68,7 +74,13 @@ public final class MemberSnippet extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Details about the member.
+   * Profile data about the YouTube channel paying for the membership. A channel can have members
+   * whose profile data is unavailable (for example, members who deleted their channels while still
+   * paying for memberships). API responses include `member` resources for those members to keep
+   * counts accurate, omitting `memberDetails` (so `channelId` isn't available as a unique
+   * identifier) while still populating `membershipsDetails`. When populated,
+   * `memberDetails.displayName` returns the member channel's `@handle`, and
+   * `memberDetails.channelId` uniquely identifies the member.
    * @return value or {@code null} for none
    */
   public ChannelProfileDetails getMemberDetails() {
@@ -76,7 +88,13 @@ public final class MemberSnippet extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Details about the member.
+   * Profile data about the YouTube channel paying for the membership. A channel can have members
+   * whose profile data is unavailable (for example, members who deleted their channels while still
+   * paying for memberships). API responses include `member` resources for those members to keep
+   * counts accurate, omitting `memberDetails` (so `channelId` isn't available as a unique
+   * identifier) while still populating `membershipsDetails`. When populated,
+   * `memberDetails.displayName` returns the member channel's `@handle`, and
+   * `memberDetails.channelId` uniquely identifies the member.
    * @param memberDetails memberDetails or {@code null} for none
    */
   public MemberSnippet setMemberDetails(ChannelProfileDetails memberDetails) {
@@ -85,7 +103,7 @@ public final class MemberSnippet extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Details about the user's membership.
+   * Membership details for the member channel.
    * @return value or {@code null} for none
    */
   public MembershipsDetails getMembershipsDetails() {
@@ -93,7 +111,7 @@ public final class MemberSnippet extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Details about the user's membership.
+   * Membership details for the member channel.
    * @param membershipsDetails membershipsDetails or {@code null} for none
    */
   public MemberSnippet setMembershipsDetails(MembershipsDetails membershipsDetails) {

@@ -17,8 +17,16 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *comment thread* represents information that applies to a top level comment and all its
- * replies. It can also include the top level comment itself and some of the replies.
+ * A `commentThread` resource contains information about a YouTube comment thread, which comprises a
+ * top-level comment and replies, if any exist, to that comment. A `commentThread` resource
+ * represents comments on a video or a post. Both the top-level comment and the replies are
+ * [`comment`](https://developers.google.com/youtube/data/reference/rest/v3/comments) resources
+ * nested inside the `commentThread` resource. A `commentThread` resource doesn't necessarily
+ * contain all replies to a comment; call the
+ * [`comments.list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/list)
+ * method to retrieve all replies for a particular comment. Some comments don't have replies.
+ * Comments on posts are in a pilot phase with access limited to select launch partners (approved
+ * Google Cloud projects). Broader public API access is planned for General Availability in 2027.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -45,23 +53,24 @@ public final class CommentThread extends com.google.api.client.json.GenericJson 
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#commentThread".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#commentThread"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The replies object contains a limited number of replies (if any) to the top level comment found
-   * in the snippet.
+   * The `replies` object contains a limited number of replies, if any exist, to the top-level
+   * comment in the `snippet` object.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private CommentThreadReplies replies;
 
   /**
-   * The snippet object contains basic details about the comment thread and also the top level
-   * comment.
+   * The `snippet` object contains basic details about the comment thread. It also contains the
+   * thread's top-level comment, which is a
+   * [`comment`](https://developers.google.com/youtube/data/reference/rest/v3/comments) resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -102,7 +111,7 @@ public final class CommentThread extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#commentThread".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#commentThread"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -110,7 +119,7 @@ public final class CommentThread extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#commentThread".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#commentThread"`.
    * @param kind kind or {@code null} for none
    */
   public CommentThread setKind(java.lang.String kind) {
@@ -119,8 +128,8 @@ public final class CommentThread extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The replies object contains a limited number of replies (if any) to the top level comment found
-   * in the snippet.
+   * The `replies` object contains a limited number of replies, if any exist, to the top-level
+   * comment in the `snippet` object.
    * @return value or {@code null} for none
    */
   public CommentThreadReplies getReplies() {
@@ -128,8 +137,8 @@ public final class CommentThread extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The replies object contains a limited number of replies (if any) to the top level comment found
-   * in the snippet.
+   * The `replies` object contains a limited number of replies, if any exist, to the top-level
+   * comment in the `snippet` object.
    * @param replies replies or {@code null} for none
    */
   public CommentThread setReplies(CommentThreadReplies replies) {
@@ -138,8 +147,9 @@ public final class CommentThread extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The snippet object contains basic details about the comment thread and also the top level
-   * comment.
+   * The `snippet` object contains basic details about the comment thread. It also contains the
+   * thread's top-level comment, which is a
+   * [`comment`](https://developers.google.com/youtube/data/reference/rest/v3/comments) resource.
    * @return value or {@code null} for none
    */
   public CommentThreadSnippet getSnippet() {
@@ -147,8 +157,9 @@ public final class CommentThread extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The snippet object contains basic details about the comment thread and also the top level
-   * comment.
+   * The `snippet` object contains basic details about the comment thread. It also contains the
+   * thread's top-level comment, which is a
+   * [`comment`](https://developers.google.com/youtube/data/reference/rest/v3/comments) resource.
    * @param snippet snippet or {@code null} for none
    */
   public CommentThread setSnippet(CommentThreadSnippet snippet) {

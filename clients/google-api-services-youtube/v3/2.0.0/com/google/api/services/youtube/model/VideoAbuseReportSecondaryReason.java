@@ -30,7 +30,9 @@ package com.google.api.services.youtube.model;
 public final class VideoAbuseReportSecondaryReason extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID of this abuse report secondary reason.
+   * The ID that YouTube uses to identify the secondary reason. When calling the [`videos.reportAbus
+   * e`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method,
+   * use this value to set the `secondaryReasonId` property.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -44,7 +46,9 @@ public final class VideoAbuseReportSecondaryReason extends com.google.api.client
   private java.lang.String label;
 
   /**
-   * The ID of this abuse report secondary reason.
+   * The ID that YouTube uses to identify the secondary reason. When calling the [`videos.reportAbus
+   * e`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method,
+   * use this value to set the `secondaryReasonId` property.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -52,7 +56,9 @@ public final class VideoAbuseReportSecondaryReason extends com.google.api.client
   }
 
   /**
-   * The ID of this abuse report secondary reason.
+   * The ID that YouTube uses to identify the secondary reason. When calling the [`videos.reportAbus
+   * e`](https://developers.google.com/youtube/data/reference/rest/v3/videos/reportAbuse) method,
+   * use this value to set the `secondaryReasonId` property.
    * @param id id or {@code null} for none
    */
   public VideoAbuseReportSecondaryReason setId(java.lang.String id) {

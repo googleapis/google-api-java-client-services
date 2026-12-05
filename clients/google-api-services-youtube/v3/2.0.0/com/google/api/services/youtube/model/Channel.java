@@ -30,8 +30,10 @@ package com.google.api.services.youtube.model;
 public final class Channel extends com.google.api.client.json.GenericJson {
 
   /**
-   * The auditionDetails object encapsulates channel data that is relevant for YouTube Partners
-   * during the audition process.
+   * Encapsulates channel data that is relevant for YouTube Partners during the audit process.
+   * Accessing this object requires authorization from the channel owner with the `youtubepartner-
+   * channel-audit` OAuth scope, which is revoked when an audit decision is made or two weeks after
+   * authorization. Requests for unowned channels return an empty `auditDetails` object.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -52,8 +54,10 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   private ChannelContentDetails contentDetails;
 
   /**
-   * The contentOwnerDetails object encapsulates channel data that is relevant for YouTube Partners
-   * linked with the channel.
+   * Encapsulates channel data that is relevant for YouTube Partners linked with the channel. This
+   * object's fields are populated only when the request sets the `onBehalfOfContentOwner` parameter
+   * and is authorized by the linked content owner; other requests return an empty
+   * `contentOwnerDetails` object.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -89,7 +93,9 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   private java.lang.String kind;
 
   /**
-   * Localizations for different languages
+   * Encapsulates translations of the channel's metadata. The property value is a map of string keys
+   * to objects. Each key is a [BCP-47 language tag](https://www.rfc-editor.org/info/bcp47) that
+   * identifies a language to which the channel's metadata has been translated.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -118,16 +124,21 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   private ChannelStatus status;
 
   /**
-   * The topicDetails object encapsulates information about Freebase topics associated with the
-   * channel.
+   * Encapsulates information about topics associated with the channel. Freebase topic IDs
+   * (`topicDetails.topicIds`) were deprecated on November 10, 2016, as announced in the [API
+   * revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016);
+   * use `topicDetails.topicCategories` instead.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ChannelTopicDetails topicDetails;
 
   /**
-   * The auditionDetails object encapsulates channel data that is relevant for YouTube Partners
-   * during the audition process.
+   * Encapsulates channel data that is relevant for YouTube Partners during the audit process.
+   * Accessing this object requires authorization from the channel owner with the `youtubepartner-
+   * channel-audit` OAuth scope, which is revoked when an audit decision is made or two weeks after
+   * authorization. Requests for unowned channels return an empty `auditDetails` object.
    * @return value or {@code null} for none
    */
   public ChannelAuditDetails getAuditDetails() {
@@ -135,8 +146,10 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The auditionDetails object encapsulates channel data that is relevant for YouTube Partners
-   * during the audition process.
+   * Encapsulates channel data that is relevant for YouTube Partners during the audit process.
+   * Accessing this object requires authorization from the channel owner with the `youtubepartner-
+   * channel-audit` OAuth scope, which is revoked when an audit decision is made or two weeks after
+   * authorization. Requests for unowned channels return an empty `auditDetails` object.
    * @param auditDetails auditDetails or {@code null} for none
    */
   public Channel setAuditDetails(ChannelAuditDetails auditDetails) {
@@ -179,8 +192,10 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The contentOwnerDetails object encapsulates channel data that is relevant for YouTube Partners
-   * linked with the channel.
+   * Encapsulates channel data that is relevant for YouTube Partners linked with the channel. This
+   * object's fields are populated only when the request sets the `onBehalfOfContentOwner` parameter
+   * and is authorized by the linked content owner; other requests return an empty
+   * `contentOwnerDetails` object.
    * @return value or {@code null} for none
    */
   public ChannelContentOwnerDetails getContentOwnerDetails() {
@@ -188,8 +203,10 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The contentOwnerDetails object encapsulates channel data that is relevant for YouTube Partners
-   * linked with the channel.
+   * Encapsulates channel data that is relevant for YouTube Partners linked with the channel. This
+   * object's fields are populated only when the request sets the `onBehalfOfContentOwner` parameter
+   * and is authorized by the linked content owner; other requests return an empty
+   * `contentOwnerDetails` object.
    * @param contentOwnerDetails contentOwnerDetails or {@code null} for none
    */
   public Channel setContentOwnerDetails(ChannelContentOwnerDetails contentOwnerDetails) {
@@ -268,7 +285,9 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Localizations for different languages
+   * Encapsulates translations of the channel's metadata. The property value is a map of string keys
+   * to objects. Each key is a [BCP-47 language tag](https://www.rfc-editor.org/info/bcp47) that
+   * identifies a language to which the channel's metadata has been translated.
    * @return value or {@code null} for none
    */
   public java.util.Map<String, ChannelLocalization> getLocalizations() {
@@ -276,7 +295,9 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Localizations for different languages
+   * Encapsulates translations of the channel's metadata. The property value is a map of string keys
+   * to objects. Each key is a [BCP-47 language tag](https://www.rfc-editor.org/info/bcp47) that
+   * identifies a language to which the channel's metadata has been translated.
    * @param localizations localizations or {@code null} for none
    */
   public Channel setLocalizations(java.util.Map<String, ChannelLocalization> localizations) {
@@ -338,8 +359,11 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The topicDetails object encapsulates information about Freebase topics associated with the
-   * channel.
+   * Encapsulates information about topics associated with the channel. Freebase topic IDs
+   * (`topicDetails.topicIds`) were deprecated on November 10, 2016, as announced in the [API
+   * revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016);
+   * use `topicDetails.topicCategories` instead.
    * @return value or {@code null} for none
    */
   public ChannelTopicDetails getTopicDetails() {
@@ -347,8 +371,11 @@ public final class Channel extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The topicDetails object encapsulates information about Freebase topics associated with the
-   * channel.
+   * Encapsulates information about topics associated with the channel. Freebase topic IDs
+   * (`topicDetails.topicIds`) were deprecated on November 10, 2016, as announced in the [API
+   * revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_11_10_2016);
+   * use `topicDetails.topicCategories` instead.
    * @param topicDetails topicDetails or {@code null} for none
    */
   public Channel setTopicDetails(ChannelTopicDetails topicDetails) {

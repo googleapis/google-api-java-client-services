@@ -30,29 +30,35 @@ package com.google.api.services.youtube.model;
 public final class LiveChatSuperChatDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * A rendered string that displays the fund amount and currency to the user.
+   * A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the
+   * user.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String amountDisplayString;
 
   /**
-   * The amount purchased by the user, in micros (1,750,000 micros = 1.75).
+   * The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger amountMicros;
 
   /**
-   * The currency in which the purchase was made.
+   * The currency in which the purchase was made, specified as an [ISO
+   * 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String currency;
 
   /**
-   * The tier in which the amount belongs. Lower amounts belong to lower tiers. The lowest tier is
-   * `1`.
+   * The tier for the paid message, matching the `snippet.messageType` property in a [superChatEvent
+   * ](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents#SuperChatEvent)
+   * resource. The tier is based on the purchase amount and determines the highlight color in the
+   * live chat UI, maximum message length, and ticker pin duration. Super Chat tiers are documented
+   * in the [YouTube Help Center](https://support.google.com/youtube/answer/7277005); the lowest
+   * purchase amount is tier `1`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -66,7 +72,8 @@ public final class LiveChatSuperChatDetails extends com.google.api.client.json.G
   private java.lang.String userComment;
 
   /**
-   * A rendered string that displays the fund amount and currency to the user.
+   * A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the
+   * user.
    * @return value or {@code null} for none
    */
   public java.lang.String getAmountDisplayString() {
@@ -74,7 +81,8 @@ public final class LiveChatSuperChatDetails extends com.google.api.client.json.G
   }
 
   /**
-   * A rendered string that displays the fund amount and currency to the user.
+   * A rendered string that displays the purchase amount and currency (for example, `$1.00`) to the
+   * user.
    * @param amountDisplayString amountDisplayString or {@code null} for none
    */
   public LiveChatSuperChatDetails setAmountDisplayString(java.lang.String amountDisplayString) {
@@ -83,7 +91,7 @@ public final class LiveChatSuperChatDetails extends com.google.api.client.json.G
   }
 
   /**
-   * The amount purchased by the user, in micros (1,750,000 micros = 1.75).
+   * The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75).
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getAmountMicros() {
@@ -91,7 +99,7 @@ public final class LiveChatSuperChatDetails extends com.google.api.client.json.G
   }
 
   /**
-   * The amount purchased by the user, in micros (1,750,000 micros = 1.75).
+   * The amount purchased by the user, in micros of the purchase currency (1,750,000 micros = 1.75).
    * @param amountMicros amountMicros or {@code null} for none
    */
   public LiveChatSuperChatDetails setAmountMicros(java.math.BigInteger amountMicros) {
@@ -100,7 +108,8 @@ public final class LiveChatSuperChatDetails extends com.google.api.client.json.G
   }
 
   /**
-   * The currency in which the purchase was made.
+   * The currency in which the purchase was made, specified as an [ISO
+   * 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
    * @return value or {@code null} for none
    */
   public java.lang.String getCurrency() {
@@ -108,7 +117,8 @@ public final class LiveChatSuperChatDetails extends com.google.api.client.json.G
   }
 
   /**
-   * The currency in which the purchase was made.
+   * The currency in which the purchase was made, specified as an [ISO
+   * 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code.
    * @param currency currency or {@code null} for none
    */
   public LiveChatSuperChatDetails setCurrency(java.lang.String currency) {
@@ -117,8 +127,12 @@ public final class LiveChatSuperChatDetails extends com.google.api.client.json.G
   }
 
   /**
-   * The tier in which the amount belongs. Lower amounts belong to lower tiers. The lowest tier is
-   * `1`.
+   * The tier for the paid message, matching the `snippet.messageType` property in a [superChatEvent
+   * ](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents#SuperChatEvent)
+   * resource. The tier is based on the purchase amount and determines the highlight color in the
+   * live chat UI, maximum message length, and ticker pin duration. Super Chat tiers are documented
+   * in the [YouTube Help Center](https://support.google.com/youtube/answer/7277005); the lowest
+   * purchase amount is tier `1`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getTier() {
@@ -126,8 +140,12 @@ public final class LiveChatSuperChatDetails extends com.google.api.client.json.G
   }
 
   /**
-   * The tier in which the amount belongs. Lower amounts belong to lower tiers. The lowest tier is
-   * `1`.
+   * The tier for the paid message, matching the `snippet.messageType` property in a [superChatEvent
+   * ](https://developers.google.com/youtube/data/reference/rest/v3/superChatEvents#SuperChatEvent)
+   * resource. The tier is based on the purchase amount and determines the highlight color in the
+   * live chat UI, maximum message length, and ticker pin duration. Super Chat tiers are documented
+   * in the [YouTube Help Center](https://support.google.com/youtube/answer/7277005); the lowest
+   * purchase amount is tier `1`.
    * @param tier tier or {@code null} for none
    */
   public LiveChatSuperChatDetails setTier(java.lang.Long tier) {

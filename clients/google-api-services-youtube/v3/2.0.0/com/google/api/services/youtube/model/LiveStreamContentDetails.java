@@ -30,7 +30,7 @@ package com.google.api.services.youtube.model;
 public final class LiveStreamContentDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ingestion URL where the closed captions of this stream are sent.
+   * Output only. The ingestion URL where the closed captions of this stream are sent.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -39,22 +39,22 @@ public final class LiveStreamContentDetails extends com.google.api.client.json.G
   /**
    * Indicates whether the stream is reusable, which means that it can be bound to multiple
    * broadcasts. It is common for broadcasters to reuse the same stream for many different
-   * broadcasts if those broadcasts occur at different times. If you set this value to false, then
-   * the stream will not be reusable, which means that it can only be bound to one broadcast. Non-
-   * reusable streams differ from reusable streams in the following ways: * A non-reusable stream
-   * can only be bound to one broadcast. * A non-reusable stream might be deleted by an automated
-   * process after the broadcast ends. * The [`liveStreams.list`](https://developers.google.com/yout
-   * ube/data/live/reference/rest/v3/liveStreams/list) method does not list non-reusable streams if
-   * you call the method and set the mine parameter to true. The only way to use that method to
-   * retrieve the resource for a non-reusable stream is to use the id parameter to identify the
-   * stream.
+   * broadcasts if those broadcasts occur at different times. The default value is `true`, and this
+   * property can't be changed after the stream is created. If you set this value to `false`, the
+   * stream isn't reusable, which means that it can only be bound to one broadcast. Non-reusable
+   * streams differ from reusable streams in the following ways: * A non-reusable stream can only be
+   * bound to one broadcast. * A non-reusable stream might be deleted by an automated process after
+   * the broadcast ends. * The [`liveStreams.list`](https://developers.google.com/youtube/data/refer
+   * ence/rest/v3/liveStreams/list) method doesn't list non-reusable streams if you call the method
+   * and set the `mine` parameter to `true`. The only way to retrieve the resource for a non-
+   * reusable stream using that method is to specify the stream's `id` parameter.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isReusable;
 
   /**
-   * The ingestion URL where the closed captions of this stream are sent.
+   * Output only. The ingestion URL where the closed captions of this stream are sent.
    * @return value or {@code null} for none
    */
   public java.lang.String getClosedCaptionsIngestionUrl() {
@@ -62,7 +62,7 @@ public final class LiveStreamContentDetails extends com.google.api.client.json.G
   }
 
   /**
-   * The ingestion URL where the closed captions of this stream are sent.
+   * Output only. The ingestion URL where the closed captions of this stream are sent.
    * @param closedCaptionsIngestionUrl closedCaptionsIngestionUrl or {@code null} for none
    */
   public LiveStreamContentDetails setClosedCaptionsIngestionUrl(java.lang.String closedCaptionsIngestionUrl) {
@@ -73,15 +73,15 @@ public final class LiveStreamContentDetails extends com.google.api.client.json.G
   /**
    * Indicates whether the stream is reusable, which means that it can be bound to multiple
    * broadcasts. It is common for broadcasters to reuse the same stream for many different
-   * broadcasts if those broadcasts occur at different times. If you set this value to false, then
-   * the stream will not be reusable, which means that it can only be bound to one broadcast. Non-
-   * reusable streams differ from reusable streams in the following ways: * A non-reusable stream
-   * can only be bound to one broadcast. * A non-reusable stream might be deleted by an automated
-   * process after the broadcast ends. * The [`liveStreams.list`](https://developers.google.com/yout
-   * ube/data/live/reference/rest/v3/liveStreams/list) method does not list non-reusable streams if
-   * you call the method and set the mine parameter to true. The only way to use that method to
-   * retrieve the resource for a non-reusable stream is to use the id parameter to identify the
-   * stream.
+   * broadcasts if those broadcasts occur at different times. The default value is `true`, and this
+   * property can't be changed after the stream is created. If you set this value to `false`, the
+   * stream isn't reusable, which means that it can only be bound to one broadcast. Non-reusable
+   * streams differ from reusable streams in the following ways: * A non-reusable stream can only be
+   * bound to one broadcast. * A non-reusable stream might be deleted by an automated process after
+   * the broadcast ends. * The [`liveStreams.list`](https://developers.google.com/youtube/data/refer
+   * ence/rest/v3/liveStreams/list) method doesn't list non-reusable streams if you call the method
+   * and set the `mine` parameter to `true`. The only way to retrieve the resource for a non-
+   * reusable stream using that method is to specify the stream's `id` parameter.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsReusable() {
@@ -91,15 +91,15 @@ public final class LiveStreamContentDetails extends com.google.api.client.json.G
   /**
    * Indicates whether the stream is reusable, which means that it can be bound to multiple
    * broadcasts. It is common for broadcasters to reuse the same stream for many different
-   * broadcasts if those broadcasts occur at different times. If you set this value to false, then
-   * the stream will not be reusable, which means that it can only be bound to one broadcast. Non-
-   * reusable streams differ from reusable streams in the following ways: * A non-reusable stream
-   * can only be bound to one broadcast. * A non-reusable stream might be deleted by an automated
-   * process after the broadcast ends. * The [`liveStreams.list`](https://developers.google.com/yout
-   * ube/data/live/reference/rest/v3/liveStreams/list) method does not list non-reusable streams if
-   * you call the method and set the mine parameter to true. The only way to use that method to
-   * retrieve the resource for a non-reusable stream is to use the id parameter to identify the
-   * stream.
+   * broadcasts if those broadcasts occur at different times. The default value is `true`, and this
+   * property can't be changed after the stream is created. If you set this value to `false`, the
+   * stream isn't reusable, which means that it can only be bound to one broadcast. Non-reusable
+   * streams differ from reusable streams in the following ways: * A non-reusable stream can only be
+   * bound to one broadcast. * A non-reusable stream might be deleted by an automated process after
+   * the broadcast ends. * The [`liveStreams.list`](https://developers.google.com/youtube/data/refer
+   * ence/rest/v3/liveStreams/list) method doesn't list non-reusable streams if you call the method
+   * and set the `mine` parameter to `true`. The only way to retrieve the resource for a non-
+   * reusable stream using that method is to specify the stream's `id` parameter.
    * @param isReusable isReusable or {@code null} for none
    */
   public LiveStreamContentDetails setIsReusable(java.lang.Boolean isReusable) {

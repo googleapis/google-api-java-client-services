@@ -74,10 +74,9 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String bmukkRating;
 
   /**
-   * Rating system for Canadian TV - Canadian TV Classification System The video's rating from the
-   * Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian English-
-   * language broadcasts. For more information, see the Canadian Broadcast Standards Council
-   * website.
+   * The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC)
+   * for Canadian English-language broadcasts. For more information, see the [Canadian Broadcast
+   * Standards Council](https://www.cbsc.ca/tools/ratings-classifications) website.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -85,8 +84,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
 
   /**
    * The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC)
-   * for Canadian French-language broadcasts. For more information, see the Canadian Broadcast
-   * Standards Council website.
+   * for Canadian French-language broadcasts. For more information, see the [Canadian Broadcast
+   * Standards Council](https://www.cbsc.ca/fr/les-outils/classifications) website.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -107,7 +106,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String cccRating;
 
   /**
-   * The video's rating from Portugal's Comissão de Classificação de Espect´culos.
+   * The video's rating from Portugal's Comissão de Classificação de Espectáculos.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -142,14 +141,14 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String cnaRating;
 
   /**
-   * Rating system in France - Commission de classification cinematographique
+   * Rating system in France - Commission de classification cinématographique.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String cncRating;
 
   /**
-   * The video's rating from France's Conseil supérieur de l’audiovisuel, which rates broadcast
+   * The video's rating from France's Conseil supérieur de l'audiovisuel, which rates broadcast
    * content.
    * The value may be {@code null}.
    */
@@ -172,7 +171,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String czfilmRating;
 
   /**
-   * The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCQT - Brazil)
+   * The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCTQ - Brazil)
    * rating.
    * The value may be {@code null}.
    */
@@ -180,7 +179,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String djctqRating;
 
   /**
-   * Reasons that explain why the video received its DJCQT (Brazil) rating.
+   * Reasons that explain why the video received its DJCTQ (Brazil) rating.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -188,7 +187,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
 
   /**
    * Rating system in Turkey - Evaluation and Classification Board of the Ministry of Culture and
-   * Tourism
+   * Tourism.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -230,7 +229,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String fcoRating;
 
   /**
-   * This property has been deprecated. Use the contentDetails.contentRating.cncRating instead.
+   * Deprecated: As of November 4, 2015, use `contentDetails.contentRating.cncRating` instead. The
+   * video's Centre national du cinéma et de l'image animée (French Ministry of Culture) rating.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -272,8 +272,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String icaaRating;
 
   /**
-   * The video's Irish Film Classification Office (IFCO - Ireland) rating. See the IFCO website for
-   * more information.
+   * The video's Irish Film Classification Office (IFCO - Ireland) rating. See the
+   * [IFCO](https://www.ifco.ie/) website for more information.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -338,14 +338,14 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String mccypRating;
 
   /**
-   * The video's rating system for Vietnam - MCST
+   * The video's rating system for Vietnam - MCST.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String mcstRating;
 
   /**
-   * The video's rating from Singapore's Media Development Authority (MDA) and, specifically, it's
+   * The video's rating from Singapore's Media Development Authority (MDA) and, specifically, its
    * Board of Film Censors (BFC).
    * The value may be {@code null}.
    */
@@ -368,9 +368,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String mekuRating;
 
   /**
-   * The rating system for MENA countries, a clone of MPAA. It is needed to prevent titles go live
-   * w/o additional QC check, since some of them can be inappropriate for the countries at all. See
-   * b/33408548 for more details.
+   * The rating system for MENA countries, a clone of MPAA.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -406,8 +404,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String mpaaRating;
 
   /**
-   * The rating system for trailer, DVD, and Ad in the US. See
-   * http://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html.
+   * The rating system for trailer, DVD, and Ad in the US. See [US MPAAT
+   * Ratings](https://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -435,7 +433,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String nbcplRating;
 
   /**
-   * The video's rating from the Bulgarian National Film Center.
+   * The video's rating from the [Bulgarian National Film Center](https://www.nfc.bg/).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -449,7 +447,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   private java.lang.String nfvcbRating;
 
   /**
-   * The video's rating from the Nacionãlais Kino centrs (National Film Centre of Latvia).
+   * The video's rating from the Nacionālais Kino centrs (National Film Centre of Latvia).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -654,10 +652,9 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Rating system for Canadian TV - Canadian TV Classification System The video's rating from the
-   * Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian English-
-   * language broadcasts. For more information, see the Canadian Broadcast Standards Council
-   * website.
+   * The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC)
+   * for Canadian English-language broadcasts. For more information, see the [Canadian Broadcast
+   * Standards Council](https://www.cbsc.ca/tools/ratings-classifications) website.
    * @return value or {@code null} for none
    */
   public java.lang.String getCatvRating() {
@@ -665,10 +662,9 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Rating system for Canadian TV - Canadian TV Classification System The video's rating from the
-   * Canadian Radio-Television and Telecommunications Commission (CRTC) for Canadian English-
-   * language broadcasts. For more information, see the Canadian Broadcast Standards Council
-   * website.
+   * The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC)
+   * for Canadian English-language broadcasts. For more information, see the [Canadian Broadcast
+   * Standards Council](https://www.cbsc.ca/tools/ratings-classifications) website.
    * @param catvRating catvRating or {@code null} for none
    */
   public ContentRating setCatvRating(java.lang.String catvRating) {
@@ -678,8 +674,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
 
   /**
    * The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC)
-   * for Canadian French-language broadcasts. For more information, see the Canadian Broadcast
-   * Standards Council website.
+   * for Canadian French-language broadcasts. For more information, see the [Canadian Broadcast
+   * Standards Council](https://www.cbsc.ca/fr/les-outils/classifications) website.
    * @return value or {@code null} for none
    */
   public java.lang.String getCatvfrRating() {
@@ -688,8 +684,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
 
   /**
    * The video's rating from the Canadian Radio-Television and Telecommunications Commission (CRTC)
-   * for Canadian French-language broadcasts. For more information, see the Canadian Broadcast
-   * Standards Council website.
+   * for Canadian French-language broadcasts. For more information, see the [Canadian Broadcast
+   * Standards Council](https://www.cbsc.ca/fr/les-outils/classifications) website.
    * @param catvfrRating catvfrRating or {@code null} for none
    */
   public ContentRating setCatvfrRating(java.lang.String catvfrRating) {
@@ -732,7 +728,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from Portugal's Comissão de Classificação de Espect´culos.
+   * The video's rating from Portugal's Comissão de Classificação de Espectáculos.
    * @return value or {@code null} for none
    */
   public java.lang.String getCceRating() {
@@ -740,7 +736,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from Portugal's Comissão de Classificação de Espect´culos.
+   * The video's rating from Portugal's Comissão de Classificação de Espectáculos.
    * @param cceRating cceRating or {@code null} for none
    */
   public ContentRating setCceRating(java.lang.String cceRating) {
@@ -817,7 +813,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Rating system in France - Commission de classification cinematographique
+   * Rating system in France - Commission de classification cinématographique.
    * @return value or {@code null} for none
    */
   public java.lang.String getCncRating() {
@@ -825,7 +821,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Rating system in France - Commission de classification cinematographique
+   * Rating system in France - Commission de classification cinématographique.
    * @param cncRating cncRating or {@code null} for none
    */
   public ContentRating setCncRating(java.lang.String cncRating) {
@@ -834,7 +830,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from France's Conseil supérieur de l’audiovisuel, which rates broadcast
+   * The video's rating from France's Conseil supérieur de l'audiovisuel, which rates broadcast
    * content.
    * @return value or {@code null} for none
    */
@@ -843,7 +839,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from France's Conseil supérieur de l’audiovisuel, which rates broadcast
+   * The video's rating from France's Conseil supérieur de l'audiovisuel, which rates broadcast
    * content.
    * @param csaRating csaRating or {@code null} for none
    */
@@ -889,7 +885,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCQT - Brazil)
+   * The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCTQ - Brazil)
    * rating.
    * @return value or {@code null} for none
    */
@@ -898,7 +894,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCQT - Brazil)
+   * The video's Departamento de Justiça, Classificação, Qualificação e Títulos (DJCTQ - Brazil)
    * rating.
    * @param djctqRating djctqRating or {@code null} for none
    */
@@ -908,7 +904,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Reasons that explain why the video received its DJCQT (Brazil) rating.
+   * Reasons that explain why the video received its DJCTQ (Brazil) rating.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getDjctqRatingReasons() {
@@ -916,7 +912,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Reasons that explain why the video received its DJCQT (Brazil) rating.
+   * Reasons that explain why the video received its DJCTQ (Brazil) rating.
    * @param djctqRatingReasons djctqRatingReasons or {@code null} for none
    */
   public ContentRating setDjctqRatingReasons(java.util.List<java.lang.String> djctqRatingReasons) {
@@ -926,7 +922,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
 
   /**
    * Rating system in Turkey - Evaluation and Classification Board of the Ministry of Culture and
-   * Tourism
+   * Tourism.
    * @return value or {@code null} for none
    */
   public java.lang.String getEcbmctRating() {
@@ -935,7 +931,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
 
   /**
    * Rating system in Turkey - Evaluation and Classification Board of the Ministry of Culture and
-   * Tourism
+   * Tourism.
    * @param ecbmctRating ecbmctRating or {@code null} for none
    */
   public ContentRating setEcbmctRating(java.lang.String ecbmctRating) {
@@ -1029,7 +1025,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * This property has been deprecated. Use the contentDetails.contentRating.cncRating instead.
+   * Deprecated: As of November 4, 2015, use `contentDetails.contentRating.cncRating` instead. The
+   * video's Centre national du cinéma et de l'image animée (French Ministry of Culture) rating.
    * @return value or {@code null} for none
    */
   public java.lang.String getFmocRating() {
@@ -1037,7 +1034,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * This property has been deprecated. Use the contentDetails.contentRating.cncRating instead.
+   * Deprecated: As of November 4, 2015, use `contentDetails.contentRating.cncRating` instead. The
+   * video's Centre national du cinéma et de l'image animée (French Ministry of Culture) rating.
    * @param fmocRating fmocRating or {@code null} for none
    */
   public ContentRating setFmocRating(java.lang.String fmocRating) {
@@ -1131,8 +1129,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's Irish Film Classification Office (IFCO - Ireland) rating. See the IFCO website for
-   * more information.
+   * The video's Irish Film Classification Office (IFCO - Ireland) rating. See the
+   * [IFCO](https://www.ifco.ie/) website for more information.
    * @return value or {@code null} for none
    */
   public java.lang.String getIfcoRating() {
@@ -1140,8 +1138,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's Irish Film Classification Office (IFCO - Ireland) rating. See the IFCO website for
-   * more information.
+   * The video's Irish Film Classification Office (IFCO - Ireland) rating. See the
+   * [IFCO](https://www.ifco.ie/) website for more information.
    * @param ifcoRating ifcoRating or {@code null} for none
    */
   public ContentRating setIfcoRating(java.lang.String ifcoRating) {
@@ -1290,7 +1288,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating system for Vietnam - MCST
+   * The video's rating system for Vietnam - MCST.
    * @return value or {@code null} for none
    */
   public java.lang.String getMcstRating() {
@@ -1298,7 +1296,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating system for Vietnam - MCST
+   * The video's rating system for Vietnam - MCST.
    * @param mcstRating mcstRating or {@code null} for none
    */
   public ContentRating setMcstRating(java.lang.String mcstRating) {
@@ -1307,7 +1305,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from Singapore's Media Development Authority (MDA) and, specifically, it's
+   * The video's rating from Singapore's Media Development Authority (MDA) and, specifically, its
    * Board of Film Censors (BFC).
    * @return value or {@code null} for none
    */
@@ -1316,7 +1314,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from Singapore's Media Development Authority (MDA) and, specifically, it's
+   * The video's rating from Singapore's Media Development Authority (MDA) and, specifically, its
    * Board of Film Censors (BFC).
    * @param mdaRating mdaRating or {@code null} for none
    */
@@ -1362,9 +1360,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The rating system for MENA countries, a clone of MPAA. It is needed to prevent titles go live
-   * w/o additional QC check, since some of them can be inappropriate for the countries at all. See
-   * b/33408548 for more details.
+   * The rating system for MENA countries, a clone of MPAA.
    * @return value or {@code null} for none
    */
   public java.lang.String getMenaMpaaRating() {
@@ -1372,9 +1368,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The rating system for MENA countries, a clone of MPAA. It is needed to prevent titles go live
-   * w/o additional QC check, since some of them can be inappropriate for the countries at all. See
-   * b/33408548 for more details.
+   * The rating system for MENA countries, a clone of MPAA.
    * @param menaMpaaRating menaMpaaRating or {@code null} for none
    */
   public ContentRating setMenaMpaaRating(java.lang.String menaMpaaRating) {
@@ -1453,8 +1447,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The rating system for trailer, DVD, and Ad in the US. See
-   * http://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html.
+   * The rating system for trailer, DVD, and Ad in the US. See [US MPAAT
+   * Ratings](https://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html).
    * @return value or {@code null} for none
    */
   public java.lang.String getMpaatRating() {
@@ -1462,8 +1456,8 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The rating system for trailer, DVD, and Ad in the US. See
-   * http://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html.
+   * The rating system for trailer, DVD, and Ad in the US. See [US MPAAT
+   * Ratings](https://movielabs.com/md/ratings/v2.3/html/US_MPAAT_Ratings.html).
    * @param mpaatRating mpaatRating or {@code null} for none
    */
   public ContentRating setMpaatRating(java.lang.String mpaatRating) {
@@ -1523,7 +1517,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from the Bulgarian National Film Center.
+   * The video's rating from the [Bulgarian National Film Center](https://www.nfc.bg/).
    * @return value or {@code null} for none
    */
   public java.lang.String getNfrcRating() {
@@ -1531,7 +1525,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from the Bulgarian National Film Center.
+   * The video's rating from the [Bulgarian National Film Center](https://www.nfc.bg/).
    * @param nfrcRating nfrcRating or {@code null} for none
    */
   public ContentRating setNfrcRating(java.lang.String nfrcRating) {
@@ -1557,7 +1551,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from the Nacionãlais Kino centrs (National Film Centre of Latvia).
+   * The video's rating from the Nacionālais Kino centrs (National Film Centre of Latvia).
    * @return value or {@code null} for none
    */
   public java.lang.String getNkclvRating() {
@@ -1565,7 +1559,7 @@ public final class ContentRating extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The video's rating from the Nacionãlais Kino centrs (National Film Centre of Latvia).
+   * The video's rating from the Nacionālais Kino centrs (National Film Centre of Latvia).
    * @param nkclvRating nkclvRating or {@code null} for none
    */
   public ContentRating setNkclvRating(java.lang.String nkclvRating) {

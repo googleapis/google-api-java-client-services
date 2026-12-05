@@ -38,14 +38,18 @@ public final class VideoStatistics extends com.google.api.client.json.GenericJso
 
   /**
    * The number of users who have indicated that they disliked the video by giving it a negative
-   * rating.
+   * rating. The `statistics.dislikeCount` property was made private as of December 13, 2021. This
+   * property is included in an API response only if the API request is authenticated by the video
+   * owner. See the [revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_12_15_2021)
+   * for details.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger dislikeCount;
 
   /**
-   * The number of users who currently have the video marked as a favorite video.
+   * Deprecated: Effective August 28, 2015, the property value is always `0`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -88,7 +92,11 @@ public final class VideoStatistics extends com.google.api.client.json.GenericJso
 
   /**
    * The number of users who have indicated that they disliked the video by giving it a negative
-   * rating.
+   * rating. The `statistics.dislikeCount` property was made private as of December 13, 2021. This
+   * property is included in an API response only if the API request is authenticated by the video
+   * owner. See the [revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_12_15_2021)
+   * for details.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getDislikeCount() {
@@ -97,7 +105,11 @@ public final class VideoStatistics extends com.google.api.client.json.GenericJso
 
   /**
    * The number of users who have indicated that they disliked the video by giving it a negative
-   * rating.
+   * rating. The `statistics.dislikeCount` property was made private as of December 13, 2021. This
+   * property is included in an API response only if the API request is authenticated by the video
+   * owner. See the [revision
+   * history](https://developers.google.com/youtube/data/revision_history#release_notes_12_15_2021)
+   * for details.
    * @param dislikeCount dislikeCount or {@code null} for none
    */
   public VideoStatistics setDislikeCount(java.math.BigInteger dislikeCount) {
@@ -106,7 +118,7 @@ public final class VideoStatistics extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The number of users who currently have the video marked as a favorite video.
+   * Deprecated: Effective August 28, 2015, the property value is always `0`.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getFavoriteCount() {
@@ -114,7 +126,7 @@ public final class VideoStatistics extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The number of users who currently have the video marked as a favorite video.
+   * Deprecated: Effective August 28, 2015, the property value is always `0`.
    * @param favoriteCount favoriteCount or {@code null} for none
    */
   public VideoStatistics setFavoriteCount(java.math.BigInteger favoriteCount) {

@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Details about the content to witch a subscription refers.
+ * Details about the content to which a subscription refers.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,28 +30,35 @@ package com.google.api.services.youtube.model;
 public final class SubscriptionContentDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The type of activity this subscription is for (only uploads, everything).
+   * The type of activity this subscription is for: `all` for all public activity or `uploads` for
+   * uploads only. `subscriptions.insert` always creates subscriptions with all public activity
+   * enabled; passing `uploads` only changes the immediate response.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String activityType;
 
   /**
-   * The number of new items in the subscription since its content was last read.
+   * Output only. The number of new items in the subscription since its content was last read.
+   * `subscriptions.list` returns `0` or `1` to indicate whether new content is available when
+   * listing the authenticated user's own subscriptions (`mine=true`, or `channelId` matching the
+   * caller), and `0` for `subscriptions.insert` and other `subscriptions.list` filters.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long newItemCount;
 
   /**
-   * The approximate number of items that the subscription points to.
+   * Output only. The approximate number of items that the subscription points to.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long totalItemCount;
 
   /**
-   * The type of activity this subscription is for (only uploads, everything).
+   * The type of activity this subscription is for: `all` for all public activity or `uploads` for
+   * uploads only. `subscriptions.insert` always creates subscriptions with all public activity
+   * enabled; passing `uploads` only changes the immediate response.
    * @return value or {@code null} for none
    */
   public java.lang.String getActivityType() {
@@ -59,7 +66,9 @@ public final class SubscriptionContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The type of activity this subscription is for (only uploads, everything).
+   * The type of activity this subscription is for: `all` for all public activity or `uploads` for
+   * uploads only. `subscriptions.insert` always creates subscriptions with all public activity
+   * enabled; passing `uploads` only changes the immediate response.
    * @param activityType activityType or {@code null} for none
    */
   public SubscriptionContentDetails setActivityType(java.lang.String activityType) {
@@ -68,7 +77,10 @@ public final class SubscriptionContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The number of new items in the subscription since its content was last read.
+   * Output only. The number of new items in the subscription since its content was last read.
+   * `subscriptions.list` returns `0` or `1` to indicate whether new content is available when
+   * listing the authenticated user's own subscriptions (`mine=true`, or `channelId` matching the
+   * caller), and `0` for `subscriptions.insert` and other `subscriptions.list` filters.
    * @return value or {@code null} for none
    */
   public java.lang.Long getNewItemCount() {
@@ -76,7 +88,10 @@ public final class SubscriptionContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The number of new items in the subscription since its content was last read.
+   * Output only. The number of new items in the subscription since its content was last read.
+   * `subscriptions.list` returns `0` or `1` to indicate whether new content is available when
+   * listing the authenticated user's own subscriptions (`mine=true`, or `channelId` matching the
+   * caller), and `0` for `subscriptions.insert` and other `subscriptions.list` filters.
    * @param newItemCount newItemCount or {@code null} for none
    */
   public SubscriptionContentDetails setNewItemCount(java.lang.Long newItemCount) {
@@ -85,7 +100,7 @@ public final class SubscriptionContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The approximate number of items that the subscription points to.
+   * Output only. The approximate number of items that the subscription points to.
    * @return value or {@code null} for none
    */
   public java.lang.Long getTotalItemCount() {
@@ -93,7 +108,7 @@ public final class SubscriptionContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The approximate number of items that the subscription points to.
+   * Output only. The approximate number of items that the subscription points to.
    * @param totalItemCount totalItemCount or {@code null} for none
    */
   public SubscriptionContentDetails setTotalItemCount(java.lang.Long totalItemCount) {

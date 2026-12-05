@@ -54,9 +54,10 @@ public final class VideoFileDetails extends com.google.api.client.json.GenericJs
   private java.lang.String container;
 
   /**
-   * The date and time when the uploaded video file was created. The value is specified in ISO 8601
-   * format. Currently, the following ISO 8601 formats are supported: - Date only: YYYY-MM-DD -
-   * Naive time: YYYY-MM-DDTHH:MM:SS - Time with timezone: YYYY-MM-DDTHH:MM:SS+HH:MM
+   * The date and time when the uploaded video file was created. The value is specified in [ISO
+   * 8601](https://www.w3.org/TR/NOTE-datetime) format. The following ISO 8601 formats are
+   * supported: * Date only: `YYYY-MM-DD` * Naive time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone:
+   * `YYYY-MM-DDTHH:MM:SS+HH:MM`
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -86,8 +87,8 @@ public final class VideoFileDetails extends com.google.api.client.json.GenericJs
   private java.math.BigInteger fileSize;
 
   /**
-   * The uploaded file's type as detected by YouTube's video processing engine. Currently, YouTube
-   * only processes video files, but this field is present whether a video file or another type of
+   * The uploaded file's type as detected by YouTube's video processing engine. YouTube only
+   * processes video files, though this field is present whether a video file or another type of
    * file was uploaded.
    * The value may be {@code null}.
    */
@@ -156,9 +157,10 @@ public final class VideoFileDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The date and time when the uploaded video file was created. The value is specified in ISO 8601
-   * format. Currently, the following ISO 8601 formats are supported: - Date only: YYYY-MM-DD -
-   * Naive time: YYYY-MM-DDTHH:MM:SS - Time with timezone: YYYY-MM-DDTHH:MM:SS+HH:MM
+   * The date and time when the uploaded video file was created. The value is specified in [ISO
+   * 8601](https://www.w3.org/TR/NOTE-datetime) format. The following ISO 8601 formats are
+   * supported: * Date only: `YYYY-MM-DD` * Naive time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone:
+   * `YYYY-MM-DDTHH:MM:SS+HH:MM`
    * @return value or {@code null} for none
    */
   public java.lang.String getCreationTime() {
@@ -166,9 +168,10 @@ public final class VideoFileDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The date and time when the uploaded video file was created. The value is specified in ISO 8601
-   * format. Currently, the following ISO 8601 formats are supported: - Date only: YYYY-MM-DD -
-   * Naive time: YYYY-MM-DDTHH:MM:SS - Time with timezone: YYYY-MM-DDTHH:MM:SS+HH:MM
+   * The date and time when the uploaded video file was created. The value is specified in [ISO
+   * 8601](https://www.w3.org/TR/NOTE-datetime) format. The following ISO 8601 formats are
+   * supported: * Date only: `YYYY-MM-DD` * Naive time: `YYYY-MM-DDTHH:MM:SS` * Time with timezone:
+   * `YYYY-MM-DDTHH:MM:SS+HH:MM`
    * @param creationTime creationTime or {@code null} for none
    */
   public VideoFileDetails setCreationTime(java.lang.String creationTime) {
@@ -232,8 +235,8 @@ public final class VideoFileDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The uploaded file's type as detected by YouTube's video processing engine. Currently, YouTube
-   * only processes video files, but this field is present whether a video file or another type of
+   * The uploaded file's type as detected by YouTube's video processing engine. YouTube only
+   * processes video files, though this field is present whether a video file or another type of
    * file was uploaded.
    * @return value or {@code null} for none
    */
@@ -242,8 +245,8 @@ public final class VideoFileDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The uploaded file's type as detected by YouTube's video processing engine. Currently, YouTube
-   * only processes video files, but this field is present whether a video file or another type of
+   * The uploaded file's type as detected by YouTube's video processing engine. YouTube only
+   * processes video files, though this field is present whether a video file or another type of
    * file was uploaded.
    * @param fileType fileType or {@code null} for none
    */

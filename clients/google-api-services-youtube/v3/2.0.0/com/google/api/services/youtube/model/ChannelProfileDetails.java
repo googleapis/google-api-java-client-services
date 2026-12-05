@@ -51,7 +51,7 @@ public final class ChannelProfileDetails extends com.google.api.client.json.Gene
   private java.lang.String displayName;
 
   /**
-   * The channels's avatar URL.
+   * The channel's avatar URL.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -109,7 +109,7 @@ public final class ChannelProfileDetails extends com.google.api.client.json.Gene
   }
 
   /**
-   * The channels's avatar URL.
+   * The channel's avatar URL.
    * @return value or {@code null} for none
    */
   public java.lang.String getProfileImageUrl() {
@@ -117,7 +117,7 @@ public final class ChannelProfileDetails extends com.google.api.client.json.Gene
   }
 
   /**
-   * The channels's avatar URL.
+   * The channel's avatar URL.
    * @param profileImageUrl profileImageUrl or {@code null} for none
    */
   public ChannelProfileDetails setProfileImageUrl(java.lang.String profileImageUrl) {

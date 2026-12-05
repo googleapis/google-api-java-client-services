@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Basic details about a video category, such as its localized title. Next Id: 20
+ * Basic details about a video's upload, processing, and privacy statuses.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,54 +30,74 @@ package com.google.api.services.youtube.model;
 public final class VideoStatus extends com.google.api.client.json.GenericJson {
 
   /**
-   * Indicates if the video contains altered or synthetic media.
+   * In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * request, allows the channel owner to disclose that a video contains realistic **Altered or
+   * Synthetic** (A/S) content (echoed in write responses, not returned by
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list)).
+   * Learn more about [YouTube policies related to A/S content](https://blog.youtube/inside-
+   * youtube/our-approach-to-responsible-ai-innovation/). Examples of A/S content include videos
+   * that: * Make a real person appear to say or do something they didn't actually say or do * Alter
+   * footage of a real event or place * Generate a realistic-looking scene that did not actually
+   * occur
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean containsSyntheticMedia;
 
   /**
-   * This value indicates if the video can be embedded on another website. @mutable
-   * youtube.videos.insert youtube.videos.update
+   * Indicates if the video can be embedded on another website. Defaults to `true` on upload; if
+   * omitted in a `videos.update` request with `part` including `status`, resets to `false`. Even if
+   * uploader settings allow embedding, videos can still be blocked from playback in embedded
+   * players due to platform policies or third-party claims (such as Content ID).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean embeddable;
 
   /**
-   * This value explains why a video failed to upload. This property is only present if the
-   * `uploadStatus` property indicates that the upload failed.
+   * Output only. This value explains why a video failed to upload. This property is only present if
+   * the `uploadStatus` property indicates that the upload failed.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String failureReason;
 
   /**
-   * The video's license. @mutable youtube.videos.insert youtube.videos.update
+   * The video's license.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String license;
 
   /**
+   * Output only. Indicates whether the video is designated as child-directed ("made for kids"). For
+   * example, this status can reflect `selfDeclaredMadeForKids`. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9527654) for details on setting audience
+   * designations.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean madeForKids;
 
   /**
-   * The video's privacy status. In a `videos.insert` request, if you don't specify a value for this
-   * property, the uploaded video's privacy status defaults to `public`. Videos uploaded from
-   * unverified API projects are not restricted to private viewing mode.
+   * The video's privacy status. In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * request, if you don't specify a value for this property, the uploaded video's privacy status
+   * defaults to `public`. Videos uploaded from unverified API projects are not restricted to
+   * private viewing mode.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String privacyStatus;
 
   /**
-   * This value indicates if the extended video statistics on the watch page can be viewed by
-   * everyone. Note that the view count, likes, etc will still be visible if this is disabled.
-   * @mutable youtube.videos.insert youtube.videos.update
+   * Indicates if the extended video statistics on the watch page can be viewed by everyone.
+   * Defaults to `true` on upload; if omitted in a `videos.update` request with `part` including
+   * `status`, resets to `false`. Statistics such as view counts and ratings remain publicly visible
+   * even if this property is set to `false`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -92,28 +112,46 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   private com.google.api.client.util.DateTime publishAt;
 
   /**
-   * This value explains why YouTube rejected an uploaded video. This property is only present if
-   * the `uploadStatus` property indicates that the upload was rejected.
+   * Output only. This value explains why YouTube rejected an uploaded video. This property is only
+   * present if the `uploadStatus` property indicates that the upload was rejected.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String rejectionReason;
 
   /**
+   * In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * request, allows the channel owner to designate the video as child-directed. In a
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list)
+   * request, this property is returned only if the channel owner authorized the request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean selfDeclaredMadeForKids;
 
   /**
-   * The status of the uploaded video.
+   * Output only. The status of the uploaded video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String uploadStatus;
 
   /**
-   * Indicates if the video contains altered or synthetic media.
+   * In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * request, allows the channel owner to disclose that a video contains realistic **Altered or
+   * Synthetic** (A/S) content (echoed in write responses, not returned by
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list)).
+   * Learn more about [YouTube policies related to A/S content](https://blog.youtube/inside-
+   * youtube/our-approach-to-responsible-ai-innovation/). Examples of A/S content include videos
+   * that: * Make a real person appear to say or do something they didn't actually say or do * Alter
+   * footage of a real event or place * Generate a realistic-looking scene that did not actually
+   * occur
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getContainsSyntheticMedia() {
@@ -121,7 +159,18 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Indicates if the video contains altered or synthetic media.
+   * In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * request, allows the channel owner to disclose that a video contains realistic **Altered or
+   * Synthetic** (A/S) content (echoed in write responses, not returned by
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list)).
+   * Learn more about [YouTube policies related to A/S content](https://blog.youtube/inside-
+   * youtube/our-approach-to-responsible-ai-innovation/). Examples of A/S content include videos
+   * that: * Make a real person appear to say or do something they didn't actually say or do * Alter
+   * footage of a real event or place * Generate a realistic-looking scene that did not actually
+   * occur
    * @param containsSyntheticMedia containsSyntheticMedia or {@code null} for none
    */
   public VideoStatus setContainsSyntheticMedia(java.lang.Boolean containsSyntheticMedia) {
@@ -130,8 +179,10 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This value indicates if the video can be embedded on another website. @mutable
-   * youtube.videos.insert youtube.videos.update
+   * Indicates if the video can be embedded on another website. Defaults to `true` on upload; if
+   * omitted in a `videos.update` request with `part` including `status`, resets to `false`. Even if
+   * uploader settings allow embedding, videos can still be blocked from playback in embedded
+   * players due to platform policies or third-party claims (such as Content ID).
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getEmbeddable() {
@@ -139,8 +190,10 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This value indicates if the video can be embedded on another website. @mutable
-   * youtube.videos.insert youtube.videos.update
+   * Indicates if the video can be embedded on another website. Defaults to `true` on upload; if
+   * omitted in a `videos.update` request with `part` including `status`, resets to `false`. Even if
+   * uploader settings allow embedding, videos can still be blocked from playback in embedded
+   * players due to platform policies or third-party claims (such as Content ID).
    * @param embeddable embeddable or {@code null} for none
    */
   public VideoStatus setEmbeddable(java.lang.Boolean embeddable) {
@@ -149,8 +202,8 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This value explains why a video failed to upload. This property is only present if the
-   * `uploadStatus` property indicates that the upload failed.
+   * Output only. This value explains why a video failed to upload. This property is only present if
+   * the `uploadStatus` property indicates that the upload failed.
    * @return value or {@code null} for none
    */
   public java.lang.String getFailureReason() {
@@ -158,8 +211,8 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This value explains why a video failed to upload. This property is only present if the
-   * `uploadStatus` property indicates that the upload failed.
+   * Output only. This value explains why a video failed to upload. This property is only present if
+   * the `uploadStatus` property indicates that the upload failed.
    * @param failureReason failureReason or {@code null} for none
    */
   public VideoStatus setFailureReason(java.lang.String failureReason) {
@@ -168,7 +221,7 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The video's license. @mutable youtube.videos.insert youtube.videos.update
+   * The video's license.
    * @return value or {@code null} for none
    */
   public java.lang.String getLicense() {
@@ -176,7 +229,7 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The video's license. @mutable youtube.videos.insert youtube.videos.update
+   * The video's license.
    * @param license license or {@code null} for none
    */
   public VideoStatus setLicense(java.lang.String license) {
@@ -185,6 +238,10 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Output only. Indicates whether the video is designated as child-directed ("made for kids"). For
+   * example, this status can reflect `selfDeclaredMadeForKids`. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9527654) for details on setting audience
+   * designations.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getMadeForKids() {
@@ -192,6 +249,10 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Output only. Indicates whether the video is designated as child-directed ("made for kids"). For
+   * example, this status can reflect `selfDeclaredMadeForKids`. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9527654) for details on setting audience
+   * designations.
    * @param madeForKids madeForKids or {@code null} for none
    */
   public VideoStatus setMadeForKids(java.lang.Boolean madeForKids) {
@@ -200,9 +261,11 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The video's privacy status. In a `videos.insert` request, if you don't specify a value for this
-   * property, the uploaded video's privacy status defaults to `public`. Videos uploaded from
-   * unverified API projects are not restricted to private viewing mode.
+   * The video's privacy status. In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * request, if you don't specify a value for this property, the uploaded video's privacy status
+   * defaults to `public`. Videos uploaded from unverified API projects are not restricted to
+   * private viewing mode.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrivacyStatus() {
@@ -210,9 +273,11 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The video's privacy status. In a `videos.insert` request, if you don't specify a value for this
-   * property, the uploaded video's privacy status defaults to `public`. Videos uploaded from
-   * unverified API projects are not restricted to private viewing mode.
+   * The video's privacy status. In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * request, if you don't specify a value for this property, the uploaded video's privacy status
+   * defaults to `public`. Videos uploaded from unverified API projects are not restricted to
+   * private viewing mode.
    * @param privacyStatus privacyStatus or {@code null} for none
    */
   public VideoStatus setPrivacyStatus(java.lang.String privacyStatus) {
@@ -221,9 +286,10 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This value indicates if the extended video statistics on the watch page can be viewed by
-   * everyone. Note that the view count, likes, etc will still be visible if this is disabled.
-   * @mutable youtube.videos.insert youtube.videos.update
+   * Indicates if the extended video statistics on the watch page can be viewed by everyone.
+   * Defaults to `true` on upload; if omitted in a `videos.update` request with `part` including
+   * `status`, resets to `false`. Statistics such as view counts and ratings remain publicly visible
+   * even if this property is set to `false`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getPublicStatsViewable() {
@@ -231,9 +297,10 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This value indicates if the extended video statistics on the watch page can be viewed by
-   * everyone. Note that the view count, likes, etc will still be visible if this is disabled.
-   * @mutable youtube.videos.insert youtube.videos.update
+   * Indicates if the extended video statistics on the watch page can be viewed by everyone.
+   * Defaults to `true` on upload; if omitted in a `videos.update` request with `part` including
+   * `status`, resets to `false`. Statistics such as view counts and ratings remain publicly visible
+   * even if this property is set to `false`.
    * @param publicStatsViewable publicStatsViewable or {@code null} for none
    */
   public VideoStatus setPublicStatsViewable(java.lang.Boolean publicStatsViewable) {
@@ -261,8 +328,8 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This value explains why YouTube rejected an uploaded video. This property is only present if
-   * the `uploadStatus` property indicates that the upload was rejected.
+   * Output only. This value explains why YouTube rejected an uploaded video. This property is only
+   * present if the `uploadStatus` property indicates that the upload was rejected.
    * @return value or {@code null} for none
    */
   public java.lang.String getRejectionReason() {
@@ -270,8 +337,8 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * This value explains why YouTube rejected an uploaded video. This property is only present if
-   * the `uploadStatus` property indicates that the upload was rejected.
+   * Output only. This value explains why YouTube rejected an uploaded video. This property is only
+   * present if the `uploadStatus` property indicates that the upload was rejected.
    * @param rejectionReason rejectionReason or {@code null} for none
    */
   public VideoStatus setRejectionReason(java.lang.String rejectionReason) {
@@ -280,6 +347,13 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * request, allows the channel owner to designate the video as child-directed. In a
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list)
+   * request, this property is returned only if the channel owner authorized the request.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getSelfDeclaredMadeForKids() {
@@ -287,6 +361,13 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * In a
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * request, allows the channel owner to designate the video as child-directed. In a
+   * [`videos.list`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list)
+   * request, this property is returned only if the channel owner authorized the request.
    * @param selfDeclaredMadeForKids selfDeclaredMadeForKids or {@code null} for none
    */
   public VideoStatus setSelfDeclaredMadeForKids(java.lang.Boolean selfDeclaredMadeForKids) {
@@ -295,7 +376,7 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status of the uploaded video.
+   * Output only. The status of the uploaded video.
    * @return value or {@code null} for none
    */
   public java.lang.String getUploadStatus() {
@@ -303,7 +384,7 @@ public final class VideoStatus extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status of the uploaded video.
+   * Output only. The status of the uploaded video.
    * @param uploadStatus uploadStatus or {@code null} for none
    */
   public VideoStatus setUploadStatus(java.lang.String uploadStatus) {

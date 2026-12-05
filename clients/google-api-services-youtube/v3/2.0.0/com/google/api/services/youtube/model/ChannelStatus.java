@@ -30,49 +30,66 @@ package com.google.api.services.youtube.model;
 public final class ChannelStatus extends com.google.api.client.json.GenericJson {
 
   /**
-   * Whether the channel is considered ypp monetization enabled. See go/yppornot for more details.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isChannelMonetizationEnabled;
 
   /**
-   * If true, then the user is linked to either a YouTube username or G+ account. Otherwise, the
-   * user doesn't have a public YouTube identity.
+   * Indicates whether the user is linked to a YouTube channel identity. For existing channels, this
+   * property is always `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isLinked;
 
   /**
-   * The long uploads status of this channel. See https://support.google.com/youtube/answer/71673
-   * for more information.
+   * The long uploads status of this channel, indicating whether it can upload videos longer than 15
+   * minutes. An `allowed` channel can upload longer videos. An `eligible` channel can upload longer
+   * videos after the owner verifies their account at
+   * [youtube.com/verify](https://www.youtube.com/verify). A `disallowed` channel isn't eligible to
+   * upload longer videos and can't unlock the feature through account verification (for example,
+   * due to account eligibility restrictions or a copyright or [Community
+   * Guidelines](https://www.youtube.com/t/community_guidelines) strike). Requests not authorized by
+   * the channel owner always return `longUploadsUnspecified`. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/71673) for details.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String longUploadsStatus;
 
   /**
+   * Indicates whether the channel is designated as child-directed, and contains the channel's "made
+   * for kids" status as determined by the creator's setting (`selfDeclaredMadeForKids`) or
+   * YouTube's determination. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9527654) for details. This property is read-
+   * only.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean madeForKids;
 
   /**
-   * Privacy status of the channel.
+   * Privacy status of the channel. Although the shared enum includes `unlisted`, channels only use
+   * `public` and `private`. Private channels are returned only to the channel owner or authorized
+   * delegates.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String privacyStatus;
 
   /**
+   * In a `channels.list` response, this property indicates whether the channel owner designated the
+   * channel as child-directed. In a [`channels.update`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/channels/update) request, set this property to designate the channel as "made
+   * for kids" (`true`) or not (`false`). This property is writable and is returned only to an
+   * authorized owner of the channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean selfDeclaredMadeForKids;
 
   /**
-   * Whether the channel is considered ypp monetization enabled. See go/yppornot for more details.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsChannelMonetizationEnabled() {
@@ -80,7 +97,6 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Whether the channel is considered ypp monetization enabled. See go/yppornot for more details.
    * @param isChannelMonetizationEnabled isChannelMonetizationEnabled or {@code null} for none
    */
   public ChannelStatus setIsChannelMonetizationEnabled(java.lang.Boolean isChannelMonetizationEnabled) {
@@ -89,8 +105,8 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * If true, then the user is linked to either a YouTube username or G+ account. Otherwise, the
-   * user doesn't have a public YouTube identity.
+   * Indicates whether the user is linked to a YouTube channel identity. For existing channels, this
+   * property is always `true`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsLinked() {
@@ -98,8 +114,8 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * If true, then the user is linked to either a YouTube username or G+ account. Otherwise, the
-   * user doesn't have a public YouTube identity.
+   * Indicates whether the user is linked to a YouTube channel identity. For existing channels, this
+   * property is always `true`.
    * @param isLinked isLinked or {@code null} for none
    */
   public ChannelStatus setIsLinked(java.lang.Boolean isLinked) {
@@ -108,8 +124,15 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The long uploads status of this channel. See https://support.google.com/youtube/answer/71673
-   * for more information.
+   * The long uploads status of this channel, indicating whether it can upload videos longer than 15
+   * minutes. An `allowed` channel can upload longer videos. An `eligible` channel can upload longer
+   * videos after the owner verifies their account at
+   * [youtube.com/verify](https://www.youtube.com/verify). A `disallowed` channel isn't eligible to
+   * upload longer videos and can't unlock the feature through account verification (for example,
+   * due to account eligibility restrictions or a copyright or [Community
+   * Guidelines](https://www.youtube.com/t/community_guidelines) strike). Requests not authorized by
+   * the channel owner always return `longUploadsUnspecified`. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/71673) for details.
    * @return value or {@code null} for none
    */
   public java.lang.String getLongUploadsStatus() {
@@ -117,8 +140,15 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * The long uploads status of this channel. See https://support.google.com/youtube/answer/71673
-   * for more information.
+   * The long uploads status of this channel, indicating whether it can upload videos longer than 15
+   * minutes. An `allowed` channel can upload longer videos. An `eligible` channel can upload longer
+   * videos after the owner verifies their account at
+   * [youtube.com/verify](https://www.youtube.com/verify). A `disallowed` channel isn't eligible to
+   * upload longer videos and can't unlock the feature through account verification (for example,
+   * due to account eligibility restrictions or a copyright or [Community
+   * Guidelines](https://www.youtube.com/t/community_guidelines) strike). Requests not authorized by
+   * the channel owner always return `longUploadsUnspecified`. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/71673) for details.
    * @param longUploadsStatus longUploadsStatus or {@code null} for none
    */
   public ChannelStatus setLongUploadsStatus(java.lang.String longUploadsStatus) {
@@ -127,6 +157,11 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
+   * Indicates whether the channel is designated as child-directed, and contains the channel's "made
+   * for kids" status as determined by the creator's setting (`selfDeclaredMadeForKids`) or
+   * YouTube's determination. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9527654) for details. This property is read-
+   * only.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getMadeForKids() {
@@ -134,6 +169,11 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
+   * Indicates whether the channel is designated as child-directed, and contains the channel's "made
+   * for kids" status as determined by the creator's setting (`selfDeclaredMadeForKids`) or
+   * YouTube's determination. See the [YouTube Help
+   * Center](https://support.google.com/youtube/answer/9527654) for details. This property is read-
+   * only.
    * @param madeForKids madeForKids or {@code null} for none
    */
   public ChannelStatus setMadeForKids(java.lang.Boolean madeForKids) {
@@ -142,7 +182,9 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Privacy status of the channel.
+   * Privacy status of the channel. Although the shared enum includes `unlisted`, channels only use
+   * `public` and `private`. Private channels are returned only to the channel owner or authorized
+   * delegates.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrivacyStatus() {
@@ -150,7 +192,9 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Privacy status of the channel.
+   * Privacy status of the channel. Although the shared enum includes `unlisted`, channels only use
+   * `public` and `private`. Private channels are returned only to the channel owner or authorized
+   * delegates.
    * @param privacyStatus privacyStatus or {@code null} for none
    */
   public ChannelStatus setPrivacyStatus(java.lang.String privacyStatus) {
@@ -159,6 +203,11 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
+   * In a `channels.list` response, this property indicates whether the channel owner designated the
+   * channel as child-directed. In a [`channels.update`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/channels/update) request, set this property to designate the channel as "made
+   * for kids" (`true`) or not (`false`). This property is writable and is returned only to an
+   * authorized owner of the channel.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getSelfDeclaredMadeForKids() {
@@ -166,6 +215,11 @@ public final class ChannelStatus extends com.google.api.client.json.GenericJson 
   }
 
   /**
+   * In a `channels.list` response, this property indicates whether the channel owner designated the
+   * channel as child-directed. In a [`channels.update`](https://developers.google.com/youtube/data/
+   * reference/rest/v3/channels/update) request, set this property to designate the channel as "made
+   * for kids" (`true`) or not (`false`). This property is writable and is returned only to an
+   * authorized owner of the channel.
    * @param selfDeclaredMadeForKids selfDeclaredMadeForKids or {@code null} for none
    */
   public ChannelStatus setSelfDeclaredMadeForKids(java.lang.Boolean selfDeclaredMadeForKids) {

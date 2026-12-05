@@ -44,6 +44,7 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   private java.lang.String eventId;
 
   /**
+   * A list of channels that match the request criteria.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -79,8 +80,8 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   private PageInfo pageInfo;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
-   * page in the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
+   * page in the result set. The `channels.list` method doesn't populate this property.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -93,7 +94,7 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   private TokenPagination tokenPagination;
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -134,6 +135,7 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   }
 
   /**
+   * A list of channels that match the request criteria.
    * @return value or {@code null} for none
    */
   public java.util.List<Channel> getItems() {
@@ -141,6 +143,7 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   }
 
   /**
+   * A list of channels that match the request criteria.
    * @param items items or {@code null} for none
    */
   public ChannelListResponse setItems(java.util.List<Channel> items) {
@@ -204,8 +207,8 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
-   * page in the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
+   * page in the result set. The `channels.list` method doesn't populate this property.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrevPageToken() {
@@ -213,8 +216,8 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
-   * page in the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
+   * page in the result set. The `channels.list` method doesn't populate this property.
    * @param prevPageToken prevPageToken or {@code null} for none
    */
   public ChannelListResponse setPrevPageToken(java.lang.String prevPageToken) {
@@ -238,7 +241,7 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @return value or {@code null} for none
    */
   public java.lang.String getVisitorId() {
@@ -246,7 +249,7 @@ public final class ChannelListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @param visitorId visitorId or {@code null} for none
    */
   public ChannelListResponse setVisitorId(java.lang.String visitorId) {

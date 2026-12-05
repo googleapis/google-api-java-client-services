@@ -88,7 +88,8 @@ public final class ActivityContentDetails extends com.google.api.client.json.Gen
 
   /**
    * The `subscription` object contains information about a channel that a user subscribed to. This
-   * property is only present if the `snippet.type` is `subscription`.
+   * property is only present if the `snippet.type` is `subscription` and the channel's
+   * subscriptions are public.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -237,7 +238,8 @@ public final class ActivityContentDetails extends com.google.api.client.json.Gen
 
   /**
    * The `subscription` object contains information about a channel that a user subscribed to. This
-   * property is only present if the `snippet.type` is `subscription`.
+   * property is only present if the `snippet.type` is `subscription` and the channel's
+   * subscriptions are public.
    * @return value or {@code null} for none
    */
   public ActivityContentDetailsSubscription getSubscription() {
@@ -246,7 +248,8 @@ public final class ActivityContentDetails extends com.google.api.client.json.Gen
 
   /**
    * The `subscription` object contains information about a channel that a user subscribed to. This
-   * property is only present if the `snippet.type` is `subscription`.
+   * property is only present if the `snippet.type` is `subscription` and the channel's
+   * subscriptions are public.
    * @param subscription subscription or {@code null} for none
    */
   public ActivityContentDetails setSubscription(ActivityContentDetailsSubscription subscription) {

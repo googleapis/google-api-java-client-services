@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Comments written in (direct or indirect) reply to the top level comment.
+ * Comments written in direct or indirect reply to the top-level comment.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,8 +30,12 @@ package com.google.api.services.youtube.model;
 public final class CommentThreadReplies extends com.google.api.client.json.GenericJson {
 
   /**
-   * A limited number of replies. Unless the number of replies returned equals total_reply_count in
-   * the snippet the returned replies are only a subset of the total number of replies.
+   * A list of one or more replies to the top-level comment. The list contains a limited number of
+   * replies (at most 5). Unless the number of returned items equals `snippet.totalReplyCount`, the
+   * list is only a subset of the total replies. To retrieve all replies for the top-level comment,
+   * call
+   * [`comments.list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/list)
+   * and set the `parentId` parameter to the top-level comment's ID.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -44,8 +48,12 @@ public final class CommentThreadReplies extends com.google.api.client.json.Gener
   }
 
   /**
-   * A limited number of replies. Unless the number of replies returned equals total_reply_count in
-   * the snippet the returned replies are only a subset of the total number of replies.
+   * A list of one or more replies to the top-level comment. The list contains a limited number of
+   * replies (at most 5). Unless the number of returned items equals `snippet.totalReplyCount`, the
+   * list is only a subset of the total replies. To retrieve all replies for the top-level comment,
+   * call
+   * [`comments.list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/list)
+   * and set the `parentId` parameter to the top-level comment's ID.
    * @return value or {@code null} for none
    */
   public java.util.List<Comment> getComments() {
@@ -53,8 +61,12 @@ public final class CommentThreadReplies extends com.google.api.client.json.Gener
   }
 
   /**
-   * A limited number of replies. Unless the number of replies returned equals total_reply_count in
-   * the snippet the returned replies are only a subset of the total number of replies.
+   * A list of one or more replies to the top-level comment. The list contains a limited number of
+   * replies (at most 5). Unless the number of returned items equals `snippet.totalReplyCount`, the
+   * list is only a subset of the total replies. To retrieve all replies for the top-level comment,
+   * call
+   * [`comments.list`](https://developers.google.com/youtube/data/reference/rest/v3/comments/list)
+   * and set the `parentId` parameter to the top-level comment's ID.
    * @param comments comments or {@code null} for none
    */
   public CommentThreadReplies setComments(java.util.List<Comment> comments) {

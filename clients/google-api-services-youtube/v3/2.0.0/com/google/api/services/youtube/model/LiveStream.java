@@ -17,7 +17,11 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A live stream describes a live ingestion point.
+ * A `liveStream` resource contains information about the video stream that you are transmitting to
+ * YouTube. The stream provides the content that is broadcast to YouTube users. Once created, a
+ * `liveStream` resource can be bound to one or more
+ * [`liveBroadcast`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts)
+ * resources.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,7 +34,7 @@ package com.google.api.services.youtube.model;
 public final class LiveStream extends com.google.api.client.json.GenericJson {
 
   /**
-   * The cdn object defines the live stream's content delivery network (CDN) settings. These
+   * The `cdn` object defines the live stream's content delivery network (CDN) settings. These
    * settings provide details about the manner in which you stream your content to YouTube.
    * The value may be {@code null}.
    */
@@ -38,15 +42,15 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   private CdnSettings cdn;
 
   /**
-   * The content_details object contains information about the stream, including the closed captions
-   * ingestion URL.
+   * The `contentDetails` object contains information about the stream, including the closed
+   * captions ingestion URL.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveStreamContentDetails contentDetails;
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -60,14 +64,15 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveStream".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveStream"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the stream, including its channel, title, and
+   * The `snippet` object contains basic details about the stream, including its channel, title, and
    * description.
    * The value may be {@code null}.
    */
@@ -75,14 +80,14 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   private LiveStreamSnippet snippet;
 
   /**
-   * The status object contains information about live stream's status.
+   * The `status` object contains information about the live stream's status.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveStreamStatus status;
 
   /**
-   * The cdn object defines the live stream's content delivery network (CDN) settings. These
+   * The `cdn` object defines the live stream's content delivery network (CDN) settings. These
    * settings provide details about the manner in which you stream your content to YouTube.
    * @return value or {@code null} for none
    */
@@ -91,7 +96,7 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The cdn object defines the live stream's content delivery network (CDN) settings. These
+   * The `cdn` object defines the live stream's content delivery network (CDN) settings. These
    * settings provide details about the manner in which you stream your content to YouTube.
    * @param cdn cdn or {@code null} for none
    */
@@ -101,8 +106,8 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The content_details object contains information about the stream, including the closed captions
-   * ingestion URL.
+   * The `contentDetails` object contains information about the stream, including the closed
+   * captions ingestion URL.
    * @return value or {@code null} for none
    */
   public LiveStreamContentDetails getContentDetails() {
@@ -110,8 +115,8 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The content_details object contains information about the stream, including the closed captions
-   * ingestion URL.
+   * The `contentDetails` object contains information about the stream, including the closed
+   * captions ingestion URL.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public LiveStream setContentDetails(LiveStreamContentDetails contentDetails) {
@@ -120,7 +125,7 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -128,7 +133,7 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @param etag etag or {@code null} for none
    */
   public LiveStream setEtag(java.lang.String etag) {
@@ -154,7 +159,8 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveStream".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveStream"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -162,7 +168,8 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveStream".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveStream"`.
    * @param kind kind or {@code null} for none
    */
   public LiveStream setKind(java.lang.String kind) {
@@ -171,7 +178,7 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the stream, including its channel, title, and
+   * The `snippet` object contains basic details about the stream, including its channel, title, and
    * description.
    * @return value or {@code null} for none
    */
@@ -180,7 +187,7 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the stream, including its channel, title, and
+   * The `snippet` object contains basic details about the stream, including its channel, title, and
    * description.
    * @param snippet snippet or {@code null} for none
    */
@@ -190,7 +197,7 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status object contains information about live stream's status.
+   * The `status` object contains information about the live stream's status.
    * @return value or {@code null} for none
    */
   public LiveStreamStatus getStatus() {
@@ -198,7 +205,7 @@ public final class LiveStream extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status object contains information about live stream's status.
+   * The `status` object contains information about the live stream's status.
    * @param status status or {@code null} for none
    */
   public LiveStream setStatus(LiveStreamStatus status) {

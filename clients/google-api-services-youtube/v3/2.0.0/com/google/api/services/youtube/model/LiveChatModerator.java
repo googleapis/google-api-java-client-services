@@ -18,7 +18,8 @@ package com.google.api.services.youtube.model;
 
 /**
  * A *liveChatModerator* resource represents a moderator for a YouTube live chat. A chat moderator
- * has the ability to ban/unban users from a chat, remove message, etc.
+ * has the ability to ban or unban users from a chat, remove messages, and perform other
+ * administrative actions for the live chat.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -31,35 +32,37 @@ package com.google.api.services.youtube.model;
 public final class LiveChatModerator extends com.google.api.client.json.GenericJson {
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String etag;
 
   /**
-   * The ID that YouTube assigns to uniquely identify the moderator.
+   * Output only. The ID that YouTube assigns to uniquely identify the moderator for a specific live
+   * chat. Pass this value to `liveChatModerators.delete`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatModerator".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * "youtube#liveChatModerator".
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the moderator.
+   * Required. The snippet object contains basic details about the moderator.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatModeratorSnippet snippet;
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -67,7 +70,7 @@ public final class LiveChatModerator extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @param etag etag or {@code null} for none
    */
   public LiveChatModerator setEtag(java.lang.String etag) {
@@ -76,7 +79,8 @@ public final class LiveChatModerator extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The ID that YouTube assigns to uniquely identify the moderator.
+   * Output only. The ID that YouTube assigns to uniquely identify the moderator for a specific live
+   * chat. Pass this value to `liveChatModerators.delete`.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -84,7 +88,8 @@ public final class LiveChatModerator extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The ID that YouTube assigns to uniquely identify the moderator.
+   * Output only. The ID that YouTube assigns to uniquely identify the moderator for a specific live
+   * chat. Pass this value to `liveChatModerators.delete`.
    * @param id id or {@code null} for none
    */
   public LiveChatModerator setId(java.lang.String id) {
@@ -93,7 +98,8 @@ public final class LiveChatModerator extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatModerator".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * "youtube#liveChatModerator".
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -101,7 +107,8 @@ public final class LiveChatModerator extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#liveChatModerator".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * "youtube#liveChatModerator".
    * @param kind kind or {@code null} for none
    */
   public LiveChatModerator setKind(java.lang.String kind) {
@@ -110,7 +117,7 @@ public final class LiveChatModerator extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The snippet object contains basic details about the moderator.
+   * Required. The snippet object contains basic details about the moderator.
    * @return value or {@code null} for none
    */
   public LiveChatModeratorSnippet getSnippet() {
@@ -118,7 +125,7 @@ public final class LiveChatModerator extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * The snippet object contains basic details about the moderator.
+   * Required. The snippet object contains basic details about the moderator.
    * @param snippet snippet or {@code null} for none
    */
   public LiveChatModerator setSnippet(LiveChatModeratorSnippet snippet) {

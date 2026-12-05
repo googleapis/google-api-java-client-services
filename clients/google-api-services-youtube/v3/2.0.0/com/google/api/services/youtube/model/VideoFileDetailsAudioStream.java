@@ -51,7 +51,7 @@ public final class VideoFileDetailsAudioStream extends com.google.api.client.jso
   private java.lang.String codec;
 
   /**
-   * A value that uniquely identifies a video vendor. Typically, the value is a four-letter vendor
+   * A value that uniquely identifies an audio vendor. Typically, the value is a four-letter vendor
    * code.
    * The value may be {@code null}.
    */
@@ -110,7 +110,7 @@ public final class VideoFileDetailsAudioStream extends com.google.api.client.jso
   }
 
   /**
-   * A value that uniquely identifies a video vendor. Typically, the value is a four-letter vendor
+   * A value that uniquely identifies an audio vendor. Typically, the value is a four-letter vendor
    * code.
    * @return value or {@code null} for none
    */
@@ -119,7 +119,7 @@ public final class VideoFileDetailsAudioStream extends com.google.api.client.jso
   }
 
   /**
-   * A value that uniquely identifies a video vendor. Typically, the value is a four-letter vendor
+   * A value that uniquely identifies an audio vendor. Typically, the value is a four-letter vendor
    * code.
    * @param vendor vendor or {@code null} for none
    */

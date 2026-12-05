@@ -30,21 +30,21 @@ package com.google.api.services.youtube.model;
 public final class LiveChatMessageAuthorDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The YouTube channel ID.
+   * The author's YouTube channel ID.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * The channel's URL.
+   * The URL of the author's YouTube channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelUrl;
 
   /**
-   * The channel's display name.
+   * The display name of the author's YouTube channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -79,14 +79,14 @@ public final class LiveChatMessageAuthorDetails extends com.google.api.client.js
   private java.lang.Boolean isVerified;
 
   /**
-   * The channels's avatar URL.
+   * The avatar URL of the author's YouTube channel.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String profileImageUrl;
 
   /**
-   * The YouTube channel ID.
+   * The author's YouTube channel ID.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -94,7 +94,7 @@ public final class LiveChatMessageAuthorDetails extends com.google.api.client.js
   }
 
   /**
-   * The YouTube channel ID.
+   * The author's YouTube channel ID.
    * @param channelId channelId or {@code null} for none
    */
   public LiveChatMessageAuthorDetails setChannelId(java.lang.String channelId) {
@@ -103,7 +103,7 @@ public final class LiveChatMessageAuthorDetails extends com.google.api.client.js
   }
 
   /**
-   * The channel's URL.
+   * The URL of the author's YouTube channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelUrl() {
@@ -111,7 +111,7 @@ public final class LiveChatMessageAuthorDetails extends com.google.api.client.js
   }
 
   /**
-   * The channel's URL.
+   * The URL of the author's YouTube channel.
    * @param channelUrl channelUrl or {@code null} for none
    */
   public LiveChatMessageAuthorDetails setChannelUrl(java.lang.String channelUrl) {
@@ -120,7 +120,7 @@ public final class LiveChatMessageAuthorDetails extends com.google.api.client.js
   }
 
   /**
-   * The channel's display name.
+   * The display name of the author's YouTube channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayName() {
@@ -128,7 +128,7 @@ public final class LiveChatMessageAuthorDetails extends com.google.api.client.js
   }
 
   /**
-   * The channel's display name.
+   * The display name of the author's YouTube channel.
    * @param displayName displayName or {@code null} for none
    */
   public LiveChatMessageAuthorDetails setDisplayName(java.lang.String displayName) {
@@ -205,7 +205,7 @@ public final class LiveChatMessageAuthorDetails extends com.google.api.client.js
   }
 
   /**
-   * The channels's avatar URL.
+   * The avatar URL of the author's YouTube channel.
    * @return value or {@code null} for none
    */
   public java.lang.String getProfileImageUrl() {
@@ -213,7 +213,7 @@ public final class LiveChatMessageAuthorDetails extends com.google.api.client.js
   }
 
   /**
-   * The channels's avatar URL.
+   * The avatar URL of the author's YouTube channel.
    * @param profileImageUrl profileImageUrl or {@code null} for none
    */
   public LiveChatMessageAuthorDetails setProfileImageUrl(java.lang.String profileImageUrl) {

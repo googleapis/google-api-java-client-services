@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Describes a temporal position of a visual widget inside a video.
+ * Describes the temporal position of a watermark image during video playback.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,34 +30,42 @@ package com.google.api.services.youtube.model;
 public final class InvideoTiming extends com.google.api.client.json.GenericJson {
 
   /**
-   * Defines the duration in milliseconds for which the promotion should be displayed. If missing,
-   * the client should use the default.
+   * The length of time, in milliseconds, that the watermark image displays. If specified, the value
+   * must be at least `1000` milliseconds, and when `type` is `offsetFromEnd`, `durationMs` must not
+   * exceed `offsetMs`. If omitted, the watermark remains visible until the end of the video. If the
+   * video has end screens, the watermark is hidden before they appear, even when `durationMs` is
+   * set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger durationMs;
 
   /**
-   * Defines the time at which the promotion will appear. Depending on the value of type the value
-   * of the offsetMs field will represent a time offset from the start or from the end of the video,
-   * expressed in milliseconds.
+   * Required. The time offset, in milliseconds, that determines when the watermark image appears
+   * during video playback. Depending on `type`, this value represents an offset from the start
+   * (`offsetFromStart`) or end (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`,
+   * `offsetMs` must be at least `1000` milliseconds.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger offsetMs;
 
   /**
-   * Describes a timing type. If the value is offsetFromStart, then the offsetMs field represents an
-   * offset from the start of the video. If the value is offsetFromEnd, then the offsetMs field
-   * represents an offset from the end of the video.
+   * Required. The timing method that determines when the watermark image appears during video
+   * playback. If the value is `offsetFromStart`, `offsetMs` represents an offset from the start of
+   * the video. If the value is `offsetFromEnd`, `offsetMs` represents an offset from the end of the
+   * video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
 
   /**
-   * Defines the duration in milliseconds for which the promotion should be displayed. If missing,
-   * the client should use the default.
+   * The length of time, in milliseconds, that the watermark image displays. If specified, the value
+   * must be at least `1000` milliseconds, and when `type` is `offsetFromEnd`, `durationMs` must not
+   * exceed `offsetMs`. If omitted, the watermark remains visible until the end of the video. If the
+   * video has end screens, the watermark is hidden before they appear, even when `durationMs` is
+   * set.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getDurationMs() {
@@ -65,8 +73,11 @@ public final class InvideoTiming extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Defines the duration in milliseconds for which the promotion should be displayed. If missing,
-   * the client should use the default.
+   * The length of time, in milliseconds, that the watermark image displays. If specified, the value
+   * must be at least `1000` milliseconds, and when `type` is `offsetFromEnd`, `durationMs` must not
+   * exceed `offsetMs`. If omitted, the watermark remains visible until the end of the video. If the
+   * video has end screens, the watermark is hidden before they appear, even when `durationMs` is
+   * set.
    * @param durationMs durationMs or {@code null} for none
    */
   public InvideoTiming setDurationMs(java.math.BigInteger durationMs) {
@@ -75,9 +86,10 @@ public final class InvideoTiming extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Defines the time at which the promotion will appear. Depending on the value of type the value
-   * of the offsetMs field will represent a time offset from the start or from the end of the video,
-   * expressed in milliseconds.
+   * Required. The time offset, in milliseconds, that determines when the watermark image appears
+   * during video playback. Depending on `type`, this value represents an offset from the start
+   * (`offsetFromStart`) or end (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`,
+   * `offsetMs` must be at least `1000` milliseconds.
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getOffsetMs() {
@@ -85,9 +97,10 @@ public final class InvideoTiming extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Defines the time at which the promotion will appear. Depending on the value of type the value
-   * of the offsetMs field will represent a time offset from the start or from the end of the video,
-   * expressed in milliseconds.
+   * Required. The time offset, in milliseconds, that determines when the watermark image appears
+   * during video playback. Depending on `type`, this value represents an offset from the start
+   * (`offsetFromStart`) or end (`offsetFromEnd`) of the video. When `type` is `offsetFromEnd`,
+   * `offsetMs` must be at least `1000` milliseconds.
    * @param offsetMs offsetMs or {@code null} for none
    */
   public InvideoTiming setOffsetMs(java.math.BigInteger offsetMs) {
@@ -96,9 +109,10 @@ public final class InvideoTiming extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Describes a timing type. If the value is offsetFromStart, then the offsetMs field represents an
-   * offset from the start of the video. If the value is offsetFromEnd, then the offsetMs field
-   * represents an offset from the end of the video.
+   * Required. The timing method that determines when the watermark image appears during video
+   * playback. If the value is `offsetFromStart`, `offsetMs` represents an offset from the start of
+   * the video. If the value is `offsetFromEnd`, `offsetMs` represents an offset from the end of the
+   * video.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -106,9 +120,10 @@ public final class InvideoTiming extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Describes a timing type. If the value is offsetFromStart, then the offsetMs field represents an
-   * offset from the start of the video. If the value is offsetFromEnd, then the offsetMs field
-   * represents an offset from the end of the video.
+   * Required. The timing method that determines when the watermark image appears during video
+   * playback. If the value is `offsetFromStart`, `offsetMs` represents an offset from the start of
+   * the video. If the value is `offsetFromEnd`, `offsetMs` represents an offset from the end of the
+   * video.
    * @param type type or {@code null} for none
    */
   public InvideoTiming setType(java.lang.String type) {

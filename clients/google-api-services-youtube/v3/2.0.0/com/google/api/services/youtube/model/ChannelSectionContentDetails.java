@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Details about a channelsection, including playlists and channels.
+ * Details about a channel section, including featured playlists and channels.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,22 +30,31 @@ package com.google.api.services.youtube.model;
 public final class ChannelSectionContentDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The channel ids for type multiple_channels.
+   * A list of 1 to 100 unique public channel IDs featured in a channel section. Specify this
+   * property only when `snippet.type` is `multipleChannels`. The API returns `channelsNotExpected`
+   * for `singlePlaylist` and `multiplePlaylists` sections and ignores the property for other
+   * section types.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<java.lang.String> channels;
 
   /**
-   * The playlist ids for type single_playlist and multiple_playlists. For singlePlaylist, only one
-   * playlistId is allowed.
+   * A list of one or more unique public playlist IDs featured in a channel section. Specify this
+   * property only when `snippet.type` is `singlePlaylist` or `multiplePlaylists`. The API returns
+   * `playlistsNotExpected` for `multipleChannels` sections and ignores the property for other
+   * section types. For `singlePlaylist`, specify exactly one playlist ID. For `multiplePlaylists`,
+   * specify between 1 and 100 playlist IDs.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<java.lang.String> playlists;
 
   /**
-   * The channel ids for type multiple_channels.
+   * A list of 1 to 100 unique public channel IDs featured in a channel section. Specify this
+   * property only when `snippet.type` is `multipleChannels`. The API returns `channelsNotExpected`
+   * for `singlePlaylist` and `multiplePlaylists` sections and ignores the property for other
+   * section types.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getChannels() {
@@ -53,7 +62,10 @@ public final class ChannelSectionContentDetails extends com.google.api.client.js
   }
 
   /**
-   * The channel ids for type multiple_channels.
+   * A list of 1 to 100 unique public channel IDs featured in a channel section. Specify this
+   * property only when `snippet.type` is `multipleChannels`. The API returns `channelsNotExpected`
+   * for `singlePlaylist` and `multiplePlaylists` sections and ignores the property for other
+   * section types.
    * @param channels channels or {@code null} for none
    */
   public ChannelSectionContentDetails setChannels(java.util.List<java.lang.String> channels) {
@@ -62,8 +74,11 @@ public final class ChannelSectionContentDetails extends com.google.api.client.js
   }
 
   /**
-   * The playlist ids for type single_playlist and multiple_playlists. For singlePlaylist, only one
-   * playlistId is allowed.
+   * A list of one or more unique public playlist IDs featured in a channel section. Specify this
+   * property only when `snippet.type` is `singlePlaylist` or `multiplePlaylists`. The API returns
+   * `playlistsNotExpected` for `multipleChannels` sections and ignores the property for other
+   * section types. For `singlePlaylist`, specify exactly one playlist ID. For `multiplePlaylists`,
+   * specify between 1 and 100 playlist IDs.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getPlaylists() {
@@ -71,8 +86,11 @@ public final class ChannelSectionContentDetails extends com.google.api.client.js
   }
 
   /**
-   * The playlist ids for type single_playlist and multiple_playlists. For singlePlaylist, only one
-   * playlistId is allowed.
+   * A list of one or more unique public playlist IDs featured in a channel section. Specify this
+   * property only when `snippet.type` is `singlePlaylist` or `multiplePlaylists`. The API returns
+   * `playlistsNotExpected` for `multipleChannels` sections and ignores the property for other
+   * section types. For `singlePlaylist`, specify exactly one playlist ID. For `multiplePlaylists`,
+   * specify between 1 and 100 playlist IDs.
    * @param playlists playlists or {@code null} for none
    */
   public ChannelSectionContentDetails setPlaylists(java.util.List<java.lang.String> playlists) {

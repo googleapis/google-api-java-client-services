@@ -17,7 +17,8 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A `__liveChatBan__` resource represents a ban for a YouTube live chat.
+ * A `liveChatBan` resource identifies a YouTube user and a YouTube live chat that the user is
+ * banned from participating in.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,35 +31,36 @@ package com.google.api.services.youtube.model;
 public final class LiveChatBan extends com.google.api.client.json.GenericJson {
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String etag;
 
   /**
-   * The ID that YouTube assigns to uniquely identify the ban.
+   * Output only. The ID that YouTube assigns to uniquely identify the ban.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatBan"`.
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveChatBan"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The `snippet` object contains basic details about the ban.
+   * Required. The `snippet` object identifies the banned user and contains details about the ban.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatBanSnippet snippet;
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -66,7 +68,7 @@ public final class LiveChatBan extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @param etag etag or {@code null} for none
    */
   public LiveChatBan setEtag(java.lang.String etag) {
@@ -75,7 +77,7 @@ public final class LiveChatBan extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ID that YouTube assigns to uniquely identify the ban.
+   * Output only. The ID that YouTube assigns to uniquely identify the ban.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -83,7 +85,7 @@ public final class LiveChatBan extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ID that YouTube assigns to uniquely identify the ban.
+   * Output only. The ID that YouTube assigns to uniquely identify the ban.
    * @param id id or {@code null} for none
    */
   public LiveChatBan setId(java.lang.String id) {
@@ -92,7 +94,8 @@ public final class LiveChatBan extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatBan"`.
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveChatBan"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -100,7 +103,8 @@ public final class LiveChatBan extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string `"youtube#liveChatBan"`.
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#liveChatBan"`.
    * @param kind kind or {@code null} for none
    */
   public LiveChatBan setKind(java.lang.String kind) {
@@ -109,7 +113,7 @@ public final class LiveChatBan extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The `snippet` object contains basic details about the ban.
+   * Required. The `snippet` object identifies the banned user and contains details about the ban.
    * @return value or {@code null} for none
    */
   public LiveChatBanSnippet getSnippet() {
@@ -117,7 +121,7 @@ public final class LiveChatBan extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The `snippet` object contains basic details about the ban.
+   * Required. The `snippet` object identifies the banned user and contains details about the ban.
    * @param snippet snippet or {@code null} for none
    */
   public LiveChatBan setSnippet(LiveChatBanSnippet snippet) {

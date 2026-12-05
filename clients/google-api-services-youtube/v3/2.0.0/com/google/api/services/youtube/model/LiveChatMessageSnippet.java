@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Next ID: 35
+ * Model definition for LiveChatMessageSnippet.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,44 +30,47 @@ package com.google.api.services.youtube.model;
 public final class LiveChatMessageSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID of the user that authored this message, this field is not always filled.
-   * textMessageEvent - the user that wrote the message fanFundingEvent - the user that funded the
-   * broadcast newSponsorEvent - the user that just became a sponsor memberMilestoneChatEvent - the
-   * member that sent the message membershipGiftingEvent - the user that made the purchase
-   * giftMembershipReceivedEvent - the user that received the gift membership messageDeletedEvent -
-   * the moderator that took the action. Unused. messageRetractedEvent - the author that retracted
-   * their message. Unused. userBannedEvent - the moderator that took the action superChatEvent -
-   * the user that made the purchase superStickerEvent - the user that made the purchase pollEvent -
-   * the user that created the poll
+   * Output only. The ID of the user associated with authoring this message. This field is populated
+   * based on `snippet.type`: * `textMessageEvent`: The user who wrote the message. * `tombstone`:
+   * The original author of the deleted message. * `sponsorOnlyModeStartedEvent` and
+   * `sponsorOnlyModeEndedEvent`: The channel owner. * `superChatEvent`: The user who purchased the
+   * Super Chat. * `superStickerEvent`: The user who purchased the Super Sticker. *
+   * `newSponsorEvent`: The user who joined or upgraded a membership. * `memberMilestoneChatEvent`:
+   * The member who sent the milestone message. * `membershipGiftingEvent`: The user who purchased
+   * the gift memberships. * `giftMembershipReceivedEvent`: The user who received the gift
+   * membership. * `userBannedEvent`: The moderator who took the ban or timeout action. *
+   * `pollEvent`: The user who created the poll. * `giftEvent`: The user who sent the gift. *
+   * `fanFundingEvent` (deprecated): The user who funded the broadcast.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String authorChannelId;
 
   /**
-   * Contains a string that can be displayed to the user. If this field is not present the message
-   * is silent, at the moment only messages of type TOMBSTONE and CHAT_ENDED_EVENT are silent.
+   * Output only. Contains a string that can be displayed to users. Omitted for silent events that
+   * have no display message, such as `tombstone`, `userBannedEvent`, and `pollEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String displayMessage;
 
   /**
-   * Details about the funding event, this is only set if the type is `fanFundingEvent`.
+   * Output only. Deprecated: As of February 28, 2017, `liveChatMessage` resources no longer return
+   * details for Fan Funding events. Only set if `snippet.type` is `fanFundingEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatFanFundingEventDetails fanFundingEventDetails;
 
   /**
-   * Details about the gift event, this is only set if the type is `giftEvent`.
+   * Output only. Details about the gift event. Only set if `snippet.type` is `giftEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatGiftDetails giftDetails;
 
   /**
-   * Details about the Gift Membership Received event, this is only set if the type is
+   * Output only. Details about the Gift Membership Received event. Only set if `snippet.type` is
    * `giftMembershipReceivedEvent`.
    * The value may be {@code null}.
    */
@@ -75,28 +78,34 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   private LiveChatGiftMembershipReceivedDetails giftMembershipReceivedDetails;
 
   /**
-   * Whether the message has display content that should be displayed to users.
+   * Output only. Whether the message has display content that should be displayed to users.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean hasDisplayContent;
 
   /**
+   * The ID that uniquely identifies the live chat associated with this message. The live chat ID
+   * for a broadcast appears in the [liveBroadcast](https://developers.google.com/youtube/data/refer
+   * ence/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property or the [vid
+   * eo](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_strea
+   * ming_details) resource's `liveStreamingDetails.activeLiveChatId` property.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String liveChatId;
 
   /**
-   * Details about the Member Milestone Chat event, this is only set if the type is
-   * `memberMilestoneChatEvent`.
+   * Output only. Details about the [Member Milestone
+   * Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-updates%2Cmonetization)
+   * event. Only set if `snippet.type` is `memberMilestoneChatEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatMemberMilestoneChatDetails memberMilestoneChatDetails;
 
   /**
-   * Details about the Membership Gifting event, this is only set if the type is
+   * Output only. Details about the Membership Gifting event. Only set if `snippet.type` is
    * `membershipGiftingEvent`.
    * The value may be {@code null}.
    */
@@ -116,7 +125,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   private LiveChatMessageRetractedDetails messageRetractedDetails;
 
   /**
-   * Details about the New Member Announcement event, this is only set if the type is
+   * Output only. Details about the New Member Announcement event. Only set if `snippet.type` is
    * `newSponsorEvent`. The term "member" replaces "sponsor".
    * The value may be {@code null}.
    */
@@ -124,7 +133,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   private LiveChatNewSponsorDetails newSponsorDetails;
 
   /**
-   * Details about the poll event, this is only set if the type is `pollEvent`.
+   * Details about the poll event. Only set if `snippet.type` is `pollEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -138,50 +147,77 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   private com.google.api.client.util.DateTime publishedAt;
 
   /**
-   * Details about the Super Chat event, this is only set if the type is `superChatEvent`.
+   * Output only. Details about the Super Chat event. Only set if `snippet.type` is
+   * `superChatEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatSuperChatDetails superChatDetails;
 
   /**
-   * Details about the Super Sticker event, this is only set if the type is `superStickerEvent`.
+   * Output only. Details about the Super Sticker event. Only set if `snippet.type` is
+   * `superStickerEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatSuperStickerDetails superStickerDetails;
 
   /**
-   * Details about the text message, this is only set if the type is `textMessageEvent`.
+   * Details about the text message. Only set if `snippet.type` is `textMessageEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatTextMessageDetails textMessageDetails;
 
   /**
-   * The type of message, this will always be present, it determines the contents of the message as
-   * well as which fields will be present.
+   * The type of message. This property is always present and determines the contents of the message
+   * and which fields appear in the resource. * `textMessageEvent`: A user sent a text message. *
+   * `tombstone`: Signifies that a message used to exist with this ID and publish time, but has
+   * since been deleted. Only `snippet.liveChatId`, `snippet.type`, `snippet.authorChannelId`, and
+   * `snippet.publishedAt` are populated. Removed `superChatEvent`, `superStickerEvent`,
+   * `newSponsorEvent`, `membershipGiftingEvent`, `giftMembershipReceivedEvent`, and `giftEvent`
+   * messages are omitted instead of returning tombstones; removed `memberMilestoneChatEvent`
+   * messages return tombstones. * `fanFundingEvent`: Deprecated. As of February 28, 2017,
+   * `liveChatMessage` resources no longer return Fan Funding events. * `chatEndedEvent`: Legacy
+   * event type no longer emitted by the API. Once a live chat ends, requests return HTTP 403
+   * `liveChatEnded`. * `sponsorOnlyModeStartedEvent`: The chat entered members-only mode,
+   * restricting new messages to channel members. Includes localized text in
+   * `snippet.displayMessage`. * `sponsorOnlyModeEndedEvent`: The chat exited members-only mode,
+   * allowing non-members to send messages. Includes localized text in `snippet.displayMessage`. *
+   * `newSponsorEvent`: A viewer joined or upgraded a channel membership. `snippet.authorChannelId`
+   * and `authorDetails` identify the member. * `memberMilestoneChatEvent`: A channel member sent a
+   * [Member Milestone Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-
+   * updates%2Cmonetization). * `membershipGiftingEvent`: A user purchased gift memberships for
+   * other viewers. * `giftMembershipReceivedEvent`: A viewer received a gift membership. *
+   * `userBannedEvent`: A moderator banned or timed out a user. `snippet.authorChannelId` and
+   * `authorDetails` identify the moderator. * `superChatEvent`: A user purchased a Super Chat. *
+   * `superStickerEvent`: A user purchased a Super Sticker. * `pollEvent`: A live poll was created
+   * or closed. * `giftEvent`: A user redeemed Jewels for a virtual gift.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
 
   /**
+   * Output only. Details about a user banned or timed out from the live chat and details about the
+   * ban. Only set if `snippet.type` is `userBannedEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatUserBannedMessageDetails userBannedDetails;
 
   /**
-   * The ID of the user that authored this message, this field is not always filled.
-   * textMessageEvent - the user that wrote the message fanFundingEvent - the user that funded the
-   * broadcast newSponsorEvent - the user that just became a sponsor memberMilestoneChatEvent - the
-   * member that sent the message membershipGiftingEvent - the user that made the purchase
-   * giftMembershipReceivedEvent - the user that received the gift membership messageDeletedEvent -
-   * the moderator that took the action. Unused. messageRetractedEvent - the author that retracted
-   * their message. Unused. userBannedEvent - the moderator that took the action superChatEvent -
-   * the user that made the purchase superStickerEvent - the user that made the purchase pollEvent -
-   * the user that created the poll
+   * Output only. The ID of the user associated with authoring this message. This field is populated
+   * based on `snippet.type`: * `textMessageEvent`: The user who wrote the message. * `tombstone`:
+   * The original author of the deleted message. * `sponsorOnlyModeStartedEvent` and
+   * `sponsorOnlyModeEndedEvent`: The channel owner. * `superChatEvent`: The user who purchased the
+   * Super Chat. * `superStickerEvent`: The user who purchased the Super Sticker. *
+   * `newSponsorEvent`: The user who joined or upgraded a membership. * `memberMilestoneChatEvent`:
+   * The member who sent the milestone message. * `membershipGiftingEvent`: The user who purchased
+   * the gift memberships. * `giftMembershipReceivedEvent`: The user who received the gift
+   * membership. * `userBannedEvent`: The moderator who took the ban or timeout action. *
+   * `pollEvent`: The user who created the poll. * `giftEvent`: The user who sent the gift. *
+   * `fanFundingEvent` (deprecated): The user who funded the broadcast.
    * @return value or {@code null} for none
    */
   public java.lang.String getAuthorChannelId() {
@@ -189,15 +225,17 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * The ID of the user that authored this message, this field is not always filled.
-   * textMessageEvent - the user that wrote the message fanFundingEvent - the user that funded the
-   * broadcast newSponsorEvent - the user that just became a sponsor memberMilestoneChatEvent - the
-   * member that sent the message membershipGiftingEvent - the user that made the purchase
-   * giftMembershipReceivedEvent - the user that received the gift membership messageDeletedEvent -
-   * the moderator that took the action. Unused. messageRetractedEvent - the author that retracted
-   * their message. Unused. userBannedEvent - the moderator that took the action superChatEvent -
-   * the user that made the purchase superStickerEvent - the user that made the purchase pollEvent -
-   * the user that created the poll
+   * Output only. The ID of the user associated with authoring this message. This field is populated
+   * based on `snippet.type`: * `textMessageEvent`: The user who wrote the message. * `tombstone`:
+   * The original author of the deleted message. * `sponsorOnlyModeStartedEvent` and
+   * `sponsorOnlyModeEndedEvent`: The channel owner. * `superChatEvent`: The user who purchased the
+   * Super Chat. * `superStickerEvent`: The user who purchased the Super Sticker. *
+   * `newSponsorEvent`: The user who joined or upgraded a membership. * `memberMilestoneChatEvent`:
+   * The member who sent the milestone message. * `membershipGiftingEvent`: The user who purchased
+   * the gift memberships. * `giftMembershipReceivedEvent`: The user who received the gift
+   * membership. * `userBannedEvent`: The moderator who took the ban or timeout action. *
+   * `pollEvent`: The user who created the poll. * `giftEvent`: The user who sent the gift. *
+   * `fanFundingEvent` (deprecated): The user who funded the broadcast.
    * @param authorChannelId authorChannelId or {@code null} for none
    */
   public LiveChatMessageSnippet setAuthorChannelId(java.lang.String authorChannelId) {
@@ -206,8 +244,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Contains a string that can be displayed to the user. If this field is not present the message
-   * is silent, at the moment only messages of type TOMBSTONE and CHAT_ENDED_EVENT are silent.
+   * Output only. Contains a string that can be displayed to users. Omitted for silent events that
+   * have no display message, such as `tombstone`, `userBannedEvent`, and `pollEvent`.
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayMessage() {
@@ -215,8 +253,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Contains a string that can be displayed to the user. If this field is not present the message
-   * is silent, at the moment only messages of type TOMBSTONE and CHAT_ENDED_EVENT are silent.
+   * Output only. Contains a string that can be displayed to users. Omitted for silent events that
+   * have no display message, such as `tombstone`, `userBannedEvent`, and `pollEvent`.
    * @param displayMessage displayMessage or {@code null} for none
    */
   public LiveChatMessageSnippet setDisplayMessage(java.lang.String displayMessage) {
@@ -225,7 +263,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the funding event, this is only set if the type is `fanFundingEvent`.
+   * Output only. Deprecated: As of February 28, 2017, `liveChatMessage` resources no longer return
+   * details for Fan Funding events. Only set if `snippet.type` is `fanFundingEvent`.
    * @return value or {@code null} for none
    */
   public LiveChatFanFundingEventDetails getFanFundingEventDetails() {
@@ -233,7 +272,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the funding event, this is only set if the type is `fanFundingEvent`.
+   * Output only. Deprecated: As of February 28, 2017, `liveChatMessage` resources no longer return
+   * details for Fan Funding events. Only set if `snippet.type` is `fanFundingEvent`.
    * @param fanFundingEventDetails fanFundingEventDetails or {@code null} for none
    */
   public LiveChatMessageSnippet setFanFundingEventDetails(LiveChatFanFundingEventDetails fanFundingEventDetails) {
@@ -242,7 +282,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the gift event, this is only set if the type is `giftEvent`.
+   * Output only. Details about the gift event. Only set if `snippet.type` is `giftEvent`.
    * @return value or {@code null} for none
    */
   public LiveChatGiftDetails getGiftDetails() {
@@ -250,7 +290,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the gift event, this is only set if the type is `giftEvent`.
+   * Output only. Details about the gift event. Only set if `snippet.type` is `giftEvent`.
    * @param giftDetails giftDetails or {@code null} for none
    */
   public LiveChatMessageSnippet setGiftDetails(LiveChatGiftDetails giftDetails) {
@@ -259,7 +299,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Gift Membership Received event, this is only set if the type is
+   * Output only. Details about the Gift Membership Received event. Only set if `snippet.type` is
    * `giftMembershipReceivedEvent`.
    * @return value or {@code null} for none
    */
@@ -268,7 +308,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Gift Membership Received event, this is only set if the type is
+   * Output only. Details about the Gift Membership Received event. Only set if `snippet.type` is
    * `giftMembershipReceivedEvent`.
    * @param giftMembershipReceivedDetails giftMembershipReceivedDetails or {@code null} for none
    */
@@ -278,7 +318,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Whether the message has display content that should be displayed to users.
+   * Output only. Whether the message has display content that should be displayed to users.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getHasDisplayContent() {
@@ -286,7 +326,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Whether the message has display content that should be displayed to users.
+   * Output only. Whether the message has display content that should be displayed to users.
    * @param hasDisplayContent hasDisplayContent or {@code null} for none
    */
   public LiveChatMessageSnippet setHasDisplayContent(java.lang.Boolean hasDisplayContent) {
@@ -295,6 +335,11 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
+   * The ID that uniquely identifies the live chat associated with this message. The live chat ID
+   * for a broadcast appears in the [liveBroadcast](https://developers.google.com/youtube/data/refer
+   * ence/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property or the [vid
+   * eo](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_strea
+   * ming_details) resource's `liveStreamingDetails.activeLiveChatId` property.
    * @return value or {@code null} for none
    */
   public java.lang.String getLiveChatId() {
@@ -302,6 +347,11 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
+   * The ID that uniquely identifies the live chat associated with this message. The live chat ID
+   * for a broadcast appears in the [liveBroadcast](https://developers.google.com/youtube/data/refer
+   * ence/rest/v3/liveBroadcasts#LiveBroadcast) resource's `snippet.liveChatId` property or the [vid
+   * eo](https://developers.google.com/youtube/data/reference/rest/v3/videos#Video.FIELDS.live_strea
+   * ming_details) resource's `liveStreamingDetails.activeLiveChatId` property.
    * @param liveChatId liveChatId or {@code null} for none
    */
   public LiveChatMessageSnippet setLiveChatId(java.lang.String liveChatId) {
@@ -310,8 +360,9 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Member Milestone Chat event, this is only set if the type is
-   * `memberMilestoneChatEvent`.
+   * Output only. Details about the [Member Milestone
+   * Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-updates%2Cmonetization)
+   * event. Only set if `snippet.type` is `memberMilestoneChatEvent`.
    * @return value or {@code null} for none
    */
   public LiveChatMemberMilestoneChatDetails getMemberMilestoneChatDetails() {
@@ -319,8 +370,9 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Member Milestone Chat event, this is only set if the type is
-   * `memberMilestoneChatEvent`.
+   * Output only. Details about the [Member Milestone
+   * Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-updates%2Cmonetization)
+   * event. Only set if `snippet.type` is `memberMilestoneChatEvent`.
    * @param memberMilestoneChatDetails memberMilestoneChatDetails or {@code null} for none
    */
   public LiveChatMessageSnippet setMemberMilestoneChatDetails(LiveChatMemberMilestoneChatDetails memberMilestoneChatDetails) {
@@ -329,7 +381,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Membership Gifting event, this is only set if the type is
+   * Output only. Details about the Membership Gifting event. Only set if `snippet.type` is
    * `membershipGiftingEvent`.
    * @return value or {@code null} for none
    */
@@ -338,7 +390,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Membership Gifting event, this is only set if the type is
+   * Output only. Details about the Membership Gifting event. Only set if `snippet.type` is
    * `membershipGiftingEvent`.
    * @param membershipGiftingDetails membershipGiftingDetails or {@code null} for none
    */
@@ -378,7 +430,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the New Member Announcement event, this is only set if the type is
+   * Output only. Details about the New Member Announcement event. Only set if `snippet.type` is
    * `newSponsorEvent`. The term "member" replaces "sponsor".
    * @return value or {@code null} for none
    */
@@ -387,7 +439,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the New Member Announcement event, this is only set if the type is
+   * Output only. Details about the New Member Announcement event. Only set if `snippet.type` is
    * `newSponsorEvent`. The term "member" replaces "sponsor".
    * @param newSponsorDetails newSponsorDetails or {@code null} for none
    */
@@ -397,7 +449,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the poll event, this is only set if the type is `pollEvent`.
+   * Details about the poll event. Only set if `snippet.type` is `pollEvent`.
    * @return value or {@code null} for none
    */
   public LiveChatPollDetails getPollDetails() {
@@ -405,7 +457,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the poll event, this is only set if the type is `pollEvent`.
+   * Details about the poll event. Only set if `snippet.type` is `pollEvent`.
    * @param pollDetails pollDetails or {@code null} for none
    */
   public LiveChatMessageSnippet setPollDetails(LiveChatPollDetails pollDetails) {
@@ -431,7 +483,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Super Chat event, this is only set if the type is `superChatEvent`.
+   * Output only. Details about the Super Chat event. Only set if `snippet.type` is
+   * `superChatEvent`.
    * @return value or {@code null} for none
    */
   public LiveChatSuperChatDetails getSuperChatDetails() {
@@ -439,7 +492,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Super Chat event, this is only set if the type is `superChatEvent`.
+   * Output only. Details about the Super Chat event. Only set if `snippet.type` is
+   * `superChatEvent`.
    * @param superChatDetails superChatDetails or {@code null} for none
    */
   public LiveChatMessageSnippet setSuperChatDetails(LiveChatSuperChatDetails superChatDetails) {
@@ -448,7 +502,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Super Sticker event, this is only set if the type is `superStickerEvent`.
+   * Output only. Details about the Super Sticker event. Only set if `snippet.type` is
+   * `superStickerEvent`.
    * @return value or {@code null} for none
    */
   public LiveChatSuperStickerDetails getSuperStickerDetails() {
@@ -456,7 +511,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the Super Sticker event, this is only set if the type is `superStickerEvent`.
+   * Output only. Details about the Super Sticker event. Only set if `snippet.type` is
+   * `superStickerEvent`.
    * @param superStickerDetails superStickerDetails or {@code null} for none
    */
   public LiveChatMessageSnippet setSuperStickerDetails(LiveChatSuperStickerDetails superStickerDetails) {
@@ -465,7 +521,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the text message, this is only set if the type is `textMessageEvent`.
+   * Details about the text message. Only set if `snippet.type` is `textMessageEvent`.
    * @return value or {@code null} for none
    */
   public LiveChatTextMessageDetails getTextMessageDetails() {
@@ -473,7 +529,7 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * Details about the text message, this is only set if the type is `textMessageEvent`.
+   * Details about the text message. Only set if `snippet.type` is `textMessageEvent`.
    * @param textMessageDetails textMessageDetails or {@code null} for none
    */
   public LiveChatMessageSnippet setTextMessageDetails(LiveChatTextMessageDetails textMessageDetails) {
@@ -482,8 +538,29 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * The type of message, this will always be present, it determines the contents of the message as
-   * well as which fields will be present.
+   * The type of message. This property is always present and determines the contents of the message
+   * and which fields appear in the resource. * `textMessageEvent`: A user sent a text message. *
+   * `tombstone`: Signifies that a message used to exist with this ID and publish time, but has
+   * since been deleted. Only `snippet.liveChatId`, `snippet.type`, `snippet.authorChannelId`, and
+   * `snippet.publishedAt` are populated. Removed `superChatEvent`, `superStickerEvent`,
+   * `newSponsorEvent`, `membershipGiftingEvent`, `giftMembershipReceivedEvent`, and `giftEvent`
+   * messages are omitted instead of returning tombstones; removed `memberMilestoneChatEvent`
+   * messages return tombstones. * `fanFundingEvent`: Deprecated. As of February 28, 2017,
+   * `liveChatMessage` resources no longer return Fan Funding events. * `chatEndedEvent`: Legacy
+   * event type no longer emitted by the API. Once a live chat ends, requests return HTTP 403
+   * `liveChatEnded`. * `sponsorOnlyModeStartedEvent`: The chat entered members-only mode,
+   * restricting new messages to channel members. Includes localized text in
+   * `snippet.displayMessage`. * `sponsorOnlyModeEndedEvent`: The chat exited members-only mode,
+   * allowing non-members to send messages. Includes localized text in `snippet.displayMessage`. *
+   * `newSponsorEvent`: A viewer joined or upgraded a channel membership. `snippet.authorChannelId`
+   * and `authorDetails` identify the member. * `memberMilestoneChatEvent`: A channel member sent a
+   * [Member Milestone Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-
+   * updates%2Cmonetization). * `membershipGiftingEvent`: A user purchased gift memberships for
+   * other viewers. * `giftMembershipReceivedEvent`: A viewer received a gift membership. *
+   * `userBannedEvent`: A moderator banned or timed out a user. `snippet.authorChannelId` and
+   * `authorDetails` identify the moderator. * `superChatEvent`: A user purchased a Super Chat. *
+   * `superStickerEvent`: A user purchased a Super Sticker. * `pollEvent`: A live poll was created
+   * or closed. * `giftEvent`: A user redeemed Jewels for a virtual gift.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -491,8 +568,29 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
-   * The type of message, this will always be present, it determines the contents of the message as
-   * well as which fields will be present.
+   * The type of message. This property is always present and determines the contents of the message
+   * and which fields appear in the resource. * `textMessageEvent`: A user sent a text message. *
+   * `tombstone`: Signifies that a message used to exist with this ID and publish time, but has
+   * since been deleted. Only `snippet.liveChatId`, `snippet.type`, `snippet.authorChannelId`, and
+   * `snippet.publishedAt` are populated. Removed `superChatEvent`, `superStickerEvent`,
+   * `newSponsorEvent`, `membershipGiftingEvent`, `giftMembershipReceivedEvent`, and `giftEvent`
+   * messages are omitted instead of returning tombstones; removed `memberMilestoneChatEvent`
+   * messages return tombstones. * `fanFundingEvent`: Deprecated. As of February 28, 2017,
+   * `liveChatMessage` resources no longer return Fan Funding events. * `chatEndedEvent`: Legacy
+   * event type no longer emitted by the API. Once a live chat ends, requests return HTTP 403
+   * `liveChatEnded`. * `sponsorOnlyModeStartedEvent`: The chat entered members-only mode,
+   * restricting new messages to channel members. Includes localized text in
+   * `snippet.displayMessage`. * `sponsorOnlyModeEndedEvent`: The chat exited members-only mode,
+   * allowing non-members to send messages. Includes localized text in `snippet.displayMessage`. *
+   * `newSponsorEvent`: A viewer joined or upgraded a channel membership. `snippet.authorChannelId`
+   * and `authorDetails` identify the member. * `memberMilestoneChatEvent`: A channel member sent a
+   * [Member Milestone Chat](https://support.google.com/youtube/answer/9072033#zippy=%2Cother-
+   * updates%2Cmonetization). * `membershipGiftingEvent`: A user purchased gift memberships for
+   * other viewers. * `giftMembershipReceivedEvent`: A viewer received a gift membership. *
+   * `userBannedEvent`: A moderator banned or timed out a user. `snippet.authorChannelId` and
+   * `authorDetails` identify the moderator. * `superChatEvent`: A user purchased a Super Chat. *
+   * `superStickerEvent`: A user purchased a Super Sticker. * `pollEvent`: A live poll was created
+   * or closed. * `giftEvent`: A user redeemed Jewels for a virtual gift.
    * @param type type or {@code null} for none
    */
   public LiveChatMessageSnippet setType(java.lang.String type) {
@@ -501,6 +599,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
+   * Output only. Details about a user banned or timed out from the live chat and details about the
+   * ban. Only set if `snippet.type` is `userBannedEvent`.
    * @return value or {@code null} for none
    */
   public LiveChatUserBannedMessageDetails getUserBannedDetails() {
@@ -508,6 +608,8 @@ public final class LiveChatMessageSnippet extends com.google.api.client.json.Gen
   }
 
   /**
+   * Output only. Details about a user banned or timed out from the live chat and details about the
+   * ban. Only set if `snippet.type` is `userBannedEvent`.
    * @param userBannedDetails userBannedDetails or {@code null} for none
    */
   public LiveChatMessageSnippet setUserBannedDetails(LiveChatUserBannedMessageDetails userBannedDetails) {

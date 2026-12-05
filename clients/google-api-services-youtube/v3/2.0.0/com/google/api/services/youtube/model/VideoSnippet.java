@@ -32,59 +32,72 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   /**
    * The YouTube [video
    * category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list)
-   * associated with the video.
+   * associated with the video. You must set a value for this property if you call
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * and are updating the `snippet` part of a `video` resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String categoryId;
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that the video was uploaded to.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that the video was
+   * uploaded to. This value can change over time, such as when a video is reassigned to a different
+   * channel (for example, a topic channel or artist channel).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * Channel title for the channel that the video belongs to.
+   * Output only. Channel title for the channel that the video belongs to.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelTitle;
 
   /**
-   * The default_audio_language property specifies the language spoken in the video's default audio
-   * track.
+   * The language spoken in the video's default audio track.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String defaultAudioLanguage;
 
   /**
-   * The language of the videos's default snippet.
+   * The language of the text in the `video` resource's `snippet.title` and `snippet.description`
+   * properties. This property is required when setting `localizations` on insert, or on update if
+   * the video doesn't already have a default language.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String defaultLanguage;
 
   /**
-   * The video's description. @mutable youtube.videos.insert youtube.videos.update
+   * The video's description. The value has a maximum length of 5,000 characters and can contain any
+   * valid UTF-8 characters except `<` and `>`. For URLs in the description to render as clickable
+   * links in YouTube UIs, the channel must meet platform-level requirements, such as channel
+   * verification or having Advanced Features enabled. You can create video chapters by including
+   * formatted timestamps (starting at `00:00`) in the description text.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
-   * Indicates if the video is an upcoming/active live broadcast. Or it's "none" if the video is not
-   * an upcoming/active live broadcast.
+   * Output only. Indicates if the video is an upcoming or active live broadcast, or `none` if the
+   * video is not an upcoming or active live broadcast. For `video` resources, valid returned values
+   * are `live`, `none`, and `upcoming` (`completed` is not returned).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String liveBroadcastContent;
 
   /**
-   * Localized snippet selected with the hl parameter. If no such localization exists, this field is
-   * populated with the default snippet. (Read-only)
+   * Output only. Localized snippet selected with the `hl` parameter, containing either a localized
+   * title and description or the default-language metadata. Localized text is returned if the
+   * `videos.list` request specifies a supported `hl` value and localization is available in that
+   * language. Otherwise, default-language metadata is returned. Use the `localizations` object to
+   * add, update, or delete localized metadata.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -98,23 +111,31 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   private com.google.api.client.util.DateTime publishedAt;
 
   /**
-   * A list of keyword tags associated with the video. Tags may contain spaces.
+   * A list of keyword tags associated with the video. Tags can contain spaces. The value has a
+   * maximum total length of 500 characters, checked before filtering (each single-space separator
+   * between tags counts toward the limit, and tags containing spaces count as wrapped in quotation
+   * marks, adding 2 characters). Within the 500-character total limit, tags longer than 100
+   * characters, single-character ASCII or Latin-1 tags, and duplicates are silently dropped without
+   * returning an error.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<java.lang.String> tags;
 
   /**
-   * A map of thumbnail images associated with the video. For each object in the map, the key is the
-   * name of the thumbnail image, and the value is an object that contains other information about
-   * the thumbnail.
+   * Output only. A map of thumbnail images associated with the video. For each object in the map,
+   * the key is the name of the thumbnail image, and the value is an object that contains other
+   * information about the thumbnail.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ThumbnailDetails thumbnails;
 
   /**
-   * The video's title. @mutable youtube.videos.insert youtube.videos.update
+   * The video's title. The value has a maximum length of 100 characters and can contain any valid
+   * UTF-8 characters except `<` and `>`. You must set a value for this property if you call
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * and are updating the `snippet` part of a `video` resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -123,7 +144,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   /**
    * The YouTube [video
    * category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list)
-   * associated with the video.
+   * associated with the video. You must set a value for this property if you call
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * and are updating the `snippet` part of a `video` resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getCategoryId() {
@@ -133,7 +156,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   /**
    * The YouTube [video
    * category](https://developers.google.com/youtube/data/reference/rest/v3/videoCategories/list)
-   * associated with the video.
+   * associated with the video. You must set a value for this property if you call
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * and are updating the `snippet` part of a `video` resource.
    * @param categoryId categoryId or {@code null} for none
    */
   public VideoSnippet setCategoryId(java.lang.String categoryId) {
@@ -142,7 +167,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that the video was uploaded to.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that the video was
+   * uploaded to. This value can change over time, such as when a video is reassigned to a different
+   * channel (for example, a topic channel or artist channel).
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -150,7 +177,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that the video was uploaded to.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that the video was
+   * uploaded to. This value can change over time, such as when a video is reassigned to a different
+   * channel (for example, a topic channel or artist channel).
    * @param channelId channelId or {@code null} for none
    */
   public VideoSnippet setChannelId(java.lang.String channelId) {
@@ -159,7 +188,7 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Channel title for the channel that the video belongs to.
+   * Output only. Channel title for the channel that the video belongs to.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelTitle() {
@@ -167,7 +196,7 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Channel title for the channel that the video belongs to.
+   * Output only. Channel title for the channel that the video belongs to.
    * @param channelTitle channelTitle or {@code null} for none
    */
   public VideoSnippet setChannelTitle(java.lang.String channelTitle) {
@@ -176,8 +205,7 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The default_audio_language property specifies the language spoken in the video's default audio
-   * track.
+   * The language spoken in the video's default audio track.
    * @return value or {@code null} for none
    */
   public java.lang.String getDefaultAudioLanguage() {
@@ -185,8 +213,7 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The default_audio_language property specifies the language spoken in the video's default audio
-   * track.
+   * The language spoken in the video's default audio track.
    * @param defaultAudioLanguage defaultAudioLanguage or {@code null} for none
    */
   public VideoSnippet setDefaultAudioLanguage(java.lang.String defaultAudioLanguage) {
@@ -195,7 +222,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The language of the videos's default snippet.
+   * The language of the text in the `video` resource's `snippet.title` and `snippet.description`
+   * properties. This property is required when setting `localizations` on insert, or on update if
+   * the video doesn't already have a default language.
    * @return value or {@code null} for none
    */
   public java.lang.String getDefaultLanguage() {
@@ -203,7 +232,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The language of the videos's default snippet.
+   * The language of the text in the `video` resource's `snippet.title` and `snippet.description`
+   * properties. This property is required when setting `localizations` on insert, or on update if
+   * the video doesn't already have a default language.
    * @param defaultLanguage defaultLanguage or {@code null} for none
    */
   public VideoSnippet setDefaultLanguage(java.lang.String defaultLanguage) {
@@ -212,7 +243,11 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The video's description. @mutable youtube.videos.insert youtube.videos.update
+   * The video's description. The value has a maximum length of 5,000 characters and can contain any
+   * valid UTF-8 characters except `<` and `>`. For URLs in the description to render as clickable
+   * links in YouTube UIs, the channel must meet platform-level requirements, such as channel
+   * verification or having Advanced Features enabled. You can create video chapters by including
+   * formatted timestamps (starting at `00:00`) in the description text.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -220,7 +255,11 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The video's description. @mutable youtube.videos.insert youtube.videos.update
+   * The video's description. The value has a maximum length of 5,000 characters and can contain any
+   * valid UTF-8 characters except `<` and `>`. For URLs in the description to render as clickable
+   * links in YouTube UIs, the channel must meet platform-level requirements, such as channel
+   * verification or having Advanced Features enabled. You can create video chapters by including
+   * formatted timestamps (starting at `00:00`) in the description text.
    * @param description description or {@code null} for none
    */
   public VideoSnippet setDescription(java.lang.String description) {
@@ -229,8 +268,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Indicates if the video is an upcoming/active live broadcast. Or it's "none" if the video is not
-   * an upcoming/active live broadcast.
+   * Output only. Indicates if the video is an upcoming or active live broadcast, or `none` if the
+   * video is not an upcoming or active live broadcast. For `video` resources, valid returned values
+   * are `live`, `none`, and `upcoming` (`completed` is not returned).
    * @return value or {@code null} for none
    */
   public java.lang.String getLiveBroadcastContent() {
@@ -238,8 +278,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Indicates if the video is an upcoming/active live broadcast. Or it's "none" if the video is not
-   * an upcoming/active live broadcast.
+   * Output only. Indicates if the video is an upcoming or active live broadcast, or `none` if the
+   * video is not an upcoming or active live broadcast. For `video` resources, valid returned values
+   * are `live`, `none`, and `upcoming` (`completed` is not returned).
    * @param liveBroadcastContent liveBroadcastContent or {@code null} for none
    */
   public VideoSnippet setLiveBroadcastContent(java.lang.String liveBroadcastContent) {
@@ -248,8 +289,11 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Localized snippet selected with the hl parameter. If no such localization exists, this field is
-   * populated with the default snippet. (Read-only)
+   * Output only. Localized snippet selected with the `hl` parameter, containing either a localized
+   * title and description or the default-language metadata. Localized text is returned if the
+   * `videos.list` request specifies a supported `hl` value and localization is available in that
+   * language. Otherwise, default-language metadata is returned. Use the `localizations` object to
+   * add, update, or delete localized metadata.
    * @return value or {@code null} for none
    */
   public VideoLocalization getLocalized() {
@@ -257,8 +301,11 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Localized snippet selected with the hl parameter. If no such localization exists, this field is
-   * populated with the default snippet. (Read-only)
+   * Output only. Localized snippet selected with the `hl` parameter, containing either a localized
+   * title and description or the default-language metadata. Localized text is returned if the
+   * `videos.list` request specifies a supported `hl` value and localization is available in that
+   * language. Otherwise, default-language metadata is returned. Use the `localizations` object to
+   * add, update, or delete localized metadata.
    * @param localized localized or {@code null} for none
    */
   public VideoSnippet setLocalized(VideoLocalization localized) {
@@ -284,7 +331,12 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A list of keyword tags associated with the video. Tags may contain spaces.
+   * A list of keyword tags associated with the video. Tags can contain spaces. The value has a
+   * maximum total length of 500 characters, checked before filtering (each single-space separator
+   * between tags counts toward the limit, and tags containing spaces count as wrapped in quotation
+   * marks, adding 2 characters). Within the 500-character total limit, tags longer than 100
+   * characters, single-character ASCII or Latin-1 tags, and duplicates are silently dropped without
+   * returning an error.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getTags() {
@@ -292,7 +344,12 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A list of keyword tags associated with the video. Tags may contain spaces.
+   * A list of keyword tags associated with the video. Tags can contain spaces. The value has a
+   * maximum total length of 500 characters, checked before filtering (each single-space separator
+   * between tags counts toward the limit, and tags containing spaces count as wrapped in quotation
+   * marks, adding 2 characters). Within the 500-character total limit, tags longer than 100
+   * characters, single-character ASCII or Latin-1 tags, and duplicates are silently dropped without
+   * returning an error.
    * @param tags tags or {@code null} for none
    */
   public VideoSnippet setTags(java.util.List<java.lang.String> tags) {
@@ -301,9 +358,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A map of thumbnail images associated with the video. For each object in the map, the key is the
-   * name of the thumbnail image, and the value is an object that contains other information about
-   * the thumbnail.
+   * Output only. A map of thumbnail images associated with the video. For each object in the map,
+   * the key is the name of the thumbnail image, and the value is an object that contains other
+   * information about the thumbnail.
    * @return value or {@code null} for none
    */
   public ThumbnailDetails getThumbnails() {
@@ -311,9 +368,9 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A map of thumbnail images associated with the video. For each object in the map, the key is the
-   * name of the thumbnail image, and the value is an object that contains other information about
-   * the thumbnail.
+   * Output only. A map of thumbnail images associated with the video. For each object in the map,
+   * the key is the name of the thumbnail image, and the value is an object that contains other
+   * information about the thumbnail.
    * @param thumbnails thumbnails or {@code null} for none
    */
   public VideoSnippet setThumbnails(ThumbnailDetails thumbnails) {
@@ -322,7 +379,10 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The video's title. @mutable youtube.videos.insert youtube.videos.update
+   * The video's title. The value has a maximum length of 100 characters and can contain any valid
+   * UTF-8 characters except `<` and `>`. You must set a value for this property if you call
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * and are updating the `snippet` part of a `video` resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -330,7 +390,10 @@ public final class VideoSnippet extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The video's title. @mutable youtube.videos.insert youtube.videos.update
+   * The video's title. The value has a maximum length of 100 characters and can contain any valid
+   * UTF-8 characters except `<` and `>`. You must set a value for this property if you call
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * and are updating the `snippet` part of a `video` resource.
    * @param title title or {@code null} for none
    */
   public VideoSnippet setTitle(java.lang.String title) {

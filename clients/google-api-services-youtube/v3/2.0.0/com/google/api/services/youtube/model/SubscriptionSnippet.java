@@ -17,8 +17,8 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Basic details about a subscription, including title, description and thumbnails of the subscribed
- * item.
+ * Basic details about a subscription, including title, description, and thumbnails of the
+ * subscribed channel.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -31,14 +31,17 @@ package com.google.api.services.youtube.model;
 public final class SubscriptionSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID that YouTube uses to uniquely identify the subscriber's channel.
+   * The ID that YouTube uses to uniquely identify the subscriber's channel. The
+   * `snippet.resourceId` object identifies the channel that the user subscribed to. In
+   * `subscriptions.insert` requests, if this property is specified, it must match the authenticated
+   * user's channel ID.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * The subscription's details.
+   * Output only. The subscription's details.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -52,30 +55,37 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   private com.google.api.client.util.DateTime publishedAt;
 
   /**
-   * The id object contains information about the channel that the user subscribed to.
+   * The `resourceId` object contains information about the channel that the user subscribed to. For
+   * subscriptions, `resourceId.kind` is always `"youtube#channel"` and `resourceId.channelId`
+   * identifies the subscribed channel (`videoId` and `playlistId` aren't used). In
+   * `subscriptions.insert` requests, `snippet.resourceId.channelId` is required.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ResourceId resourceId;
 
   /**
-   * A map of thumbnail images associated with the video. For each object in the map, the key is the
-   * name of the thumbnail image, and the value is an object that contains other information about
-   * the thumbnail.
+   * Output only. A map of thumbnail images associated with the subscribed channel. For each object
+   * in the map, the key is the name of the thumbnail image, and the value is an object that
+   * contains the image URL. Subscriptions populate only the `default` (88x88 px), `medium` (240x240
+   * px), and `high` (800x800 px) `url` fields without `width` or `height` values.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ThumbnailDetails thumbnails;
 
   /**
-   * The subscription's title.
+   * Output only. The subscription's title.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * The ID that YouTube uses to uniquely identify the subscriber's channel.
+   * The ID that YouTube uses to uniquely identify the subscriber's channel. The
+   * `snippet.resourceId` object identifies the channel that the user subscribed to. In
+   * `subscriptions.insert` requests, if this property is specified, it must match the authenticated
+   * user's channel ID.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -83,7 +93,10 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the subscriber's channel.
+   * The ID that YouTube uses to uniquely identify the subscriber's channel. The
+   * `snippet.resourceId` object identifies the channel that the user subscribed to. In
+   * `subscriptions.insert` requests, if this property is specified, it must match the authenticated
+   * user's channel ID.
    * @param channelId channelId or {@code null} for none
    */
   public SubscriptionSnippet setChannelId(java.lang.String channelId) {
@@ -92,7 +105,7 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The subscription's details.
+   * Output only. The subscription's details.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -100,7 +113,7 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The subscription's details.
+   * Output only. The subscription's details.
    * @param description description or {@code null} for none
    */
   public SubscriptionSnippet setDescription(java.lang.String description) {
@@ -126,7 +139,10 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The id object contains information about the channel that the user subscribed to.
+   * The `resourceId` object contains information about the channel that the user subscribed to. For
+   * subscriptions, `resourceId.kind` is always `"youtube#channel"` and `resourceId.channelId`
+   * identifies the subscribed channel (`videoId` and `playlistId` aren't used). In
+   * `subscriptions.insert` requests, `snippet.resourceId.channelId` is required.
    * @return value or {@code null} for none
    */
   public ResourceId getResourceId() {
@@ -134,7 +150,10 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The id object contains information about the channel that the user subscribed to.
+   * The `resourceId` object contains information about the channel that the user subscribed to. For
+   * subscriptions, `resourceId.kind` is always `"youtube#channel"` and `resourceId.channelId`
+   * identifies the subscribed channel (`videoId` and `playlistId` aren't used). In
+   * `subscriptions.insert` requests, `snippet.resourceId.channelId` is required.
    * @param resourceId resourceId or {@code null} for none
    */
   public SubscriptionSnippet setResourceId(ResourceId resourceId) {
@@ -143,9 +162,10 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * A map of thumbnail images associated with the video. For each object in the map, the key is the
-   * name of the thumbnail image, and the value is an object that contains other information about
-   * the thumbnail.
+   * Output only. A map of thumbnail images associated with the subscribed channel. For each object
+   * in the map, the key is the name of the thumbnail image, and the value is an object that
+   * contains the image URL. Subscriptions populate only the `default` (88x88 px), `medium` (240x240
+   * px), and `high` (800x800 px) `url` fields without `width` or `height` values.
    * @return value or {@code null} for none
    */
   public ThumbnailDetails getThumbnails() {
@@ -153,9 +173,10 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * A map of thumbnail images associated with the video. For each object in the map, the key is the
-   * name of the thumbnail image, and the value is an object that contains other information about
-   * the thumbnail.
+   * Output only. A map of thumbnail images associated with the subscribed channel. For each object
+   * in the map, the key is the name of the thumbnail image, and the value is an object that
+   * contains the image URL. Subscriptions populate only the `default` (88x88 px), `medium` (240x240
+   * px), and `high` (800x800 px) `url` fields without `width` or `height` values.
    * @param thumbnails thumbnails or {@code null} for none
    */
   public SubscriptionSnippet setThumbnails(ThumbnailDetails thumbnails) {
@@ -164,7 +185,7 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The subscription's title.
+   * Output only. The subscription's title.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -172,7 +193,7 @@ public final class SubscriptionSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The subscription's title.
+   * Output only. The subscription's title.
    * @param title title or {@code null} for none
    */
   public SubscriptionSnippet setTitle(java.lang.String title) {

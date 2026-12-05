@@ -30,7 +30,7 @@ package com.google.api.services.youtube.model;
 public final class VideoContentDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The value of captions indicates whether the video has captions or not.
+   * Indicates whether captions are available for the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -44,34 +44,38 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   private ContentRating contentRating;
 
   /**
-   * The countryRestriction object contains information about the countries where a video is (or is
-   * not) viewable.
+   * The `countryRestriction` object contains information about the countries where a video is (or
+   * is not) viewable.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private AccessPolicy countryRestriction;
 
   /**
-   * The value of definition indicates whether the video is available in high definition or only in
-   * standard definition.
+   * Indicates whether the video is available in high definition (`hd`) or only in standard
+   * definition (`sd`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String definition;
 
   /**
-   * The value of dimension indicates whether the video is available in 3D or in 2D.
+   * Indicates whether the video is available in 3D or in 2D. Valid values are `2d` and `3d`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String dimension;
 
   /**
-   * The length of the video. The tag value is an ISO 8601 duration in the format PT#M#S, in which
-   * the letters PT indicate that the value specifies a period of time, and the letters M and S
-   * refer to length in minutes and seconds, respectively. The # characters preceding the M and S
-   * letters are both integers that specify the number of minutes (or seconds) of the video. For
-   * example, a value of PT15M51S indicates that the video is 15 minutes and 51 seconds long.
+   * The length of the video. The value is an [ISO
+   * 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) duration. For a video at least one
+   * minute long and less than one hour long, the duration is formatted as `PT#M#S` (`PT` indicates
+   * a period of time, and `M` and `S` specify minutes and seconds; for example, `PT15M51S`). For
+   * videos at least one hour long, the format is `PT#H#M#S`. For videos at least one day long, the
+   * format is `P#DT#H#M#S` (or `P#D` for exact whole days). Live broadcasts with zero duration
+   * return `P0D`, and upcoming or active live premieres omit this property. The returned duration
+   * might differ slightly (for example, by 1 second) from the actual playback duration due to
+   * transcoding and encoding differences.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -86,7 +90,8 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   private java.lang.Boolean hasCustomThumbnail;
 
   /**
-   * The value of is_license_content indicates whether the video is licensed content.
+   * Indicates whether the video represents licensed content, meaning that the content was uploaded
+   * to a channel linked to a YouTube content partner and then claimed by that partner.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -100,16 +105,16 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   private java.lang.String projection;
 
   /**
-   * The regionRestriction object contains information about the countries where a video is (or is
-   * not) viewable. The object will contain either the contentDetails.regionRestriction.allowed
-   * property or the contentDetails.regionRestriction.blocked property.
+   * The `regionRestriction` object contains information about the countries where a video is (or is
+   * not) viewable. The object contains either `contentDetails.regionRestriction.allowed` or
+   * `contentDetails.regionRestriction.blocked`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private VideoContentDetailsRegionRestriction regionRestriction;
 
   /**
-   * The value of captions indicates whether the video has captions or not.
+   * Indicates whether captions are available for the video.
    * @return value or {@code null} for none
    */
   public java.lang.String getCaption() {
@@ -117,7 +122,7 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of captions indicates whether the video has captions or not.
+   * Indicates whether captions are available for the video.
    * @param caption caption or {@code null} for none
    */
   public VideoContentDetails setCaption(java.lang.String caption) {
@@ -143,8 +148,8 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The countryRestriction object contains information about the countries where a video is (or is
-   * not) viewable.
+   * The `countryRestriction` object contains information about the countries where a video is (or
+   * is not) viewable.
    * @return value or {@code null} for none
    */
   public AccessPolicy getCountryRestriction() {
@@ -152,8 +157,8 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The countryRestriction object contains information about the countries where a video is (or is
-   * not) viewable.
+   * The `countryRestriction` object contains information about the countries where a video is (or
+   * is not) viewable.
    * @param countryRestriction countryRestriction or {@code null} for none
    */
   public VideoContentDetails setCountryRestriction(AccessPolicy countryRestriction) {
@@ -162,8 +167,8 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of definition indicates whether the video is available in high definition or only in
-   * standard definition.
+   * Indicates whether the video is available in high definition (`hd`) or only in standard
+   * definition (`sd`).
    * @return value or {@code null} for none
    */
   public java.lang.String getDefinition() {
@@ -171,8 +176,8 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of definition indicates whether the video is available in high definition or only in
-   * standard definition.
+   * Indicates whether the video is available in high definition (`hd`) or only in standard
+   * definition (`sd`).
    * @param definition definition or {@code null} for none
    */
   public VideoContentDetails setDefinition(java.lang.String definition) {
@@ -181,7 +186,7 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of dimension indicates whether the video is available in 3D or in 2D.
+   * Indicates whether the video is available in 3D or in 2D. Valid values are `2d` and `3d`.
    * @return value or {@code null} for none
    */
   public java.lang.String getDimension() {
@@ -189,7 +194,7 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of dimension indicates whether the video is available in 3D or in 2D.
+   * Indicates whether the video is available in 3D or in 2D. Valid values are `2d` and `3d`.
    * @param dimension dimension or {@code null} for none
    */
   public VideoContentDetails setDimension(java.lang.String dimension) {
@@ -198,11 +203,15 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The length of the video. The tag value is an ISO 8601 duration in the format PT#M#S, in which
-   * the letters PT indicate that the value specifies a period of time, and the letters M and S
-   * refer to length in minutes and seconds, respectively. The # characters preceding the M and S
-   * letters are both integers that specify the number of minutes (or seconds) of the video. For
-   * example, a value of PT15M51S indicates that the video is 15 minutes and 51 seconds long.
+   * The length of the video. The value is an [ISO
+   * 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) duration. For a video at least one
+   * minute long and less than one hour long, the duration is formatted as `PT#M#S` (`PT` indicates
+   * a period of time, and `M` and `S` specify minutes and seconds; for example, `PT15M51S`). For
+   * videos at least one hour long, the format is `PT#H#M#S`. For videos at least one day long, the
+   * format is `P#DT#H#M#S` (or `P#D` for exact whole days). Live broadcasts with zero duration
+   * return `P0D`, and upcoming or active live premieres omit this property. The returned duration
+   * might differ slightly (for example, by 1 second) from the actual playback duration due to
+   * transcoding and encoding differences.
    * @return value or {@code null} for none
    */
   public java.lang.String getDuration() {
@@ -210,11 +219,15 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The length of the video. The tag value is an ISO 8601 duration in the format PT#M#S, in which
-   * the letters PT indicate that the value specifies a period of time, and the letters M and S
-   * refer to length in minutes and seconds, respectively. The # characters preceding the M and S
-   * letters are both integers that specify the number of minutes (or seconds) of the video. For
-   * example, a value of PT15M51S indicates that the video is 15 minutes and 51 seconds long.
+   * The length of the video. The value is an [ISO
+   * 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) duration. For a video at least one
+   * minute long and less than one hour long, the duration is formatted as `PT#M#S` (`PT` indicates
+   * a period of time, and `M` and `S` specify minutes and seconds; for example, `PT15M51S`). For
+   * videos at least one hour long, the format is `PT#H#M#S`. For videos at least one day long, the
+   * format is `P#DT#H#M#S` (or `P#D` for exact whole days). Live broadcasts with zero duration
+   * return `P0D`, and upcoming or active live premieres omit this property. The returned duration
+   * might differ slightly (for example, by 1 second) from the actual playback duration due to
+   * transcoding and encoding differences.
    * @param duration duration or {@code null} for none
    */
   public VideoContentDetails setDuration(java.lang.String duration) {
@@ -242,7 +255,8 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of is_license_content indicates whether the video is licensed content.
+   * Indicates whether the video represents licensed content, meaning that the content was uploaded
+   * to a channel linked to a YouTube content partner and then claimed by that partner.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getLicensedContent() {
@@ -250,7 +264,8 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The value of is_license_content indicates whether the video is licensed content.
+   * Indicates whether the video represents licensed content, meaning that the content was uploaded
+   * to a channel linked to a YouTube content partner and then claimed by that partner.
    * @param licensedContent licensedContent or {@code null} for none
    */
   public VideoContentDetails setLicensedContent(java.lang.Boolean licensedContent) {
@@ -276,9 +291,9 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The regionRestriction object contains information about the countries where a video is (or is
-   * not) viewable. The object will contain either the contentDetails.regionRestriction.allowed
-   * property or the contentDetails.regionRestriction.blocked property.
+   * The `regionRestriction` object contains information about the countries where a video is (or is
+   * not) viewable. The object contains either `contentDetails.regionRestriction.allowed` or
+   * `contentDetails.regionRestriction.blocked`.
    * @return value or {@code null} for none
    */
   public VideoContentDetailsRegionRestriction getRegionRestriction() {
@@ -286,9 +301,9 @@ public final class VideoContentDetails extends com.google.api.client.json.Generi
   }
 
   /**
-   * The regionRestriction object contains information about the countries where a video is (or is
-   * not) viewable. The object will contain either the contentDetails.regionRestriction.allowed
-   * property or the contentDetails.regionRestriction.blocked property.
+   * The `regionRestriction` object contains information about the countries where a video is (or is
+   * not) viewable. The object contains either `contentDetails.regionRestriction.allowed` or
+   * `contentDetails.regionRestriction.blocked`.
    * @param regionRestriction regionRestriction or {@code null} for none
    */
   public VideoContentDetails setRegionRestriction(VideoContentDetailsRegionRestriction regionRestriction) {

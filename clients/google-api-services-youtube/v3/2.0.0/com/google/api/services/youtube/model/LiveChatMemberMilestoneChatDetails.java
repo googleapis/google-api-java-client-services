@@ -30,33 +30,32 @@ package com.google.api.services.youtube.model;
 public final class LiveChatMemberMilestoneChatDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The name of the Level at which the viever is a member. The Level names are defined by the
-   * YouTube channel offering the Membership. In some situations this field isn't filled.
+   * The name of the level at which the viewer is a member. Level names are defined by the YouTube
+   * channel offering the membership. In some situations this field isn't filled.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String memberLevelName;
 
   /**
-   * The total amount of months (rounded up) the viewer has been a member that granted them this
-   * Member Milestone Chat. This is the same number of months as is being displayed to YouTube
-   * users.
+   * The total number of months (rounded up) the viewer has been a member that granted them this
+   * Member Milestone Chat. This is the same number of months displayed to YouTube users.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long memberMonth;
 
   /**
-   * The comment added by the member to this Member Milestone Chat. This field is empty for messages
-   * without a comment from the member.
+   * The comment added by the member to this Member Milestone Chat. Empty for messages without a
+   * comment from the member.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String userComment;
 
   /**
-   * The name of the Level at which the viever is a member. The Level names are defined by the
-   * YouTube channel offering the Membership. In some situations this field isn't filled.
+   * The name of the level at which the viewer is a member. Level names are defined by the YouTube
+   * channel offering the membership. In some situations this field isn't filled.
    * @return value or {@code null} for none
    */
   public java.lang.String getMemberLevelName() {
@@ -64,8 +63,8 @@ public final class LiveChatMemberMilestoneChatDetails extends com.google.api.cli
   }
 
   /**
-   * The name of the Level at which the viever is a member. The Level names are defined by the
-   * YouTube channel offering the Membership. In some situations this field isn't filled.
+   * The name of the level at which the viewer is a member. Level names are defined by the YouTube
+   * channel offering the membership. In some situations this field isn't filled.
    * @param memberLevelName memberLevelName or {@code null} for none
    */
   public LiveChatMemberMilestoneChatDetails setMemberLevelName(java.lang.String memberLevelName) {
@@ -74,9 +73,8 @@ public final class LiveChatMemberMilestoneChatDetails extends com.google.api.cli
   }
 
   /**
-   * The total amount of months (rounded up) the viewer has been a member that granted them this
-   * Member Milestone Chat. This is the same number of months as is being displayed to YouTube
-   * users.
+   * The total number of months (rounded up) the viewer has been a member that granted them this
+   * Member Milestone Chat. This is the same number of months displayed to YouTube users.
    * @return value or {@code null} for none
    */
   public java.lang.Long getMemberMonth() {
@@ -84,9 +82,8 @@ public final class LiveChatMemberMilestoneChatDetails extends com.google.api.cli
   }
 
   /**
-   * The total amount of months (rounded up) the viewer has been a member that granted them this
-   * Member Milestone Chat. This is the same number of months as is being displayed to YouTube
-   * users.
+   * The total number of months (rounded up) the viewer has been a member that granted them this
+   * Member Milestone Chat. This is the same number of months displayed to YouTube users.
    * @param memberMonth memberMonth or {@code null} for none
    */
   public LiveChatMemberMilestoneChatDetails setMemberMonth(java.lang.Long memberMonth) {
@@ -95,8 +92,8 @@ public final class LiveChatMemberMilestoneChatDetails extends com.google.api.cli
   }
 
   /**
-   * The comment added by the member to this Member Milestone Chat. This field is empty for messages
-   * without a comment from the member.
+   * The comment added by the member to this Member Milestone Chat. Empty for messages without a
+   * comment from the member.
    * @return value or {@code null} for none
    */
   public java.lang.String getUserComment() {
@@ -104,8 +101,8 @@ public final class LiveChatMemberMilestoneChatDetails extends com.google.api.cli
   }
 
   /**
-   * The comment added by the member to this Member Milestone Chat. This field is empty for messages
-   * without a comment from the member.
+   * The comment added by the member to this Member Milestone Chat. Empty for messages without a
+   * comment from the member.
    * @param userComment userComment or {@code null} for none
    */
   public LiveChatMemberMilestoneChatDetails setUserComment(java.lang.String userComment) {

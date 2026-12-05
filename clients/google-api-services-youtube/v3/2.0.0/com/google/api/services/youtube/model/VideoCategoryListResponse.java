@@ -44,8 +44,7 @@ public final class VideoCategoryListResponse extends com.google.api.client.json.
   private java.lang.String eventId;
 
   /**
-   * A list of video categories that can be associated with YouTube videos. In this map, the video
-   * category ID is the map key, and its value is the corresponding videoCategory resource.
+   * A list of video categories that can be associated with YouTube videos.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -59,7 +58,7 @@ public final class VideoCategoryListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoCategoryListResponse".
+   * `"youtube#videoCategoryListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -136,8 +135,7 @@ public final class VideoCategoryListResponse extends com.google.api.client.json.
   }
 
   /**
-   * A list of video categories that can be associated with YouTube videos. In this map, the video
-   * category ID is the map key, and its value is the corresponding videoCategory resource.
+   * A list of video categories that can be associated with YouTube videos.
    * @return value or {@code null} for none
    */
   public java.util.List<VideoCategory> getItems() {
@@ -145,8 +143,7 @@ public final class VideoCategoryListResponse extends com.google.api.client.json.
   }
 
   /**
-   * A list of video categories that can be associated with YouTube videos. In this map, the video
-   * category ID is the map key, and its value is the corresponding videoCategory resource.
+   * A list of video categories that can be associated with YouTube videos.
    * @param items items or {@code null} for none
    */
   public VideoCategoryListResponse setItems(java.util.List<VideoCategory> items) {
@@ -156,7 +153,7 @@ public final class VideoCategoryListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoCategoryListResponse".
+   * `"youtube#videoCategoryListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -165,7 +162,7 @@ public final class VideoCategoryListResponse extends com.google.api.client.json.
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#videoCategoryListResponse".
+   * `"youtube#videoCategoryListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public VideoCategoryListResponse setKind(java.lang.String kind) {

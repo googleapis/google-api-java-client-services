@@ -30,8 +30,8 @@ package com.google.api.services.youtube.model;
 public final class LiveChatGiftMembershipReceivedDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID of the membership gifting message that is related to this gift membership. This ID will
-   * always refer to a message whose type is `membershipGiftingEvent`.
+   * The ID of the membership gifting message that is related to this gift membership. This ID
+   * refers to a message whose `snippet.type` is `membershipGiftingEvent`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -46,9 +46,9 @@ public final class LiveChatGiftMembershipReceivedDetails extends com.google.api.
   private java.lang.String gifterChannelId;
 
   /**
-   * The name of the Level at which the viewer is a member. This matches the
+   * The name of the level at which the viewer is a member. This matches the
    * `snippet.membershipGiftingDetails.giftMembershipsLevelName` of the associated membership
-   * gifting message. The Level names are defined by the YouTube channel offering the Membership. In
+   * gifting message. Level names are defined by the YouTube channel offering the membership. In
    * some situations this field isn't filled.
    * The value may be {@code null}.
    */
@@ -56,8 +56,8 @@ public final class LiveChatGiftMembershipReceivedDetails extends com.google.api.
   private java.lang.String memberLevelName;
 
   /**
-   * The ID of the membership gifting message that is related to this gift membership. This ID will
-   * always refer to a message whose type is `membershipGiftingEvent`.
+   * The ID of the membership gifting message that is related to this gift membership. This ID
+   * refers to a message whose `snippet.type` is `membershipGiftingEvent`.
    * @return value or {@code null} for none
    */
   public java.lang.String getAssociatedMembershipGiftingMessageId() {
@@ -65,8 +65,8 @@ public final class LiveChatGiftMembershipReceivedDetails extends com.google.api.
   }
 
   /**
-   * The ID of the membership gifting message that is related to this gift membership. This ID will
-   * always refer to a message whose type is `membershipGiftingEvent`.
+   * The ID of the membership gifting message that is related to this gift membership. This ID
+   * refers to a message whose `snippet.type` is `membershipGiftingEvent`.
    * @param associatedMembershipGiftingMessageId associatedMembershipGiftingMessageId or {@code null} for none
    */
   public LiveChatGiftMembershipReceivedDetails setAssociatedMembershipGiftingMessageId(java.lang.String associatedMembershipGiftingMessageId) {
@@ -94,9 +94,9 @@ public final class LiveChatGiftMembershipReceivedDetails extends com.google.api.
   }
 
   /**
-   * The name of the Level at which the viewer is a member. This matches the
+   * The name of the level at which the viewer is a member. This matches the
    * `snippet.membershipGiftingDetails.giftMembershipsLevelName` of the associated membership
-   * gifting message. The Level names are defined by the YouTube channel offering the Membership. In
+   * gifting message. Level names are defined by the YouTube channel offering the membership. In
    * some situations this field isn't filled.
    * @return value or {@code null} for none
    */
@@ -105,9 +105,9 @@ public final class LiveChatGiftMembershipReceivedDetails extends com.google.api.
   }
 
   /**
-   * The name of the Level at which the viewer is a member. This matches the
+   * The name of the level at which the viewer is a member. This matches the
    * `snippet.membershipGiftingDetails.giftMembershipsLevelName` of the associated membership
-   * gifting message. The Level names are defined by the YouTube channel offering the Membership. In
+   * gifting message. Level names are defined by the YouTube channel offering the membership. In
    * some situations this field isn't filled.
    * @param memberLevelName memberLevelName or {@code null} for none
    */

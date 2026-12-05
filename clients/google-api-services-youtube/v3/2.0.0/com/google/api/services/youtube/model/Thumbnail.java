@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A thumbnail is an image representing a YouTube resource.
+ * A thumbnail image representing a YouTube resource.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,7 +30,7 @@ package com.google.api.services.youtube.model;
 public final class Thumbnail extends com.google.api.client.json.GenericJson {
 
   /**
-   * (Optional) Height of the thumbnail image.
+   * The thumbnail image's height in pixels.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -44,14 +44,14 @@ public final class Thumbnail extends com.google.api.client.json.GenericJson {
   private java.lang.String url;
 
   /**
-   * (Optional) Width of the thumbnail image.
+   * The thumbnail image's width in pixels.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Long width;
 
   /**
-   * (Optional) Height of the thumbnail image.
+   * The thumbnail image's height in pixels.
    * @return value or {@code null} for none
    */
   public java.lang.Long getHeight() {
@@ -59,7 +59,7 @@ public final class Thumbnail extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * (Optional) Height of the thumbnail image.
+   * The thumbnail image's height in pixels.
    * @param height height or {@code null} for none
    */
   public Thumbnail setHeight(java.lang.Long height) {
@@ -85,7 +85,7 @@ public final class Thumbnail extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * (Optional) Width of the thumbnail image.
+   * The thumbnail image's width in pixels.
    * @return value or {@code null} for none
    */
   public java.lang.Long getWidth() {
@@ -93,7 +93,7 @@ public final class Thumbnail extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * (Optional) Width of the thumbnail image.
+   * The thumbnail image's width in pixels.
    * @param width width or {@code null} for none
    */
   public Thumbnail setWidth(java.lang.Long width) {

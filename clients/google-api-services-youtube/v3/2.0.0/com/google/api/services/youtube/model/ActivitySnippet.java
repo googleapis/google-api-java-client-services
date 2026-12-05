@@ -17,8 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Basic details about an activity, including title, description, thumbnails, activity type and
- * group. Next ID: 12
+ * Basic details about an activity, including title, description, thumbnails, and activity type.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -45,8 +44,7 @@ public final class ActivitySnippet extends com.google.api.client.json.GenericJso
   private java.lang.String channelTitle;
 
   /**
-   * The description of the resource primarily associated with the activity. @mutable
-   * youtube.activities.insert
+   * The description of the resource primarily associated with the activity.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -128,8 +126,7 @@ public final class ActivitySnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The description of the resource primarily associated with the activity. @mutable
-   * youtube.activities.insert
+   * The description of the resource primarily associated with the activity.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -137,8 +134,7 @@ public final class ActivitySnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The description of the resource primarily associated with the activity. @mutable
-   * youtube.activities.insert
+   * The description of the resource primarily associated with the activity.
    * @param description description or {@code null} for none
    */
   public ActivitySnippet setDescription(java.lang.String description) {

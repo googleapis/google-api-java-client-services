@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Schedule to insert cuepoints into a broadcast by ads automator.
+ * Schedule for inserting automated midroll ad cuepoints into a broadcast.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,16 +30,20 @@ package com.google.api.services.youtube.model;
 public final class CuepointSchedule extends com.google.api.client.json.GenericJson {
 
   /**
-   * This field is semantically required. If it is set false or not set, other fields in this
-   * message will be ignored.
+   * Whether automated midroll ad insertion is enabled (`false` by default). Required when updating
+   * `monetizationDetails` with `adsMonetizationStatus` set to `on`, except for pause-only updates
+   * that specify only `cuepointSchedule.pauseAdsUntil`. If `false`, other `cuepointSchedule` fields
+   * must be omitted.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean enabled;
 
   /**
-   * If set, automatic cuepoint insertion is paused until this timestamp ("No Ad Zone"). The value
-   * is specified in ISO 8601 format.
+   * Pauses automatic cuepoint insertion until this timestamp, in [ISO
+   * 8601](https://www.w3.org/TR/NOTE-datetime) format. The timestamp can be at most 10 minutes in
+   * the future and is valid only while the broadcast is `live` and ads automation is enabled.
+   * Setting an empty string or a past timestamp resumes automatic cuepoint insertion.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -60,8 +64,10 @@ public final class CuepointSchedule extends com.google.api.client.json.GenericJs
   private java.lang.String scheduleStrategy;
 
   /**
-   * This field is semantically required. If it is set false or not set, other fields in this
-   * message will be ignored.
+   * Whether automated midroll ad insertion is enabled (`false` by default). Required when updating
+   * `monetizationDetails` with `adsMonetizationStatus` set to `on`, except for pause-only updates
+   * that specify only `cuepointSchedule.pauseAdsUntil`. If `false`, other `cuepointSchedule` fields
+   * must be omitted.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getEnabled() {
@@ -69,8 +75,10 @@ public final class CuepointSchedule extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * This field is semantically required. If it is set false or not set, other fields in this
-   * message will be ignored.
+   * Whether automated midroll ad insertion is enabled (`false` by default). Required when updating
+   * `monetizationDetails` with `adsMonetizationStatus` set to `on`, except for pause-only updates
+   * that specify only `cuepointSchedule.pauseAdsUntil`. If `false`, other `cuepointSchedule` fields
+   * must be omitted.
    * @param enabled enabled or {@code null} for none
    */
   public CuepointSchedule setEnabled(java.lang.Boolean enabled) {
@@ -79,8 +87,10 @@ public final class CuepointSchedule extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * If set, automatic cuepoint insertion is paused until this timestamp ("No Ad Zone"). The value
-   * is specified in ISO 8601 format.
+   * Pauses automatic cuepoint insertion until this timestamp, in [ISO
+   * 8601](https://www.w3.org/TR/NOTE-datetime) format. The timestamp can be at most 10 minutes in
+   * the future and is valid only while the broadcast is `live` and ads automation is enabled.
+   * Setting an empty string or a past timestamp resumes automatic cuepoint insertion.
    * @return value or {@code null} for none
    */
   public java.lang.String getPauseAdsUntil() {
@@ -88,8 +98,10 @@ public final class CuepointSchedule extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * If set, automatic cuepoint insertion is paused until this timestamp ("No Ad Zone"). The value
-   * is specified in ISO 8601 format.
+   * Pauses automatic cuepoint insertion until this timestamp, in [ISO
+   * 8601](https://www.w3.org/TR/NOTE-datetime) format. The timestamp can be at most 10 minutes in
+   * the future and is valid only while the broadcast is `live` and ads automation is enabled.
+   * Setting an empty string or a past timestamp resumes automatic cuepoint insertion.
    * @param pauseAdsUntil pauseAdsUntil or {@code null} for none
    */
   public CuepointSchedule setPauseAdsUntil(java.lang.String pauseAdsUntil) {

@@ -17,8 +17,8 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Details about the brand partner linked to the video for Creator Initiated Linking (CIL). Next ID:
- * 6
+ * Details about the brand partner linked to the video for Creator Initiated Brand Partner Access
+ * (CI BPA).
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -31,21 +31,28 @@ package com.google.api.services.youtube.model;
 public final class BrandPartner extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. Channel handle, must begin with "@"
+   * Optional. Input only. Channel handle (must begin with `"@"`). Set either `channelId` or
+   * `channelHandle` when linking a brand partner. This field is accepted on write requests only;
+   * responses return `channelId`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelHandle;
 
   /**
-   * Required. External Channel ID, must begin with "UC"
+   * Optional. External channel ID (must begin with `"UC"`). Set either `channelId` or
+   * `channelHandle` when linking a brand partner (only `channelId` is returned in responses).
+   * Omitting both (or omitting the `brandPartner` object from the request body) when updating the
+   * `brandPartner` part removes an existing link.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * Required. Channel handle, must begin with "@"
+   * Optional. Input only. Channel handle (must begin with `"@"`). Set either `channelId` or
+   * `channelHandle` when linking a brand partner. This field is accepted on write requests only;
+   * responses return `channelId`.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelHandle() {
@@ -53,7 +60,9 @@ public final class BrandPartner extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. Channel handle, must begin with "@"
+   * Optional. Input only. Channel handle (must begin with `"@"`). Set either `channelId` or
+   * `channelHandle` when linking a brand partner. This field is accepted on write requests only;
+   * responses return `channelId`.
    * @param channelHandle channelHandle or {@code null} for none
    */
   public BrandPartner setChannelHandle(java.lang.String channelHandle) {
@@ -62,7 +71,10 @@ public final class BrandPartner extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. External Channel ID, must begin with "UC"
+   * Optional. External channel ID (must begin with `"UC"`). Set either `channelId` or
+   * `channelHandle` when linking a brand partner (only `channelId` is returned in responses).
+   * Omitting both (or omitting the `brandPartner` object from the request body) when updating the
+   * `brandPartner` part removes an existing link.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -70,7 +82,10 @@ public final class BrandPartner extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. External Channel ID, must begin with "UC"
+   * Optional. External channel ID (must begin with `"UC"`). Set either `channelId` or
+   * `channelHandle` when linking a brand partner (only `channelId` is returned in responses).
+   * Omitting both (or omitting the `brandPartner` object from the request body) when updating the
+   * `brandPartner` part removes an existing link.
    * @param channelId channelId or {@code null} for none
    */
   public BrandPartner setChannelId(java.lang.String channelId) {

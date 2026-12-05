@@ -37,7 +37,6 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
   private java.lang.String etag;
 
   /**
-   * Serialized EventId of the request which produced this response.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,15 +57,15 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentListResponse".
+   * `"youtube#commentListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -86,7 +85,6 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
   private TokenPagination tokenPagination;
 
   /**
-   * The visitorId identifies the visitor.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -110,7 +108,6 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * Serialized EventId of the request which produced this response.
    * @return value or {@code null} for none
    */
   public java.lang.String getEventId() {
@@ -118,7 +115,6 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * Serialized EventId of the request which produced this response.
    * @param eventId eventId or {@code null} for none
    */
   public CommentListResponse setEventId(java.lang.String eventId) {
@@ -145,7 +141,7 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentListResponse".
+   * `"youtube#commentListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -154,7 +150,7 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#commentListResponse".
+   * `"youtube#commentListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public CommentListResponse setKind(java.lang.String kind) {
@@ -163,8 +159,8 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -172,8 +168,8 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public CommentListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -214,7 +210,6 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * The visitorId identifies the visitor.
    * @return value or {@code null} for none
    */
   public java.lang.String getVisitorId() {
@@ -222,7 +217,6 @@ public final class CommentListResponse extends com.google.api.client.json.Generi
   }
 
   /**
-   * The visitorId identifies the visitor.
    * @param visitorId visitorId or {@code null} for none
    */
   public CommentListResponse setVisitorId(java.lang.String visitorId) {

@@ -17,7 +17,20 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Internal representation of thumbnails for a YouTube resource.
+ * Identifies different thumbnail image sizes associated with a YouTube resource. * A resource's
+ * `snippet.thumbnails` property contains the thumbnail images available for that resource, keyed by
+ * image size (`default`, `medium`, `high`, and so on). * Different resource types support different
+ * thumbnail sizes and define different dimensions for the same size name. For example, the
+ * `default` thumbnail is 120px wide and 90px tall for a video resource, and 88px wide and 88px tall
+ * for a channel resource. * Resources of the same type can expose different thumbnail sizes
+ * depending on the resolution of the original image or video. For example, higher resolution videos
+ * or custom thumbnails can support `standard`, `maxres`, `fhd`, `qhd`, or `uhd` images. * Each
+ * thumbnail object has `width` and `height` properties, though these dimensions might not be
+ * returned for every resource (for example, channel search results return only `url`). * If an
+ * uploaded thumbnail image doesn't match the required dimensions, YouTube resizes it without
+ * changing its aspect ratio. For standard videos, the image isn't cropped and might include black
+ * bars to fill the frame. For YouTube Shorts, custom thumbnail images are center-cropped to a 9:16
+ * portrait aspect ratio (up to 2160px wide and 3840px tall).
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -30,70 +43,91 @@ package com.google.api.services.youtube.model;
 public final class ThumbnailDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The default image for this resource.
+   * The default thumbnail image. For a video (or a resource that refers to a video, such as a
+   * playlist item or search result), this image is 120px wide and 90px tall. For a channel, this
+   * image is 88px wide and 88px tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key("default")
   private Thumbnail default__;
 
   /**
-   * The full high definition (1080p) quality image for this resource.
+   * The full high definition (1080p) version of the thumbnail image. This image size is available
+   * for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on
+   * the highest resolution the source image supports. This image is 1920px wide and 1080px tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Thumbnail fhd;
 
   /**
-   * The high quality image for this resource.
+   * A high resolution version of the thumbnail image. For a video (or a resource that refers to a
+   * video), this image is 480px wide and 360px tall. For a channel, this image is 800px wide and
+   * 800px tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Thumbnail high;
 
   /**
-   * The maximum resolution quality image for this resource.
+   * A high resolution (720p) version of the thumbnail image. This image size is available for some
+   * videos and other resources that refer to videos, such as playlist items or search results. This
+   * image is 1280px wide and 720px tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Thumbnail maxres;
 
   /**
-   * The medium quality image for this resource.
+   * A higher resolution version of the thumbnail image. For a video (or a resource that refers to a
+   * video), this image is 320px wide and 180px tall. For a channel, this image is 240px wide and
+   * 240px tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Thumbnail medium;
 
   /**
-   * The quad high definition (1440p / 2K) quality image for this resource.
+   * The quad high definition (1440p / 2K) version of the thumbnail image. This image size is
+   * available for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd`
+   * based on the highest resolution the source image supports. This image is 2560px wide and 1440px
+   * tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Thumbnail qhd;
 
   /**
-   * The Shorts aspect ratio (9:16) image for this resource.
+   * The Shorts aspect ratio (9:16) version of the thumbnail image. This image size is available for
+   * YouTube Shorts that have a custom thumbnail set. Its dimensions depend on the uploaded image,
+   * up to 2160px wide and 3840px tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Thumbnail shortsAspectRatio;
 
   /**
-   * The standard quality image for this resource.
+   * A higher resolution version of the thumbnail image than the `high` resolution image. This image
+   * size is available for some videos and other resources that refer to videos, such as playlist
+   * items or search results. This image is 640px wide and 480px tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Thumbnail standard;
 
   /**
-   * The ultra-high resolution (4K) quality image for this resource.
+   * The ultra-high resolution (4K) version of the thumbnail image. This image size is available for
+   * some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the
+   * highest resolution the source image supports. This image is 3840px wide and 2160px tall.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private Thumbnail uhd;
 
   /**
-   * The default image for this resource.
+   * The default thumbnail image. For a video (or a resource that refers to a video, such as a
+   * playlist item or search result), this image is 120px wide and 90px tall. For a channel, this
+   * image is 88px wide and 88px tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getDefault() {
@@ -101,7 +135,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The default image for this resource.
+   * The default thumbnail image. For a video (or a resource that refers to a video, such as a
+   * playlist item or search result), this image is 120px wide and 90px tall. For a channel, this
+   * image is 88px wide and 88px tall.
    * @param default__ default__ or {@code null} for none
    */
   public ThumbnailDetails setDefault(Thumbnail default__) {
@@ -110,7 +146,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The full high definition (1080p) quality image for this resource.
+   * The full high definition (1080p) version of the thumbnail image. This image size is available
+   * for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on
+   * the highest resolution the source image supports. This image is 1920px wide and 1080px tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getFhd() {
@@ -118,7 +156,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The full high definition (1080p) quality image for this resource.
+   * The full high definition (1080p) version of the thumbnail image. This image size is available
+   * for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on
+   * the highest resolution the source image supports. This image is 1920px wide and 1080px tall.
    * @param fhd fhd or {@code null} for none
    */
   public ThumbnailDetails setFhd(Thumbnail fhd) {
@@ -127,7 +167,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The high quality image for this resource.
+   * A high resolution version of the thumbnail image. For a video (or a resource that refers to a
+   * video), this image is 480px wide and 360px tall. For a channel, this image is 800px wide and
+   * 800px tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getHigh() {
@@ -135,7 +177,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The high quality image for this resource.
+   * A high resolution version of the thumbnail image. For a video (or a resource that refers to a
+   * video), this image is 480px wide and 360px tall. For a channel, this image is 800px wide and
+   * 800px tall.
    * @param high high or {@code null} for none
    */
   public ThumbnailDetails setHigh(Thumbnail high) {
@@ -144,7 +188,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The maximum resolution quality image for this resource.
+   * A high resolution (720p) version of the thumbnail image. This image size is available for some
+   * videos and other resources that refer to videos, such as playlist items or search results. This
+   * image is 1280px wide and 720px tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getMaxres() {
@@ -152,7 +198,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The maximum resolution quality image for this resource.
+   * A high resolution (720p) version of the thumbnail image. This image size is available for some
+   * videos and other resources that refer to videos, such as playlist items or search results. This
+   * image is 1280px wide and 720px tall.
    * @param maxres maxres or {@code null} for none
    */
   public ThumbnailDetails setMaxres(Thumbnail maxres) {
@@ -161,7 +209,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The medium quality image for this resource.
+   * A higher resolution version of the thumbnail image. For a video (or a resource that refers to a
+   * video), this image is 320px wide and 180px tall. For a channel, this image is 240px wide and
+   * 240px tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getMedium() {
@@ -169,7 +219,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The medium quality image for this resource.
+   * A higher resolution version of the thumbnail image. For a video (or a resource that refers to a
+   * video), this image is 320px wide and 180px tall. For a channel, this image is 240px wide and
+   * 240px tall.
    * @param medium medium or {@code null} for none
    */
   public ThumbnailDetails setMedium(Thumbnail medium) {
@@ -178,7 +230,10 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The quad high definition (1440p / 2K) quality image for this resource.
+   * The quad high definition (1440p / 2K) version of the thumbnail image. This image size is
+   * available for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd`
+   * based on the highest resolution the source image supports. This image is 2560px wide and 1440px
+   * tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getQhd() {
@@ -186,7 +241,10 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The quad high definition (1440p / 2K) quality image for this resource.
+   * The quad high definition (1440p / 2K) version of the thumbnail image. This image size is
+   * available for some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd`
+   * based on the highest resolution the source image supports. This image is 2560px wide and 1440px
+   * tall.
    * @param qhd qhd or {@code null} for none
    */
   public ThumbnailDetails setQhd(Thumbnail qhd) {
@@ -195,7 +253,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The Shorts aspect ratio (9:16) image for this resource.
+   * The Shorts aspect ratio (9:16) version of the thumbnail image. This image size is available for
+   * YouTube Shorts that have a custom thumbnail set. Its dimensions depend on the uploaded image,
+   * up to 2160px wide and 3840px tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getShortsAspectRatio() {
@@ -203,7 +263,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The Shorts aspect ratio (9:16) image for this resource.
+   * The Shorts aspect ratio (9:16) version of the thumbnail image. This image size is available for
+   * YouTube Shorts that have a custom thumbnail set. Its dimensions depend on the uploaded image,
+   * up to 2160px wide and 3840px tall.
    * @param shortsAspectRatio shortsAspectRatio or {@code null} for none
    */
   public ThumbnailDetails setShortsAspectRatio(Thumbnail shortsAspectRatio) {
@@ -212,7 +274,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The standard quality image for this resource.
+   * A higher resolution version of the thumbnail image than the `high` resolution image. This image
+   * size is available for some videos and other resources that refer to videos, such as playlist
+   * items or search results. This image is 640px wide and 480px tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getStandard() {
@@ -220,7 +284,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The standard quality image for this resource.
+   * A higher resolution version of the thumbnail image than the `high` resolution image. This image
+   * size is available for some videos and other resources that refer to videos, such as playlist
+   * items or search results. This image is 640px wide and 480px tall.
    * @param standard standard or {@code null} for none
    */
   public ThumbnailDetails setStandard(Thumbnail standard) {
@@ -229,7 +295,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The ultra-high resolution (4K) quality image for this resource.
+   * The ultra-high resolution (4K) version of the thumbnail image. This image size is available for
+   * some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the
+   * highest resolution the source image supports. This image is 3840px wide and 2160px tall.
    * @return value or {@code null} for none
    */
   public Thumbnail getUhd() {
@@ -237,7 +305,9 @@ public final class ThumbnailDetails extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The ultra-high resolution (4K) quality image for this resource.
+   * The ultra-high resolution (4K) version of the thumbnail image. This image size is available for
+   * some non-Shorts videos; YouTube generates at most one of `fhd`, `qhd`, or `uhd` based on the
+   * highest resolution the source image supports. This image is 3840px wide and 2160px tall.
    * @param uhd uhd or {@code null} for none
    */
   public ThumbnailDetails setUhd(Thumbnail uhd) {

@@ -30,35 +30,45 @@ package com.google.api.services.youtube.model;
 public final class PlaylistSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that published the
+   * playlist.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * The channel title of the channel that the video belongs to.
+   * Output only. The channel title of the channel that the playlist belongs to.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelTitle;
 
   /**
-   * The language of the playlist's default title and description.
+   * The language of the text in the `playlist` resource's `snippet.title` and `snippet.description`
+   * properties, specified as a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code.
+   * Required whenever `localizations` is included in the `part` parameter on `playlists.insert` and
+   * `playlists.update` requests.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String defaultLanguage;
 
   /**
-   * The playlist's description.
+   * The playlist's description. The description can be up to 5,000 characters long and can't
+   * contain HTML tags.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
-   * Localized title and description, read-only.
+   * Output only. Contains either a localized title and description for the playlist or the title
+   * and description in the playlist's default language. Localized text is returned when a
+   * [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list)
+   * request specifies the `hl` parameter and localized text is available in that language.
+   * Otherwise, metadata for the default language is returned. Use the `localizations` object to
+   * add, update, or delete localized metadata.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -72,7 +82,8 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   private com.google.api.client.util.DateTime publishedAt;
 
   /**
-   * Keyword tags associated with the playlist.
+   * Deprecated: Keyword tags associated with the playlist. YouTube no longer supports playlist
+   * keyword tags.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -91,23 +102,24 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   private java.lang.String thumbnailVideoId;
 
   /**
-   * A map of thumbnail images associated with the playlist. For each object in the map, the key is
-   * the name of the thumbnail image, and the value is an object that contains other information
-   * about the thumbnail.
+   * Output only. A map of thumbnail images associated with the playlist. For each object in the
+   * map, the key is the name of the thumbnail image, and the value is an object that contains other
+   * information about the thumbnail.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ThumbnailDetails thumbnails;
 
   /**
-   * The playlist's title.
+   * The playlist's title. The title must be 1 to 150 characters long and can't contain HTML tags.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that published the
+   * playlist.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -115,7 +127,8 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the channel that published the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that published the
+   * playlist.
    * @param channelId channelId or {@code null} for none
    */
   public PlaylistSnippet setChannelId(java.lang.String channelId) {
@@ -124,7 +137,7 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The channel title of the channel that the video belongs to.
+   * Output only. The channel title of the channel that the playlist belongs to.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelTitle() {
@@ -132,7 +145,7 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The channel title of the channel that the video belongs to.
+   * Output only. The channel title of the channel that the playlist belongs to.
    * @param channelTitle channelTitle or {@code null} for none
    */
   public PlaylistSnippet setChannelTitle(java.lang.String channelTitle) {
@@ -141,7 +154,10 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The language of the playlist's default title and description.
+   * The language of the text in the `playlist` resource's `snippet.title` and `snippet.description`
+   * properties, specified as a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code.
+   * Required whenever `localizations` is included in the `part` parameter on `playlists.insert` and
+   * `playlists.update` requests.
    * @return value or {@code null} for none
    */
   public java.lang.String getDefaultLanguage() {
@@ -149,7 +165,10 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The language of the playlist's default title and description.
+   * The language of the text in the `playlist` resource's `snippet.title` and `snippet.description`
+   * properties, specified as a [BCP-47](https://www.rfc-editor.org/info/bcp47/) language code.
+   * Required whenever `localizations` is included in the `part` parameter on `playlists.insert` and
+   * `playlists.update` requests.
    * @param defaultLanguage defaultLanguage or {@code null} for none
    */
   public PlaylistSnippet setDefaultLanguage(java.lang.String defaultLanguage) {
@@ -158,7 +177,8 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The playlist's description.
+   * The playlist's description. The description can be up to 5,000 characters long and can't
+   * contain HTML tags.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -166,7 +186,8 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The playlist's description.
+   * The playlist's description. The description can be up to 5,000 characters long and can't
+   * contain HTML tags.
    * @param description description or {@code null} for none
    */
   public PlaylistSnippet setDescription(java.lang.String description) {
@@ -175,7 +196,12 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Localized title and description, read-only.
+   * Output only. Contains either a localized title and description for the playlist or the title
+   * and description in the playlist's default language. Localized text is returned when a
+   * [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list)
+   * request specifies the `hl` parameter and localized text is available in that language.
+   * Otherwise, metadata for the default language is returned. Use the `localizations` object to
+   * add, update, or delete localized metadata.
    * @return value or {@code null} for none
    */
   public PlaylistLocalization getLocalized() {
@@ -183,7 +209,12 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Localized title and description, read-only.
+   * Output only. Contains either a localized title and description for the playlist or the title
+   * and description in the playlist's default language. Localized text is returned when a
+   * [`playlists.list`](https://developers.google.com/youtube/data/reference/rest/v3/playlists/list)
+   * request specifies the `hl` parameter and localized text is available in that language.
+   * Otherwise, metadata for the default language is returned. Use the `localizations` object to
+   * add, update, or delete localized metadata.
    * @param localized localized or {@code null} for none
    */
   public PlaylistSnippet setLocalized(PlaylistLocalization localized) {
@@ -209,7 +240,8 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Keyword tags associated with the playlist.
+   * Deprecated: Keyword tags associated with the playlist. YouTube no longer supports playlist
+   * keyword tags.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getTags() {
@@ -217,7 +249,8 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Keyword tags associated with the playlist.
+   * Deprecated: Keyword tags associated with the playlist. YouTube no longer supports playlist
+   * keyword tags.
    * @param tags tags or {@code null} for none
    */
   public PlaylistSnippet setTags(java.util.List<java.lang.String> tags) {
@@ -253,9 +286,9 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * A map of thumbnail images associated with the playlist. For each object in the map, the key is
-   * the name of the thumbnail image, and the value is an object that contains other information
-   * about the thumbnail.
+   * Output only. A map of thumbnail images associated with the playlist. For each object in the
+   * map, the key is the name of the thumbnail image, and the value is an object that contains other
+   * information about the thumbnail.
    * @return value or {@code null} for none
    */
   public ThumbnailDetails getThumbnails() {
@@ -263,9 +296,9 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * A map of thumbnail images associated with the playlist. For each object in the map, the key is
-   * the name of the thumbnail image, and the value is an object that contains other information
-   * about the thumbnail.
+   * Output only. A map of thumbnail images associated with the playlist. For each object in the
+   * map, the key is the name of the thumbnail image, and the value is an object that contains other
+   * information about the thumbnail.
    * @param thumbnails thumbnails or {@code null} for none
    */
   public PlaylistSnippet setThumbnails(ThumbnailDetails thumbnails) {
@@ -274,7 +307,7 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The playlist's title.
+   * The playlist's title. The title must be 1 to 150 characters long and can't contain HTML tags.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -282,7 +315,7 @@ public final class PlaylistSnippet extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The playlist's title.
+   * The playlist's title. The title must be 1 to 150 characters long and can't contain HTML tags.
    * @param title title or {@code null} for none
    */
   public PlaylistSnippet setTitle(java.lang.String title) {

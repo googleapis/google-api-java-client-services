@@ -30,44 +30,59 @@ package com.google.api.services.youtube.model;
 public final class MembershipsDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * Ids of all levels that the user has access to. This includes the currently active level and all
-   * other levels that are included because of a higher purchase.
+   * IDs of all membership levels that the member can access, including the active level and all
+   * lower levels included through that membership.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<java.lang.String> accessibleLevels;
 
   /**
-   * Id of the highest level that the user has access to at the moment.
+   * The ID of the highest membership level that the member channel can access. Corresponds to the
+   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
+   * property of a `membershipsLevel` resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String highestAccessibleLevel;
 
   /**
-   * Display name for the highest level that the user has access to at the moment.
+   * The display name of the highest membership level that the member channel can access.
+   * Corresponds to the `snippet.levelDetails.displayName` property of a [`membershipsLevel`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/membershipsLevels) resource. Omitted if
+   * the level isn't publicly available (for example, if it was rejected or removed).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String highestAccessibleLevelDisplayName;
 
   /**
-   * Data about memberships duration without taking into consideration pricing levels.
+   * Information about the overall duration of the member's membership without regard to pricing
+   * levels. The `membershipsDurationAtLevels` array contains duration details for each individual
+   * level the member can access. For example, suppose a member joins at level 1 in January through
+   * March, has no membership in April and May, restarts at level 1 in June, and upgrades to level 2
+   * in August. An API call in October returns: ```json "membershipsDetails": {
+   * "membershipsDuration": { "memberSince": "2020-06-01T12:00:00.000000Z",
+   * "memberTotalDurationMonths": 7 }, "membershipsDurationAtLevels": [ { "level": "level_1_ID",
+   * "memberSince": "2020-06-01T12:00:00.000000Z", "memberTotalDurationMonths": 7 }, { "level":
+   * "level_2_ID", "memberSince": "2020-08-01T12:00:00.000000Z", "memberTotalDurationMonths": 2 } ]
+   * } ```
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private MembershipsDuration membershipsDuration;
 
   /**
-   * Data about memberships duration on particular pricing levels.
+   * Duration details for each membership level that the member can access. Each item covers a level
+   * included in `accessibleLevels` for which a duration summary is available.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<MembershipsDurationAtLevel> membershipsDurationAtLevels;
 
   /**
-   * Ids of all levels that the user has access to. This includes the currently active level and all
-   * other levels that are included because of a higher purchase.
+   * IDs of all membership levels that the member can access, including the active level and all
+   * lower levels included through that membership.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getAccessibleLevels() {
@@ -75,8 +90,8 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Ids of all levels that the user has access to. This includes the currently active level and all
-   * other levels that are included because of a higher purchase.
+   * IDs of all membership levels that the member can access, including the active level and all
+   * lower levels included through that membership.
    * @param accessibleLevels accessibleLevels or {@code null} for none
    */
   public MembershipsDetails setAccessibleLevels(java.util.List<java.lang.String> accessibleLevels) {
@@ -85,7 +100,9 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Id of the highest level that the user has access to at the moment.
+   * The ID of the highest membership level that the member channel can access. Corresponds to the
+   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
+   * property of a `membershipsLevel` resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getHighestAccessibleLevel() {
@@ -93,7 +110,9 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Id of the highest level that the user has access to at the moment.
+   * The ID of the highest membership level that the member channel can access. Corresponds to the
+   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
+   * property of a `membershipsLevel` resource.
    * @param highestAccessibleLevel highestAccessibleLevel or {@code null} for none
    */
   public MembershipsDetails setHighestAccessibleLevel(java.lang.String highestAccessibleLevel) {
@@ -102,7 +121,10 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Display name for the highest level that the user has access to at the moment.
+   * The display name of the highest membership level that the member channel can access.
+   * Corresponds to the `snippet.levelDetails.displayName` property of a [`membershipsLevel`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/membershipsLevels) resource. Omitted if
+   * the level isn't publicly available (for example, if it was rejected or removed).
    * @return value or {@code null} for none
    */
   public java.lang.String getHighestAccessibleLevelDisplayName() {
@@ -110,7 +132,10 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Display name for the highest level that the user has access to at the moment.
+   * The display name of the highest membership level that the member channel can access.
+   * Corresponds to the `snippet.levelDetails.displayName` property of a [`membershipsLevel`](https:
+   * //developers.google.com/youtube/data/reference/rest/v3/membershipsLevels) resource. Omitted if
+   * the level isn't publicly available (for example, if it was rejected or removed).
    * @param highestAccessibleLevelDisplayName highestAccessibleLevelDisplayName or {@code null} for none
    */
   public MembershipsDetails setHighestAccessibleLevelDisplayName(java.lang.String highestAccessibleLevelDisplayName) {
@@ -119,7 +144,16 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Data about memberships duration without taking into consideration pricing levels.
+   * Information about the overall duration of the member's membership without regard to pricing
+   * levels. The `membershipsDurationAtLevels` array contains duration details for each individual
+   * level the member can access. For example, suppose a member joins at level 1 in January through
+   * March, has no membership in April and May, restarts at level 1 in June, and upgrades to level 2
+   * in August. An API call in October returns: ```json "membershipsDetails": {
+   * "membershipsDuration": { "memberSince": "2020-06-01T12:00:00.000000Z",
+   * "memberTotalDurationMonths": 7 }, "membershipsDurationAtLevels": [ { "level": "level_1_ID",
+   * "memberSince": "2020-06-01T12:00:00.000000Z", "memberTotalDurationMonths": 7 }, { "level":
+   * "level_2_ID", "memberSince": "2020-08-01T12:00:00.000000Z", "memberTotalDurationMonths": 2 } ]
+   * } ```
    * @return value or {@code null} for none
    */
   public MembershipsDuration getMembershipsDuration() {
@@ -127,7 +161,16 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Data about memberships duration without taking into consideration pricing levels.
+   * Information about the overall duration of the member's membership without regard to pricing
+   * levels. The `membershipsDurationAtLevels` array contains duration details for each individual
+   * level the member can access. For example, suppose a member joins at level 1 in January through
+   * March, has no membership in April and May, restarts at level 1 in June, and upgrades to level 2
+   * in August. An API call in October returns: ```json "membershipsDetails": {
+   * "membershipsDuration": { "memberSince": "2020-06-01T12:00:00.000000Z",
+   * "memberTotalDurationMonths": 7 }, "membershipsDurationAtLevels": [ { "level": "level_1_ID",
+   * "memberSince": "2020-06-01T12:00:00.000000Z", "memberTotalDurationMonths": 7 }, { "level":
+   * "level_2_ID", "memberSince": "2020-08-01T12:00:00.000000Z", "memberTotalDurationMonths": 2 } ]
+   * } ```
    * @param membershipsDuration membershipsDuration or {@code null} for none
    */
   public MembershipsDetails setMembershipsDuration(MembershipsDuration membershipsDuration) {
@@ -136,7 +179,8 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Data about memberships duration on particular pricing levels.
+   * Duration details for each membership level that the member can access. Each item covers a level
+   * included in `accessibleLevels` for which a duration summary is available.
    * @return value or {@code null} for none
    */
   public java.util.List<MembershipsDurationAtLevel> getMembershipsDurationAtLevels() {
@@ -144,7 +188,8 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * Data about memberships duration on particular pricing levels.
+   * Duration details for each membership level that the member can access. Each item covers a level
+   * included in `accessibleLevels` for which a duration summary is available.
    * @param membershipsDurationAtLevels membershipsDurationAtLevels or {@code null} for none
    */
   public MembershipsDetails setMembershipsDurationAtLevels(java.util.List<MembershipsDurationAtLevel> membershipsDurationAtLevels) {

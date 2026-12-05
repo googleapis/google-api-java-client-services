@@ -30,34 +30,43 @@ package com.google.api.services.youtube.model;
 public final class LiveChatBanSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The duration of a ban, only filled if the ban has type TEMPORARY.
+   * Optional. Input only. The duration of the ban, in seconds. Set a value for this property only
+   * if the ban's type is `temporary`; the property is ignored for `permanent` bans. Acceptable
+   * values are up to `86400` (24 hours). The default value is `300` (5 minutes).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.math.BigInteger banDurationSeconds;
 
   /**
+   * Required. Identifies the banned user. In `liveChatBans.insert` requests, set only `channelId`;
+   * the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the response.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ChannelProfileDetails bannedUserDetails;
 
   /**
-   * The chat this ban is pertinent to.
+   * Required. Input only. The live chat to which the ban applies. The live chat ID associated with
+   * a broadcast is returned in the
+   * [`liveBroadcast`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts)
+   * resource's `snippet.liveChatId` property.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String liveChatId;
 
   /**
-   * The type of ban.
+   * Required. The type of ban.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
 
   /**
-   * The duration of a ban, only filled if the ban has type TEMPORARY.
+   * Optional. Input only. The duration of the ban, in seconds. Set a value for this property only
+   * if the ban's type is `temporary`; the property is ignored for `permanent` bans. Acceptable
+   * values are up to `86400` (24 hours). The default value is `300` (5 minutes).
    * @return value or {@code null} for none
    */
   public java.math.BigInteger getBanDurationSeconds() {
@@ -65,7 +74,9 @@ public final class LiveChatBanSnippet extends com.google.api.client.json.Generic
   }
 
   /**
-   * The duration of a ban, only filled if the ban has type TEMPORARY.
+   * Optional. Input only. The duration of the ban, in seconds. Set a value for this property only
+   * if the ban's type is `temporary`; the property is ignored for `permanent` bans. Acceptable
+   * values are up to `86400` (24 hours). The default value is `300` (5 minutes).
    * @param banDurationSeconds banDurationSeconds or {@code null} for none
    */
   public LiveChatBanSnippet setBanDurationSeconds(java.math.BigInteger banDurationSeconds) {
@@ -74,6 +85,8 @@ public final class LiveChatBanSnippet extends com.google.api.client.json.Generic
   }
 
   /**
+   * Required. Identifies the banned user. In `liveChatBans.insert` requests, set only `channelId`;
+   * the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the response.
    * @return value or {@code null} for none
    */
   public ChannelProfileDetails getBannedUserDetails() {
@@ -81,6 +94,8 @@ public final class LiveChatBanSnippet extends com.google.api.client.json.Generic
   }
 
   /**
+   * Required. Identifies the banned user. In `liveChatBans.insert` requests, set only `channelId`;
+   * the API populates `channelUrl`, `displayName`, and `profileImageUrl` in the response.
    * @param bannedUserDetails bannedUserDetails or {@code null} for none
    */
   public LiveChatBanSnippet setBannedUserDetails(ChannelProfileDetails bannedUserDetails) {
@@ -89,7 +104,10 @@ public final class LiveChatBanSnippet extends com.google.api.client.json.Generic
   }
 
   /**
-   * The chat this ban is pertinent to.
+   * Required. Input only. The live chat to which the ban applies. The live chat ID associated with
+   * a broadcast is returned in the
+   * [`liveBroadcast`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts)
+   * resource's `snippet.liveChatId` property.
    * @return value or {@code null} for none
    */
   public java.lang.String getLiveChatId() {
@@ -97,7 +115,10 @@ public final class LiveChatBanSnippet extends com.google.api.client.json.Generic
   }
 
   /**
-   * The chat this ban is pertinent to.
+   * Required. Input only. The live chat to which the ban applies. The live chat ID associated with
+   * a broadcast is returned in the
+   * [`liveBroadcast`](https://developers.google.com/youtube/data/reference/rest/v3/liveBroadcasts)
+   * resource's `snippet.liveChatId` property.
    * @param liveChatId liveChatId or {@code null} for none
    */
   public LiveChatBanSnippet setLiveChatId(java.lang.String liveChatId) {
@@ -106,7 +127,7 @@ public final class LiveChatBanSnippet extends com.google.api.client.json.Generic
   }
 
   /**
-   * The type of ban.
+   * Required. The type of ban.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -114,7 +135,7 @@ public final class LiveChatBanSnippet extends com.google.api.client.json.Generic
   }
 
   /**
-   * The type of ban.
+   * Required. The type of ban.
    * @param type type or {@code null} for none
    */
   public LiveChatBanSnippet setType(java.lang.String type) {

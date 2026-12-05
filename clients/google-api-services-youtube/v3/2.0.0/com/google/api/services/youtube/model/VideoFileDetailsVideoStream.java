@@ -83,7 +83,7 @@ public final class VideoFileDetailsVideoStream extends com.google.api.client.jso
 
   /**
    * The encoded video content's width in pixels. You can calculate the video's encoding aspect
-   * ratio as width_pixels / height_pixels.
+   * ratio as `widthPixels` / `heightPixels`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -216,7 +216,7 @@ public final class VideoFileDetailsVideoStream extends com.google.api.client.jso
 
   /**
    * The encoded video content's width in pixels. You can calculate the video's encoding aspect
-   * ratio as width_pixels / height_pixels.
+   * ratio as `widthPixels` / `heightPixels`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getWidthPixels() {
@@ -225,7 +225,7 @@ public final class VideoFileDetailsVideoStream extends com.google.api.client.jso
 
   /**
    * The encoded video content's width in pixels. You can calculate the video's encoding aspect
-   * ratio as width_pixels / height_pixels.
+   * ratio as `widthPixels` / `heightPixels`.
    * @param widthPixels widthPixels or {@code null} for none
    */
   public VideoFileDetailsVideoStream setWidthPixels(java.lang.Long widthPixels) {

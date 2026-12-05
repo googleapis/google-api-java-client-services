@@ -30,14 +30,15 @@ package com.google.api.services.youtube.model;
 public final class LiveChatMessageListResponse extends com.google.api.client.json.GenericJson {
 
   /**
-   * Set when there is an active poll.
+   * The active poll, returned as a `liveChatMessage` resource whose `snippet.type` is `pollEvent`.
+   * Set when there is an active poll; at most one active poll can exist per chat.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private LiveChatMessage activePollItem;
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -51,6 +52,7 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   private java.lang.String eventId;
 
   /**
+   * A list of messages. Each item is a `liveChatMessage` resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -63,7 +65,7 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
    * `"youtube#liveChatMessageListResponse"`.
    * The value may be {@code null}.
    */
@@ -71,6 +73,9 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   private java.lang.String kind;
 
   /**
+   * The token to pass as the `pageToken` parameter to retrieve the next page of messages, or to
+   * reopen `liveChatMessages.streamList` after the server closes the stream or your client
+   * disconnects.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -91,7 +96,8 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   private PageInfo pageInfo;
 
   /**
-   * The amount of time the client should wait before polling again.
+   * The amount of time, in milliseconds, that the client should wait before polling again. Returned
+   * by `liveChatMessages.list` only; omitted by `liveChatMessages.streamList`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -111,7 +117,8 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   private java.lang.String visitorId;
 
   /**
-   * Set when there is an active poll.
+   * The active poll, returned as a `liveChatMessage` resource whose `snippet.type` is `pollEvent`.
+   * Set when there is an active poll; at most one active poll can exist per chat.
    * @return value or {@code null} for none
    */
   public LiveChatMessage getActivePollItem() {
@@ -119,7 +126,8 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
-   * Set when there is an active poll.
+   * The active poll, returned as a `liveChatMessage` resource whose `snippet.type` is `pollEvent`.
+   * Set when there is an active poll; at most one active poll can exist per chat.
    * @param activePollItem activePollItem or {@code null} for none
    */
   public LiveChatMessageListResponse setActivePollItem(LiveChatMessage activePollItem) {
@@ -128,7 +136,7 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -136,7 +144,7 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
-   * Etag of this resource.
+   * Output only. Etag of this resource.
    * @param etag etag or {@code null} for none
    */
   public LiveChatMessageListResponse setEtag(java.lang.String etag) {
@@ -162,6 +170,7 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
+   * A list of messages. Each item is a `liveChatMessage` resource.
    * @return value or {@code null} for none
    */
   public java.util.List<LiveChatMessage> getItems() {
@@ -169,6 +178,7 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
+   * A list of messages. Each item is a `liveChatMessage` resource.
    * @param items items or {@code null} for none
    */
   public LiveChatMessageListResponse setItems(java.util.List<LiveChatMessage> items) {
@@ -177,7 +187,7 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
    * `"youtube#liveChatMessageListResponse"`.
    * @return value or {@code null} for none
    */
@@ -186,7 +196,7 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
    * `"youtube#liveChatMessageListResponse"`.
    * @param kind kind or {@code null} for none
    */
@@ -196,6 +206,9 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
+   * The token to pass as the `pageToken` parameter to retrieve the next page of messages, or to
+   * reopen `liveChatMessages.streamList` after the server closes the stream or your client
+   * disconnects.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -203,6 +216,9 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
+   * The token to pass as the `pageToken` parameter to retrieve the next page of messages, or to
+   * reopen `liveChatMessages.streamList` after the server closes the stream or your client
+   * disconnects.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public LiveChatMessageListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -245,7 +261,8 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
-   * The amount of time the client should wait before polling again.
+   * The amount of time, in milliseconds, that the client should wait before polling again. Returned
+   * by `liveChatMessages.list` only; omitted by `liveChatMessages.streamList`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getPollingIntervalMillis() {
@@ -253,7 +270,8 @@ public final class LiveChatMessageListResponse extends com.google.api.client.jso
   }
 
   /**
-   * The amount of time the client should wait before polling again.
+   * The amount of time, in milliseconds, that the client should wait before polling again. Returned
+   * by `liveChatMessages.list` only; omitted by `liveChatMessages.streamList`.
    * @param pollingIntervalMillis pollingIntervalMillis or {@code null} for none
    */
   public LiveChatMessageListResponse setPollingIntervalMillis(java.lang.Long pollingIntervalMillis) {

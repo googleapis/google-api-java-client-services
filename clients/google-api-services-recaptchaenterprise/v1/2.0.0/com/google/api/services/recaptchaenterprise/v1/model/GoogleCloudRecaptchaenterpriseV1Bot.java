@@ -54,6 +54,13 @@ public final class GoogleCloudRecaptchaenterpriseV1Bot extends com.google.api.cl
   private java.lang.String name;
 
   /**
+   * Optional. Verification details and confidence tier for the bot's claimed or detected identity.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudRecaptchaenterpriseV1BotVerificationInfo verificationInfo;
+
+  /**
    * Optional. Enumerated field representing the type of bot.
    * @return value or {@code null} for none
    */
@@ -102,6 +109,23 @@ public final class GoogleCloudRecaptchaenterpriseV1Bot extends com.google.api.cl
    */
   public GoogleCloudRecaptchaenterpriseV1Bot setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * Optional. Verification details and confidence tier for the bot's claimed or detected identity.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudRecaptchaenterpriseV1BotVerificationInfo getVerificationInfo() {
+    return verificationInfo;
+  }
+
+  /**
+   * Optional. Verification details and confidence tier for the bot's claimed or detected identity.
+   * @param verificationInfo verificationInfo or {@code null} for none
+   */
+  public GoogleCloudRecaptchaenterpriseV1Bot setVerificationInfo(GoogleCloudRecaptchaenterpriseV1BotVerificationInfo verificationInfo) {
+    this.verificationInfo = verificationInfo;
     return this;
   }
 

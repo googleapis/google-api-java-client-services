@@ -49,7 +49,7 @@ public class Dataproc extends com.google.api.client.googleapis.services.json.Abs
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.2 of the Cloud Dataproc API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.3 of the Cloud Dataproc API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -19401,11 +19401,11 @@ public class Dataproc extends com.google.api.client.googleapis.services.json.Abs
            * } Similarly, to change the number of preemptible workers in a cluster to 5, the
            * update_mask parameter would be config.secondary_worker_config.num_instances, and the
            * PATCH request body would be set as follows: { "config":{ "secondaryWorkerConfig":{
-           * "numInstances":"5" } } } *Note:* Currently, only the following fields can be updated:
-           * *Mask* *Purpose* *labels* Update labels *config.worker_config.num_instances* Resize
-           * primary worker group *config.secondary_worker_config.num_instances* Resize secondary
-           * worker group config.autoscaling_config.policy_uri Use, stop using, or change
-           * autoscaling policies
+           * "numInstances":"5" } } } Wildcard * is not supported. Currently, only the following
+           * fields can be updated: labels: Updates labels config.worker_config.num_instances:
+           * Resizes primary worker group config.secondary_worker_config.num_instances: Resizes
+           * secondary worker group config.autoscaling_config.policy_uri: Uses, stops using, or
+           * changes autoscaling policies
            */
           @com.google.api.client.util.Key
           private String updateMask;
@@ -19416,10 +19416,11 @@ public class Dataproc extends com.google.api.client.googleapis.services.json.Abs
          follows: { "config":{ "workerConfig":{ "numInstances":"5" } } } Similarly, to change the number of
          preemptible workers in a cluster to 5, the update_mask parameter would be
          config.secondary_worker_config.num_instances, and the PATCH request body would be set as follows: {
-         "config":{ "secondaryWorkerConfig":{ "numInstances":"5" } } } *Note:* Currently, only the following
-         fields can be updated: *Mask* *Purpose* *labels* Update labels *config.worker_config.num_instances*
-         Resize primary worker group *config.secondary_worker_config.num_instances* Resize secondary worker
-         group config.autoscaling_config.policy_uri Use, stop using, or change autoscaling policies
+         "config":{ "secondaryWorkerConfig":{ "numInstances":"5" } } } Wildcard * is not supported.
+         Currently, only the following fields can be updated: labels: Updates labels
+         config.worker_config.num_instances: Resizes primary worker group
+         config.secondary_worker_config.num_instances: Resizes secondary worker group
+         config.autoscaling_config.policy_uri: Uses, stops using, or changes autoscaling policies
            */
           public String getUpdateMask() {
             return updateMask;
@@ -19433,11 +19434,11 @@ public class Dataproc extends com.google.api.client.googleapis.services.json.Abs
            * } Similarly, to change the number of preemptible workers in a cluster to 5, the
            * update_mask parameter would be config.secondary_worker_config.num_instances, and the
            * PATCH request body would be set as follows: { "config":{ "secondaryWorkerConfig":{
-           * "numInstances":"5" } } } *Note:* Currently, only the following fields can be updated:
-           * *Mask* *Purpose* *labels* Update labels *config.worker_config.num_instances* Resize
-           * primary worker group *config.secondary_worker_config.num_instances* Resize secondary
-           * worker group config.autoscaling_config.policy_uri Use, stop using, or change
-           * autoscaling policies
+           * "numInstances":"5" } } } Wildcard * is not supported. Currently, only the following
+           * fields can be updated: labels: Updates labels config.worker_config.num_instances:
+           * Resizes primary worker group config.secondary_worker_config.num_instances: Resizes
+           * secondary worker group config.autoscaling_config.policy_uri: Uses, stops using, or
+           * changes autoscaling policies
            */
           public Patch setUpdateMask(String updateMask) {
             this.updateMask = updateMask;

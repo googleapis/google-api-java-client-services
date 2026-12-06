@@ -30,7 +30,7 @@ package com.google.api.services.youtube.model;
 public final class MembershipsLevelSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The id of the channel that's offering channel memberships.
+   * The YouTube channel ID of the creator that owns the pricing level.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -44,7 +44,7 @@ public final class MembershipsLevelSnippet extends com.google.api.client.json.Ge
   private LevelDetails levelDetails;
 
   /**
-   * The id of the channel that's offering channel memberships.
+   * The YouTube channel ID of the creator that owns the pricing level.
    * @return value or {@code null} for none
    */
   public java.lang.String getCreatorChannelId() {
@@ -52,7 +52,7 @@ public final class MembershipsLevelSnippet extends com.google.api.client.json.Ge
   }
 
   /**
-   * The id of the channel that's offering channel memberships.
+   * The YouTube channel ID of the creator that owns the pricing level.
    * @param creatorChannelId creatorChannelId or {@code null} for none
    */
   public MembershipsLevelSnippet setCreatorChannelId(java.lang.String creatorChannelId) {

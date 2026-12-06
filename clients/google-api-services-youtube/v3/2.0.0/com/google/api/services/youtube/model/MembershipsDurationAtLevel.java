@@ -30,9 +30,9 @@ package com.google.api.services.youtube.model;
 public final class MembershipsDurationAtLevel extends com.google.api.client.json.GenericJson {
 
   /**
-   * The membership level ID. Corresponds to the
-   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
-   * property of a `membershipsLevel` resource.
+   * The membership level ID. Corresponds to the [`id`](https://developers.google.com/youtube/data/r
+   * eference/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id) property of a `membershipsLevel`
+   * resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -57,9 +57,9 @@ public final class MembershipsDurationAtLevel extends com.google.api.client.json
   private java.lang.Integer memberTotalDurationMonths;
 
   /**
-   * The membership level ID. Corresponds to the
-   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
-   * property of a `membershipsLevel` resource.
+   * The membership level ID. Corresponds to the [`id`](https://developers.google.com/youtube/data/r
+   * eference/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id) property of a `membershipsLevel`
+   * resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getLevel() {
@@ -67,9 +67,9 @@ public final class MembershipsDurationAtLevel extends com.google.api.client.json
   }
 
   /**
-   * The membership level ID. Corresponds to the
-   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
-   * property of a `membershipsLevel` resource.
+   * The membership level ID. Corresponds to the [`id`](https://developers.google.com/youtube/data/r
+   * eference/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id) property of a `membershipsLevel`
+   * resource.
    * @param level level or {@code null} for none
    */
   public MembershipsDurationAtLevel setLevel(java.lang.String level) {

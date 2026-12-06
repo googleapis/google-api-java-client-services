@@ -17,7 +17,13 @@
 package com.google.api.services.youtube.model;
 
 /**
- * An *i18nLanguage* resource identifies a UI language currently supported by YouTube.
+ * An `i18nLanguage` resource identifies an application language that the YouTube website supports.
+ * The application language can also be referred to as a UI language. For the YouTube website, an
+ * application language can be automatically selected based on Google Account settings, browser
+ * language, or IP location, or manually selected from the YouTube site footer. Each `i18nLanguage`
+ * resource identifies a language code and a localized name. The language code can be used as the
+ * value of the `hl` parameter when calling API methods such as `videoCategories.list`,
+ * `i18nRegions.list`, `videos.list`, and `channels.list`.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:

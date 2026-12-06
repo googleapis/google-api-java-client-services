@@ -44,7 +44,7 @@ public final class SearchListResponse extends com.google.api.client.json.Generic
   private java.lang.String eventId;
 
   /**
-   * Pagination information for token pagination.
+   * A list of search results that match the search criteria.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -134,7 +134,7 @@ public final class SearchListResponse extends com.google.api.client.json.Generic
   }
 
   /**
-   * Pagination information for token pagination.
+   * A list of search results that match the search criteria.
    * @return value or {@code null} for none
    */
   public java.util.List<SearchResult> getItems() {
@@ -142,7 +142,7 @@ public final class SearchListResponse extends com.google.api.client.json.Generic
   }
 
   /**
-   * Pagination information for token pagination.
+   * A list of search results that match the search criteria.
    * @param items items or {@code null} for none
    */
   public SearchListResponse setItems(java.util.List<SearchResult> items) {

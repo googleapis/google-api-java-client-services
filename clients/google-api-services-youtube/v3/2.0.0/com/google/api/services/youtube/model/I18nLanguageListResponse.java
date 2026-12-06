@@ -44,8 +44,7 @@ public final class I18nLanguageListResponse extends com.google.api.client.json.G
   private java.lang.String eventId;
 
   /**
-   * A list of supported i18n languages. In this map, the i18n language ID is the map key, and its
-   * value is the corresponding i18nLanguage resource.
+   * A list of supported i18n languages.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -66,7 +65,7 @@ public final class I18nLanguageListResponse extends com.google.api.client.json.G
   private java.lang.String kind;
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -107,8 +106,7 @@ public final class I18nLanguageListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * A list of supported i18n languages. In this map, the i18n language ID is the map key, and its
-   * value is the corresponding i18nLanguage resource.
+   * A list of supported i18n languages.
    * @return value or {@code null} for none
    */
   public java.util.List<I18nLanguage> getItems() {
@@ -116,8 +114,7 @@ public final class I18nLanguageListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * A list of supported i18n languages. In this map, the i18n language ID is the map key, and its
-   * value is the corresponding i18nLanguage resource.
+   * A list of supported i18n languages.
    * @param items items or {@code null} for none
    */
   public I18nLanguageListResponse setItems(java.util.List<I18nLanguage> items) {
@@ -145,7 +142,7 @@ public final class I18nLanguageListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @return value or {@code null} for none
    */
   public java.lang.String getVisitorId() {
@@ -153,7 +150,7 @@ public final class I18nLanguageListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @param visitorId visitorId or {@code null} for none
    */
   public I18nLanguageListResponse setVisitorId(java.lang.String visitorId) {

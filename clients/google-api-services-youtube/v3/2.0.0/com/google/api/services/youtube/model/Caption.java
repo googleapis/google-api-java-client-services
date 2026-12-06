@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *caption* resource represents a YouTube caption track. A caption track is associated with
+ * A `caption` resource represents a YouTube caption track. A caption track is associated with
  * exactly one YouTube video.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
@@ -45,14 +45,15 @@ public final class Caption extends com.google.api.client.json.GenericJson {
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#caption".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#caption"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the caption.
+   * The `snippet` object contains basic details about the caption.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -93,7 +94,8 @@ public final class Caption extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#caption".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#caption"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -101,7 +103,8 @@ public final class Caption extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#caption".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#caption"`.
    * @param kind kind or {@code null} for none
    */
   public Caption setKind(java.lang.String kind) {
@@ -110,7 +113,7 @@ public final class Caption extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the caption.
+   * The `snippet` object contains basic details about the caption.
    * @return value or {@code null} for none
    */
   public CaptionSnippet getSnippet() {
@@ -118,7 +121,7 @@ public final class Caption extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the caption.
+   * The `snippet` object contains basic details about the caption.
    * @param snippet snippet or {@code null} for none
    */
   public Caption setSnippet(CaptionSnippet snippet) {

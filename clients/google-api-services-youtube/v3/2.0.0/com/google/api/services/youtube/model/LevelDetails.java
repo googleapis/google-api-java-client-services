@@ -30,14 +30,14 @@ package com.google.api.services.youtube.model;
 public final class LevelDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The name that should be used when referring to this level.
+   * The level's display name.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String displayName;
 
   /**
-   * The name that should be used when referring to this level.
+   * The level's display name.
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayName() {
@@ -45,7 +45,7 @@ public final class LevelDetails extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The name that should be used when referring to this level.
+   * The level's display name.
    * @param displayName displayName or {@code null} for none
    */
   public LevelDetails setDisplayName(java.lang.String displayName) {

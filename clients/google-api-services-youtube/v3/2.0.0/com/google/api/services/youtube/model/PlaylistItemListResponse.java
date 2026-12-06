@@ -30,6 +30,7 @@ package com.google.api.services.youtube.model;
 public final class PlaylistItemListResponse extends com.google.api.client.json.GenericJson {
 
   /**
+   * Etag of this resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -57,15 +58,15 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistItemListResponse".
+   * `"youtube#playlistItemListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -79,7 +80,7 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
   private PageInfo pageInfo;
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * The value may be {@code null}.
    */
@@ -100,6 +101,7 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
   private java.lang.String visitorId;
 
   /**
+   * Etag of this resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -107,6 +109,7 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
   }
 
   /**
+   * Etag of this resource.
    * @param etag etag or {@code null} for none
    */
   public PlaylistItemListResponse setEtag(java.lang.String etag) {
@@ -150,7 +153,7 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistItemListResponse".
+   * `"youtube#playlistItemListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -159,7 +162,7 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#playlistItemListResponse".
+   * `"youtube#playlistItemListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public PlaylistItemListResponse setKind(java.lang.String kind) {
@@ -168,8 +171,8 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -177,8 +180,8 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the next page in
-   * the result set.
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the next page
+   * in the result set.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public PlaylistItemListResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -204,7 +207,7 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @return value or {@code null} for none
    */
@@ -213,7 +216,7 @@ public final class PlaylistItemListResponse extends com.google.api.client.json.G
   }
 
   /**
-   * The token that can be used as the value of the pageToken parameter to retrieve the previous
+   * The token that can be used as the value of the `pageToken` parameter to retrieve the previous
    * page in the result set.
    * @param prevPageToken prevPageToken or {@code null} for none
    */

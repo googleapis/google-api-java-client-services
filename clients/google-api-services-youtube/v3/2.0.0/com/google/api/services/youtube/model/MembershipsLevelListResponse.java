@@ -44,7 +44,7 @@ public final class MembershipsLevelListResponse extends com.google.api.client.js
   private java.lang.String eventId;
 
   /**
-   * A list of pricing levels offered by a creator to the fans.
+   * A list of `membershipsLevel` resources owned by the channel that authorized the API request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,14 +58,14 @@ public final class MembershipsLevelListResponse extends com.google.api.client.js
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * `"youtube#membershipsLevelListResponse"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,7 +106,7 @@ public final class MembershipsLevelListResponse extends com.google.api.client.js
   }
 
   /**
-   * A list of pricing levels offered by a creator to the fans.
+   * A list of `membershipsLevel` resources owned by the channel that authorized the API request.
    * @return value or {@code null} for none
    */
   public java.util.List<MembershipsLevel> getItems() {
@@ -114,7 +114,7 @@ public final class MembershipsLevelListResponse extends com.google.api.client.js
   }
 
   /**
-   * A list of pricing levels offered by a creator to the fans.
+   * A list of `membershipsLevel` resources owned by the channel that authorized the API request.
    * @param items items or {@code null} for none
    */
   public MembershipsLevelListResponse setItems(java.util.List<MembershipsLevel> items) {
@@ -124,7 +124,7 @@ public final class MembershipsLevelListResponse extends com.google.api.client.js
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * `"youtube#membershipsLevelListResponse"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -133,7 +133,7 @@ public final class MembershipsLevelListResponse extends com.google.api.client.js
 
   /**
    * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * `"youtube#membershipsLevelListResponse"`.
    * @param kind kind or {@code null} for none
    */
   public MembershipsLevelListResponse setKind(java.lang.String kind) {
@@ -142,7 +142,7 @@ public final class MembershipsLevelListResponse extends com.google.api.client.js
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @return value or {@code null} for none
    */
   public java.lang.String getVisitorId() {
@@ -150,7 +150,7 @@ public final class MembershipsLevelListResponse extends com.google.api.client.js
   }
 
   /**
-   * The visitorId identifies the visitor.
+   * Identifies the visitor.
    * @param visitorId visitorId or {@code null} for none
    */
   public MembershipsLevelListResponse setVisitorId(java.lang.String visitorId) {

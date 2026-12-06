@@ -58,8 +58,9 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
 
   /**
    * A [Cloud Run](https://cloud.google.com/run)
-   * [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get)
-   * Applicable only to source endpoint.
+   * [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get).
+   * Applicable to source endpoints for Cloud Run service and worker pool revisions, and to
+   * destination endpoints for Cloud Run worker pool revisions.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -274,8 +275,9 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
 
   /**
    * A [Cloud Run](https://cloud.google.com/run)
-   * [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get)
-   * Applicable only to source endpoint.
+   * [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get).
+   * Applicable to source endpoints for Cloud Run service and worker pool revisions, and to
+   * destination endpoints for Cloud Run worker pool revisions.
    * @return value or {@code null} for none
    */
   public CloudRunRevisionEndpoint getCloudRunRevision() {
@@ -284,8 +286,9 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
 
   /**
    * A [Cloud Run](https://cloud.google.com/run)
-   * [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get)
-   * Applicable only to source endpoint.
+   * [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get).
+   * Applicable to source endpoints for Cloud Run service and worker pool revisions, and to
+   * destination endpoints for Cloud Run worker pool revisions.
    * @param cloudRunRevision cloudRunRevision or {@code null} for none
    */
   public Endpoint setCloudRunRevision(CloudRunRevisionEndpoint cloudRunRevision) {

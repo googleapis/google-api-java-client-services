@@ -49,7 +49,7 @@ public class NetworkManagement extends com.google.api.client.googleapis.services
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.2 of the Network Management API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.3 of the Network Management API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -6090,17 +6090,30 @@ public class NetworkManagement extends com.google.api.client.googleapis.services
               return this;
             }
 
-            /** Required. The hostname of the MonitoringPoint, e.g. "test-vm" */
+            /**
+             * Required. The hostname of the MonitoringPoint, for example `test-vm`. Must contain
+             * only ASCII letters, digits, and hyphens. When `monitoring_point_type` is `GCE_VM`, it
+             * must also be 1-40 characters long, start with a lowercase letter, end with a
+             * lowercase letter or digit, and contain no uppercase letters.
+             */
             @com.google.api.client.util.Key
             private java.lang.String hostname;
 
-            /** Required. The hostname of the MonitoringPoint, e.g. "test-vm"
+            /** Required. The hostname of the MonitoringPoint, for example `test-vm`. Must contain only ASCII
+           letters, digits, and hyphens. When `monitoring_point_type` is `GCE_VM`, it must also be 1-40
+           characters long, start with a lowercase letter, end with a lowercase letter or digit, and contain
+           no uppercase letters.
              */
             public java.lang.String getHostname() {
               return hostname;
             }
 
-            /** Required. The hostname of the MonitoringPoint, e.g. "test-vm" */
+            /**
+             * Required. The hostname of the MonitoringPoint, for example `test-vm`. Must contain
+             * only ASCII letters, digits, and hyphens. When `monitoring_point_type` is `GCE_VM`, it
+             * must also be 1-40 characters long, start with a lowercase letter, end with a
+             * lowercase letter or digit, and contain no uppercase letters.
+             */
             public DownloadInstallScript setHostname(java.lang.String hostname) {
               this.hostname = hostname;
               return this;

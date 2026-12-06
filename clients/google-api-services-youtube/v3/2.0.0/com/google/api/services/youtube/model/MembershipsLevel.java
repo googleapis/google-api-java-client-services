@@ -17,9 +17,10 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *membershipsLevel* resource represents an offer made by YouTube creators for their fans. Users
- * can become members of the channel by joining one of the available levels. They will provide
- * recurring monetary support and receives special benefits.
+ * A `membershipsLevel` resource identifies a pricing level managed by a YouTube creator for channel
+ * memberships. Users can become channel members by joining an available level to provide recurring
+ * monetary support and receive perks. This resource is available only for the channel-memberships-
+ * enabled YouTube channel that authorized the API request.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -39,22 +40,22 @@ public final class MembershipsLevel extends com.google.api.client.json.GenericJs
   private java.lang.String etag;
 
   /**
-   * The ID that YouTube assigns to uniquely identify the memberships level.
+   * The ID that YouTube assigns to uniquely identify the membership level. This value doesn't
+   * change even if the level's display name changes.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#membershipsLevel"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the level.
+   * The `snippet` object contains basic details about the membership level.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -78,7 +79,8 @@ public final class MembershipsLevel extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The ID that YouTube assigns to uniquely identify the memberships level.
+   * The ID that YouTube assigns to uniquely identify the membership level. This value doesn't
+   * change even if the level's display name changes.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -86,7 +88,8 @@ public final class MembershipsLevel extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The ID that YouTube assigns to uniquely identify the memberships level.
+   * The ID that YouTube assigns to uniquely identify the membership level. This value doesn't
+   * change even if the level's display name changes.
    * @param id id or {@code null} for none
    */
   public MembershipsLevel setId(java.lang.String id) {
@@ -95,8 +98,7 @@ public final class MembershipsLevel extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#membershipsLevel"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -104,8 +106,7 @@ public final class MembershipsLevel extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string
-   * "youtube#membershipsLevelListResponse".
+   * Identifies what kind of resource this is. Value: the fixed string `"youtube#membershipsLevel"`.
    * @param kind kind or {@code null} for none
    */
   public MembershipsLevel setKind(java.lang.String kind) {
@@ -114,7 +115,7 @@ public final class MembershipsLevel extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The snippet object contains basic details about the level.
+   * The `snippet` object contains basic details about the membership level.
    * @return value or {@code null} for none
    */
   public MembershipsLevelSnippet getSnippet() {
@@ -122,7 +123,7 @@ public final class MembershipsLevel extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * The snippet object contains basic details about the level.
+   * The `snippet` object contains basic details about the membership level.
    * @param snippet snippet or {@code null} for none
    */
   public MembershipsLevel setSnippet(MembershipsLevelSnippet snippet) {

@@ -30,14 +30,24 @@ package com.google.api.services.youtube.model;
 public final class PlaylistItemStatus extends com.google.api.client.json.GenericJson {
 
   /**
-   * This resource's privacy status.
+   * Output only. The playlist item's privacy status. The channel that uploaded the video that the
+   * playlist item represents can set this value using either the
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * method.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String privacyStatus;
 
   /**
-   * This resource's privacy status.
+   * Output only. The playlist item's privacy status. The channel that uploaded the video that the
+   * playlist item represents can set this value using either the
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * method.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrivacyStatus() {
@@ -45,7 +55,12 @@ public final class PlaylistItemStatus extends com.google.api.client.json.Generic
   }
 
   /**
-   * This resource's privacy status.
+   * Output only. The playlist item's privacy status. The channel that uploaded the video that the
+   * playlist item represents can set this value using either the
+   * [`videos.insert`](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+   * or
+   * [`videos.update`](https://developers.google.com/youtube/data/reference/rest/v3/videos/update)
+   * method.
    * @param privacyStatus privacyStatus or {@code null} for none
    */
   public PlaylistItemStatus setPrivacyStatus(java.lang.String privacyStatus) {

@@ -30,7 +30,11 @@ package com.google.api.services.youtube.model;
 public final class CaptionSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The type of audio track associated with the caption track.
+   * The type of audio track associated with the caption track. `unknown` is the default value;
+   * `primary` corresponds to the video's primary audio track; `commentary` corresponds to an
+   * alternate audio track with commentary, such as director's commentary; `descriptive` corresponds
+   * to an alternate audio track with additional descriptive audio. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -38,19 +42,20 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The reason that YouTube failed to process the caption track. This property is only present if
-   * the state property's value is failed.
+   * the `snippet.status` property's value is `failed`. `unknownFormat` means the track's format
+   * wasn't recognized; `unsupportedFormat` means the format isn't supported; `processingFailed`
+   * means YouTube failed to process the uploaded track. This property is read-only; setting it in a
+   * `captions.insert` request fails with `400 invalidMetadata`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String failureReason;
 
   /**
-   * Indicates whether YouTube synchronized the caption track to the audio track in the video. The
-   * value will be true if a sync was explicitly requested when the caption track was uploaded. For
-   * example, when calling the captions.insert or captions.update methods, you can set the sync
-   * parameter to true to instruct YouTube to sync the uploaded track to the video. If the value is
-   * false, YouTube uses the time codes in the uploaded caption track to determine when to display
-   * captions.
+   * Indicates whether YouTube automatically synchronized the caption track to the video's audio
+   * track. If the value is `false`, YouTube uses the time codes in the uploaded caption track to
+   * determine when to display captions. This property is read-only; setting it in a
+   * `captions.insert` request fails with `400 invalidMetadata`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,24 +63,25 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * Indicates whether the track contains closed captions for the deaf and hard of hearing. The
-   * default value is false.
+   * default value is `false`. This property is read-only; setting it in a `captions.insert` request
+   * fails with `400 invalidMetadata`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isCC;
 
   /**
-   * Indicates whether the caption track is a draft. If the value is true, then the track is not
-   * publicly visible. The default value is false. @mutable youtube.captions.insert
-   * youtube.captions.update
+   * Indicates whether the caption track is a draft. If the value is `true`, then the track is not
+   * publicly visible. The default value is `false`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isDraft;
 
   /**
-   * Indicates whether caption track is formatted for "easy reader," meaning it is at a third-grade
-   * level for language learners. The default value is false.
+   * Indicates whether the caption track is formatted for "easy reader," meaning it is at a third-
+   * grade level for language learners. The default value is `false`. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -83,14 +89,16 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * Indicates whether the caption track uses large text for the vision-impaired. The default value
-   * is false.
+   * is `false`. This property is read-only; setting it in a `captions.insert` request fails with
+   * `400 invalidMetadata`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean isLarge;
 
   /**
-   * The language of the caption track. The property value is a BCP-47 language tag.
+   * The language of the caption track. The property value is a [BCP-47](https://www.rfc-
+   * editor.org/info/bcp47/) language tag.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -105,21 +113,28 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The name of the caption track. The name is intended to be visible to the user as an option
-   * during playback.
+   * during playback. The maximum supported length is 150 bytes (UTF-8 encoded).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String name;
 
   /**
-   * The caption track's status.
+   * The caption track's status. `serving` indicates the track has been processed and is available
+   * to serve (draft tracks remain hidden from viewers); `syncing` indicates the track is being
+   * processed; `failed` indicates YouTube failed to process the track. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String status;
 
   /**
-   * The caption track's type.
+   * The caption track's type. `standard` (the default) identifies a regular caption track; `ASR`
+   * identifies a track generated using automatic speech recognition; `forced` identifies a track
+   * that plays when no other track is selected in the player (for example, subtitles for an alien
+   * language). This property is read-only; setting it in a `captions.insert` request fails with
+   * `400 invalidMetadata`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -127,14 +142,17 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The ID that YouTube uses to uniquely identify the video associated with the caption track.
-   * @mutable youtube.captions.insert
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String videoId;
 
   /**
-   * The type of audio track associated with the caption track.
+   * The type of audio track associated with the caption track. `unknown` is the default value;
+   * `primary` corresponds to the video's primary audio track; `commentary` corresponds to an
+   * alternate audio track with commentary, such as director's commentary; `descriptive` corresponds
+   * to an alternate audio track with additional descriptive audio. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * @return value or {@code null} for none
    */
   public java.lang.String getAudioTrackType() {
@@ -142,7 +160,11 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The type of audio track associated with the caption track.
+   * The type of audio track associated with the caption track. `unknown` is the default value;
+   * `primary` corresponds to the video's primary audio track; `commentary` corresponds to an
+   * alternate audio track with commentary, such as director's commentary; `descriptive` corresponds
+   * to an alternate audio track with additional descriptive audio. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * @param audioTrackType audioTrackType or {@code null} for none
    */
   public CaptionSnippet setAudioTrackType(java.lang.String audioTrackType) {
@@ -152,7 +174,10 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The reason that YouTube failed to process the caption track. This property is only present if
-   * the state property's value is failed.
+   * the `snippet.status` property's value is `failed`. `unknownFormat` means the track's format
+   * wasn't recognized; `unsupportedFormat` means the format isn't supported; `processingFailed`
+   * means YouTube failed to process the uploaded track. This property is read-only; setting it in a
+   * `captions.insert` request fails with `400 invalidMetadata`.
    * @return value or {@code null} for none
    */
   public java.lang.String getFailureReason() {
@@ -161,7 +186,10 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The reason that YouTube failed to process the caption track. This property is only present if
-   * the state property's value is failed.
+   * the `snippet.status` property's value is `failed`. `unknownFormat` means the track's format
+   * wasn't recognized; `unsupportedFormat` means the format isn't supported; `processingFailed`
+   * means YouTube failed to process the uploaded track. This property is read-only; setting it in a
+   * `captions.insert` request fails with `400 invalidMetadata`.
    * @param failureReason failureReason or {@code null} for none
    */
   public CaptionSnippet setFailureReason(java.lang.String failureReason) {
@@ -170,12 +198,10 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Indicates whether YouTube synchronized the caption track to the audio track in the video. The
-   * value will be true if a sync was explicitly requested when the caption track was uploaded. For
-   * example, when calling the captions.insert or captions.update methods, you can set the sync
-   * parameter to true to instruct YouTube to sync the uploaded track to the video. If the value is
-   * false, YouTube uses the time codes in the uploaded caption track to determine when to display
-   * captions.
+   * Indicates whether YouTube automatically synchronized the caption track to the video's audio
+   * track. If the value is `false`, YouTube uses the time codes in the uploaded caption track to
+   * determine when to display captions. This property is read-only; setting it in a
+   * `captions.insert` request fails with `400 invalidMetadata`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsAutoSynced() {
@@ -183,12 +209,10 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Indicates whether YouTube synchronized the caption track to the audio track in the video. The
-   * value will be true if a sync was explicitly requested when the caption track was uploaded. For
-   * example, when calling the captions.insert or captions.update methods, you can set the sync
-   * parameter to true to instruct YouTube to sync the uploaded track to the video. If the value is
-   * false, YouTube uses the time codes in the uploaded caption track to determine when to display
-   * captions.
+   * Indicates whether YouTube automatically synchronized the caption track to the video's audio
+   * track. If the value is `false`, YouTube uses the time codes in the uploaded caption track to
+   * determine when to display captions. This property is read-only; setting it in a
+   * `captions.insert` request fails with `400 invalidMetadata`.
    * @param isAutoSynced isAutoSynced or {@code null} for none
    */
   public CaptionSnippet setIsAutoSynced(java.lang.Boolean isAutoSynced) {
@@ -198,7 +222,8 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * Indicates whether the track contains closed captions for the deaf and hard of hearing. The
-   * default value is false.
+   * default value is `false`. This property is read-only; setting it in a `captions.insert` request
+   * fails with `400 invalidMetadata`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsCC() {
@@ -207,7 +232,8 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * Indicates whether the track contains closed captions for the deaf and hard of hearing. The
-   * default value is false.
+   * default value is `false`. This property is read-only; setting it in a `captions.insert` request
+   * fails with `400 invalidMetadata`.
    * @param isCC isCC or {@code null} for none
    */
   public CaptionSnippet setIsCC(java.lang.Boolean isCC) {
@@ -216,9 +242,8 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Indicates whether the caption track is a draft. If the value is true, then the track is not
-   * publicly visible. The default value is false. @mutable youtube.captions.insert
-   * youtube.captions.update
+   * Indicates whether the caption track is a draft. If the value is `true`, then the track is not
+   * publicly visible. The default value is `false`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsDraft() {
@@ -226,9 +251,8 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Indicates whether the caption track is a draft. If the value is true, then the track is not
-   * publicly visible. The default value is false. @mutable youtube.captions.insert
-   * youtube.captions.update
+   * Indicates whether the caption track is a draft. If the value is `true`, then the track is not
+   * publicly visible. The default value is `false`.
    * @param isDraft isDraft or {@code null} for none
    */
   public CaptionSnippet setIsDraft(java.lang.Boolean isDraft) {
@@ -237,8 +261,9 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Indicates whether caption track is formatted for "easy reader," meaning it is at a third-grade
-   * level for language learners. The default value is false.
+   * Indicates whether the caption track is formatted for "easy reader," meaning it is at a third-
+   * grade level for language learners. The default value is `false`. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsEasyReader() {
@@ -246,8 +271,9 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Indicates whether caption track is formatted for "easy reader," meaning it is at a third-grade
-   * level for language learners. The default value is false.
+   * Indicates whether the caption track is formatted for "easy reader," meaning it is at a third-
+   * grade level for language learners. The default value is `false`. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * @param isEasyReader isEasyReader or {@code null} for none
    */
   public CaptionSnippet setIsEasyReader(java.lang.Boolean isEasyReader) {
@@ -257,7 +283,8 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * Indicates whether the caption track uses large text for the vision-impaired. The default value
-   * is false.
+   * is `false`. This property is read-only; setting it in a `captions.insert` request fails with
+   * `400 invalidMetadata`.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getIsLarge() {
@@ -266,7 +293,8 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * Indicates whether the caption track uses large text for the vision-impaired. The default value
-   * is false.
+   * is `false`. This property is read-only; setting it in a `captions.insert` request fails with
+   * `400 invalidMetadata`.
    * @param isLarge isLarge or {@code null} for none
    */
   public CaptionSnippet setIsLarge(java.lang.Boolean isLarge) {
@@ -275,7 +303,8 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The language of the caption track. The property value is a BCP-47 language tag.
+   * The language of the caption track. The property value is a [BCP-47](https://www.rfc-
+   * editor.org/info/bcp47/) language tag.
    * @return value or {@code null} for none
    */
   public java.lang.String getLanguage() {
@@ -283,7 +312,8 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The language of the caption track. The property value is a BCP-47 language tag.
+   * The language of the caption track. The property value is a [BCP-47](https://www.rfc-
+   * editor.org/info/bcp47/) language tag.
    * @param language language or {@code null} for none
    */
   public CaptionSnippet setLanguage(java.lang.String language) {
@@ -310,7 +340,7 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The name of the caption track. The name is intended to be visible to the user as an option
-   * during playback.
+   * during playback. The maximum supported length is 150 bytes (UTF-8 encoded).
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -319,7 +349,7 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The name of the caption track. The name is intended to be visible to the user as an option
-   * during playback.
+   * during playback. The maximum supported length is 150 bytes (UTF-8 encoded).
    * @param name name or {@code null} for none
    */
   public CaptionSnippet setName(java.lang.String name) {
@@ -328,7 +358,10 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The caption track's status.
+   * The caption track's status. `serving` indicates the track has been processed and is available
+   * to serve (draft tracks remain hidden from viewers); `syncing` indicates the track is being
+   * processed; `failed` indicates YouTube failed to process the track. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * @return value or {@code null} for none
    */
   public java.lang.String getStatus() {
@@ -336,7 +369,10 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The caption track's status.
+   * The caption track's status. `serving` indicates the track has been processed and is available
+   * to serve (draft tracks remain hidden from viewers); `syncing` indicates the track is being
+   * processed; `failed` indicates YouTube failed to process the track. This property is read-only;
+   * setting it in a `captions.insert` request fails with `400 invalidMetadata`.
    * @param status status or {@code null} for none
    */
   public CaptionSnippet setStatus(java.lang.String status) {
@@ -345,7 +381,11 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The caption track's type.
+   * The caption track's type. `standard` (the default) identifies a regular caption track; `ASR`
+   * identifies a track generated using automatic speech recognition; `forced` identifies a track
+   * that plays when no other track is selected in the player (for example, subtitles for an alien
+   * language). This property is read-only; setting it in a `captions.insert` request fails with
+   * `400 invalidMetadata`.
    * @return value or {@code null} for none
    */
   public java.lang.String getTrackKind() {
@@ -353,7 +393,11 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The caption track's type.
+   * The caption track's type. `standard` (the default) identifies a regular caption track; `ASR`
+   * identifies a track generated using automatic speech recognition; `forced` identifies a track
+   * that plays when no other track is selected in the player (for example, subtitles for an alien
+   * language). This property is read-only; setting it in a `captions.insert` request fails with
+   * `400 invalidMetadata`.
    * @param trackKind trackKind or {@code null} for none
    */
   public CaptionSnippet setTrackKind(java.lang.String trackKind) {
@@ -363,7 +407,6 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The ID that YouTube uses to uniquely identify the video associated with the caption track.
-   * @mutable youtube.captions.insert
    * @return value or {@code null} for none
    */
   public java.lang.String getVideoId() {
@@ -372,7 +415,6 @@ public final class CaptionSnippet extends com.google.api.client.json.GenericJson
 
   /**
    * The ID that YouTube uses to uniquely identify the video associated with the caption track.
-   * @mutable youtube.captions.insert
    * @param videoId videoId or {@code null} for none
    */
   public CaptionSnippet setVideoId(java.lang.String videoId) {

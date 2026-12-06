@@ -30,35 +30,31 @@ package com.google.api.services.youtube.model;
 public final class PlaylistItemContentDetails extends com.google.api.client.json.GenericJson {
 
   /**
-   * The time, measured in seconds from the start of the video, when the video should stop playing.
-   * (The playlist owner can specify the times when the video should start and stop playing when the
-   * video is played in the context of the playlist.) By default, assume that the video.endTime is
-   * the end of the video.
+   * Deprecated: This property is ignored if set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String endAt;
 
   /**
-   * A user-generated note for this item.
+   * A user-generated note for this item. The property value has a maximum length of 280 characters.
+   * Set this property using `playlistItems.update`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String note;
 
   /**
-   * The time, measured in seconds from the start of the video, when the video should start playing.
-   * (The playlist owner can specify the times when the video should start and stop playing when the
-   * video is played in the context of the playlist.) The default value is 0.
+   * Deprecated: This property is ignored if set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String startAt;
 
   /**
-   * The ID that YouTube uses to uniquely identify a video. To [retrieve the `video`
-   * resource](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), set the id
-   * query parameter to this value in your API request.
+   * Output only. The ID that YouTube uses to uniquely identify a video. To retrieve the
+   * [`video`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) resource,
+   * set the `id` query parameter to this value in your API request.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -72,10 +68,7 @@ public final class PlaylistItemContentDetails extends com.google.api.client.json
   private com.google.api.client.util.DateTime videoPublishedAt;
 
   /**
-   * The time, measured in seconds from the start of the video, when the video should stop playing.
-   * (The playlist owner can specify the times when the video should start and stop playing when the
-   * video is played in the context of the playlist.) By default, assume that the video.endTime is
-   * the end of the video.
+   * Deprecated: This property is ignored if set.
    * @return value or {@code null} for none
    */
   public java.lang.String getEndAt() {
@@ -83,10 +76,7 @@ public final class PlaylistItemContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The time, measured in seconds from the start of the video, when the video should stop playing.
-   * (The playlist owner can specify the times when the video should start and stop playing when the
-   * video is played in the context of the playlist.) By default, assume that the video.endTime is
-   * the end of the video.
+   * Deprecated: This property is ignored if set.
    * @param endAt endAt or {@code null} for none
    */
   public PlaylistItemContentDetails setEndAt(java.lang.String endAt) {
@@ -95,7 +85,8 @@ public final class PlaylistItemContentDetails extends com.google.api.client.json
   }
 
   /**
-   * A user-generated note for this item.
+   * A user-generated note for this item. The property value has a maximum length of 280 characters.
+   * Set this property using `playlistItems.update`.
    * @return value or {@code null} for none
    */
   public java.lang.String getNote() {
@@ -103,7 +94,8 @@ public final class PlaylistItemContentDetails extends com.google.api.client.json
   }
 
   /**
-   * A user-generated note for this item.
+   * A user-generated note for this item. The property value has a maximum length of 280 characters.
+   * Set this property using `playlistItems.update`.
    * @param note note or {@code null} for none
    */
   public PlaylistItemContentDetails setNote(java.lang.String note) {
@@ -112,9 +104,7 @@ public final class PlaylistItemContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The time, measured in seconds from the start of the video, when the video should start playing.
-   * (The playlist owner can specify the times when the video should start and stop playing when the
-   * video is played in the context of the playlist.) The default value is 0.
+   * Deprecated: This property is ignored if set.
    * @return value or {@code null} for none
    */
   public java.lang.String getStartAt() {
@@ -122,9 +112,7 @@ public final class PlaylistItemContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The time, measured in seconds from the start of the video, when the video should start playing.
-   * (The playlist owner can specify the times when the video should start and stop playing when the
-   * video is played in the context of the playlist.) The default value is 0.
+   * Deprecated: This property is ignored if set.
    * @param startAt startAt or {@code null} for none
    */
   public PlaylistItemContentDetails setStartAt(java.lang.String startAt) {
@@ -133,9 +121,9 @@ public final class PlaylistItemContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify a video. To [retrieve the `video`
-   * resource](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), set the id
-   * query parameter to this value in your API request.
+   * Output only. The ID that YouTube uses to uniquely identify a video. To retrieve the
+   * [`video`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) resource,
+   * set the `id` query parameter to this value in your API request.
    * @return value or {@code null} for none
    */
   public java.lang.String getVideoId() {
@@ -143,9 +131,9 @@ public final class PlaylistItemContentDetails extends com.google.api.client.json
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify a video. To [retrieve the `video`
-   * resource](https://developers.google.com/youtube/data/reference/rest/v3/videos/list), set the id
-   * query parameter to this value in your API request.
+   * Output only. The ID that YouTube uses to uniquely identify a video. To retrieve the
+   * [`video`](https://developers.google.com/youtube/data/reference/rest/v3/videos/list) resource,
+   * set the `id` query parameter to this value in your API request.
    * @param videoId videoId or {@code null} for none
    */
   public PlaylistItemContentDetails setVideoId(java.lang.String videoId) {

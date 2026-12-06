@@ -17,7 +17,7 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Specifies who is allowed to train on the video.
+ * Specifies who is allowed to train AI models on a YouTube video.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -37,15 +37,20 @@ public final class VideoTrainability extends com.google.api.client.json.GenericJ
   private java.lang.String etag;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoTrainability".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#videoTrainability"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * Specifies who is allowed to train on the video. Valid values are: - a single string "all" - a
-   * single string "none" - a list of allowed parties
+   * Specifies who is allowed to train AI models on the video. Valid values are: * A single string
+   * `"All"`, indicating that any third party can use the video for training. * A single string
+   * `"None"`, indicating that the video isn't permitted for training. The API also returns
+   * `["None"]` when a video has no third-party training setting enabled (the default), isn't found,
+   * or isn't accessible. * A list of allowed third-party company names (for example, `"Amazon"`,
+   * `"Meta"`, or `"OpenAI"`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -76,7 +81,8 @@ public final class VideoTrainability extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoTrainability".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#videoTrainability"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -84,7 +90,8 @@ public final class VideoTrainability extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#videoTrainability".
+   * Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#videoTrainability"`.
    * @param kind kind or {@code null} for none
    */
   public VideoTrainability setKind(java.lang.String kind) {
@@ -93,8 +100,12 @@ public final class VideoTrainability extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Specifies who is allowed to train on the video. Valid values are: - a single string "all" - a
-   * single string "none" - a list of allowed parties
+   * Specifies who is allowed to train AI models on the video. Valid values are: * A single string
+   * `"All"`, indicating that any third party can use the video for training. * A single string
+   * `"None"`, indicating that the video isn't permitted for training. The API also returns
+   * `["None"]` when a video has no third-party training setting enabled (the default), isn't found,
+   * or isn't accessible. * A list of allowed third-party company names (for example, `"Amazon"`,
+   * `"Meta"`, or `"OpenAI"`).
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getPermitted() {
@@ -102,8 +113,12 @@ public final class VideoTrainability extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Specifies who is allowed to train on the video. Valid values are: - a single string "all" - a
-   * single string "none" - a list of allowed parties
+   * Specifies who is allowed to train AI models on the video. Valid values are: * A single string
+   * `"All"`, indicating that any third party can use the video for training. * A single string
+   * `"None"`, indicating that the video isn't permitted for training. The API also returns
+   * `["None"]` when a video has no third-party training setting enabled (the default), isn't found,
+   * or isn't accessible. * A list of allowed third-party company names (for example, `"Amazon"`,
+   * `"Meta"`, or `"OpenAI"`).
    * @param permitted permitted or {@code null} for none
    */
   public VideoTrainability setPermitted(java.util.List<java.lang.String> permitted) {

@@ -30,21 +30,23 @@ package com.google.api.services.youtube.model;
 public final class I18nLanguageSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * A short BCP-47 code that uniquely identifies a language.
+   * A BCP-47 code that uniquely identifies a language.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String hl;
 
   /**
-   * The human-readable name of the language in the language itself.
+   * The human-readable name of the language as written in the language specified by the
+   * `i18nLanguages.list` method's [`hl`](https://developers.google.com/youtube/data/reference/rest/
+   * v3/i18nLanguages/list#body.QUERY_PARAMETERS.hl) parameter.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String name;
 
   /**
-   * A short BCP-47 code that uniquely identifies a language.
+   * A BCP-47 code that uniquely identifies a language.
    * @return value or {@code null} for none
    */
   public java.lang.String getHl() {
@@ -52,7 +54,7 @@ public final class I18nLanguageSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * A short BCP-47 code that uniquely identifies a language.
+   * A BCP-47 code that uniquely identifies a language.
    * @param hl hl or {@code null} for none
    */
   public I18nLanguageSnippet setHl(java.lang.String hl) {
@@ -61,7 +63,9 @@ public final class I18nLanguageSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The human-readable name of the language in the language itself.
+   * The human-readable name of the language as written in the language specified by the
+   * `i18nLanguages.list` method's [`hl`](https://developers.google.com/youtube/data/reference/rest/
+   * v3/i18nLanguages/list#body.QUERY_PARAMETERS.hl) parameter.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -69,7 +73,9 @@ public final class I18nLanguageSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The human-readable name of the language in the language itself.
+   * The human-readable name of the language as written in the language specified by the
+   * `i18nLanguages.list` method's [`hl`](https://developers.google.com/youtube/data/reference/rest/
+   * v3/i18nLanguages/list#body.QUERY_PARAMETERS.hl) parameter.
    * @param name name or {@code null} for none
    */
   public I18nLanguageSnippet setName(java.lang.String name) {

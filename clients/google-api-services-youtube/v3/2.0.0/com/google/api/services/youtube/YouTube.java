@@ -680,14 +680,18 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
   public class Captions {
 
     /**
-     * Deletes a resource.
+     * Deletes a specified caption track. If successful, this method returns an HTTP `204 No Content`
+     * response with an empty body. For method-specific error responses, see [captions.delete errors](ht
+     * tps://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.delet
+     * e). For code examples, see [captions.delete code snippets](https://developers.google.com/youtube/
+     * data/code_samples/code_snippets?method=captions.delete).
      *
      * Create a request for the method "captions.delete".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
      *
-     * @param id
+     * @param id Required. Identifies the caption track to delete, using the `id` property from a `caption` resource.
      * @return the request
      */
     public Delete delete(java.lang.String id) throws java.io.IOException {
@@ -701,7 +705,11 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/captions";
 
       /**
-       * Deletes a resource.
+       * Deletes a specified caption track. If successful, this method returns an HTTP `204 No Content`
+       * response with an empty body. For method-specific error responses, see [captions.delete errors](
+       * https://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.d
+       * elete). For code examples, see [captions.delete code snippets](https://developers.google.com/yo
+       * utube/data/code_samples/code_snippets?method=captions.delete).
        *
        * Create a request for the method "captions.delete".
        *
@@ -710,7 +718,7 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
        * be called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param id
+       * @param id Required. Identifies the caption track to delete, using the `id` property from a `caption` resource.
        * @since 1.13
        */
       protected Delete(java.lang.String id) {
@@ -773,16 +781,24 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
         return (Delete) super.setUploadProtocol(uploadProtocol);
       }
 
+      /**
+       * Required. Identifies the caption track to delete, using the `id` property from a `caption`
+       * resource.
+       */
       @com.google.api.client.util.Key
       private java.lang.String id;
 
-      /**
-
+      /** Required. Identifies the caption track to delete, using the `id` property from a `caption`
+     resource.
        */
       public java.lang.String getId() {
         return id;
       }
 
+      /**
+       * Required. Identifies the caption track to delete, using the `id` property from a `caption`
+       * resource.
+       */
       public Delete setId(java.lang.String id) {
         this.id = id;
         return this;
@@ -805,42 +821,28 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The actual CMS account that the user authenticates with must be linked to the specified YouTube
-    * content owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an authorized request.
+     Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf
+     of the specified content owner, allowing partners that manage multiple channels to authenticate
+     once and access data for linked channels.
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       public Delete setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -853,14 +855,22 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
     }
     /**
-     * Downloads a caption track.
+     * Downloads a caption track. On success, the HTTP response body contains the raw binary caption
+     * file (`Content-Type: application/octet-stream`) rather than a JSON object. By default, the track
+     * is returned in its original format (`sbv` for `ASR` tracks) unless `tfmt` is specified, and in
+     * its original language unless `tlang` is specified. Calling this method requires permission to
+     * edit the video's captions. For method-specific error responses, see [captions.download errors](ht
+     * tps://developers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.downl
+     * oad). For code examples, see [captions.download code snippets](https://developers.google.com/yout
+     * ube/data/code_samples/code_snippets?method=captions.download).
      *
      * Create a request for the method "captions.download".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link Download#execute()} method to invoke the remote operation.
      *
-     * @param id The ID of the caption track to download, required for One Platform.
+     * @param id Required. Identifies the caption track to download, using the `id` property from a `caption`
+     *        resource.
      * @return the request
      */
     public Download download(java.lang.String id) throws java.io.IOException {
@@ -874,7 +884,14 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/captions/{id}";
 
       /**
-       * Downloads a caption track.
+       * Downloads a caption track. On success, the HTTP response body contains the raw binary caption
+       * file (`Content-Type: application/octet-stream`) rather than a JSON object. By default, the
+       * track is returned in its original format (`sbv` for `ASR` tracks) unless `tfmt` is specified,
+       * and in its original language unless `tlang` is specified. Calling this method requires
+       * permission to edit the video's captions. For method-specific error responses, see
+       * [captions.download errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#
+       * captions_youtube.captions.download). For code examples, see [captions.download code snippets](h
+       * ttps://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.download).
        *
        * Create a request for the method "captions.download".
        *
@@ -884,7 +901,8 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * Download#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
        * must be called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param id The ID of the caption track to download, required for One Platform.
+       * @param id Required. Identifies the caption track to download, using the `id` property from a `caption`
+     *        resource.
        * @since 1.13
        */
       protected Download(java.lang.String id) {
@@ -981,17 +999,24 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
         return (Download) super.setUploadProtocol(uploadProtocol);
       }
 
-      /** The ID of the caption track to download, required for One Platform. */
+      /**
+       * Required. Identifies the caption track to download, using the `id` property from a
+       * `caption` resource.
+       */
       @com.google.api.client.util.Key
       private java.lang.String id;
 
-      /** The ID of the caption track to download, required for One Platform.
+      /** Required. Identifies the caption track to download, using the `id` property from a `caption`
+     resource.
        */
       public java.lang.String getId() {
         return id;
       }
 
-      /** The ID of the caption track to download, required for One Platform. */
+      /**
+       * Required. Identifies the caption track to download, using the `id` property from a
+       * `caption` resource.
+       */
       public Download setId(java.lang.String id) {
         this.id = id;
         return this;
@@ -1014,75 +1039,81 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The actual CMS account that the user authenticates with must be linked to the specified YouTube
-    * content owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an authorized request.
+     Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf
+     of the specified content owner, allowing partners that manage multiple channels to authenticate
+     once and access data for linked channels.
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       public Download setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
         return this;
       }
 
-      /** Convert the captions into this format. Supported options are sbv, srt, and vtt. */
+      /**
+       * Converts the caption track into a specific format. If omitted, the track is returned in its
+       * original format (`sbv` for `ASR` tracks). Supported values (case-insensitive) are `sbv`
+       * (SubViewer), `scc` (Scenarist Closed Caption), `srt` (SubRip), `ttml` (Timed Text Markup
+       * Language), and `vtt` (WebVTT).
+       */
       @com.google.api.client.util.Key
       private java.lang.String tfmt;
 
-      /** Convert the captions into this format. Supported options are sbv, srt, and vtt.
+      /** Converts the caption track into a specific format. If omitted, the track is returned in its
+     original format (`sbv` for `ASR` tracks). Supported values (case-insensitive) are `sbv`
+     (SubViewer), `scc` (Scenarist Closed Caption), `srt` (SubRip), `ttml` (Timed Text Markup Language),
+     and `vtt` (WebVTT).
        */
       public java.lang.String getTfmt() {
         return tfmt;
       }
 
-      /** Convert the captions into this format. Supported options are sbv, srt, and vtt. */
+      /**
+       * Converts the caption track into a specific format. If omitted, the track is returned in its
+       * original format (`sbv` for `ASR` tracks). Supported values (case-insensitive) are `sbv`
+       * (SubViewer), `scc` (Scenarist Closed Caption), `srt` (SubRip), `ttml` (Timed Text Markup
+       * Language), and `vtt` (WebVTT).
+       */
       public Download setTfmt(java.lang.String tfmt) {
         this.tfmt = tfmt;
         return this;
       }
 
-      /** tlang is the language code; machine translate the captions into this language. */
+      /**
+       * Specifies a supported [BCP-47](https://www.rfc-editor.org/info/bcp47/) language tag to
+       * machine-translate the caption track into that language.
+       */
       @com.google.api.client.util.Key
       private java.lang.String tlang;
 
-      /** tlang is the language code; machine translate the captions into this language.
+      /** Specifies a supported [BCP-47](https://www.rfc-editor.org/info/bcp47/) language tag to machine-
+     translate the caption track into that language.
        */
       public java.lang.String getTlang() {
         return tlang;
       }
 
-      /** tlang is the language code; machine translate the captions into this language. */
+      /**
+       * Specifies a supported [BCP-47](https://www.rfc-editor.org/info/bcp47/) language tag to
+       * machine-translate the caption track into that language.
+       */
       public Download setTlang(java.lang.String tlang) {
         this.tlang = tlang;
         return this;
@@ -1094,15 +1125,27 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
     }
     /**
-     * Inserts a new resource into this collection.
+     * Uploads a caption track. This method requires a media upload. Send the request to the upload URI;
+     * metadata-only requests to the metadata URI fail with `400 contentRequired`. Uploaded files must
+     * include timing information and conform to these constraints: * **Maximum file size:** 20 MiB
+     * (files over 20 MiB up to the 100 MiB upload endpoint limit fail with `503 backendError`; files
+     * over 100 MiB fail with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`,
+     * `application/octet-stream`, `*` In the `Caption` request body, specify values for
+     * `snippet.videoId`, `snippet.language`, and `snippet.name` (up to 150 UTF-8 bytes). You can
+     * optionally set `snippet.isDraft`. Setting any other `snippet` property fails with `400
+     * invalidMetadata`. For method-specific error responses, see [captions.insert errors](https://devel
+     * opers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.insert). For
+     * code examples, see [captions.insert code snippets](https://developers.google.com/youtube/data/cod
+     * e_samples/code_snippets?method=captions.insert).
      *
      * Create a request for the method "captions.insert".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link Insert#execute()} method to invoke the remote operation.
      *
-     * @param part The *part* parameter specifies the caption resource parts that the API response will include. Set
-     *        the parameter value to snippet.
+     * @param part Required. Specifies the `caption` resource parts that the API response includes. Set the value to
+     *        `snippet` (or `id,snippet`); `snippet` is required because the request body includes the
+     *        `snippet` object.
      * @param content the {@link com.google.api.services.youtube.model.Caption}
      * @return the request
      */
@@ -1113,7 +1156,18 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
     }
 
     /**
-     * Inserts a new resource into this collection.
+     * Uploads a caption track. This method requires a media upload. Send the request to the upload URI;
+     * metadata-only requests to the metadata URI fail with `400 contentRequired`. Uploaded files must
+     * include timing information and conform to these constraints: * **Maximum file size:** 20 MiB
+     * (files over 20 MiB up to the 100 MiB upload endpoint limit fail with `503 backendError`; files
+     * over 100 MiB fail with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`,
+     * `application/octet-stream`, `*` In the `Caption` request body, specify values for
+     * `snippet.videoId`, `snippet.language`, and `snippet.name` (up to 150 UTF-8 bytes). You can
+     * optionally set `snippet.isDraft`. Setting any other `snippet` property fails with `400
+     * invalidMetadata`. For method-specific error responses, see [captions.insert errors](https://devel
+     * opers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.insert). For
+     * code examples, see [captions.insert code snippets](https://developers.google.com/youtube/data/cod
+     * e_samples/code_snippets?method=captions.insert).
      *
      * Create a request for the method "captions.insert".
      *
@@ -1124,8 +1178,9 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
      * This method should be used for uploading media content.
      * </p>
      *
-     * @param part The *part* parameter specifies the caption resource parts that the API response will include. Set
-     *        the parameter value to snippet.
+     * @param part Required. Specifies the `caption` resource parts that the API response includes. Set the value to
+     *        `snippet` (or `id,snippet`); `snippet` is required because the request body includes the
+     *        `snippet` object.
      * @param content the {@link com.google.api.services.youtube.model.Caption} media metadata or {@code null} if none
      * @param mediaContent The media HTTP content.
      * @return the request
@@ -1142,7 +1197,18 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/captions";
 
       /**
-       * Inserts a new resource into this collection.
+       * Uploads a caption track. This method requires a media upload. Send the request to the upload
+       * URI; metadata-only requests to the metadata URI fail with `400 contentRequired`. Uploaded files
+       * must include timing information and conform to these constraints: * **Maximum file size:** 20
+       * MiB (files over 20 MiB up to the 100 MiB upload endpoint limit fail with `503 backendError`;
+       * files over 100 MiB fail with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`,
+       * `application/octet-stream`, `*` In the `Caption` request body, specify values for
+       * `snippet.videoId`, `snippet.language`, and `snippet.name` (up to 150 UTF-8 bytes). You can
+       * optionally set `snippet.isDraft`. Setting any other `snippet` property fails with `400
+       * invalidMetadata`. For method-specific error responses, see [captions.insert errors](https://dev
+       * elopers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.insert). For
+       * code examples, see [captions.insert code snippets](https://developers.google.com/youtube/data/c
+       * ode_samples/code_snippets?method=captions.insert).
        *
        * Create a request for the method "captions.insert".
        *
@@ -1151,8 +1217,9 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * Insert#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
        * be called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param part The *part* parameter specifies the caption resource parts that the API response will include. Set
-     *        the parameter value to snippet.
+       * @param part Required. Specifies the `caption` resource parts that the API response includes. Set the value to
+     *        `snippet` (or `id,snippet`); `snippet` is required because the request body includes the
+     *        `snippet` object.
        * @param content the {@link com.google.api.services.youtube.model.Caption}
        * @since 1.13
        */
@@ -1162,7 +1229,18 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * Inserts a new resource into this collection.
+       * Uploads a caption track. This method requires a media upload. Send the request to the upload
+       * URI; metadata-only requests to the metadata URI fail with `400 contentRequired`. Uploaded files
+       * must include timing information and conform to these constraints: * **Maximum file size:** 20
+       * MiB (files over 20 MiB up to the 100 MiB upload endpoint limit fail with `503 backendError`;
+       * files over 100 MiB fail with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`,
+       * `application/octet-stream`, `*` In the `Caption` request body, specify values for
+       * `snippet.videoId`, `snippet.language`, and `snippet.name` (up to 150 UTF-8 bytes). You can
+       * optionally set `snippet.isDraft`. Setting any other `snippet` property fails with `400
+       * invalidMetadata`. For method-specific error responses, see [captions.insert errors](https://dev
+       * elopers.google.com/youtube/data/reference/rest/v3/errors#captions_youtube.captions.insert). For
+       * code examples, see [captions.insert code snippets](https://developers.google.com/youtube/data/c
+       * ode_samples/code_snippets?method=captions.insert).
        *
        * Create a request for the method "captions.insert".
        *
@@ -1175,8 +1253,9 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * This constructor should be used for uploading media content.
        * </p>
        *
-       * @param part The *part* parameter specifies the caption resource parts that the API response will include. Set
-     *        the parameter value to snippet.
+       * @param part Required. Specifies the `caption` resource parts that the API response includes. Set the value to
+     *        `snippet` (or `id,snippet`); `snippet` is required because the request body includes the
+     *        `snippet` object.
        * @param content the {@link com.google.api.services.youtube.model.Caption} media metadata or {@code null} if none
        * @param mediaContent The media HTTP content.
        * @since 1.13
@@ -1244,22 +1323,25 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *part* parameter specifies the caption resource parts that the API response will
-       * include. Set the parameter value to snippet.
+       * Required. Specifies the `caption` resource parts that the API response includes. Set the
+       * value to `snippet` (or `id,snippet`); `snippet` is required because the request body
+       * includes the `snippet` object.
        */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> part;
 
-      /** The *part* parameter specifies the caption resource parts that the API response will include. Set
-     the parameter value to snippet.
+      /** Required. Specifies the `caption` resource parts that the API response includes. Set the value to
+     `snippet` (or `id,snippet`); `snippet` is required because the request body includes the `snippet`
+     object.
        */
       public java.util.List<java.lang.String> getPart() {
         return part;
       }
 
       /**
-       * The *part* parameter specifies the caption resource parts that the API response will
-       * include. Set the parameter value to snippet.
+       * Required. Specifies the `caption` resource parts that the API response includes. Set the
+       * value to `snippet` (or `id,snippet`); `snippet` is required because the request body
+       * includes the `snippet` object.
        */
       public Insert setPart(java.util.List<java.lang.String> part) {
         this.part = part;
@@ -1283,42 +1365,28 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The actual CMS account that the user authenticates with must be linked to the specified YouTube
-    * content owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an authorized request.
+     Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf
+     of the specified content owner, allowing partners that manage multiple channels to authenticate
+     once and access data for linked channels.
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       public Insert setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -1326,21 +1394,22 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * Extra parameter to allow automatically syncing the uploaded caption/transcript with the
-       * audio.
+       * Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files
+       * must include timing information.
        */
       @com.google.api.client.util.Key
       private java.lang.Boolean sync;
 
-      /** Extra parameter to allow automatically syncing the uploaded caption/transcript with the audio.
+      /** Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files must
+     include timing information.
        */
       public java.lang.Boolean getSync() {
         return sync;
       }
 
       /**
-       * Extra parameter to allow automatically syncing the uploaded caption/transcript with the
-       * audio.
+       * Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files
+       * must include timing information.
        */
       public Insert setSync(java.lang.Boolean sync) {
         this.sync = sync;
@@ -1353,17 +1422,25 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
     }
     /**
-     * Retrieves a list of resources, possibly filtered.
+     * Returns a list of caption tracks that are associated with a specified video. The API response
+     * doesn't contain the actual captions; call `captions.download` to retrieve a caption track.
+     * Unauthenticated requests (using an API key) can list servable, non-draft tracks on public videos.
+     * Retrieving tracks for private or unlisted videos, or viewing draft or non-servable tracks,
+     * requires OAuth 2.0 authorization by a user with access to the video's captions (such as the video
+     * owner). Callers without that access receive `404 videoNotFound` for private or unlisted videos,
+     * and draft or non-servable tracks are omitted for public videos. For method-specific error
+     * responses, see [captions.list errors](https://developers.google.com/youtube/data/reference/rest/v
+     * 3/errors#captions_youtube.captions.list). For code examples, see [captions.list code snippets](ht
+     * tps://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.list).
      *
      * Create a request for the method "captions.list".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link List#execute()} method to invoke the remote operation.
      *
-     * @param part The *part* parameter specifies a comma-separated list of one or more caption resource parts that the
-     *        API response will include. The part names that you can include in the parameter value are
-     *        id and snippet.
-     * @param videoId Returns the captions for the specified video.
+     * @param part Required. Specifies a comma-separated list of one or more `caption` resource parts that the API
+     *        response includes. Valid values are `id` and `snippet`.
+     * @param videoId Required. Specifies the YouTube video ID of the video for which the API returns caption tracks.
      * @return the request
      */
     public List list(java.util.List<java.lang.String> part, java.lang.String videoId) throws java.io.IOException {
@@ -1377,7 +1454,17 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/captions";
 
       /**
-       * Retrieves a list of resources, possibly filtered.
+       * Returns a list of caption tracks that are associated with a specified video. The API response
+       * doesn't contain the actual captions; call `captions.download` to retrieve a caption track.
+       * Unauthenticated requests (using an API key) can list servable, non-draft tracks on public
+       * videos. Retrieving tracks for private or unlisted videos, or viewing draft or non-servable
+       * tracks, requires OAuth 2.0 authorization by a user with access to the video's captions (such as
+       * the video owner). Callers without that access receive `404 videoNotFound` for private or
+       * unlisted videos, and draft or non-servable tracks are omitted for public videos. For method-
+       * specific error responses, see [captions.list errors](https://developers.google.com/youtube/data
+       * /reference/rest/v3/errors#captions_youtube.captions.list). For code examples, see
+       * [captions.list code snippets](https://developers.google.com/youtube/data/code_samples/code_snip
+       * pets?method=captions.list).
        *
        * Create a request for the method "captions.list".
        *
@@ -1386,10 +1473,9 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
        * called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param part The *part* parameter specifies a comma-separated list of one or more caption resource parts that the
-     *        API response will include. The part names that you can include in the parameter value are
-     *        id and snippet.
-       * @param videoId Returns the captions for the specified video.
+       * @param part Required. Specifies a comma-separated list of one or more `caption` resource parts that the API
+     *        response includes. Valid values are `id` and `snippet`.
+       * @param videoId Required. Specifies the YouTube video ID of the video for which the API returns caption tracks.
        * @since 1.13
        */
       protected List(java.util.List<java.lang.String> part, java.lang.String videoId) {
@@ -1464,58 +1550,68 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *part* parameter specifies a comma-separated list of one or more caption resource parts
-       * that the API response will include. The part names that you can include in the parameter
-       * value are id and snippet.
+       * Required. Specifies a comma-separated list of one or more `caption` resource parts that the
+       * API response includes. Valid values are `id` and `snippet`.
        */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> part;
 
-      /** The *part* parameter specifies a comma-separated list of one or more caption resource parts that
-     the API response will include. The part names that you can include in the parameter value are id
-     and snippet.
+      /** Required. Specifies a comma-separated list of one or more `caption` resource parts that the API
+     response includes. Valid values are `id` and `snippet`.
        */
       public java.util.List<java.lang.String> getPart() {
         return part;
       }
 
       /**
-       * The *part* parameter specifies a comma-separated list of one or more caption resource parts
-       * that the API response will include. The part names that you can include in the parameter
-       * value are id and snippet.
+       * Required. Specifies a comma-separated list of one or more `caption` resource parts that the
+       * API response includes. Valid values are `id` and `snippet`.
        */
       public List setPart(java.util.List<java.lang.String> part) {
         this.part = part;
         return this;
       }
 
-      /** Returns the captions for the specified video. */
+      /**
+       * Required. Specifies the YouTube video ID of the video for which the API returns caption
+       * tracks.
+       */
       @com.google.api.client.util.Key
       private java.lang.String videoId;
 
-      /** Returns the captions for the specified video.
+      /** Required. Specifies the YouTube video ID of the video for which the API returns caption tracks.
        */
       public java.lang.String getVideoId() {
         return videoId;
       }
 
-      /** Returns the captions for the specified video. */
+      /**
+       * Required. Specifies the YouTube video ID of the video for which the API returns caption
+       * tracks.
+       */
       public List setVideoId(java.lang.String videoId) {
         this.videoId = videoId;
         return this;
       }
 
-      /** Returns the captions with the given IDs for Stubby or Apiary. */
+      /**
+       * Specifies one or more IDs identifying the `caption` resources to retrieve. Each ID must
+       * identify a caption track associated with the specified `videoId`.
+       */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> id;
 
-      /** Returns the captions with the given IDs for Stubby or Apiary.
+      /** Specifies one or more IDs identifying the `caption` resources to retrieve. Each ID must identify a
+     caption track associated with the specified `videoId`.
        */
       public java.util.List<java.lang.String> getId() {
         return id;
       }
 
-      /** Returns the captions with the given IDs for Stubby or Apiary. */
+      /**
+       * Specifies one or more IDs identifying the `caption` resources to retrieve. Each ID must
+       * identify a caption track associated with the specified `videoId`.
+       */
       public List setId(java.util.List<java.lang.String> id) {
         this.id = id;
         return this;
@@ -1538,42 +1634,28 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The actual CMS account that the user authenticates with must be linked to the specified YouTube
-    * content owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an authorized request.
+     Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf
+     of the specified content owner, allowing partners that manage multiple channels to authenticate
+     once and access data for linked channels.
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       public List setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -1586,16 +1668,29 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
     }
     /**
-     * Updates an existing resource.
+     * Updates a caption track. You can change the track's draft status, upload a new caption file for
+     * the track, or both. When uploading a replacement caption file, the file must include timing
+     * information and conform to these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB
+     * up to the 100 MiB upload endpoint limit fail with `503 backendError`; files over 100 MiB fail
+     * with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`, `application/octet-
+     * stream`, `*` In the `Caption` request body, specify `id` to identify the track. Only
+     * `snippet.isDraft` is writable; other `snippet` properties are ignored, and omitting
+     * `snippet.isDraft` preserves its existing value. Uploading a replacement file for an automatic
+     * speech recognition (`ASR`) track fails with `403 forbidden`. For method-specific error responses,
+     * see [captions.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#
+     * captions_youtube.captions.update). For code examples, see [captions.update code snippets](https:/
+     * /developers.google.com/youtube/data/code_samples/code_snippets?method=captions.update).
      *
      * Create a request for the method "captions.update".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link Update#execute()} method to invoke the remote operation.
      *
-     * @param part The *part* parameter specifies a comma-separated list of one or more caption resource parts that the
-     *        API response will include. The part names that you can include in the parameter value are
-     *        id and snippet.
+     * @param part Required. Identifies both the properties that the write operation sets and the properties that the
+     *        API response includes. Set the value to `snippet` (or `id,snippet`) whenever the request
+     *        body includes the `snippet` object, such as when updating `snippet.isDraft`; otherwise,
+     *        the request fails with `400 unexpectedPart`. If the body omits `snippet`, set the value to
+     *        `id`. Valid values are `id` and `snippet`.
      * @param content the {@link com.google.api.services.youtube.model.Caption}
      * @return the request
      */
@@ -1606,7 +1701,18 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
     }
 
     /**
-     * Updates an existing resource.
+     * Updates a caption track. You can change the track's draft status, upload a new caption file for
+     * the track, or both. When uploading a replacement caption file, the file must include timing
+     * information and conform to these constraints: * **Maximum file size:** 20 MiB (files over 20 MiB
+     * up to the 100 MiB upload endpoint limit fail with `503 backendError`; files over 100 MiB fail
+     * with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`, `application/octet-
+     * stream`, `*` In the `Caption` request body, specify `id` to identify the track. Only
+     * `snippet.isDraft` is writable; other `snippet` properties are ignored, and omitting
+     * `snippet.isDraft` preserves its existing value. Uploading a replacement file for an automatic
+     * speech recognition (`ASR`) track fails with `403 forbidden`. For method-specific error responses,
+     * see [captions.update errors](https://developers.google.com/youtube/data/reference/rest/v3/errors#
+     * captions_youtube.captions.update). For code examples, see [captions.update code snippets](https:/
+     * /developers.google.com/youtube/data/code_samples/code_snippets?method=captions.update).
      *
      * Create a request for the method "captions.update".
      *
@@ -1617,9 +1723,11 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
      * This method should be used for uploading media content.
      * </p>
      *
-     * @param part The *part* parameter specifies a comma-separated list of one or more caption resource parts that the
-     *        API response will include. The part names that you can include in the parameter value are
-     *        id and snippet.
+     * @param part Required. Identifies both the properties that the write operation sets and the properties that the
+     *        API response includes. Set the value to `snippet` (or `id,snippet`) whenever the request
+     *        body includes the `snippet` object, such as when updating `snippet.isDraft`; otherwise,
+     *        the request fails with `400 unexpectedPart`. If the body omits `snippet`, set the value to
+     *        `id`. Valid values are `id` and `snippet`.
      * @param content the {@link com.google.api.services.youtube.model.Caption} media metadata or {@code null} if none
      * @param mediaContent The media HTTP content.
      * @return the request
@@ -1636,7 +1744,19 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/captions";
 
       /**
-       * Updates an existing resource.
+       * Updates a caption track. You can change the track's draft status, upload a new caption file for
+       * the track, or both. When uploading a replacement caption file, the file must include timing
+       * information and conform to these constraints: * **Maximum file size:** 20 MiB (files over 20
+       * MiB up to the 100 MiB upload endpoint limit fail with `503 backendError`; files over 100 MiB
+       * fail with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`,
+       * `application/octet-stream`, `*` In the `Caption` request body, specify `id` to identify the
+       * track. Only `snippet.isDraft` is writable; other `snippet` properties are ignored, and omitting
+       * `snippet.isDraft` preserves its existing value. Uploading a replacement file for an automatic
+       * speech recognition (`ASR`) track fails with `403 forbidden`. For method-specific error
+       * responses, see [captions.update errors](https://developers.google.com/youtube/data/reference/re
+       * st/v3/errors#captions_youtube.captions.update). For code examples, see [captions.update code sn
+       * ippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.u
+       * pdate).
        *
        * Create a request for the method "captions.update".
        *
@@ -1645,9 +1765,11 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * Update#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
        * be called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param part The *part* parameter specifies a comma-separated list of one or more caption resource parts that the
-     *        API response will include. The part names that you can include in the parameter value are
-     *        id and snippet.
+       * @param part Required. Identifies both the properties that the write operation sets and the properties that the
+     *        API response includes. Set the value to `snippet` (or `id,snippet`) whenever the request
+     *        body includes the `snippet` object, such as when updating `snippet.isDraft`; otherwise,
+     *        the request fails with `400 unexpectedPart`. If the body omits `snippet`, set the value to
+     *        `id`. Valid values are `id` and `snippet`.
        * @param content the {@link com.google.api.services.youtube.model.Caption}
        * @since 1.13
        */
@@ -1659,7 +1781,19 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * Updates an existing resource.
+       * Updates a caption track. You can change the track's draft status, upload a new caption file for
+       * the track, or both. When uploading a replacement caption file, the file must include timing
+       * information and conform to these constraints: * **Maximum file size:** 20 MiB (files over 20
+       * MiB up to the 100 MiB upload endpoint limit fail with `503 backendError`; files over 100 MiB
+       * fail with `413 uploadTooLarge`) * **Accepted media MIME types:** `text/xml`,
+       * `application/octet-stream`, `*` In the `Caption` request body, specify `id` to identify the
+       * track. Only `snippet.isDraft` is writable; other `snippet` properties are ignored, and omitting
+       * `snippet.isDraft` preserves its existing value. Uploading a replacement file for an automatic
+       * speech recognition (`ASR`) track fails with `403 forbidden`. For method-specific error
+       * responses, see [captions.update errors](https://developers.google.com/youtube/data/reference/re
+       * st/v3/errors#captions_youtube.captions.update). For code examples, see [captions.update code sn
+       * ippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=captions.u
+       * pdate).
        *
        * Create a request for the method "captions.update".
        *
@@ -1672,9 +1806,11 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * This constructor should be used for uploading media content.
        * </p>
        *
-       * @param part The *part* parameter specifies a comma-separated list of one or more caption resource parts that the
-     *        API response will include. The part names that you can include in the parameter value are
-     *        id and snippet.
+       * @param part Required. Identifies both the properties that the write operation sets and the properties that the
+     *        API response includes. Set the value to `snippet` (or `id,snippet`) whenever the request
+     *        body includes the `snippet` object, such as when updating `snippet.isDraft`; otherwise,
+     *        the request fails with `400 unexpectedPart`. If the body omits `snippet`, set the value to
+     *        `id`. Valid values are `id` and `snippet`.
        * @param content the {@link com.google.api.services.youtube.model.Caption} media metadata or {@code null} if none
        * @param mediaContent The media HTTP content.
        * @since 1.13
@@ -1742,25 +1878,31 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *part* parameter specifies a comma-separated list of one or more caption resource parts
-       * that the API response will include. The part names that you can include in the parameter
-       * value are id and snippet.
+       * Required. Identifies both the properties that the write operation sets and the properties
+       * that the API response includes. Set the value to `snippet` (or `id,snippet`) whenever the
+       * request body includes the `snippet` object, such as when updating `snippet.isDraft`;
+       * otherwise, the request fails with `400 unexpectedPart`. If the body omits `snippet`, set
+       * the value to `id`. Valid values are `id` and `snippet`.
        */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> part;
 
-      /** The *part* parameter specifies a comma-separated list of one or more caption resource parts that
-     the API response will include. The part names that you can include in the parameter value are id
-     and snippet.
+      /** Required. Identifies both the properties that the write operation sets and the properties that the
+     API response includes. Set the value to `snippet` (or `id,snippet`) whenever the request body
+     includes the `snippet` object, such as when updating `snippet.isDraft`; otherwise, the request
+     fails with `400 unexpectedPart`. If the body omits `snippet`, set the value to `id`. Valid values
+     are `id` and `snippet`.
        */
       public java.util.List<java.lang.String> getPart() {
         return part;
       }
 
       /**
-       * The *part* parameter specifies a comma-separated list of one or more caption resource parts
-       * that the API response will include. The part names that you can include in the parameter
-       * value are id and snippet.
+       * Required. Identifies both the properties that the write operation sets and the properties
+       * that the API response includes. Set the value to `snippet` (or `id,snippet`) whenever the
+       * request body includes the `snippet` object, such as when updating `snippet.isDraft`;
+       * otherwise, the request fails with `400 unexpectedPart`. If the body omits `snippet`, set
+       * the value to `id`. Valid values are `id` and `snippet`.
        */
       public Update setPart(java.util.List<java.lang.String> part) {
         this.part = part;
@@ -1784,42 +1926,28 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The actual CMS account that the user authenticates with must be linked to the specified YouTube
-    * content owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an authorized request.
+     Indicates that the request's authorization credentials identify a YouTube CMS user acting on behalf
+     of the specified content owner, allowing partners that manage multiple channels to authenticate
+     once and access data for linked channels.
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an authorized request.
+       * Indicates that the request's authorization credentials identify a YouTube CMS user acting
+       * on behalf of the specified content owner, allowing partners that manage multiple channels
+       * to authenticate once and access data for linked channels.
        */
       public Update setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -1827,21 +1955,22 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * Extra parameter to allow automatically syncing the uploaded caption/transcript with the
-       * audio.
+       * Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files
+       * must include timing information.
        */
       @com.google.api.client.util.Key
       private java.lang.Boolean sync;
 
-      /** Extra parameter to allow automatically syncing the uploaded caption/transcript with the audio.
+      /** Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files must
+     include timing information.
        */
       public java.lang.Boolean getSync() {
         return sync;
       }
 
       /**
-       * Extra parameter to allow automatically syncing the uploaded caption/transcript with the
-       * audio.
+       * Deprecated: Auto-syncing through the API is no longer supported; uploaded caption files
+       * must include timing information.
        */
       public Update setSync(java.lang.Boolean sync) {
         this.sync = sync;
@@ -1877,7 +2006,14 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
   public class ChannelBanners {
 
     /**
-     * Inserts a new resource into this collection.
+     * Uploads a channel banner image to YouTube and sets it as the channel's banner. This method
+     * requires a media upload: send the image bytes as the media payload to the `/upload` URI rather
+     * than in a JSON request body (any JSON metadata payload is ignored). Uploaded images must meet the
+     * following requirements: * **Aspect ratio:** 16:9 * **Dimensions:** At least 2048x1152 pixels
+     * (recommended: 2560x1440 pixels) * **Maximum file size:** 6 MiB * **Accepted media MIME types:**
+     * `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must be JPEG or PNG) For
+     * method-specific error responses, see [channelBanners.insert errors](https://developers.google.com
+     * /youtube/data/reference/rest/v3/errors#channelBanners_youtube.channelBanners.insert).
      *
      * Create a request for the method "channelBanners.insert".
      *
@@ -1894,7 +2030,14 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
     }
 
     /**
-     * Inserts a new resource into this collection.
+     * Uploads a channel banner image to YouTube and sets it as the channel's banner. This method
+     * requires a media upload: send the image bytes as the media payload to the `/upload` URI rather
+     * than in a JSON request body (any JSON metadata payload is ignored). Uploaded images must meet the
+     * following requirements: * **Aspect ratio:** 16:9 * **Dimensions:** At least 2048x1152 pixels
+     * (recommended: 2560x1440 pixels) * **Maximum file size:** 6 MiB * **Accepted media MIME types:**
+     * `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must be JPEG or PNG) For
+     * method-specific error responses, see [channelBanners.insert errors](https://developers.google.com
+     * /youtube/data/reference/rest/v3/errors#channelBanners_youtube.channelBanners.insert).
      *
      * Create a request for the method "channelBanners.insert".
      *
@@ -1922,7 +2065,15 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/channelBanners/insert";
 
       /**
-       * Inserts a new resource into this collection.
+       * Uploads a channel banner image to YouTube and sets it as the channel's banner. This method
+       * requires a media upload: send the image bytes as the media payload to the `/upload` URI rather
+       * than in a JSON request body (any JSON metadata payload is ignored). Uploaded images must meet
+       * the following requirements: * **Aspect ratio:** 16:9 * **Dimensions:** At least 2048x1152
+       * pixels (recommended: 2560x1440 pixels) * **Maximum file size:** 6 MiB * **Accepted media MIME
+       * types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must be JPEG or
+       * PNG) For method-specific error responses, see [channelBanners.insert errors](https://developers
+       * .google.com/youtube/data/reference/rest/v3/errors#channelBanners_youtube.channelBanners.insert)
+       * .
        *
        * Create a request for the method "channelBanners.insert".
        *
@@ -1939,7 +2090,15 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * Inserts a new resource into this collection.
+       * Uploads a channel banner image to YouTube and sets it as the channel's banner. This method
+       * requires a media upload: send the image bytes as the media payload to the `/upload` URI rather
+       * than in a JSON request body (any JSON metadata payload is ignored). Uploaded images must meet
+       * the following requirements: * **Aspect ratio:** 16:9 * **Dimensions:** At least 2048x1152
+       * pixels (recommended: 2560x1440 pixels) * **Maximum file size:** 6 MiB * **Accepted media MIME
+       * types:** `image/jpeg`, `image/png`, `application/octet-stream` (decoded image must be JPEG or
+       * PNG) For method-specific error responses, see [channelBanners.insert errors](https://developers
+       * .google.com/youtube/data/reference/rest/v3/errors#channelBanners_youtube.channelBanners.insert)
+       * .
        *
        * Create a request for the method "channelBanners.insert".
        *
@@ -2018,59 +2177,75 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
         return (Insert) super.setUploadProtocol(uploadProtocol);
       }
 
-      /** Unused, channel_id is currently derived from the security context of the requestor. */
+      /**
+       * Identifies the YouTube channel that receives the uploaded banner image. Use this parameter
+       * when the authenticated user acts as an authorized delegate for another channel. The caller
+       * must have write permission on the specified channel, or the API returns an HTTP 403
+       * `accountDelegationForbidden` error. When omitted, the API targets the channel specified by
+       * `onBehalfOfContentOwnerChannel` (if set) or the authenticated user's channel.
+       */
       @com.google.api.client.util.Key
       private java.lang.String channelId;
 
-      /** Unused, channel_id is currently derived from the security context of the requestor.
+      /** Identifies the YouTube channel that receives the uploaded banner image. Use this parameter when the
+     authenticated user acts as an authorized delegate for another channel. The caller must have write
+     permission on the specified channel, or the API returns an HTTP 403 `accountDelegationForbidden`
+     error. When omitted, the API targets the channel specified by `onBehalfOfContentOwnerChannel` (if
+     set) or the authenticated user's channel.
        */
       public java.lang.String getChannelId() {
         return channelId;
       }
 
-      /** Unused, channel_id is currently derived from the security context of the requestor. */
+      /**
+       * Identifies the YouTube channel that receives the uploaded banner image. Use this parameter
+       * when the authenticated user acts as an authorized delegate for another channel. The caller
+       * must have write permission on the specified channel, or the API returns an HTTP 403
+       * `accountDelegationForbidden` error. When omitted, the API targets the channel specified by
+       * `onBehalfOfContentOwnerChannel` (if set) or the authenticated user's channel.
+       */
       public Insert setChannelId(java.lang.String channelId) {
         this.channelId = channelId;
         return this;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
+       * This parameter is intended exclusively for YouTube content partners. The
+       * `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials
        * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
        * parameter value. This parameter is intended for YouTube content partners that own and
        * manage many different YouTube channels. It allows content owners to authenticate once and
        * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * credentials for each individual channel. The CMS account that the user authenticates with
+       * must be linked to the specified YouTube content owner. To upload a banner for a channel
+       * managed by the content owner, also specify the `onBehalfOfContentOwnerChannel` parameter.
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The actual CMS account that the user authenticates with must be linked to the specified YouTube
-    * content owner.
-    *
-
+      /** This parameter is intended exclusively for YouTube content partners. The `onBehalfOfContentOwner`
+     parameter indicates that the request's authorization credentials identify a YouTube CMS user who is
+     acting on behalf of the content owner specified in the parameter value. This parameter is intended
+     for YouTube content partners that own and manage many different YouTube channels. It allows content
+     owners to authenticate once and get access to all their video and channel data, without having to
+     provide authentication credentials for each individual channel. The CMS account that the user
+     authenticates with must be linked to the specified YouTube content owner. To upload a banner for a
+     channel managed by the content owner, also specify the `onBehalfOfContentOwnerChannel` parameter.
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
+       * This parameter is intended exclusively for YouTube content partners. The
+       * `onBehalfOfContentOwner` parameter indicates that the request's authorization credentials
        * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
        * parameter value. This parameter is intended for YouTube content partners that own and
        * manage many different YouTube channels. It allows content owners to authenticate once and
        * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The actual CMS account that the user authenticates
-       * with must be linked to the specified YouTube content owner.
+       * credentials for each individual channel. The CMS account that the user authenticates with
+       * must be linked to the specified YouTube content owner. To upload a banner for a channel
+       * managed by the content owner, also specify the `onBehalfOfContentOwnerChannel` parameter.
        */
       public Insert setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -2079,36 +2254,32 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
 
       /**
        * This parameter can only be used in a properly [authorized
-       * request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This
-       * parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel
-       * to which a video is being added. This parameter is required when a request specifies a
-       * value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with
-       * that parameter. In addition, the request must be authorized using a CMS account that is
-       * linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally,
-       * the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked
-       * to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is
-       * intended for YouTube content partners that own and manage many different YouTube channels.
-       * It allows content owners to authenticate once and perform actions on behalf of the channel
-       * specified in the parameter value, without having to provide authentication credentials for
+       * request](https://developers.google.com/youtube/data/guides/authentication), and is intended
+       * exclusively for YouTube content partners. The `onBehalfOfContentOwnerChannel` parameter
+       * specifies the YouTube channel ID of the channel for which the banner image is being
+       * uploaded. Specify this parameter together with `onBehalfOfContentOwner` to target a channel
+       * managed by the content owner. If `channelId` is also set, the request targets that channel
+       * instead; if neither is set, the request targets the authenticated user's own channel. This
+       * parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account
+       * must be linked to that content owner, and the specified channel must be linked to that
+       * content owner. This parameter allows content owners to authenticate once and perform
+       * actions on behalf of the specified channel without providing authentication credentials for
        * each separate channel.
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwnerChannel;
 
       /** This parameter can only be used in a properly [authorized
-     request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This parameter
-     is intended exclusively for YouTube content partners. The *onBehalfOfContentOwnerChannel* parameter
-     specifies the YouTube channel ID of the channel to which a video is being added. This parameter is
-     required when a request specifies a value for the onBehalfOfContentOwner parameter, and it can only
-     be used in conjunction with that parameter. In addition, the request must be authorized using a CMS
-     account that is linked to the content owner that the onBehalfOfContentOwner parameter specifies.
-     Finally, the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be
-     linked to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is
-     intended for YouTube content partners that own and manage many different YouTube channels. It
-     allows content owners to authenticate once and perform actions on behalf of the channel specified
-     in the parameter value, without having to provide authentication credentials for each separate
-     channel.
+     request](https://developers.google.com/youtube/data/guides/authentication), and is intended
+     exclusively for YouTube content partners. The `onBehalfOfContentOwnerChannel` parameter specifies
+     the YouTube channel ID of the channel for which the banner image is being uploaded. Specify this
+     parameter together with `onBehalfOfContentOwner` to target a channel managed by the content owner.
+     If `channelId` is also set, the request targets that channel instead; if neither is set, the
+     request targets the authenticated user's own channel. This parameter can only be used with
+     `onBehalfOfContentOwner`, the authenticating CMS account must be linked to that content owner, and
+     the specified channel must be linked to that content owner. This parameter allows content owners to
+     authenticate once and perform actions on behalf of the specified channel without providing
+     authentication credentials for each separate channel.
        */
       public java.lang.String getOnBehalfOfContentOwnerChannel() {
         return onBehalfOfContentOwnerChannel;
@@ -2116,18 +2287,16 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
 
       /**
        * This parameter can only be used in a properly [authorized
-       * request](https://developers.google.com/youtube/data/guides/authentication). *Note:* This
-       * parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwnerChannel* parameter specifies the YouTube channel ID of the channel
-       * to which a video is being added. This parameter is required when a request specifies a
-       * value for the onBehalfOfContentOwner parameter, and it can only be used in conjunction with
-       * that parameter. In addition, the request must be authorized using a CMS account that is
-       * linked to the content owner that the onBehalfOfContentOwner parameter specifies. Finally,
-       * the channel that the onBehalfOfContentOwnerChannel parameter value specifies must be linked
-       * to the content owner that the onBehalfOfContentOwner parameter specifies. This parameter is
-       * intended for YouTube content partners that own and manage many different YouTube channels.
-       * It allows content owners to authenticate once and perform actions on behalf of the channel
-       * specified in the parameter value, without having to provide authentication credentials for
+       * request](https://developers.google.com/youtube/data/guides/authentication), and is intended
+       * exclusively for YouTube content partners. The `onBehalfOfContentOwnerChannel` parameter
+       * specifies the YouTube channel ID of the channel for which the banner image is being
+       * uploaded. Specify this parameter together with `onBehalfOfContentOwner` to target a channel
+       * managed by the content owner. If `channelId` is also set, the request targets that channel
+       * instead; if neither is set, the request targets the authenticated user's own channel. This
+       * parameter can only be used with `onBehalfOfContentOwner`, the authenticating CMS account
+       * must be linked to that content owner, and the specified channel must be linked to that
+       * content owner. This parameter allows content owners to authenticate once and perform
+       * actions on behalf of the specified channel without providing authentication credentials for
        * each separate channel.
        */
       public Insert setOnBehalfOfContentOwnerChannel(java.lang.String onBehalfOfContentOwnerChannel) {
@@ -5570,15 +5739,20 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
   public class I18nLanguages {
 
     /**
-     * Retrieves a list of resources, possibly filtered.
+     * Returns a list of application languages that the YouTube website supports. This method doesn't
+     * require OAuth 2.0 authorization and doesn't define method-specific errors. For general API
+     * errors, see [Error
+     * messages](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For code
+     * examples, see [i18nLanguages.list code snippets](https://developers.google.com/youtube/data/code_
+     * samples/code_snippets?method=i18nLanguages.list).
      *
      * Create a request for the method "i18nLanguages.list".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link List#execute()} method to invoke the remote operation.
      *
-     * @param part The *part* parameter specifies the i18nLanguage resource properties that the API response will
-     *        include. Set the parameter value to snippet.
+     * @param part Required. Specifies the `i18nLanguage` resource properties that the API response includes. Set the
+     *        parameter value to `snippet` (or `id` to omit the `snippet` object).
      * @return the request
      */
     public List list(java.util.List<java.lang.String> part) throws java.io.IOException {
@@ -5592,7 +5766,12 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/i18nLanguages";
 
       /**
-       * Retrieves a list of resources, possibly filtered.
+       * Returns a list of application languages that the YouTube website supports. This method doesn't
+       * require OAuth 2.0 authorization and doesn't define method-specific errors. For general API
+       * errors, see [Error
+       * messages](https://developers.google.com/youtube/data/reference/rest/v3/errors#general). For
+       * code examples, see [i18nLanguages.list code snippets](https://developers.google.com/youtube/dat
+       * a/code_samples/code_snippets?method=i18nLanguages.list).
        *
        * Create a request for the method "i18nLanguages.list".
        *
@@ -5601,8 +5780,8 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
        * called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param part The *part* parameter specifies the i18nLanguage resource properties that the API response will
-     *        include. Set the parameter value to snippet.
+       * @param part Required. Specifies the `i18nLanguage` resource properties that the API response includes. Set the
+     *        parameter value to `snippet` (or `id` to omit the `snippet` object).
        * @since 1.13
        */
       protected List(java.util.List<java.lang.String> part) {
@@ -5676,40 +5855,46 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *part* parameter specifies the i18nLanguage resource properties that the API response
-       * will include. Set the parameter value to snippet.
+       * Required. Specifies the `i18nLanguage` resource properties that the API response includes.
+       * Set the parameter value to `snippet` (or `id` to omit the `snippet` object).
        */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> part;
 
-      /** The *part* parameter specifies the i18nLanguage resource properties that the API response will
-     include. Set the parameter value to snippet.
+      /** Required. Specifies the `i18nLanguage` resource properties that the API response includes. Set the
+     parameter value to `snippet` (or `id` to omit the `snippet` object).
        */
       public java.util.List<java.lang.String> getPart() {
         return part;
       }
 
       /**
-       * The *part* parameter specifies the i18nLanguage resource properties that the API response
-       * will include. Set the parameter value to snippet.
+       * Required. Specifies the `i18nLanguage` resource properties that the API response includes.
+       * Set the parameter value to `snippet` (or `id` to omit the `snippet` object).
        */
       public List setPart(java.util.List<java.lang.String> part) {
         this.part = part;
         return this;
       }
 
+      /**
+       * Specifies the language used for text values in the API response. The default value is
+       * `en_US`.
+       */
       @com.google.api.client.util.Key
       private java.lang.String hl;
 
-      /**
-     [ default: en_US]
-     [
-
+      /** Specifies the language used for text values in the API response. The default value is `en_US`.
+     [default: en_US]
        */
       public java.lang.String getHl() {
         return hl;
       }
 
+      /**
+       * Specifies the language used for text values in the API response. The default value is
+       * `en_US`.
+       */
       public List setHl(java.lang.String hl) {
         this.hl = hl;
         return this;
@@ -10676,17 +10861,16 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
 
       /**
        * Specifies a membership level ID that sets the minimum level members in the result set must
-       * have access to. Corresponds to the
-       * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
-       * property of a `membershipsLevel` resource.
+       * have access to. Corresponds to the [`id`](https://developers.google.com/youtube/data/refere
+       * nce/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id) property of a `membershipsLevel`
+       * resource.
        */
       @com.google.api.client.util.Key
       private java.lang.String hasAccessToLevel;
 
       /** Specifies a membership level ID that sets the minimum level members in the result set must have
-     access to. Corresponds to the
-     [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id) property
-     of a `membershipsLevel` resource.
+     access to. Corresponds to the [`id`](https://developers.google.com/youtube/data/reference/rest/v3/m
+     embershipsLevels#MembershipsLevel.FIELDS.id) property of a `membershipsLevel` resource.
        */
       public java.lang.String getHasAccessToLevel() {
         return hasAccessToLevel;
@@ -10694,9 +10878,9 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
 
       /**
        * Specifies a membership level ID that sets the minimum level members in the result set must
-       * have access to. Corresponds to the
-       * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
-       * property of a `membershipsLevel` resource.
+       * have access to. Corresponds to the [`id`](https://developers.google.com/youtube/data/refere
+       * nce/rest/v3/membershipsLevels#MembershipsLevel.FIELDS.id) property of a `membershipsLevel`
+       * resource.
        */
       public List setHasAccessToLevel(java.lang.String hasAccessToLevel) {
         this.hasAccessToLevel = hasAccessToLevel;
@@ -10822,15 +11006,26 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
   public class MembershipsLevels {
 
     /**
-     * Retrieves a list of all pricing levels offered by a creator to the fans.
+     * Returns the approved pricing levels offered by the channel that authorized the API request. This
+     * method applies only to the authorized, channel-memberships-enabled YouTube channel (or a channel
+     * delegated during OAuth consent where the caller holds monetization read permission). Approved
+     * levels are returned in implicit display order (from lowest to highest price) with the following
+     * outcomes: * If channel memberships are enabled or paused and the channel has approved pricing
+     * levels, the API returns the list of levels. * If channel memberships are enabled or paused with
+     * no approved pricing levels, the API returns an empty list. * If channel memberships aren't
+     * enabled (or the authenticated account has no channel), the API returns a `400
+     * channelMembershipsNotEnabled` error. For method-specific error responses, see
+     * [membershipsLevels.list errors](https://developers.google.com/youtube/data/reference/rest/v3/erro
+     * rs#membershipsLevels_youtube.membershipsLevels.list).
      *
      * Create a request for the method "membershipsLevels.list".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link List#execute()} method to invoke the remote operation.
      *
-     * @param part The *part* parameter specifies the membershipsLevel resource parts that the API response will
-     *        include. Supported values are id and snippet.
+     * @param part Required. Specifies a comma-separated list of one or more `membershipsLevel` resource parts that the
+     *        API response includes. Valid values are `id` and `snippet`. The `id` property is always
+     *        included in each returned resource, even if you only request `snippet`.
      * @return the request
      */
     public List list(java.util.List<java.lang.String> part) throws java.io.IOException {
@@ -10844,7 +11039,17 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/membershipsLevels";
 
       /**
-       * Retrieves a list of all pricing levels offered by a creator to the fans.
+       * Returns the approved pricing levels offered by the channel that authorized the API request.
+       * This method applies only to the authorized, channel-memberships-enabled YouTube channel (or a
+       * channel delegated during OAuth consent where the caller holds monetization read permission).
+       * Approved levels are returned in implicit display order (from lowest to highest price) with the
+       * following outcomes: * If channel memberships are enabled or paused and the channel has approved
+       * pricing levels, the API returns the list of levels. * If channel memberships are enabled or
+       * paused with no approved pricing levels, the API returns an empty list. * If channel memberships
+       * aren't enabled (or the authenticated account has no channel), the API returns a `400
+       * channelMembershipsNotEnabled` error. For method-specific error responses, see
+       * [membershipsLevels.list errors](https://developers.google.com/youtube/data/reference/rest/v3/er
+       * rors#membershipsLevels_youtube.membershipsLevels.list).
        *
        * Create a request for the method "membershipsLevels.list".
        *
@@ -10853,8 +11058,9 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
        * called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param part The *part* parameter specifies the membershipsLevel resource parts that the API response will
-     *        include. Supported values are id and snippet.
+       * @param part Required. Specifies a comma-separated list of one or more `membershipsLevel` resource parts that the
+     *        API response includes. Valid values are `id` and `snippet`. The `id` property is always
+     *        included in each returned resource, even if you only request `snippet`.
        * @since 1.13
        */
       protected List(java.util.List<java.lang.String> part) {
@@ -10928,22 +11134,25 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *part* parameter specifies the membershipsLevel resource parts that the API response
-       * will include. Supported values are id and snippet.
+       * Required. Specifies a comma-separated list of one or more `membershipsLevel` resource parts
+       * that the API response includes. Valid values are `id` and `snippet`. The `id` property is
+       * always included in each returned resource, even if you only request `snippet`.
        */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> part;
 
-      /** The *part* parameter specifies the membershipsLevel resource parts that the API response will
-     include. Supported values are id and snippet.
+      /** Required. Specifies a comma-separated list of one or more `membershipsLevel` resource parts that
+     the API response includes. Valid values are `id` and `snippet`. The `id` property is always
+     included in each returned resource, even if you only request `snippet`.
        */
       public java.util.List<java.lang.String> getPart() {
         return part;
       }
 
       /**
-       * The *part* parameter specifies the membershipsLevel resource parts that the API response
-       * will include. Supported values are id and snippet.
+       * Required. Specifies a comma-separated list of one or more `membershipsLevel` resource parts
+       * that the API response includes. Valid values are `id` and `snippet`. The `id` property is
+       * always included in each returned resource, even if you only request `snippet`.
        */
       public List setPart(java.util.List<java.lang.String> part) {
         this.part = part;
@@ -11973,14 +12182,19 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
   public class PlaylistItems {
 
     /**
-     * Deletes a resource.
+     * Deletes a playlist item. If successful, this method returns an HTTP `204 No Content` response
+     * with an empty body. For method-specific error responses, see [playlistItems.delete errors](https:
+     * //developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems
+     * .delete). For code examples, see [playlistItems.delete code snippets](https://developers.google.c
+     * om/youtube/data/code_samples/code_snippets?method=playlistItems.delete).
      *
      * Create a request for the method "playlistItems.delete".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
      *
-     * @param id
+     * @param id Required. Identifies the playlist item to delete, using the `id` property from a `playlistItem`
+     *        resource.
      * @return the request
      */
     public Delete delete(java.lang.String id) throws java.io.IOException {
@@ -11994,7 +12208,11 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/playlistItems";
 
       /**
-       * Deletes a resource.
+       * Deletes a playlist item. If successful, this method returns an HTTP `204 No Content` response
+       * with an empty body. For method-specific error responses, see [playlistItems.delete errors](http
+       * s://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistI
+       * tems.delete). For code examples, see [playlistItems.delete code snippets](https://developers.go
+       * ogle.com/youtube/data/code_samples/code_snippets?method=playlistItems.delete).
        *
        * Create a request for the method "playlistItems.delete".
        *
@@ -12003,7 +12221,8 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
        * be called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param id
+       * @param id Required. Identifies the playlist item to delete, using the `id` property from a `playlistItem`
+     *        resource.
        * @since 1.13
        */
       protected Delete(java.lang.String id) {
@@ -12066,58 +12285,58 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
         return (Delete) super.setUploadProtocol(uploadProtocol);
       }
 
+      /**
+       * Required. Identifies the playlist item to delete, using the `id` property from a
+       * `playlistItem` resource.
+       */
       @com.google.api.client.util.Key
       private java.lang.String id;
 
-      /**
-
+      /** Required. Identifies the playlist item to delete, using the `id` property from a `playlistItem`
+     resource.
        */
       public java.lang.String getId() {
         return id;
       }
 
+      /**
+       * Required. Identifies the playlist item to delete, using the `id` property from a
+       * `playlistItem` resource.
+       */
       public Delete setId(java.lang.String id) {
         this.id = id;
         return this;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The CMS account that the user authenticates with
-       * must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an [authorized
+       * request](https://developers.google.com/youtube/data/guides/authentication). Indicates that
+       * the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+       * specified content owner, allowing partners that manage multiple channels to authenticate
+       * once and access data for linked channels. The authenticating CMS account must be [linked to
+       * the specified content owner](https://support.google.com/youtube/answer/4524878).
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The CMS account that the user authenticates with must be linked to the specified YouTube content
-    * owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an [authorized
+     request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the
+     request's authorization credentials identify a YouTube CMS user acting on behalf of the specified
+     content owner, allowing partners that manage multiple channels to authenticate once and access data
+     for linked channels. The authenticating CMS account must be [linked to the specified content
+     owner](https://support.google.com/youtube/answer/4524878).
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The CMS account that the user authenticates with
-       * must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an [authorized
+       * request](https://developers.google.com/youtube/data/guides/authentication). Indicates that
+       * the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+       * specified content owner, allowing partners that manage multiple channels to authenticate
+       * once and access data for linked channels. The authenticating CMS account must be [linked to
+       * the specified content owner](https://support.google.com/youtube/answer/4524878).
        */
       public Delete setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -12130,15 +12349,26 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
     }
     /**
-     * Inserts a new resource into this collection.
+     * Adds a resource to a playlist. In the `PlaylistItem` request body, specify values for
+     * `snippet.playlistId` and `snippet.resourceId` (with `kind` set to `youtube#video` and `videoId`
+     * set to the video ID). You can optionally set `snippet.position` if the playlist uses manual
+     * sorting. All other request body fields (including `contentDetails.note`,
+     * `contentDetails.startAt`, and `contentDetails.endAt`) are ignored; call `playlistItems.update`
+     * after inserting to set `contentDetails.note`. For method-specific error responses, see
+     * [playlistItems.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/errors
+     * #playlistItems_youtube.playlistItems.insert). For code examples, see [playlistItems.insert code s
+     * nippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=playlistIte
+     * ms.insert).
      *
      * Create a request for the method "playlistItems.insert".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link Insert#execute()} method to invoke the remote operation.
      *
-     * @param part The *part* parameter serves two purposes in this operation. It identifies the properties that the
-     *        write operation will set as well as the properties that the API response will include.
+     * @param part Required. Identifies both the properties that the write operation sets and the properties that the
+     *        API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
+     *        The value must include `snippet`, and any part populated in the request body (other than
+     *        `id`) must also be listed in `part`.
      * @param content the {@link com.google.api.services.youtube.model.PlaylistItem}
      * @return the request
      */
@@ -12153,7 +12383,16 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/playlistItems";
 
       /**
-       * Inserts a new resource into this collection.
+       * Adds a resource to a playlist. In the `PlaylistItem` request body, specify values for
+       * `snippet.playlistId` and `snippet.resourceId` (with `kind` set to `youtube#video` and `videoId`
+       * set to the video ID). You can optionally set `snippet.position` if the playlist uses manual
+       * sorting. All other request body fields (including `contentDetails.note`,
+       * `contentDetails.startAt`, and `contentDetails.endAt`) are ignored; call `playlistItems.update`
+       * after inserting to set `contentDetails.note`. For method-specific error responses, see
+       * [playlistItems.insert errors](https://developers.google.com/youtube/data/reference/rest/v3/erro
+       * rs#playlistItems_youtube.playlistItems.insert). For code examples, see [playlistItems.insert
+       * code snippets](https://developers.google.com/youtube/data/code_samples/code_snippets?method=pla
+       * ylistItems.insert).
        *
        * Create a request for the method "playlistItems.insert".
        *
@@ -12162,8 +12401,10 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * Insert#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
        * be called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param part The *part* parameter serves two purposes in this operation. It identifies the properties that the
-     *        write operation will set as well as the properties that the API response will include.
+       * @param part Required. Identifies both the properties that the write operation sets and the properties that the
+     *        API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
+     *        The value must include `snippet`, and any part populated in the request body (other than
+     *        `id`) must also be listed in `part`.
        * @param content the {@link com.google.api.services.youtube.model.PlaylistItem}
        * @since 1.13
        */
@@ -12228,24 +12469,28 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *part* parameter serves two purposes in this operation. It identifies the properties
-       * that the write operation will set as well as the properties that the API response will
-       * include.
+       * Required. Identifies both the properties that the write operation sets and the properties
+       * that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and
+       * `status`. The value must include `snippet`, and any part populated in the request body
+       * (other than `id`) must also be listed in `part`.
        */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> part;
 
-      /** The *part* parameter serves two purposes in this operation. It identifies the properties that the
-     write operation will set as well as the properties that the API response will include.
+      /** Required. Identifies both the properties that the write operation sets and the properties that the
+     API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`. The value
+     must include `snippet`, and any part populated in the request body (other than `id`) must also be
+     listed in `part`.
        */
       public java.util.List<java.lang.String> getPart() {
         return part;
       }
 
       /**
-       * The *part* parameter serves two purposes in this operation. It identifies the properties
-       * that the write operation will set as well as the properties that the API response will
-       * include.
+       * Required. Identifies both the properties that the write operation sets and the properties
+       * that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and
+       * `status`. The value must include `snippet`, and any part populated in the request body
+       * (other than `id`) must also be listed in `part`.
        */
       public Insert setPart(java.util.List<java.lang.String> part) {
         this.part = part;
@@ -12253,42 +12498,34 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The CMS account that the user authenticates with
-       * must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an [authorized
+       * request](https://developers.google.com/youtube/data/guides/authentication). Indicates that
+       * the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+       * specified content owner, allowing partners that manage multiple channels to authenticate
+       * once and access data for linked channels. The authenticating CMS account must be [linked to
+       * the specified content owner](https://support.google.com/youtube/answer/4524878).
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The CMS account that the user authenticates with must be linked to the specified YouTube content
-    * owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an [authorized
+     request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the
+     request's authorization credentials identify a YouTube CMS user acting on behalf of the specified
+     content owner, allowing partners that manage multiple channels to authenticate once and access data
+     for linked channels. The authenticating CMS account must be [linked to the specified content
+     owner](https://support.google.com/youtube/answer/4524878).
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The CMS account that the user authenticates with
-       * must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an [authorized
+       * request](https://developers.google.com/youtube/data/guides/authentication). Indicates that
+       * the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+       * specified content owner, allowing partners that manage multiple channels to authenticate
+       * once and access data for linked channels. The authenticating CMS account must be [linked to
+       * the specified content owner](https://support.google.com/youtube/answer/4524878).
        */
       public Insert setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -12301,19 +12538,26 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
     }
     /**
-     * Retrieves a list of resources, possibly filtered.
+     * Returns a collection of playlist items that match the API request parameters. You can retrieve
+     * all of the playlist items in a specified playlist or retrieve one or more playlist items by their
+     * unique IDs. Retrieving items in a public or unlisted playlist doesn't require OAuth 2.0
+     * authorization. Retrieving items in a private playlist or using `onBehalfOfContentOwner` requires
+     * authorization. For method-specific error responses, see [playlistItems.list errors](https://devel
+     * opers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlistItems.list).
+     * For code examples, see [playlistItems.list code snippets](https://developers.google.com/youtube/d
+     * ata/code_samples/code_snippets?method=playlistItems.list).
      *
      * Create a request for the method "playlistItems.list".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link List#execute()} method to invoke the remote operation.
      *
-     * @param part The *part* parameter specifies a comma-separated list of one or more playlistItem resource
-     *        properties that the API response will include. If the parameter identifies a property that
-     *        contains child properties, the child properties will be included in the response. For
-     *        example, in a playlistItem resource, the snippet property contains numerous fields,
-     *        including the title, description, position, and resourceId properties. As such, if you set
-     *        *part=snippet*, the API response will contain all of those properties.
+     * @param part Required. Specifies a comma-separated list of one or more `playlistItem` resource properties that
+     *        the API response includes. If the parameter identifies a property that contains child
+     *        properties, the child properties are included in the response. For example, in a
+     *        `playlistItem` resource, the `snippet` property contains fields such as `title`,
+     *        `description`, `position`, and `resourceId`. Setting `part=snippet` returns all of those
+     *        properties. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
      * @return the request
      */
     public List list(java.util.List<java.lang.String> part) throws java.io.IOException {
@@ -12327,7 +12571,14 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/playlistItems";
 
       /**
-       * Retrieves a list of resources, possibly filtered.
+       * Returns a collection of playlist items that match the API request parameters. You can retrieve
+       * all of the playlist items in a specified playlist or retrieve one or more playlist items by
+       * their unique IDs. Retrieving items in a public or unlisted playlist doesn't require OAuth 2.0
+       * authorization. Retrieving items in a private playlist or using `onBehalfOfContentOwner`
+       * requires authorization. For method-specific error responses, see [playlistItems.list errors](ht
+       * tps://developers.google.com/youtube/data/reference/rest/v3/errors#playlistItems_youtube.playlis
+       * tItems.list). For code examples, see [playlistItems.list code snippets](https://developers.goog
+       * le.com/youtube/data/code_samples/code_snippets?method=playlistItems.list).
        *
        * Create a request for the method "playlistItems.list".
        *
@@ -12336,12 +12587,12 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
        * called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param part The *part* parameter specifies a comma-separated list of one or more playlistItem resource
-     *        properties that the API response will include. If the parameter identifies a property that
-     *        contains child properties, the child properties will be included in the response. For
-     *        example, in a playlistItem resource, the snippet property contains numerous fields,
-     *        including the title, description, position, and resourceId properties. As such, if you set
-     *        *part=snippet*, the API response will contain all of those properties.
+       * @param part Required. Specifies a comma-separated list of one or more `playlistItem` resource properties that
+     *        the API response includes. If the parameter identifies a property that contains child
+     *        properties, the child properties are included in the response. For example, in a
+     *        `playlistItem` resource, the `snippet` property contains fields such as `title`,
+     *        `description`, `position`, and `resourceId`. Setting `part=snippet` returns all of those
+     *        properties. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
        * @since 1.13
        */
       protected List(java.util.List<java.lang.String> part) {
@@ -12415,72 +12666,88 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *part* parameter specifies a comma-separated list of one or more playlistItem resource
-       * properties that the API response will include. If the parameter identifies a property that
-       * contains child properties, the child properties will be included in the response. For
-       * example, in a playlistItem resource, the snippet property contains numerous fields,
-       * including the title, description, position, and resourceId properties. As such, if you set
-       * *part=snippet*, the API response will contain all of those properties.
+       * Required. Specifies a comma-separated list of one or more `playlistItem` resource
+       * properties that the API response includes. If the parameter identifies a property that
+       * contains child properties, the child properties are included in the response. For example,
+       * in a `playlistItem` resource, the `snippet` property contains fields such as `title`,
+       * `description`, `position`, and `resourceId`. Setting `part=snippet` returns all of those
+       * properties. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
        */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> part;
 
-      /** The *part* parameter specifies a comma-separated list of one or more playlistItem resource
-     properties that the API response will include. If the parameter identifies a property that contains
-     child properties, the child properties will be included in the response. For example, in a
-     playlistItem resource, the snippet property contains numerous fields, including the title,
-     description, position, and resourceId properties. As such, if you set *part=snippet*, the API
-     response will contain all of those properties.
+      /** Required. Specifies a comma-separated list of one or more `playlistItem` resource properties that
+     the API response includes. If the parameter identifies a property that contains child properties,
+     the child properties are included in the response. For example, in a `playlistItem` resource, the
+     `snippet` property contains fields such as `title`, `description`, `position`, and `resourceId`.
+     Setting `part=snippet` returns all of those properties. Valid values are `contentDetails`, `id`,
+     `snippet`, and `status`.
        */
       public java.util.List<java.lang.String> getPart() {
         return part;
       }
 
       /**
-       * The *part* parameter specifies a comma-separated list of one or more playlistItem resource
-       * properties that the API response will include. If the parameter identifies a property that
-       * contains child properties, the child properties will be included in the response. For
-       * example, in a playlistItem resource, the snippet property contains numerous fields,
-       * including the title, description, position, and resourceId properties. As such, if you set
-       * *part=snippet*, the API response will contain all of those properties.
+       * Required. Specifies a comma-separated list of one or more `playlistItem` resource
+       * properties that the API response includes. If the parameter identifies a property that
+       * contains child properties, the child properties are included in the response. For example,
+       * in a `playlistItem` resource, the `snippet` property contains fields such as `title`,
+       * `description`, `position`, and `resourceId`. Setting `part=snippet` returns all of those
+       * properties. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
        */
       public List setPart(java.util.List<java.lang.String> part) {
         this.part = part;
         return this;
       }
 
+      /**
+       * Specifies a comma-separated list of one or more unique playlist item IDs (up to 50 IDs).
+       * Specify exactly one filter parameter (`id` or `playlistId`). When `id` is specified,
+       * `maxResults`, `pageToken`, and `videoId` are ignored and all matching items are returned in
+       * a single page.
+       */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> id;
 
-      /**
-
+      /** Specifies a comma-separated list of one or more unique playlist item IDs (up to 50 IDs). Specify
+     exactly one filter parameter (`id` or `playlistId`). When `id` is specified, `maxResults`,
+     `pageToken`, and `videoId` are ignored and all matching items are returned in a single page.
        */
       public java.util.List<java.lang.String> getId() {
         return id;
       }
 
+      /**
+       * Specifies a comma-separated list of one or more unique playlist item IDs (up to 50 IDs).
+       * Specify exactly one filter parameter (`id` or `playlistId`). When `id` is specified,
+       * `maxResults`, `pageToken`, and `videoId` are ignored and all matching items are returned in
+       * a single page.
+       */
       public List setId(java.util.List<java.lang.String> id) {
         this.id = id;
         return this;
       }
 
       /**
-       * The *maxResults* parameter specifies the maximum number of items that should be returned in
-       * the result set.
+       * Specifies the maximum number of items returned in the result set. Acceptable values are `0`
+       * to `50`, inclusive. The default value is `5`. Applies only when `playlistId` is specified;
+       * ignored when `id` is specified.
        */
       @com.google.api.client.util.Key
       private java.lang.Long maxResults;
 
-      /** The *maxResults* parameter specifies the maximum number of items that should be returned in the
-     result set. [default: 5] [minimum: 0] [maximum: 50]
+      /** Specifies the maximum number of items returned in the result set. Acceptable values are `0` to
+     `50`, inclusive. The default value is `5`. Applies only when `playlistId` is specified; ignored
+     when `id` is specified. [default: 5] [minimum: 0] [maximum: 50]
        */
       public java.lang.Long getMaxResults() {
         return maxResults;
       }
 
       /**
-       * The *maxResults* parameter specifies the maximum number of items that should be returned in
-       * the result set.
+       * Specifies the maximum number of items returned in the result set. Acceptable values are `0`
+       * to `50`, inclusive. The default value is `5`. Applies only when `playlistId` is specified;
+       * ignored when `id` is specified.
        */
       public List setMaxResults(java.lang.Long maxResults) {
         this.maxResults = maxResults;
@@ -12488,42 +12755,34 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The CMS account that the user authenticates with
-       * must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an [authorized
+       * request](https://developers.google.com/youtube/data/guides/authentication). Indicates that
+       * the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+       * specified content owner, allowing partners that manage multiple channels to authenticate
+       * once and access data for linked channels. The authenticating CMS account must be [linked to
+       * the specified content owner](https://support.google.com/youtube/answer/4524878).
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The CMS account that the user authenticates with must be linked to the specified YouTube content
-    * owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an [authorized
+     request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the
+     request's authorization credentials identify a YouTube CMS user acting on behalf of the specified
+     content owner, allowing partners that manage multiple channels to authenticate once and access data
+     for linked channels. The authenticating CMS account must be [linked to the specified content
+     owner](https://support.google.com/youtube/answer/4524878).
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The CMS account that the user authenticates with
-       * must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an [authorized
+       * request](https://developers.google.com/youtube/data/guides/authentication). Indicates that
+       * the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+       * specified content owner, allowing partners that manage multiple channels to authenticate
+       * once and access data for linked channels. The authenticating CMS account must be [linked to
+       * the specified content owner](https://support.google.com/youtube/answer/4524878).
        */
       public List setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -12531,58 +12790,75 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *pageToken* parameter identifies a specific page in the result set that should be
-       * returned. In an API response, the nextPageToken and prevPageToken properties identify other
-       * pages that could be retrieved.
+       * Identifies a specific page in the result set to return. In an API response, the
+       * `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved.
+       * Applies only when `playlistId` is specified; ignored when `id` is specified.
        */
       @com.google.api.client.util.Key
       private java.lang.String pageToken;
 
-      /** The *pageToken* parameter identifies a specific page in the result set that should be returned. In
-     an API response, the nextPageToken and prevPageToken properties identify other pages that could be
-     retrieved.
+      /** Identifies a specific page in the result set to return. In an API response, the `nextPageToken` and
+     `prevPageToken` properties identify other pages that can be retrieved. Applies only when
+     `playlistId` is specified; ignored when `id` is specified.
        */
       public java.lang.String getPageToken() {
         return pageToken;
       }
 
       /**
-       * The *pageToken* parameter identifies a specific page in the result set that should be
-       * returned. In an API response, the nextPageToken and prevPageToken properties identify other
-       * pages that could be retrieved.
+       * Identifies a specific page in the result set to return. In an API response, the
+       * `nextPageToken` and `prevPageToken` properties identify other pages that can be retrieved.
+       * Applies only when `playlistId` is specified; ignored when `id` is specified.
        */
       public List setPageToken(java.lang.String pageToken) {
         this.pageToken = pageToken;
         return this;
       }
 
-      /** Return the playlist items within the given playlist. */
+      /**
+       * Specifies the unique ID of the playlist for which you want to retrieve playlist items.
+       * Specify exactly one filter parameter (`id` or `playlistId`). Unsupported playlist types
+       * (such as watch history or watch later) return an empty list.
+       */
       @com.google.api.client.util.Key
       private java.lang.String playlistId;
 
-      /** Return the playlist items within the given playlist.
+      /** Specifies the unique ID of the playlist for which you want to retrieve playlist items. Specify
+     exactly one filter parameter (`id` or `playlistId`). Unsupported playlist types (such as watch
+     history or watch later) return an empty list.
        */
       public java.lang.String getPlaylistId() {
         return playlistId;
       }
 
-      /** Return the playlist items within the given playlist. */
+      /**
+       * Specifies the unique ID of the playlist for which you want to retrieve playlist items.
+       * Specify exactly one filter parameter (`id` or `playlistId`). Unsupported playlist types
+       * (such as watch history or watch later) return an empty list.
+       */
       public List setPlaylistId(java.lang.String playlistId) {
         this.playlistId = playlistId;
         return this;
       }
 
-      /** Return the playlist items associated with the given video ID. */
+      /**
+       * Specifies that the request returns only playlist items that contain the specified video.
+       * Applies only when `playlistId` is specified; ignored when `id` is specified.
+       */
       @com.google.api.client.util.Key
       private java.lang.String videoId;
 
-      /** Return the playlist items associated with the given video ID.
+      /** Specifies that the request returns only playlist items that contain the specified video. Applies
+     only when `playlistId` is specified; ignored when `id` is specified.
        */
       public java.lang.String getVideoId() {
         return videoId;
       }
 
-      /** Return the playlist items associated with the given video ID. */
+      /**
+       * Specifies that the request returns only playlist items that contain the specified video.
+       * Applies only when `playlistId` is specified; ignored when `id` is specified.
+       */
       public List setVideoId(java.lang.String videoId) {
         this.videoId = videoId;
         return this;
@@ -12594,23 +12870,32 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
     }
     /**
-     * Updates an existing resource.
+     * Modifies a playlist item. For example, you can update the item's position in the playlist or its
+     * `contentDetails.note`. In the `PlaylistItem` request body, specify values for `id`,
+     * `snippet.playlistId`, and `snippet.resourceId` (with `kind` set to `youtube#video` and `videoId`
+     * set to the video ID). You can set `snippet.position` (for manually sorted playlists) and
+     * `contentDetails.note` (up to 280 characters, when `contentDetails` is included in `part`). If the
+     * playlist uses manual sorting and the request omits `snippet.position`, the item moves to position
+     * `0`. If `part` includes `contentDetails` and the request omits `contentDetails.note`, any
+     * existing note is cleared. All other request body fields (including deprecated
+     * `contentDetails.startAt` and `contentDetails.endAt`) are ignored. For method-specific error
+     * responses, see [playlistItems.update errors](https://developers.google.com/youtube/data/reference
+     * /rest/v3/errors#playlistItems_youtube.playlistItems.update). For code examples, see
+     * [playlistItems.update code snippets](https://developers.google.com/youtube/data/code_samples/code
+     * _snippets?method=playlistItems.update).
      *
      * Create a request for the method "playlistItems.update".
      *
      * This request holds the parameters needed by the youtube server.  After setting any optional
      * parameters, call the {@link Update#execute()} method to invoke the remote operation.
      *
-     * @param part The *part* parameter serves two purposes in this operation. It identifies the properties that the
-     *        write operation will set as well as the properties that the API response will include.
-     *        Note that this method will override the existing values for all of the mutable properties
-     *        that are contained in any parts that the parameter value specifies. For example, a
-     *        playlist item can specify a start time and end time, which identify the times portion of
-     *        the video that should play when users watch the video in the playlist. If your request is
-     *        updating a playlist item that sets these values, and the request's part parameter value
-     *        includes the contentDetails part, the playlist item's start and end times will be updated
-     *        to whatever value the request body specifies. If the request body does not specify values,
-     *        the existing start and end times will be removed and replaced with the default settings.
+     * @param part Required. Identifies both the properties that the write operation sets and the properties that the
+     *        API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
+     *        The value must include `snippet`, and any part populated in the request body (other than
+     *        `id`) must also be listed in `part`. Updating a part overwrites mutable properties in that
+     *        part. For example, if `part` includes `contentDetails`, `contentDetails.note` is updated
+     *        to the value in the request body or cleared if omitted. On a manually sorted playlist,
+     *        omitting `snippet.position` moves the item to position `0`.
      * @param content the {@link com.google.api.services.youtube.model.PlaylistItem}
      * @return the request
      */
@@ -12625,7 +12910,19 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/playlistItems";
 
       /**
-       * Updates an existing resource.
+       * Modifies a playlist item. For example, you can update the item's position in the playlist or
+       * its `contentDetails.note`. In the `PlaylistItem` request body, specify values for `id`,
+       * `snippet.playlistId`, and `snippet.resourceId` (with `kind` set to `youtube#video` and
+       * `videoId` set to the video ID). You can set `snippet.position` (for manually sorted playlists)
+       * and `contentDetails.note` (up to 280 characters, when `contentDetails` is included in `part`).
+       * If the playlist uses manual sorting and the request omits `snippet.position`, the item moves to
+       * position `0`. If `part` includes `contentDetails` and the request omits `contentDetails.note`,
+       * any existing note is cleared. All other request body fields (including deprecated
+       * `contentDetails.startAt` and `contentDetails.endAt`) are ignored. For method-specific error
+       * responses, see [playlistItems.update errors](https://developers.google.com/youtube/data/referen
+       * ce/rest/v3/errors#playlistItems_youtube.playlistItems.update). For code examples, see
+       * [playlistItems.update code snippets](https://developers.google.com/youtube/data/code_samples/co
+       * de_snippets?method=playlistItems.update).
        *
        * Create a request for the method "playlistItems.update".
        *
@@ -12634,16 +12931,13 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
        * Update#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
        * be called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param part The *part* parameter serves two purposes in this operation. It identifies the properties that the
-     *        write operation will set as well as the properties that the API response will include.
-     *        Note that this method will override the existing values for all of the mutable properties
-     *        that are contained in any parts that the parameter value specifies. For example, a
-     *        playlist item can specify a start time and end time, which identify the times portion of
-     *        the video that should play when users watch the video in the playlist. If your request is
-     *        updating a playlist item that sets these values, and the request's part parameter value
-     *        includes the contentDetails part, the playlist item's start and end times will be updated
-     *        to whatever value the request body specifies. If the request body does not specify values,
-     *        the existing start and end times will be removed and replaced with the default settings.
+       * @param part Required. Identifies both the properties that the write operation sets and the properties that the
+     *        API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`.
+     *        The value must include `snippet`, and any part populated in the request body (other than
+     *        `id`) must also be listed in `part`. Updating a part overwrites mutable properties in that
+     *        part. For example, if `part` includes `contentDetails`, `contentDetails.note` is updated
+     *        to the value in the request body or cleared if omitted. On a manually sorted playlist,
+     *        omitting `snippet.position` moves the item to position `0`.
        * @param content the {@link com.google.api.services.youtube.model.PlaylistItem}
        * @since 1.13
        */
@@ -12708,46 +13002,37 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * The *part* parameter serves two purposes in this operation. It identifies the properties
-       * that the write operation will set as well as the properties that the API response will
-       * include. Note that this method will override the existing values for all of the mutable
-       * properties that are contained in any parts that the parameter value specifies. For example,
-       * a playlist item can specify a start time and end time, which identify the times portion of
-       * the video that should play when users watch the video in the playlist. If your request is
-       * updating a playlist item that sets these values, and the request's part parameter value
-       * includes the contentDetails part, the playlist item's start and end times will be updated
-       * to whatever value the request body specifies. If the request body does not specify values,
-       * the existing start and end times will be removed and replaced with the default settings.
+       * Required. Identifies both the properties that the write operation sets and the properties
+       * that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and
+       * `status`. The value must include `snippet`, and any part populated in the request body
+       * (other than `id`) must also be listed in `part`. Updating a part overwrites mutable
+       * properties in that part. For example, if `part` includes `contentDetails`,
+       * `contentDetails.note` is updated to the value in the request body or cleared if omitted. On
+       * a manually sorted playlist, omitting `snippet.position` moves the item to position `0`.
        */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> part;
 
-      /** The *part* parameter serves two purposes in this operation. It identifies the properties that the
-     write operation will set as well as the properties that the API response will include. Note that
-     this method will override the existing values for all of the mutable properties that are contained
-     in any parts that the parameter value specifies. For example, a playlist item can specify a start
-     time and end time, which identify the times portion of the video that should play when users watch
-     the video in the playlist. If your request is updating a playlist item that sets these values, and
-     the request's part parameter value includes the contentDetails part, the playlist item's start and
-     end times will be updated to whatever value the request body specifies. If the request body does
-     not specify values, the existing start and end times will be removed and replaced with the default
-     settings.
+      /** Required. Identifies both the properties that the write operation sets and the properties that the
+     API response includes. Valid values are `contentDetails`, `id`, `snippet`, and `status`. The value
+     must include `snippet`, and any part populated in the request body (other than `id`) must also be
+     listed in `part`. Updating a part overwrites mutable properties in that part. For example, if
+     `part` includes `contentDetails`, `contentDetails.note` is updated to the value in the request body
+     or cleared if omitted. On a manually sorted playlist, omitting `snippet.position` moves the item to
+     position `0`.
        */
       public java.util.List<java.lang.String> getPart() {
         return part;
       }
 
       /**
-       * The *part* parameter serves two purposes in this operation. It identifies the properties
-       * that the write operation will set as well as the properties that the API response will
-       * include. Note that this method will override the existing values for all of the mutable
-       * properties that are contained in any parts that the parameter value specifies. For example,
-       * a playlist item can specify a start time and end time, which identify the times portion of
-       * the video that should play when users watch the video in the playlist. If your request is
-       * updating a playlist item that sets these values, and the request's part parameter value
-       * includes the contentDetails part, the playlist item's start and end times will be updated
-       * to whatever value the request body specifies. If the request body does not specify values,
-       * the existing start and end times will be removed and replaced with the default settings.
+       * Required. Identifies both the properties that the write operation sets and the properties
+       * that the API response includes. Valid values are `contentDetails`, `id`, `snippet`, and
+       * `status`. The value must include `snippet`, and any part populated in the request body
+       * (other than `id`) must also be listed in `part`. Updating a part overwrites mutable
+       * properties in that part. For example, if `part` includes `contentDetails`,
+       * `contentDetails.note` is updated to the value in the request body or cleared if omitted. On
+       * a manually sorted playlist, omitting `snippet.position` moves the item to position `0`.
        */
       public Update setPart(java.util.List<java.lang.String> part) {
         this.part = part;
@@ -12755,42 +13040,34 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The CMS account that the user authenticates with
-       * must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an [authorized
+       * request](https://developers.google.com/youtube/data/guides/authentication). Indicates that
+       * the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+       * specified content owner, allowing partners that manage multiple channels to authenticate
+       * once and access data for linked channels. The authenticating CMS account must be [linked to
+       * the specified content owner](https://support.google.com/youtube/answer/4524878).
        */
       @com.google.api.client.util.Key
       private java.lang.String onBehalfOfContentOwner;
 
-      /*** Note:* This parameter is intended exclusively for YouTube content partners. The
-    * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials identify
-    * a YouTube CMS user who is acting on behalf of the content owner specified in the parameter value.
-    * This parameter is intended for YouTube content partners that own and manage many different YouTube
-    * channels. It allows content owners to authenticate once and get access to all their video and
-    * channel data, without having to provide authentication credentials for each individual channel.
-    * The CMS account that the user authenticates with must be linked to the specified YouTube content
-    * owner.
-    *
-
+      /** Intended exclusively for YouTube content partners and valid only in an [authorized
+     request](https://developers.google.com/youtube/data/guides/authentication). Indicates that the
+     request's authorization credentials identify a YouTube CMS user acting on behalf of the specified
+     content owner, allowing partners that manage multiple channels to authenticate once and access data
+     for linked channels. The authenticating CMS account must be [linked to the specified content
+     owner](https://support.google.com/youtube/answer/4524878).
        */
       public java.lang.String getOnBehalfOfContentOwner() {
         return onBehalfOfContentOwner;
       }
 
       /**
-       * *Note:* This parameter is intended exclusively for YouTube content partners. The
-       * *onBehalfOfContentOwner* parameter indicates that the request's authorization credentials
-       * identify a YouTube CMS user who is acting on behalf of the content owner specified in the
-       * parameter value. This parameter is intended for YouTube content partners that own and
-       * manage many different YouTube channels. It allows content owners to authenticate once and
-       * get access to all their video and channel data, without having to provide authentication
-       * credentials for each individual channel. The CMS account that the user authenticates with
-       * must be linked to the specified YouTube content owner.
+       * Intended exclusively for YouTube content partners and valid only in an [authorized
+       * request](https://developers.google.com/youtube/data/guides/authentication). Indicates that
+       * the request's authorization credentials identify a YouTube CMS user acting on behalf of the
+       * specified content owner, allowing partners that manage multiple channels to authenticate
+       * once and access data for linked channels. The authenticating CMS account must be [linked to
+       * the specified content owner](https://support.google.com/youtube/answer/4524878).
        */
       public Update setOnBehalfOfContentOwner(java.lang.String onBehalfOfContentOwner) {
         this.onBehalfOfContentOwner = onBehalfOfContentOwner;
@@ -13992,17 +14269,17 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
         return this;
       }
 
-      /** Filter on resources belonging to this channelId. (Force TAP rebuild) */
+      /** Filter on resources belonging to this channelId. */
       @com.google.api.client.util.Key
       private java.lang.String channelId;
 
-      /** Filter on resources belonging to this channelId. (Force TAP rebuild)
+      /** Filter on resources belonging to this channelId.
        */
       public java.lang.String getChannelId() {
         return channelId;
       }
 
-      /** Filter on resources belonging to this channelId. (Force TAP rebuild) */
+      /** Filter on resources belonging to this channelId. */
       public List setChannelId(java.lang.String channelId) {
         this.channelId = channelId;
         return this;
@@ -14354,17 +14631,17 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
         return this;
       }
 
-      /** Restrict results to a particular set of resource types from One Platform. */
+      /** Restrict results to a particular set of resource types. */
       @com.google.api.client.util.Key
       private java.util.List<java.lang.String> type;
 
-      /** Restrict results to a particular set of resource types from One Platform.
+      /** Restrict results to a particular set of resource types.
        */
       public java.util.List<java.lang.String> getType() {
         return type;
       }
 
-      /** Restrict results to a particular set of resource types from One Platform. */
+      /** Restrict results to a particular set of resource types. */
       public List setType(java.util.List<java.lang.String> type) {
         this.type = type;
         return this;
@@ -17204,7 +17481,12 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
   public class VideoTrainability {
 
     /**
-     * Returns the trainability status of a video.
+     * Returns the trainability status of a video. Calling this method doesn't require authentication,
+     * an API key, or YouTube Data API quota units. Authenticated requests are also accepted. If the
+     * requested video isn't found or isn't accessible, the API returns HTTP 200 with `permitted` set to
+     * `["None"]`. For method-specific error responses, see [videoTrainability.get errors](https://devel
+     * opers.google.com/youtube/data/reference/rest/v3/errors#videoTrainability_youtube.videoTrainabilit
+     * y.get).
      *
      * Create a request for the method "videoTrainability.get".
      *
@@ -17224,7 +17506,12 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
       private static final String REST_PATH = "youtube/v3/videoTrainability";
 
       /**
-       * Returns the trainability status of a video.
+       * Returns the trainability status of a video. Calling this method doesn't require authentication,
+       * an API key, or YouTube Data API quota units. Authenticated requests are also accepted. If the
+       * requested video isn't found or isn't accessible, the API returns HTTP 200 with `permitted` set
+       * to `["None"]`. For method-specific error responses, see [videoTrainability.get errors](https://
+       * developers.google.com/youtube/data/reference/rest/v3/errors#videoTrainability_youtube.videoTrai
+       * nability.get).
        *
        * Create a request for the method "videoTrainability.get".
        *
@@ -17304,17 +17591,17 @@ public class YouTube extends com.google.api.client.googleapis.services.json.Abst
         return (Get) super.setUploadProtocol(uploadProtocol);
       }
 
-      /** The ID of the video to retrieve. */
+      /** The ID of the video to retrieve. You must provide a video ID. */
       @com.google.api.client.util.Key
       private java.lang.String id;
 
-      /** The ID of the video to retrieve.
+      /** The ID of the video to retrieve. You must provide a video ID.
        */
       public java.lang.String getId() {
         return id;
       }
 
-      /** The ID of the video to retrieve. */
+      /** The ID of the video to retrieve. You must provide a video ID. */
       public Get setId(java.lang.String id) {
         this.id = id;
         return this;

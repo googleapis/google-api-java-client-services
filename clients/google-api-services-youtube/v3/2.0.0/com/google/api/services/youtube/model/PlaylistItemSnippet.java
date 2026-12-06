@@ -17,8 +17,8 @@
 package com.google.api.services.youtube.model;
 
 /**
- * Basic details about a playlist, including title, description and thumbnails. Basic details of a
- * YouTube Playlist item provided by the author. Next ID: 15
+ * Basic details about a playlist item, including its title, description, thumbnails, and position
+ * in the playlist.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -31,28 +31,31 @@ package com.google.api.services.youtube.model;
 public final class PlaylistItemSnippet extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID that YouTube uses to uniquely identify the user that added the item to the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that owns the playlist
+   * item.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelId;
 
   /**
-   * Channel title for the channel that the playlist item belongs to.
+   * Output only. The channel title of the channel that the playlist item belongs to.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String channelTitle;
 
   /**
-   * The item's description.
+   * Output only. The item's description. For private videos that aren't accessible to the caller,
+   * this value is `"This video is private."`; for deleted videos, it is `"This video is
+   * unavailable."`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
-   * The ID that YouTube uses to uniquely identify thGe playlist that the playlist item is in.
+   * The ID that YouTube uses to uniquely identify the playlist that the playlist item is in.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -60,7 +63,7 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
 
   /**
    * The order in which the item appears in the playlist. The value uses a zero-based index, so the
-   * first item has a position of 0, the second item has a position of 1, and so forth.
+   * first item has a position of `0`, the second item has a position of `1`, and so forth.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -74,45 +77,50 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   private com.google.api.client.util.DateTime publishedAt;
 
   /**
-   * The id object contains information that can be used to uniquely identify the resource that is
-   * included in the playlist as the playlist item.
+   * The `resourceId` object contains information that can be used to uniquely identify the resource
+   * that is included in the playlist as the playlist item. For playlist items, `kind` must be
+   * `youtube#video` and `videoId` identifies the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ResourceId resourceId;
 
   /**
-   * A map of thumbnail images associated with the playlist item. For each object in the map, the
-   * key is the name of the thumbnail image, and the value is an object that contains other
-   * information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the playlist item. For each object in
+   * the map, the key is the name of the thumbnail image, and the value is an object that contains
+   * other information about the thumbnail.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ThumbnailDetails thumbnails;
 
   /**
-   * The item's title.
+   * Output only. The item's title. For private videos that aren't accessible to the caller, this
+   * value is `"Private video"`; for deleted videos, it is `"Deleted video"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String title;
 
   /**
-   * Channel id for the channel this video belongs to.
+   * Output only. The channel ID of the channel that uploaded this video. Omitted for private or
+   * deleted videos that aren't accessible to the caller.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String videoOwnerChannelId;
 
   /**
-   * Channel title for the channel this video belongs to.
+   * Output only. The channel title of the channel that uploaded this video. Omitted for private or
+   * deleted videos that aren't accessible to the caller.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String videoOwnerChannelTitle;
 
   /**
-   * The ID that YouTube uses to uniquely identify the user that added the item to the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that owns the playlist
+   * item.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -120,7 +128,8 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify the user that added the item to the playlist.
+   * Output only. The ID that YouTube uses to uniquely identify the channel that owns the playlist
+   * item.
    * @param channelId channelId or {@code null} for none
    */
   public PlaylistItemSnippet setChannelId(java.lang.String channelId) {
@@ -129,7 +138,7 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * Channel title for the channel that the playlist item belongs to.
+   * Output only. The channel title of the channel that the playlist item belongs to.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelTitle() {
@@ -137,7 +146,7 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * Channel title for the channel that the playlist item belongs to.
+   * Output only. The channel title of the channel that the playlist item belongs to.
    * @param channelTitle channelTitle or {@code null} for none
    */
   public PlaylistItemSnippet setChannelTitle(java.lang.String channelTitle) {
@@ -146,7 +155,9 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The item's description.
+   * Output only. The item's description. For private videos that aren't accessible to the caller,
+   * this value is `"This video is private."`; for deleted videos, it is `"This video is
+   * unavailable."`.
    * @return value or {@code null} for none
    */
   public java.lang.String getDescription() {
@@ -154,7 +165,9 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The item's description.
+   * Output only. The item's description. For private videos that aren't accessible to the caller,
+   * this value is `"This video is private."`; for deleted videos, it is `"This video is
+   * unavailable."`.
    * @param description description or {@code null} for none
    */
   public PlaylistItemSnippet setDescription(java.lang.String description) {
@@ -163,7 +176,7 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify thGe playlist that the playlist item is in.
+   * The ID that YouTube uses to uniquely identify the playlist that the playlist item is in.
    * @return value or {@code null} for none
    */
   public java.lang.String getPlaylistId() {
@@ -171,7 +184,7 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The ID that YouTube uses to uniquely identify thGe playlist that the playlist item is in.
+   * The ID that YouTube uses to uniquely identify the playlist that the playlist item is in.
    * @param playlistId playlistId or {@code null} for none
    */
   public PlaylistItemSnippet setPlaylistId(java.lang.String playlistId) {
@@ -181,7 +194,7 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
 
   /**
    * The order in which the item appears in the playlist. The value uses a zero-based index, so the
-   * first item has a position of 0, the second item has a position of 1, and so forth.
+   * first item has a position of `0`, the second item has a position of `1`, and so forth.
    * @return value or {@code null} for none
    */
   public java.lang.Long getPosition() {
@@ -190,7 +203,7 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
 
   /**
    * The order in which the item appears in the playlist. The value uses a zero-based index, so the
-   * first item has a position of 0, the second item has a position of 1, and so forth.
+   * first item has a position of `0`, the second item has a position of `1`, and so forth.
    * @param position position or {@code null} for none
    */
   public PlaylistItemSnippet setPosition(java.lang.Long position) {
@@ -216,8 +229,9 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The id object contains information that can be used to uniquely identify the resource that is
-   * included in the playlist as the playlist item.
+   * The `resourceId` object contains information that can be used to uniquely identify the resource
+   * that is included in the playlist as the playlist item. For playlist items, `kind` must be
+   * `youtube#video` and `videoId` identifies the video.
    * @return value or {@code null} for none
    */
   public ResourceId getResourceId() {
@@ -225,8 +239,9 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The id object contains information that can be used to uniquely identify the resource that is
-   * included in the playlist as the playlist item.
+   * The `resourceId` object contains information that can be used to uniquely identify the resource
+   * that is included in the playlist as the playlist item. For playlist items, `kind` must be
+   * `youtube#video` and `videoId` identifies the video.
    * @param resourceId resourceId or {@code null} for none
    */
   public PlaylistItemSnippet setResourceId(ResourceId resourceId) {
@@ -235,9 +250,9 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * A map of thumbnail images associated with the playlist item. For each object in the map, the
-   * key is the name of the thumbnail image, and the value is an object that contains other
-   * information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the playlist item. For each object in
+   * the map, the key is the name of the thumbnail image, and the value is an object that contains
+   * other information about the thumbnail.
    * @return value or {@code null} for none
    */
   public ThumbnailDetails getThumbnails() {
@@ -245,9 +260,9 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * A map of thumbnail images associated with the playlist item. For each object in the map, the
-   * key is the name of the thumbnail image, and the value is an object that contains other
-   * information about the thumbnail.
+   * Output only. A map of thumbnail images associated with the playlist item. For each object in
+   * the map, the key is the name of the thumbnail image, and the value is an object that contains
+   * other information about the thumbnail.
    * @param thumbnails thumbnails or {@code null} for none
    */
   public PlaylistItemSnippet setThumbnails(ThumbnailDetails thumbnails) {
@@ -256,7 +271,8 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The item's title.
+   * Output only. The item's title. For private videos that aren't accessible to the caller, this
+   * value is `"Private video"`; for deleted videos, it is `"Deleted video"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -264,7 +280,8 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * The item's title.
+   * Output only. The item's title. For private videos that aren't accessible to the caller, this
+   * value is `"Private video"`; for deleted videos, it is `"Deleted video"`.
    * @param title title or {@code null} for none
    */
   public PlaylistItemSnippet setTitle(java.lang.String title) {
@@ -273,7 +290,8 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * Channel id for the channel this video belongs to.
+   * Output only. The channel ID of the channel that uploaded this video. Omitted for private or
+   * deleted videos that aren't accessible to the caller.
    * @return value or {@code null} for none
    */
   public java.lang.String getVideoOwnerChannelId() {
@@ -281,7 +299,8 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * Channel id for the channel this video belongs to.
+   * Output only. The channel ID of the channel that uploaded this video. Omitted for private or
+   * deleted videos that aren't accessible to the caller.
    * @param videoOwnerChannelId videoOwnerChannelId or {@code null} for none
    */
   public PlaylistItemSnippet setVideoOwnerChannelId(java.lang.String videoOwnerChannelId) {
@@ -290,7 +309,8 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * Channel title for the channel this video belongs to.
+   * Output only. The channel title of the channel that uploaded this video. Omitted for private or
+   * deleted videos that aren't accessible to the caller.
    * @return value or {@code null} for none
    */
   public java.lang.String getVideoOwnerChannelTitle() {
@@ -298,7 +318,8 @@ public final class PlaylistItemSnippet extends com.google.api.client.json.Generi
   }
 
   /**
-   * Channel title for the channel this video belongs to.
+   * Output only. The channel title of the channel that uploaded this video. Omitted for private or
+   * deleted videos that aren't accessible to the caller.
    * @param videoOwnerChannelTitle videoOwnerChannelTitle or {@code null} for none
    */
   public PlaylistItemSnippet setVideoOwnerChannelTitle(java.lang.String videoOwnerChannelTitle) {

@@ -38,9 +38,9 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   private java.util.List<java.lang.String> accessibleLevels;
 
   /**
-   * The ID of the highest membership level that the member channel can access. Corresponds to the
-   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
-   * property of a `membershipsLevel` resource.
+   * The ID of the highest membership level that the member channel can access. Corresponds to the [
+   * `id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#Membership
+   * sLevel.FIELDS.id) property of a `membershipsLevel` resource.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -100,9 +100,9 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * The ID of the highest membership level that the member channel can access. Corresponds to the
-   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
-   * property of a `membershipsLevel` resource.
+   * The ID of the highest membership level that the member channel can access. Corresponds to the [
+   * `id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#Membership
+   * sLevel.FIELDS.id) property of a `membershipsLevel` resource.
    * @return value or {@code null} for none
    */
   public java.lang.String getHighestAccessibleLevel() {
@@ -110,9 +110,9 @@ public final class MembershipsDetails extends com.google.api.client.json.Generic
   }
 
   /**
-   * The ID of the highest membership level that the member channel can access. Corresponds to the
-   * [`id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#id)
-   * property of a `membershipsLevel` resource.
+   * The ID of the highest membership level that the member channel can access. Corresponds to the [
+   * `id`](https://developers.google.com/youtube/data/reference/rest/v3/membershipsLevels#Membership
+   * sLevel.FIELDS.id) property of a `membershipsLevel` resource.
    * @param highestAccessibleLevel highestAccessibleLevel or {@code null} for none
    */
   public MembershipsDetails setHighestAccessibleLevel(java.lang.String highestAccessibleLevel) {

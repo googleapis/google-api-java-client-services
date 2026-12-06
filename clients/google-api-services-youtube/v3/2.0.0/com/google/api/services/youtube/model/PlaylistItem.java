@@ -17,22 +17,14 @@
 package com.google.api.services.youtube.model;
 
 /**
- * A *playlistItem* resource identifies another resource, such as a video, that is included in a
- * playlist. In addition, the playlistItem resource contains details about the included resource
- * that pertain specifically to how that resource is used in that playlist. YouTube uses playlists
- * to identify special collections of videos for a channel, such as: * uploaded videos * favorite
- * videos * positively rated (liked) videos * watch history * watch later To be more specific, these
- * lists are associated with a channel, which is a collection of a person, group, or company's
- * videos, playlists, and other YouTube information. You can retrieve the playlist IDs for each of
- * these lists from the [`channel
- * resource`](https://developers.google.com/youtube/data/reference/rest/v3/channels) for a given
- * channel. You can then use the [`playlistItems.list`](https://developers.google.com/youtube/data/r
- * eference/rest/v3/playlistItems/list) method to retrieve any of those lists. You can also add or
- * remove items from those lists by calling the [`playlistItems.insert`](https://developers.google.c
- * om/youtube/data/reference/rest/v3/playlistItems/insert) and [`playlistItems.delete`](https://deve
- * lopers.google.com/youtube/data/reference/rest/v3/playlistItems/delete) methods. For example, if a
- * user gives a positive rating to a video, you would insert that video into the liked videos
- * playlist for that user's channel.
+ * A `playlistItem` resource identifies another resource, such as a video, that is included in a
+ * playlist. In addition, the `playlistItem` resource contains details about the included resource
+ * that pertain specifically to how that resource is used in that playlist. YouTube also uses a
+ * playlist to identify a channel's list of uploaded videos, with each `playlistItem` in that list
+ * representing one uploaded video. You can retrieve the playlist ID for that list from the
+ * [`channel`](https://developers.google.com/youtube/data/reference/rest/v3/channels) resource for a
+ * given channel, and then call the [`playlistItems.list`](https://developers.google.com/youtube/dat
+ * a/reference/rest/v3/playlistItems/list) method to retrieve the list.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the YouTube Data API v3. For a detailed explanation see:
@@ -45,8 +37,8 @@ package com.google.api.services.youtube.model;
 public final class PlaylistItem extends com.google.api.client.json.GenericJson {
 
   /**
-   * The contentDetails object is included in the resource if the included item is a YouTube video.
-   * The object contains additional information about the video.
+   * The `contentDetails` object is included in the resource if the included item is a YouTube
+   * video. The object contains additional information about the video.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -67,14 +59,15 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   private java.lang.String id;
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItem".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlistItem"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String kind;
 
   /**
-   * The snippet object contains basic details about the playlist item, such as its title and
+   * The `snippet` object contains basic details about the playlist item, such as its title and
    * position in the playlist.
    * The value may be {@code null}.
    */
@@ -82,15 +75,15 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   private PlaylistItemSnippet snippet;
 
   /**
-   * The status object contains information about the playlist item's privacy status.
+   * The `status` object contains information about the playlist item's privacy status.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private PlaylistItemStatus status;
 
   /**
-   * The contentDetails object is included in the resource if the included item is a YouTube video.
-   * The object contains additional information about the video.
+   * The `contentDetails` object is included in the resource if the included item is a YouTube
+   * video. The object contains additional information about the video.
    * @return value or {@code null} for none
    */
   public PlaylistItemContentDetails getContentDetails() {
@@ -98,8 +91,8 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The contentDetails object is included in the resource if the included item is a YouTube video.
-   * The object contains additional information about the video.
+   * The `contentDetails` object is included in the resource if the included item is a YouTube
+   * video. The object contains additional information about the video.
    * @param contentDetails contentDetails or {@code null} for none
    */
   public PlaylistItem setContentDetails(PlaylistItemContentDetails contentDetails) {
@@ -142,7 +135,8 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItem".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlistItem"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getKind() {
@@ -150,7 +144,8 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Identifies what kind of resource this is. Value: the fixed string "youtube#playlistItem".
+   * Output only. Identifies what kind of resource this is. Value: the fixed string
+   * `"youtube#playlistItem"`.
    * @param kind kind or {@code null} for none
    */
   public PlaylistItem setKind(java.lang.String kind) {
@@ -159,7 +154,7 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the playlist item, such as its title and
+   * The `snippet` object contains basic details about the playlist item, such as its title and
    * position in the playlist.
    * @return value or {@code null} for none
    */
@@ -168,7 +163,7 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The snippet object contains basic details about the playlist item, such as its title and
+   * The `snippet` object contains basic details about the playlist item, such as its title and
    * position in the playlist.
    * @param snippet snippet or {@code null} for none
    */
@@ -178,7 +173,7 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status object contains information about the playlist item's privacy status.
+   * The `status` object contains information about the playlist item's privacy status.
    * @return value or {@code null} for none
    */
   public PlaylistItemStatus getStatus() {
@@ -186,7 +181,7 @@ public final class PlaylistItem extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The status object contains information about the playlist item's privacy status.
+   * The `status` object contains information about the playlist item's privacy status.
    * @param status status or {@code null} for none
    */
   public PlaylistItem setStatus(PlaylistItemStatus status) {

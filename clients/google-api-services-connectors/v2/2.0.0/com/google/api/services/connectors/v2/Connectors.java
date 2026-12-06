@@ -49,7 +49,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.2 of the Connectors API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.3 of the Connectors API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -3010,6 +3010,48 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
               }
 
               /**
+               * Optional. Data types for each entry in `condition_parameter_values`. Must be empty
+               * or the same length as `condition_parameter_values`; empty lists and
+               * `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+               */
+              @com.google.api.client.util.Key
+              private java.util.List<java.lang.String> conditionParameterTypes;
+
+              /** Optional. Data types for each entry in `condition_parameter_values`. Must be empty or the same
+             length as `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries default to
+             `VARCHAR`.
+               */
+              public java.util.List<java.lang.String> getConditionParameterTypes() {
+                return conditionParameterTypes;
+              }
+
+              /**
+               * Optional. Data types for each entry in `condition_parameter_values`. Must be empty
+               * or the same length as `condition_parameter_values`; empty lists and
+               * `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+               */
+              public DeleteEntitiesWithConditions setConditionParameterTypes(java.util.List<java.lang.String> conditionParameterTypes) {
+                this.conditionParameterTypes = conditionParameterTypes;
+                return this;
+              }
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
+              @com.google.api.client.util.Key
+              private java.util.List<java.lang.String> conditionParameterValues;
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`.
+               */
+              public java.util.List<java.lang.String> getConditionParameterValues() {
+                return conditionParameterValues;
+              }
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
+              public DeleteEntitiesWithConditions setConditionParameterValues(java.util.List<java.lang.String> conditionParameterValues) {
+                this.conditionParameterValues = conditionParameterValues;
+                return this;
+              }
+
+              /**
                * Required. Conditions to be used when deleting entities. From a proto standpoint,
                * There are no restrictions on what can be passed using this field. The connector
                * documentation should have information about what format of filters/conditions are
@@ -3399,6 +3441,48 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
                       "^projects/[^/]+/locations/[^/]+/connections/[^/]+/entityTypes/[^/]+$");
                 }
                 this.parent = parent;
+                return this;
+              }
+
+              /**
+               * Optional. Data types for each entry in `condition_parameter_values`. Must be empty
+               * or the same length as `condition_parameter_values`; empty lists and
+               * `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+               */
+              @com.google.api.client.util.Key
+              private java.util.List<java.lang.String> conditionParameterTypes;
+
+              /** Optional. Data types for each entry in `condition_parameter_values`. Must be empty or the same
+             length as `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries default to
+             `VARCHAR`.
+               */
+              public java.util.List<java.lang.String> getConditionParameterTypes() {
+                return conditionParameterTypes;
+              }
+
+              /**
+               * Optional. Data types for each entry in `condition_parameter_values`. Must be empty
+               * or the same length as `condition_parameter_values`; empty lists and
+               * `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+               */
+              public List setConditionParameterTypes(java.util.List<java.lang.String> conditionParameterTypes) {
+                this.conditionParameterTypes = conditionParameterTypes;
+                return this;
+              }
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
+              @com.google.api.client.util.Key
+              private java.util.List<java.lang.String> conditionParameterValues;
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`.
+               */
+              public java.util.List<java.lang.String> getConditionParameterValues() {
+                return conditionParameterValues;
+              }
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
+              public List setConditionParameterValues(java.util.List<java.lang.String> conditionParameterValues) {
+                this.conditionParameterValues = conditionParameterValues;
                 return this;
               }
 
@@ -3828,6 +3912,48 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
                       "^projects/[^/]+/locations/[^/]+/connections/[^/]+/entityTypes/[^/]+$");
                 }
                 this.entityType = entityType;
+                return this;
+              }
+
+              /**
+               * Optional. Data types for each entry in `condition_parameter_values`. Must be empty
+               * or the same length as `condition_parameter_values`; empty lists and
+               * `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+               */
+              @com.google.api.client.util.Key
+              private java.util.List<java.lang.String> conditionParameterTypes;
+
+              /** Optional. Data types for each entry in `condition_parameter_values`. Must be empty or the same
+             length as `condition_parameter_values`; empty lists and `DATA_TYPE_UNSPECIFIED` entries default to
+             `VARCHAR`.
+               */
+              public java.util.List<java.lang.String> getConditionParameterTypes() {
+                return conditionParameterTypes;
+              }
+
+              /**
+               * Optional. Data types for each entry in `condition_parameter_values`. Must be empty
+               * or the same length as `condition_parameter_values`; empty lists and
+               * `DATA_TYPE_UNSPECIFIED` entries default to `VARCHAR`.
+               */
+              public UpdateEntitiesWithConditions setConditionParameterTypes(java.util.List<java.lang.String> conditionParameterTypes) {
+                this.conditionParameterTypes = conditionParameterTypes;
+                return this;
+              }
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
+              @com.google.api.client.util.Key
+              private java.util.List<java.lang.String> conditionParameterValues;
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`.
+               */
+              public java.util.List<java.lang.String> getConditionParameterValues() {
+                return conditionParameterValues;
+              }
+
+              /** Optional. Values bound, in order, to the `?` placeholders in `conditions`. */
+              public UpdateEntitiesWithConditions setConditionParameterValues(java.util.List<java.lang.String> conditionParameterValues) {
+                this.conditionParameterValues = conditionParameterValues;
                 return this;
               }
 

@@ -29,6 +29,9 @@ public class AIPlatformNotebooksScopes {
   /** See, edit, configure, and delete your Google Cloud Agent Platform Workbench Instances data and see the email address for your Google Account. */
   public static final String NOTEBOOKS = "https://www.googleapis.com/auth/notebooks";
 
+  /** See your Google Cloud Agent Platform Workbench Instances data and the email address of your Google Account. */
+  public static final String NOTEBOOKS_READONLY = "https://www.googleapis.com/auth/notebooks.readonly";
+
   /**
    * Returns an unmodifiable set that contains all scopes declared by this class.
    *
@@ -38,6 +41,7 @@ public class AIPlatformNotebooksScopes {
     java.util.Set<String> set = new java.util.HashSet<String>();
     set.add(CLOUD_PLATFORM);
     set.add(NOTEBOOKS);
+    set.add(NOTEBOOKS_READONLY);
     return java.util.Collections.unmodifiableSet(set);
   }
 

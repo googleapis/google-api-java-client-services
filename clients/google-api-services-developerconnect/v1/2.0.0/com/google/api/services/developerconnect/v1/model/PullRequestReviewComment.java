@@ -46,7 +46,8 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
 
   /**
    * Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose
-   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.
+   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`
+   * or `BatchAddGitRepositoryLinkPullRequestReviewCommentsRequest.commit_id`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -75,15 +76,15 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
   private java.lang.String id;
 
   /**
-   * Required. The last line of the comment range (inclusive). If `first_line` is not specified, the
-   * comment applies only to this line.
+   * Optional. The last line of the comment range (inclusive). If `first_line` is not specified, the
+   * comment applies only to this line. Required when adding a new review comment on a diff.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Integer lastLine;
 
   /**
-   * Required. The file path to comment on.
+   * Optional. The file path to comment on. Required when adding a new review comment on a diff.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -139,7 +140,8 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
 
   /**
    * Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose
-   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.
+   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`
+   * or `BatchAddGitRepositoryLinkPullRequestReviewCommentsRequest.commit_id`.
    * @return value or {@code null} for none
    */
   public java.lang.String getCommitId() {
@@ -148,7 +150,8 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
 
   /**
    * Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose
-   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.
+   * the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`
+   * or `BatchAddGitRepositoryLinkPullRequestReviewCommentsRequest.commit_id`.
    * @param commitId commitId or {@code null} for none
    */
   public PullRequestReviewComment setCommitId(java.lang.String commitId) {
@@ -210,8 +213,8 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
   }
 
   /**
-   * Required. The last line of the comment range (inclusive). If `first_line` is not specified, the
-   * comment applies only to this line.
+   * Optional. The last line of the comment range (inclusive). If `first_line` is not specified, the
+   * comment applies only to this line. Required when adding a new review comment on a diff.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getLastLine() {
@@ -219,8 +222,8 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
   }
 
   /**
-   * Required. The last line of the comment range (inclusive). If `first_line` is not specified, the
-   * comment applies only to this line.
+   * Optional. The last line of the comment range (inclusive). If `first_line` is not specified, the
+   * comment applies only to this line. Required when adding a new review comment on a diff.
    * @param lastLine lastLine or {@code null} for none
    */
   public PullRequestReviewComment setLastLine(java.lang.Integer lastLine) {
@@ -229,7 +232,7 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
   }
 
   /**
-   * Required. The file path to comment on.
+   * Optional. The file path to comment on. Required when adding a new review comment on a diff.
    * @return value or {@code null} for none
    */
   public java.lang.String getPath() {
@@ -237,7 +240,7 @@ public final class PullRequestReviewComment extends com.google.api.client.json.G
   }
 
   /**
-   * Required. The file path to comment on.
+   * Optional. The file path to comment on. Required when adding a new review comment on a diff.
    * @param path path or {@code null} for none
    */
   public PullRequestReviewComment setPath(java.lang.String path) {

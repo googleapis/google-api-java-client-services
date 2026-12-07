@@ -49,7 +49,7 @@ public class PolicyTroubleshooter extends com.google.api.client.googleapis.servi
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.2 of the Policy Troubleshooter API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.3 of the Policy Troubleshooter API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -155,7 +155,17 @@ public class PolicyTroubleshooter extends com.google.api.client.googleapis.servi
 
     /**
      * Checks whether a principal has a specific permission for a specific resource, and explains why
-     * the principal does or does not have that permission.
+     * the principal does or does not have that permission. # IAM Permissions To troubleshoot allow
+     * policies for a resource, the caller requires the following
+     * [IAM](https://cloud.google.com/iam/docs/) permission on the target resource specified in
+     * `access_tuple.full_resource_name` and on its ancestor resources (project, folder, and
+     * organization), which is included in the Security Reviewer role (`roles/iam.securityReviewer`): -
+     * `..getIamPolicy` (for example, `resourcemanager.projects.getIamPolicy` or
+     * `resourcemanager.organizations.getIamPolicy`) If the role binding contains certain elements (such
+     * as custom roles, conditions, or Google Groups), additional read permissions may be required. For
+     * more information, see [Required permissions for Policy
+     * Troubleshooter](https://cloud.google.com/policy-intelligence/docs/troubleshoot-access#required-
+     * permissions).
      *
      * Create a request for the method "iam.troubleshoot".
      *
@@ -178,7 +188,17 @@ public class PolicyTroubleshooter extends com.google.api.client.googleapis.servi
 
       /**
        * Checks whether a principal has a specific permission for a specific resource, and explains why
-       * the principal does or does not have that permission.
+       * the principal does or does not have that permission. # IAM Permissions To troubleshoot allow
+       * policies for a resource, the caller requires the following
+       * [IAM](https://cloud.google.com/iam/docs/) permission on the target resource specified in
+       * `access_tuple.full_resource_name` and on its ancestor resources (project, folder, and
+       * organization), which is included in the Security Reviewer role (`roles/iam.securityReviewer`):
+       * - `..getIamPolicy` (for example, `resourcemanager.projects.getIamPolicy` or
+       * `resourcemanager.organizations.getIamPolicy`) If the role binding contains certain elements
+       * (such as custom roles, conditions, or Google Groups), additional read permissions may be
+       * required. For more information, see [Required permissions for Policy
+       * Troubleshooter](https://cloud.google.com/policy-intelligence/docs/troubleshoot-access#required-
+       * permissions).
        *
        * Create a request for the method "iam.troubleshoot".
        *

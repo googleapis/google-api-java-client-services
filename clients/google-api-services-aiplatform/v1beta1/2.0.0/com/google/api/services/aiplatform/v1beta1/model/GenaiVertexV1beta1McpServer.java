@@ -43,6 +43,13 @@ public final class GenaiVertexV1beta1McpServer extends com.google.api.client.jso
   }
 
   /**
+   * If true, loading of tools on this MCP server is deferred.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean deferLoading;
+
+  /**
    * Optional: Fields for authentication headers, timeouts, etc., if needed.
    * The value may be {@code null}.
    */
@@ -77,6 +84,23 @@ public final class GenaiVertexV1beta1McpServer extends com.google.api.client.jso
    */
   public GenaiVertexV1beta1McpServer setAllowedTools(java.util.List<GenaiVertexV1beta1AllowedTools> allowedTools) {
     this.allowedTools = allowedTools;
+    return this;
+  }
+
+  /**
+   * If true, loading of tools on this MCP server is deferred.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getDeferLoading() {
+    return deferLoading;
+  }
+
+  /**
+   * If true, loading of tools on this MCP server is deferred.
+   * @param deferLoading deferLoading or {@code null} for none
+   */
+  public GenaiVertexV1beta1McpServer setDeferLoading(java.lang.Boolean deferLoading) {
+    this.deferLoading = deferLoading;
     return this;
   }
 

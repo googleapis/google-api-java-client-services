@@ -43,11 +43,20 @@ public final class GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsRequest 
   }
 
   /**
-   * Required. The current task generation.
+   * Optional. The current task generation. At least one of `sequence_number` or `generation` must
+   * be positive.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long generation;
+
+  /**
+   * Optional. The current task sequence number. At least one of `sequence_number` or `generation`
+   * must be positive.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long sequenceNumber;
 
   /**
    * Required. The events to append to the task.
@@ -67,7 +76,8 @@ public final class GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsRequest 
   }
 
   /**
-   * Required. The current task generation.
+   * Optional. The current task generation. At least one of `sequence_number` or `generation` must
+   * be positive.
    * @return value or {@code null} for none
    */
   public java.lang.Long getGeneration() {
@@ -75,11 +85,31 @@ public final class GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsRequest 
   }
 
   /**
-   * Required. The current task generation.
+   * Optional. The current task generation. At least one of `sequence_number` or `generation` must
+   * be positive.
    * @param generation generation or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsRequest setGeneration(java.lang.Long generation) {
     this.generation = generation;
+    return this;
+  }
+
+  /**
+   * Optional. The current task sequence number. At least one of `sequence_number` or `generation`
+   * must be positive.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSequenceNumber() {
+    return sequenceNumber;
+  }
+
+  /**
+   * Optional. The current task sequence number. At least one of `sequence_number` or `generation`
+   * must be positive.
+   * @param sequenceNumber sequenceNumber or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsRequest setSequenceNumber(java.lang.Long sequenceNumber) {
+    this.sequenceNumber = sequenceNumber;
     return this;
   }
 

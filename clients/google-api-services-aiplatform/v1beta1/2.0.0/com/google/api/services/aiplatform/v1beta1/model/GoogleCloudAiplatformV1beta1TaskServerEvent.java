@@ -22,7 +22,8 @@ package com.google.api.services.aiplatform.v1beta1.model;
  * runtime retry (bounded by TaskSpec.max_retries) and, if surfaced at all, appear as trajectory
  * steps; the terminal error is reported once via TaskCompletedEvent.outcome.status
  * (google.rpc.Status). This follows the Interactions events.proto, which deprecated its dedicated
- * non-terminal InteractionPausedEvent and reports terminal status on InteractionCompletedEvent.
+ * non-terminal InteractionPausedEvent and reports terminal status on InteractionCompletedEvent. The
+ * dropped-input notice is a `status_changed`.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -35,18 +36,29 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.google.api.client.json.GenericJson {
 
   /**
+   * The files that changed in the task's workspace , the files `TaskService.ListTaskArtifacts`
+   * lists, as one tool call reported them, or changes no tool call reported. A client matches it to
+   * the tool call by `call_id`. It usually follows the tool call's `tool_result`, but the order is
+   * not guaranteed.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1ArtifactsUpdateEvent artifactsUpdate;
+
+  /**
    * Optional. Opaque resume cursor covering everything delivered through this event, inclusive. A
    * client that keeps the token from the last event it processed and passes it back on
    * SubscribeTaskEvent.continuation_token or StreamTaskRequest.continuation_token resumes at the
-   * next event, with no gap and no duplicate. Opaque: the encoding is a server implementation
-   * detail and may change without notice. Do not parse it, compare two of them, or derive ordering
-   * from it -- order by `seq_num`. Carries no task id, because every RPC that redeems a token
-   * already names the task it applies to. It is a position, not a capability: it grants no access
-   * on its own, and the task's IAM check is what authorizes the read. This is the resume cursor.
-   * Resuming by number (next_step_seq_num on SubscribeTaskEvent and StreamTaskRequest) is slated
-   * for deprecation: a number cannot address a position inside a streamed step, while the token
-   * can, so a reconnect mid-answer does not re-send the part of that answer the client already
-   * rendered. `seq_num` remains for ordering only.
+   * next event, with no gap and no duplicate. The dropped-input notice carries none and leaves the
+   * previous token valid. Opaque: the encoding is a server implementation detail and may change
+   * without notice. Do not parse it, compare two of them, or derive ordering from it -- order by
+   * `seq_num`. Carries no task id, because every RPC that redeems a token already names the task it
+   * applies to. It is a position, not a capability: it grants no access on its own, and the task's
+   * IAM check is what authorizes the read. This is the resume cursor. Resuming by number
+   * (next_step_seq_num on SubscribeTaskEvent and StreamTaskRequest) is slated for deprecation: a
+   * number cannot address a position inside a streamed step, while the token can, so a reconnect
+   * mid-answer does not re-send the part of that answer the client already rendered. `seq_num`
+   * remains for ordering only.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -77,7 +89,8 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
    * An event derived from another (an artifacts_changed delta carrying the plan its step just
    * wrote) repeats its source's number rather than taking the next, which keeps the numbering a
    * function of the stream alone and guarantees a cursor never lands between the two. Acknowledging
-   * a number acknowledges every event carrying it. A resume can begin AFTER the requested number.
+   * a number acknowledges every event carrying it. The dropped-input notice is not replayed and
+   * repeats the previous event's number (0 if none). A resume can begin AFTER the requested number.
    * next_step_seq_num counts events, but a streamed step spans several of them, so a cursor can
    * point inside a run; the server then suppresses that run's remaining step_delta/step_stop rather
    * than deliver frames for a step the client never saw opened, and resumes at the next step
@@ -91,7 +104,8 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
 
   /**
    * A coarse status transition (e.g. WORKING -> REQUIRES_ACTION when the task is waiting on a human
-   * response).
+   * response). When a spent Budget drops the client's input, it repeats the current status with
+   * reason `BUDGET_EXHAUSTED` or `PARENT_SUSPENDED` (the dropped-input notice).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -183,18 +197,42 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
   private java.lang.String trajectoryId;
 
   /**
+   * The files that changed in the task's workspace , the files `TaskService.ListTaskArtifacts`
+   * lists, as one tool call reported them, or changes no tool call reported. A client matches it to
+   * the tool call by `call_id`. It usually follows the tool call's `tool_result`, but the order is
+   * not guaranteed.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1ArtifactsUpdateEvent getArtifactsUpdate() {
+    return artifactsUpdate;
+  }
+
+  /**
+   * The files that changed in the task's workspace , the files `TaskService.ListTaskArtifacts`
+   * lists, as one tool call reported them, or changes no tool call reported. A client matches it to
+   * the tool call by `call_id`. It usually follows the tool call's `tool_result`, but the order is
+   * not guaranteed.
+   * @param artifactsUpdate artifactsUpdate or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskServerEvent setArtifactsUpdate(GoogleCloudAiplatformV1beta1ArtifactsUpdateEvent artifactsUpdate) {
+    this.artifactsUpdate = artifactsUpdate;
+    return this;
+  }
+
+  /**
    * Optional. Opaque resume cursor covering everything delivered through this event, inclusive. A
    * client that keeps the token from the last event it processed and passes it back on
    * SubscribeTaskEvent.continuation_token or StreamTaskRequest.continuation_token resumes at the
-   * next event, with no gap and no duplicate. Opaque: the encoding is a server implementation
-   * detail and may change without notice. Do not parse it, compare two of them, or derive ordering
-   * from it -- order by `seq_num`. Carries no task id, because every RPC that redeems a token
-   * already names the task it applies to. It is a position, not a capability: it grants no access
-   * on its own, and the task's IAM check is what authorizes the read. This is the resume cursor.
-   * Resuming by number (next_step_seq_num on SubscribeTaskEvent and StreamTaskRequest) is slated
-   * for deprecation: a number cannot address a position inside a streamed step, while the token
-   * can, so a reconnect mid-answer does not re-send the part of that answer the client already
-   * rendered. `seq_num` remains for ordering only.
+   * next event, with no gap and no duplicate. The dropped-input notice carries none and leaves the
+   * previous token valid. Opaque: the encoding is a server implementation detail and may change
+   * without notice. Do not parse it, compare two of them, or derive ordering from it -- order by
+   * `seq_num`. Carries no task id, because every RPC that redeems a token already names the task it
+   * applies to. It is a position, not a capability: it grants no access on its own, and the task's
+   * IAM check is what authorizes the read. This is the resume cursor. Resuming by number
+   * (next_step_seq_num on SubscribeTaskEvent and StreamTaskRequest) is slated for deprecation: a
+   * number cannot address a position inside a streamed step, while the token can, so a reconnect
+   * mid-answer does not re-send the part of that answer the client already rendered. `seq_num`
+   * remains for ordering only.
    * @return value or {@code null} for none
    */
   public java.lang.String getContinuationToken() {
@@ -205,15 +243,16 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
    * Optional. Opaque resume cursor covering everything delivered through this event, inclusive. A
    * client that keeps the token from the last event it processed and passes it back on
    * SubscribeTaskEvent.continuation_token or StreamTaskRequest.continuation_token resumes at the
-   * next event, with no gap and no duplicate. Opaque: the encoding is a server implementation
-   * detail and may change without notice. Do not parse it, compare two of them, or derive ordering
-   * from it -- order by `seq_num`. Carries no task id, because every RPC that redeems a token
-   * already names the task it applies to. It is a position, not a capability: it grants no access
-   * on its own, and the task's IAM check is what authorizes the read. This is the resume cursor.
-   * Resuming by number (next_step_seq_num on SubscribeTaskEvent and StreamTaskRequest) is slated
-   * for deprecation: a number cannot address a position inside a streamed step, while the token
-   * can, so a reconnect mid-answer does not re-send the part of that answer the client already
-   * rendered. `seq_num` remains for ordering only.
+   * next event, with no gap and no duplicate. The dropped-input notice carries none and leaves the
+   * previous token valid. Opaque: the encoding is a server implementation detail and may change
+   * without notice. Do not parse it, compare two of them, or derive ordering from it -- order by
+   * `seq_num`. Carries no task id, because every RPC that redeems a token already names the task it
+   * applies to. It is a position, not a capability: it grants no access on its own, and the task's
+   * IAM check is what authorizes the read. This is the resume cursor. Resuming by number
+   * (next_step_seq_num on SubscribeTaskEvent and StreamTaskRequest) is slated for deprecation: a
+   * number cannot address a position inside a streamed step, while the token can, so a reconnect
+   * mid-answer does not re-send the part of that answer the client already rendered. `seq_num`
+   * remains for ordering only.
    * @param continuationToken continuationToken or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskServerEvent setContinuationToken(java.lang.String continuationToken) {
@@ -264,7 +303,8 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
    * An event derived from another (an artifacts_changed delta carrying the plan its step just
    * wrote) repeats its source's number rather than taking the next, which keeps the numbering a
    * function of the stream alone and guarantees a cursor never lands between the two. Acknowledging
-   * a number acknowledges every event carrying it. A resume can begin AFTER the requested number.
+   * a number acknowledges every event carrying it. The dropped-input notice is not replayed and
+   * repeats the previous event's number (0 if none). A resume can begin AFTER the requested number.
    * next_step_seq_num counts events, but a streamed step spans several of them, so a cursor can
    * point inside a run; the server then suppresses that run's remaining step_delta/step_stop rather
    * than deliver frames for a step the client never saw opened, and resumes at the next step
@@ -287,7 +327,8 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
    * An event derived from another (an artifacts_changed delta carrying the plan its step just
    * wrote) repeats its source's number rather than taking the next, which keeps the numbering a
    * function of the stream alone and guarantees a cursor never lands between the two. Acknowledging
-   * a number acknowledges every event carrying it. A resume can begin AFTER the requested number.
+   * a number acknowledges every event carrying it. The dropped-input notice is not replayed and
+   * repeats the previous event's number (0 if none). A resume can begin AFTER the requested number.
    * next_step_seq_num counts events, but a streamed step spans several of them, so a cursor can
    * point inside a run; the server then suppresses that run's remaining step_delta/step_stop rather
    * than deliver frames for a step the client never saw opened, and resumes at the next step
@@ -303,7 +344,8 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
 
   /**
    * A coarse status transition (e.g. WORKING -> REQUIRES_ACTION when the task is waiting on a human
-   * response).
+   * response). When a spent Budget drops the client's input, it repeats the current status with
+   * reason `BUDGET_EXHAUSTED` or `PARENT_SUSPENDED` (the dropped-input notice).
    * @return value or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskStatusEvent getStatusChanged() {
@@ -312,7 +354,8 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
 
   /**
    * A coarse status transition (e.g. WORKING -> REQUIRES_ACTION when the task is waiting on a human
-   * response).
+   * response). When a spent Budget drops the client's input, it repeats the current status with
+   * reason `BUDGET_EXHAUSTED` or `PARENT_SUSPENDED` (the dropped-input notice).
    * @param statusChanged statusChanged or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskServerEvent setStatusChanged(GoogleCloudAiplatformV1beta1TaskStatusEvent statusChanged) {

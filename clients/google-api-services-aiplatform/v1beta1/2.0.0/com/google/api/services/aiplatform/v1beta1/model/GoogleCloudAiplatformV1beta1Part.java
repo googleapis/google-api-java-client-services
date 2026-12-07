@@ -104,8 +104,9 @@ public final class GoogleCloudAiplatformV1beta1Part extends com.google.api.clien
   private GoogleCloudAiplatformV1beta1Blob inlineData;
 
   /**
-   * Optional. How the model processes this part's media for understanding. Only meaningful for
-   * video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
+   * Optional. The strategy used by the model to process this part's media. This field is only
+   * meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video
+   * parts ignore this field.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -350,8 +351,9 @@ public final class GoogleCloudAiplatformV1beta1Part extends com.google.api.clien
   }
 
   /**
-   * Optional. How the model processes this part's media for understanding. Only meaningful for
-   * video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
+   * Optional. The strategy used by the model to process this part's media. This field is only
+   * meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video
+   * parts ignore this field.
    * @return value or {@code null} for none
    */
   public java.lang.String getMediaProcessing() {
@@ -359,8 +361,9 @@ public final class GoogleCloudAiplatformV1beta1Part extends com.google.api.clien
   }
 
   /**
-   * Optional. How the model processes this part's media for understanding. Only meaningful for
-   * video parts (`inline_data` or `file_data` with video mime). Non-video parts ignore this field.
+   * Optional. The strategy used by the model to process this part's media. This field is only
+   * meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video
+   * parts ignore this field.
    * @param mediaProcessing mediaProcessing or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1Part setMediaProcessing(java.lang.String mediaProcessing) {

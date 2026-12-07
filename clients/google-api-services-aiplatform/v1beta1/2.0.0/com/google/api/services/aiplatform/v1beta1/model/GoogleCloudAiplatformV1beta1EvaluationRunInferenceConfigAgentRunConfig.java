@@ -65,6 +65,17 @@ public final class GoogleCloudAiplatformV1beta1EvaluationRunInferenceConfigAgent
   private GoogleCloudAiplatformV1beta1GeminiAgentConfig geminiAgentConfig;
 
   /**
+   * Optional. The resource name of an Agent Engine runtime revision to run the agent on. All
+   * session and query calls go to this revision and bypass the traffic configuration of its Agent
+   * Engine. Format: projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/run
+   * timeRevisions/{runtime_revision} For example: projects/123/locations/us-
+   * central1/reasoningEngines/456/runtimeRevisions/7
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String runtimeRevision;
+
+  /**
    * Optional. The session input to get agent running results.
    * The value may be {@code null}.
    */
@@ -158,6 +169,31 @@ public final class GoogleCloudAiplatformV1beta1EvaluationRunInferenceConfigAgent
    */
   public GoogleCloudAiplatformV1beta1EvaluationRunInferenceConfigAgentRunConfig setGeminiAgentConfig(GoogleCloudAiplatformV1beta1GeminiAgentConfig geminiAgentConfig) {
     this.geminiAgentConfig = geminiAgentConfig;
+    return this;
+  }
+
+  /**
+   * Optional. The resource name of an Agent Engine runtime revision to run the agent on. All
+   * session and query calls go to this revision and bypass the traffic configuration of its Agent
+   * Engine. Format: projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/run
+   * timeRevisions/{runtime_revision} For example: projects/123/locations/us-
+   * central1/reasoningEngines/456/runtimeRevisions/7
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getRuntimeRevision() {
+    return runtimeRevision;
+  }
+
+  /**
+   * Optional. The resource name of an Agent Engine runtime revision to run the agent on. All
+   * session and query calls go to this revision and bypass the traffic configuration of its Agent
+   * Engine. Format: projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/run
+   * timeRevisions/{runtime_revision} For example: projects/123/locations/us-
+   * central1/reasoningEngines/456/runtimeRevisions/7
+   * @param runtimeRevision runtimeRevision or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1EvaluationRunInferenceConfigAgentRunConfig setRuntimeRevision(java.lang.String runtimeRevision) {
+    this.runtimeRevision = runtimeRevision;
     return this;
   }
 

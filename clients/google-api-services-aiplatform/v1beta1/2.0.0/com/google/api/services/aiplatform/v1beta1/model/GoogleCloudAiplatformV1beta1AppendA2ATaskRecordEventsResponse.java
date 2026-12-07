@@ -37,6 +37,13 @@ public final class GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsResponse
   private java.lang.Long generation;
 
   /**
+   * Task sequence number matching the last event.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long sequenceNumber;
+
+  /**
    * Task generation matching the last event
    * @return value or {@code null} for none
    */
@@ -50,6 +57,23 @@ public final class GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsResponse
    */
   public GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsResponse setGeneration(java.lang.Long generation) {
     this.generation = generation;
+    return this;
+  }
+
+  /**
+   * Task sequence number matching the last event.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSequenceNumber() {
+    return sequenceNumber;
+  }
+
+  /**
+   * Task sequence number matching the last event.
+   * @param sequenceNumber sequenceNumber or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1AppendA2ATaskRecordEventsResponse setSequenceNumber(java.lang.Long sequenceNumber) {
+    this.sequenceNumber = sequenceNumber;
     return this;
   }
 

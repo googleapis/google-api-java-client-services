@@ -18,7 +18,12 @@ package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
  * Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint
- * that a deployment host should use to keep the container alive based on the probe settings.
+ * that a deployment host should use to keep the container alive based on the probe settings. For
+ * `ContainerSpec` or Dockerfile (`SourceCodeSpec.ImageSpec`) deployments, specify `http_get` (and
+ * optionally `max_seconds`, which defaults to 900 seconds). For managed `AdkApp` (`agent_framework
+ * = "google-adk"`) deployments (or `SourceCodeSpec.ImageSpec` deployments running `AdkApp`), pass
+ * an empty `KeepAliveProbe` (`{}`) to enable the default keep-alive probe with `max_seconds = 3600`
+ * (other managed frameworks do not support the default probe).
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -38,8 +43,10 @@ public final class GoogleCloudAiplatformV1beta1KeepAliveProbe extends com.google
   private GoogleCloudAiplatformV1beta1KeepAliveProbeHttpGet httpGet;
 
   /**
-   * Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this
-   * probe. Can be a maximum of 3600 seconds (1 hour).
+   * Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe
+   * after the last request completes. Can be between 900 and 3600 seconds (15 minutes to 1 hour).
+   * Defaults to 900 seconds when `http_get` is specified, or 3600 seconds when an empty
+   * `KeepAliveProbe` (`{}`) is used.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -63,8 +70,10 @@ public final class GoogleCloudAiplatformV1beta1KeepAliveProbe extends com.google
   }
 
   /**
-   * Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this
-   * probe. Can be a maximum of 3600 seconds (1 hour).
+   * Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe
+   * after the last request completes. Can be between 900 and 3600 seconds (15 minutes to 1 hour).
+   * Defaults to 900 seconds when `http_get` is specified, or 3600 seconds when an empty
+   * `KeepAliveProbe` (`{}`) is used.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getMaxSeconds() {
@@ -72,8 +81,10 @@ public final class GoogleCloudAiplatformV1beta1KeepAliveProbe extends com.google
   }
 
   /**
-   * Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this
-   * probe. Can be a maximum of 3600 seconds (1 hour).
+   * Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe
+   * after the last request completes. Can be between 900 and 3600 seconds (15 minutes to 1 hour).
+   * Defaults to 900 seconds when `http_get` is specified, or 3600 seconds when an empty
+   * `KeepAliveProbe` (`{}`) is used.
    * @param maxSeconds maxSeconds or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1KeepAliveProbe setMaxSeconds(java.lang.Integer maxSeconds) {

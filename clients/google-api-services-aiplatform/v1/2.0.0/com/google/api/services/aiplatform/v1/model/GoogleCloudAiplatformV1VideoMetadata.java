@@ -31,6 +31,13 @@ package com.google.api.services.aiplatform.v1.model;
 public final class GoogleCloudAiplatformV1VideoMetadata extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> contentLayers;
+
+  /**
    * Optional. The end offset of the video.
    * The value may be {@code null}.
    */
@@ -51,6 +58,23 @@ public final class GoogleCloudAiplatformV1VideoMetadata extends com.google.api.c
    */
   @com.google.api.client.util.Key
   private String startOffset;
+
+  /**
+   * Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getContentLayers() {
+    return contentLayers;
+  }
+
+  /**
+   * Optional. Content layers to return. If empty, defaults to [FRAMES, AUDIO].
+   * @param contentLayers contentLayers or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1VideoMetadata setContentLayers(java.util.List<java.lang.String> contentLayers) {
+    this.contentLayers = contentLayers;
+    return this;
+  }
 
   /**
    * Optional. The end offset of the video.

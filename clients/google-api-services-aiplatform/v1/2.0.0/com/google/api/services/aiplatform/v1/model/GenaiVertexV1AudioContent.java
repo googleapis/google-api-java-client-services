@@ -52,6 +52,18 @@ public final class GenaiVertexV1AudioContent extends com.google.api.client.json.
   private java.lang.String mimeTypeString;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiVertexV1AudioContentAudioMediaProcessing processingConfig;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String processingType;
+
+  /**
    * The sample rate of the audio.
    * The value may be {@code null}.
    */
@@ -143,6 +155,36 @@ public final class GenaiVertexV1AudioContent extends com.google.api.client.json.
    */
   public GenaiVertexV1AudioContent setMimeTypeString(java.lang.String mimeTypeString) {
     this.mimeTypeString = mimeTypeString;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1AudioContentAudioMediaProcessing getProcessingConfig() {
+    return processingConfig;
+  }
+
+  /**
+   * @param processingConfig processingConfig or {@code null} for none
+   */
+  public GenaiVertexV1AudioContent setProcessingConfig(GenaiVertexV1AudioContentAudioMediaProcessing processingConfig) {
+    this.processingConfig = processingConfig;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getProcessingType() {
+    return processingType;
+  }
+
+  /**
+   * @param processingType processingType or {@code null} for none
+   */
+  public GenaiVertexV1AudioContent setProcessingType(java.lang.String processingType) {
+    this.processingType = processingType;
     return this;
   }
 

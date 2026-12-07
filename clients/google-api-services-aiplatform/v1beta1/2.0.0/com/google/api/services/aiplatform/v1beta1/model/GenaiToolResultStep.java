@@ -95,6 +95,12 @@ public final class GenaiToolResultStep extends com.google.api.client.json.Generi
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GenaiToolSearchResultStep toolSearchResult;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private GenaiUrlContextResultStep urlContextResult;
 
   /**
@@ -276,6 +282,21 @@ public final class GenaiToolResultStep extends com.google.api.client.json.Generi
    */
   public GenaiToolResultStep encodeSignature(byte[] signature) {
     this.signature = com.google.api.client.util.Base64.encodeBase64URLSafeString(signature);
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiToolSearchResultStep getToolSearchResult() {
+    return toolSearchResult;
+  }
+
+  /**
+   * @param toolSearchResult toolSearchResult or {@code null} for none
+   */
+  public GenaiToolResultStep setToolSearchResult(GenaiToolSearchResultStep toolSearchResult) {
+    this.toolSearchResult = toolSearchResult;
     return this;
   }
 

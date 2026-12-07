@@ -34,6 +34,22 @@ package com.google.api.services.aiplatform.v1.model;
 public final class GoogleCloudAiplatformV1FunctionResponsePart extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Audio metadata. The metadata should only be specified while the audio data is
+   * presented in inline_data or file_data.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1AudioMetadata audioMetadata;
+
+  /**
+   * Optional. Document metadata. The metadata should only be specified while the document data is
+   * presented in inline_data or file_data.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1DocumentMediaMetadata documentMetadata;
+
+  /**
    * URI based data.
    * The value may be {@code null}.
    */
@@ -46,6 +62,76 @@ public final class GoogleCloudAiplatformV1FunctionResponsePart extends com.googl
    */
   @com.google.api.client.util.Key
   private GoogleCloudAiplatformV1FunctionResponseBlob inlineData;
+
+  /**
+   * Optional. The strategy used by the model to process this part's media. This field is only
+   * meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video
+   * parts ignore this field.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String mediaProcessing;
+
+  /**
+   * Optional. Media resolution for the input media.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1FunctionResponseMediaResolution mediaResolution;
+
+  /**
+   * Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet
+   * data is presented in inline_data or file_data.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1SpreadsheetMetadata spreadsheetMetadata;
+
+  /**
+   * Optional. Video metadata. The metadata should only be specified while the video data is
+   * presented in inline_data or file_data.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1FunctionResponseVideoMetadata videoMetadata;
+
+  /**
+   * Optional. Audio metadata. The metadata should only be specified while the audio data is
+   * presented in inline_data or file_data.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1AudioMetadata getAudioMetadata() {
+    return audioMetadata;
+  }
+
+  /**
+   * Optional. Audio metadata. The metadata should only be specified while the audio data is
+   * presented in inline_data or file_data.
+   * @param audioMetadata audioMetadata or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionResponsePart setAudioMetadata(GoogleCloudAiplatformV1AudioMetadata audioMetadata) {
+    this.audioMetadata = audioMetadata;
+    return this;
+  }
+
+  /**
+   * Optional. Document metadata. The metadata should only be specified while the document data is
+   * presented in inline_data or file_data.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1DocumentMediaMetadata getDocumentMetadata() {
+    return documentMetadata;
+  }
+
+  /**
+   * Optional. Document metadata. The metadata should only be specified while the document data is
+   * presented in inline_data or file_data.
+   * @param documentMetadata documentMetadata or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionResponsePart setDocumentMetadata(GoogleCloudAiplatformV1DocumentMediaMetadata documentMetadata) {
+    this.documentMetadata = documentMetadata;
+    return this;
+  }
 
   /**
    * URI based data.
@@ -78,6 +164,82 @@ public final class GoogleCloudAiplatformV1FunctionResponsePart extends com.googl
    */
   public GoogleCloudAiplatformV1FunctionResponsePart setInlineData(GoogleCloudAiplatformV1FunctionResponseBlob inlineData) {
     this.inlineData = inlineData;
+    return this;
+  }
+
+  /**
+   * Optional. The strategy used by the model to process this part's media. This field is only
+   * meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video
+   * parts ignore this field.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getMediaProcessing() {
+    return mediaProcessing;
+  }
+
+  /**
+   * Optional. The strategy used by the model to process this part's media. This field is only
+   * meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video
+   * parts ignore this field.
+   * @param mediaProcessing mediaProcessing or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionResponsePart setMediaProcessing(java.lang.String mediaProcessing) {
+    this.mediaProcessing = mediaProcessing;
+    return this;
+  }
+
+  /**
+   * Optional. Media resolution for the input media.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionResponseMediaResolution getMediaResolution() {
+    return mediaResolution;
+  }
+
+  /**
+   * Optional. Media resolution for the input media.
+   * @param mediaResolution mediaResolution or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionResponsePart setMediaResolution(GoogleCloudAiplatformV1FunctionResponseMediaResolution mediaResolution) {
+    this.mediaResolution = mediaResolution;
+    return this;
+  }
+
+  /**
+   * Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet
+   * data is presented in inline_data or file_data.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1SpreadsheetMetadata getSpreadsheetMetadata() {
+    return spreadsheetMetadata;
+  }
+
+  /**
+   * Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet
+   * data is presented in inline_data or file_data.
+   * @param spreadsheetMetadata spreadsheetMetadata or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionResponsePart setSpreadsheetMetadata(GoogleCloudAiplatformV1SpreadsheetMetadata spreadsheetMetadata) {
+    this.spreadsheetMetadata = spreadsheetMetadata;
+    return this;
+  }
+
+  /**
+   * Optional. Video metadata. The metadata should only be specified while the video data is
+   * presented in inline_data or file_data.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionResponseVideoMetadata getVideoMetadata() {
+    return videoMetadata;
+  }
+
+  /**
+   * Optional. Video metadata. The metadata should only be specified while the video data is
+   * presented in inline_data or file_data.
+   * @param videoMetadata videoMetadata or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionResponsePart setVideoMetadata(GoogleCloudAiplatformV1FunctionResponseVideoMetadata videoMetadata) {
+    this.videoMetadata = videoMetadata;
     return this;
   }
 

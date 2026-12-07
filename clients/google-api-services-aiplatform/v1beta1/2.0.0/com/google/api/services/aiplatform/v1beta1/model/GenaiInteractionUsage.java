@@ -30,6 +30,14 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiInteractionUsage extends com.google.api.client.json.GenericJson {
 
   /**
+   * Per-invocation token count breakdown for auxiliary model invocations (such as audio
+   * transcription calls).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GenaiInteractionUsageModelInvocationTokenCounts> auxModelInvocationTokenCounts;
+
+  /**
    * Accumulated billable token usage across all continuation calls.
    * The value may be {@code null}.
    */
@@ -165,6 +173,25 @@ public final class GenaiInteractionUsage extends com.google.api.client.json.Gene
    */
   @com.google.api.client.util.Key
   private java.lang.Integer totalToolUseTokens;
+
+  /**
+   * Per-invocation token count breakdown for auxiliary model invocations (such as audio
+   * transcription calls).
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GenaiInteractionUsageModelInvocationTokenCounts> getAuxModelInvocationTokenCounts() {
+    return auxModelInvocationTokenCounts;
+  }
+
+  /**
+   * Per-invocation token count breakdown for auxiliary model invocations (such as audio
+   * transcription calls).
+   * @param auxModelInvocationTokenCounts auxModelInvocationTokenCounts or {@code null} for none
+   */
+  public GenaiInteractionUsage setAuxModelInvocationTokenCounts(java.util.List<GenaiInteractionUsageModelInvocationTokenCounts> auxModelInvocationTokenCounts) {
+    this.auxModelInvocationTokenCounts = auxModelInvocationTokenCounts;
+    return this;
+  }
 
   /**
    * Accumulated billable token usage across all continuation calls.

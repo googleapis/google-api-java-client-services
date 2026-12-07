@@ -43,6 +43,17 @@ public final class GoogleCloudAiplatformV1beta1TaskSpecHitlConfig extends com.go
   private java.lang.String approvalMode;
 
   /**
+   * Optional. Immutable. If true, actions matching concrete resources and recipients specified in
+   * `spec.scope.allowed_tools` are pre-approved for this subtask without prompting for human
+   * confirmation. Actions not covered by concrete resource or recipient rules in
+   * `spec.scope.allowed_tools` still follow `approval_mode`. Requires `parent_task_id` and
+   * `spec.scope.allowed_tools` to be set.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean autoApproveAllowedTools;
+
+  /**
    * Optional. Immutable. How the client wants elicitations on this task approved. Unset (or
    * APPROVAL_MODE_UNSPECIFIED) is treated as APPROVAL_MODE_ASK.
    * @return value or {@code null} for none
@@ -58,6 +69,31 @@ public final class GoogleCloudAiplatformV1beta1TaskSpecHitlConfig extends com.go
    */
   public GoogleCloudAiplatformV1beta1TaskSpecHitlConfig setApprovalMode(java.lang.String approvalMode) {
     this.approvalMode = approvalMode;
+    return this;
+  }
+
+  /**
+   * Optional. Immutable. If true, actions matching concrete resources and recipients specified in
+   * `spec.scope.allowed_tools` are pre-approved for this subtask without prompting for human
+   * confirmation. Actions not covered by concrete resource or recipient rules in
+   * `spec.scope.allowed_tools` still follow `approval_mode`. Requires `parent_task_id` and
+   * `spec.scope.allowed_tools` to be set.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getAutoApproveAllowedTools() {
+    return autoApproveAllowedTools;
+  }
+
+  /**
+   * Optional. Immutable. If true, actions matching concrete resources and recipients specified in
+   * `spec.scope.allowed_tools` are pre-approved for this subtask without prompting for human
+   * confirmation. Actions not covered by concrete resource or recipient rules in
+   * `spec.scope.allowed_tools` still follow `approval_mode`. Requires `parent_task_id` and
+   * `spec.scope.allowed_tools` to be set.
+   * @param autoApproveAllowedTools autoApproveAllowedTools or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskSpecHitlConfig setAutoApproveAllowedTools(java.lang.Boolean autoApproveAllowedTools) {
+    this.autoApproveAllowedTools = autoApproveAllowedTools;
     return this;
   }
 

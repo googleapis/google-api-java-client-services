@@ -17,7 +17,7 @@
 package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
- * Runtime operation information for SolverService.UndeploySolver.
+ * Model definition for GenaiToolSearchCallStepToolSearchCallStepArguments.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -27,40 +27,40 @@ package com.google.api.services.aiplatform.v1beta1.model;
  * @author Google, Inc.
  */
 @SuppressWarnings("javadoc")
-public final class GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata extends com.google.api.client.json.GenericJson {
+public final class GenaiToolSearchCallStepToolSearchCallStepArguments extends com.google.api.client.json.GenericJson {
 
   /**
-   * The generic operation information.
+   * List of function names to load explicitly.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata;
+  private java.util.List<java.lang.String> functionNames;
 
   /**
-   * The generic operation information.
+   * List of function names to load explicitly.
    * @return value or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1GenericOperationMetadata getGenericMetadata() {
-    return genericMetadata;
+  public java.util.List<java.lang.String> getFunctionNames() {
+    return functionNames;
   }
 
   /**
-   * The generic operation information.
-   * @param genericMetadata genericMetadata or {@code null} for none
+   * List of function names to load explicitly.
+   * @param functionNames functionNames or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata setGenericMetadata(GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata) {
-    this.genericMetadata = genericMetadata;
+  public GenaiToolSearchCallStepToolSearchCallStepArguments setFunctionNames(java.util.List<java.lang.String> functionNames) {
+    this.functionNames = functionNames;
     return this;
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata set(String fieldName, Object value) {
-    return (GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata) super.set(fieldName, value);
+  public GenaiToolSearchCallStepToolSearchCallStepArguments set(String fieldName, Object value) {
+    return (GenaiToolSearchCallStepToolSearchCallStepArguments) super.set(fieldName, value);
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata clone() {
-    return (GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata) super.clone();
+  public GenaiToolSearchCallStepToolSearchCallStepArguments clone() {
+    return (GenaiToolSearchCallStepToolSearchCallStepArguments) super.clone();
   }
 
 }

@@ -61,7 +61,10 @@ public final class GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec exte
   /**
    * Optional. Specifies the configuration for keep-alive probe. Contains configuration on a
    * specified endpoint that a deployment host should use to keep the container alive based on the
-   * probe settings.
+   * probe settings. Pass an empty message (`{}`) to use the default keep-alive probe (`max_seconds
+   * = 3600`), which is supported for `AdkApp` (`agent_framework = "google-adk"`) deployments.
+   * Custom `http_get` and `max_seconds` settings are only supported when deploying via
+   * `ContainerSpec` or `SourceCodeSpec.ImageSpec`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -104,9 +107,23 @@ public final class GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec exte
   private java.util.Map<String, java.lang.String> resourceLimits;
 
   /**
-   * Optional. Environment variables where the value is a secret in Cloud Secret Manager. To use
-   * this feature, add 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) to
-   * AI Platform Reasoning Engine Service Agent.
+   * Optional. Environment variables where the value is a secret in Secret Manager. Secrets must be
+   * global secrets in the same project as the Reasoning Engine. At startup (and during deployment
+   * validation for service-account-based deployments), the Reasoning Engine accesses the referenced
+   * secrets using its configured runtime identity. Grant the Secret Manager Secret Accessor role
+   * (`roles/secretmanager.secretAccessor`) on the specific secret to an isolated per-agent identity
+   * (`identity_type = AGENT_IDENTITY`) or a dedicated custom `service_account`. When using
+   * `AGENT_IDENTITY`, create the Reasoning Engine first without `secret_env`, grant access to its
+   * provisioned agent identity (prepend `principal://` to the `effective_identity` value returned
+   * by the SDK/CLI, e.g., `principal://agents.global...`), and then update the Reasoning Engine to
+   * add `secret_env`. WARNING: Avoid granting secret access to the default Vertex AI Reasoning
+   * Engine Service Agent (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`).
+   * That service agent is shared across all Reasoning Engines in the project that do not specify an
+   * isolated identity or custom service account, so any principal with permission to deploy or
+   * update agents in the project can access secrets granted to it (including without `secret_env`,
+   * by calling Secret Manager directly from agent code). Note also that any principal with
+   * `aiplatform.reasoningEngines.update` permission on an `AGENT_IDENTITY` engine can run code as
+   * that agent's identity; restrict update permissions accordingly.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -170,7 +187,10 @@ public final class GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec exte
   /**
    * Optional. Specifies the configuration for keep-alive probe. Contains configuration on a
    * specified endpoint that a deployment host should use to keep the container alive based on the
-   * probe settings.
+   * probe settings. Pass an empty message (`{}`) to use the default keep-alive probe (`max_seconds
+   * = 3600`), which is supported for `AdkApp` (`agent_framework = "google-adk"`) deployments.
+   * Custom `http_get` and `max_seconds` settings are only supported when deploying via
+   * `ContainerSpec` or `SourceCodeSpec.ImageSpec`.
    * @return value or {@code null} for none
    */
   public GoogleCloudAiplatformV1KeepAliveProbe getKeepAliveProbe() {
@@ -180,7 +200,10 @@ public final class GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec exte
   /**
    * Optional. Specifies the configuration for keep-alive probe. Contains configuration on a
    * specified endpoint that a deployment host should use to keep the container alive based on the
-   * probe settings.
+   * probe settings. Pass an empty message (`{}`) to use the default keep-alive probe (`max_seconds
+   * = 3600`), which is supported for `AdkApp` (`agent_framework = "google-adk"`) deployments.
+   * Custom `http_get` and `max_seconds` settings are only supported when deploying via
+   * `ContainerSpec` or `SourceCodeSpec.ImageSpec`.
    * @param keepAliveProbe keepAliveProbe or {@code null} for none
    */
   public GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec setKeepAliveProbe(GoogleCloudAiplatformV1KeepAliveProbe keepAliveProbe) {
@@ -273,9 +296,23 @@ public final class GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec exte
   }
 
   /**
-   * Optional. Environment variables where the value is a secret in Cloud Secret Manager. To use
-   * this feature, add 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) to
-   * AI Platform Reasoning Engine Service Agent.
+   * Optional. Environment variables where the value is a secret in Secret Manager. Secrets must be
+   * global secrets in the same project as the Reasoning Engine. At startup (and during deployment
+   * validation for service-account-based deployments), the Reasoning Engine accesses the referenced
+   * secrets using its configured runtime identity. Grant the Secret Manager Secret Accessor role
+   * (`roles/secretmanager.secretAccessor`) on the specific secret to an isolated per-agent identity
+   * (`identity_type = AGENT_IDENTITY`) or a dedicated custom `service_account`. When using
+   * `AGENT_IDENTITY`, create the Reasoning Engine first without `secret_env`, grant access to its
+   * provisioned agent identity (prepend `principal://` to the `effective_identity` value returned
+   * by the SDK/CLI, e.g., `principal://agents.global...`), and then update the Reasoning Engine to
+   * add `secret_env`. WARNING: Avoid granting secret access to the default Vertex AI Reasoning
+   * Engine Service Agent (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`).
+   * That service agent is shared across all Reasoning Engines in the project that do not specify an
+   * isolated identity or custom service account, so any principal with permission to deploy or
+   * update agents in the project can access secrets granted to it (including without `secret_env`,
+   * by calling Secret Manager directly from agent code). Note also that any principal with
+   * `aiplatform.reasoningEngines.update` permission on an `AGENT_IDENTITY` engine can run code as
+   * that agent's identity; restrict update permissions accordingly.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleCloudAiplatformV1SecretEnvVar> getSecretEnv() {
@@ -283,9 +320,23 @@ public final class GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec exte
   }
 
   /**
-   * Optional. Environment variables where the value is a secret in Cloud Secret Manager. To use
-   * this feature, add 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) to
-   * AI Platform Reasoning Engine Service Agent.
+   * Optional. Environment variables where the value is a secret in Secret Manager. Secrets must be
+   * global secrets in the same project as the Reasoning Engine. At startup (and during deployment
+   * validation for service-account-based deployments), the Reasoning Engine accesses the referenced
+   * secrets using its configured runtime identity. Grant the Secret Manager Secret Accessor role
+   * (`roles/secretmanager.secretAccessor`) on the specific secret to an isolated per-agent identity
+   * (`identity_type = AGENT_IDENTITY`) or a dedicated custom `service_account`. When using
+   * `AGENT_IDENTITY`, create the Reasoning Engine first without `secret_env`, grant access to its
+   * provisioned agent identity (prepend `principal://` to the `effective_identity` value returned
+   * by the SDK/CLI, e.g., `principal://agents.global...`), and then update the Reasoning Engine to
+   * add `secret_env`. WARNING: Avoid granting secret access to the default Vertex AI Reasoning
+   * Engine Service Agent (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`).
+   * That service agent is shared across all Reasoning Engines in the project that do not specify an
+   * isolated identity or custom service account, so any principal with permission to deploy or
+   * update agents in the project can access secrets granted to it (including without `secret_env`,
+   * by calling Secret Manager directly from agent code). Note also that any principal with
+   * `aiplatform.reasoningEngines.update` permission on an `AGENT_IDENTITY` engine can run code as
+   * that agent's identity; restrict update permissions accordingly.
    * @param secretEnv secretEnv or {@code null} for none
    */
   public GoogleCloudAiplatformV1ReasoningEngineSpecDeploymentSpec setSecretEnv(java.util.List<GoogleCloudAiplatformV1SecretEnvVar> secretEnv) {

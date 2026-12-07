@@ -30,6 +30,14 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiTextContentAnnotation extends com.google.api.client.json.GenericJson {
 
   /**
+   * Compact utterance-level timing pointer linking a finalized speech transcript back to its
+   * archived audio step.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiAudioTiming audioTiming;
+
+  /**
    * End of the attributed segment, exclusive.
    * The value may be {@code null}.
    */
@@ -79,6 +87,25 @@ public final class GenaiTextContentAnnotation extends com.google.api.client.json
    */
   @com.google.api.client.util.Key
   private GenaiWordInfo wordInfo;
+
+  /**
+   * Compact utterance-level timing pointer linking a finalized speech transcript back to its
+   * archived audio step.
+   * @return value or {@code null} for none
+   */
+  public GenaiAudioTiming getAudioTiming() {
+    return audioTiming;
+  }
+
+  /**
+   * Compact utterance-level timing pointer linking a finalized speech transcript back to its
+   * archived audio step.
+   * @param audioTiming audioTiming or {@code null} for none
+   */
+  public GenaiTextContentAnnotation setAudioTiming(GenaiAudioTiming audioTiming) {
+    this.audioTiming = audioTiming;
+    return this;
+  }
 
   /**
    * End of the attributed segment, exclusive.

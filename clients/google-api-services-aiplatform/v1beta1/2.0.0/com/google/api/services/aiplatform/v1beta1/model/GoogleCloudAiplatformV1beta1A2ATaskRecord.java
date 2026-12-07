@@ -110,6 +110,13 @@ public final class GoogleCloudAiplatformV1beta1A2ATaskRecord extends com.google.
   private String purgeTime;
 
   /**
+   * Output only. The task sequence number.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long sequenceNumber;
+
+  /**
    * Optional. Metadata relevant to the A2ATaskRecordService, not the agent to agent communication.
    * The value may be {@code null}.
    */
@@ -337,6 +344,23 @@ public final class GoogleCloudAiplatformV1beta1A2ATaskRecord extends com.google.
    */
   public GoogleCloudAiplatformV1beta1A2ATaskRecord setPurgeTime(String purgeTime) {
     this.purgeTime = purgeTime;
+    return this;
+  }
+
+  /**
+   * Output only. The task sequence number.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSequenceNumber() {
+    return sequenceNumber;
+  }
+
+  /**
+   * Output only. The task sequence number.
+   * @param sequenceNumber sequenceNumber or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1A2ATaskRecord setSequenceNumber(java.lang.Long sequenceNumber) {
+    this.sequenceNumber = sequenceNumber;
     return this;
   }
 

@@ -46,6 +46,13 @@ public final class GenaiValue extends com.google.api.client.json.GenericJson {
   private GenaiContent contentValue;
 
   /**
+   * Represents a function schema (for client-side tool search results).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiFunction functionValue;
+
+  /**
    * Represents a repeated `Value`.
    * The value may be {@code null}.
    */
@@ -111,6 +118,23 @@ public final class GenaiValue extends com.google.api.client.json.GenericJson {
    */
   public GenaiValue setContentValue(GenaiContent contentValue) {
     this.contentValue = contentValue;
+    return this;
+  }
+
+  /**
+   * Represents a function schema (for client-side tool search results).
+   * @return value or {@code null} for none
+   */
+  public GenaiFunction getFunctionValue() {
+    return functionValue;
+  }
+
+  /**
+   * Represents a function schema (for client-side tool search results).
+   * @param functionValue functionValue or {@code null} for none
+   */
+  public GenaiValue setFunctionValue(GenaiFunction functionValue) {
+    this.functionValue = functionValue;
     return this;
   }
 

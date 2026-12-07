@@ -31,6 +31,13 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1CollaborativeProject extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Whether the owner archived the project.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean archived;
+
+  /**
    * Output only. The time the project was created.
    * The value may be {@code null}.
    */
@@ -81,6 +88,23 @@ public final class GoogleCloudAiplatformV1beta1CollaborativeProject extends com.
    */
   @com.google.api.client.util.Key
   private String updateTime;
+
+  /**
+   * Optional. Whether the owner archived the project.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getArchived() {
+    return archived;
+  }
+
+  /**
+   * Optional. Whether the owner archived the project.
+   * @param archived archived or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1CollaborativeProject setArchived(java.lang.Boolean archived) {
+    this.archived = archived;
+    return this;
+  }
 
   /**
    * Output only. The time the project was created.

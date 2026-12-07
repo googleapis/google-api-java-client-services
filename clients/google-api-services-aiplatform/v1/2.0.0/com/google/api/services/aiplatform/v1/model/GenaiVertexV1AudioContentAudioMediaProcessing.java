@@ -14,10 +14,10 @@
  * Modify at your own risk.
  */
 
-package com.google.api.services.aiplatform.v1beta1.model;
+package com.google.api.services.aiplatform.v1.model;
 
 /**
- * Runtime operation information for SolverService.CreateSolver.
+ * Model definition for GenaiVertexV1AudioContentAudioMediaProcessing.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -27,40 +27,37 @@ package com.google.api.services.aiplatform.v1beta1.model;
  * @author Google, Inc.
  */
 @SuppressWarnings("javadoc")
-public final class GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata extends com.google.api.client.json.GenericJson {
+public final class GenaiVertexV1AudioContentAudioMediaProcessing extends com.google.api.client.json.GenericJson {
 
   /**
-   * The generic operation information.
    * The value may be {@code null}.
    */
-  @com.google.api.client.util.Key
-  private GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata;
+  @com.google.api.client.util.Key("static")
+  private GenaiVertexV1AudioContentAudioStaticMediaProcessing static__;
 
   /**
-   * The generic operation information.
    * @return value or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1GenericOperationMetadata getGenericMetadata() {
-    return genericMetadata;
+  public GenaiVertexV1AudioContentAudioStaticMediaProcessing getStatic() {
+    return static__;
   }
 
   /**
-   * The generic operation information.
-   * @param genericMetadata genericMetadata or {@code null} for none
+   * @param static__ static__ or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata setGenericMetadata(GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata) {
-    this.genericMetadata = genericMetadata;
+  public GenaiVertexV1AudioContentAudioMediaProcessing setStatic(GenaiVertexV1AudioContentAudioStaticMediaProcessing static__) {
+    this.static__ = static__;
     return this;
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata set(String fieldName, Object value) {
-    return (GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata) super.set(fieldName, value);
+  public GenaiVertexV1AudioContentAudioMediaProcessing set(String fieldName, Object value) {
+    return (GenaiVertexV1AudioContentAudioMediaProcessing) super.set(fieldName, value);
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata clone() {
-    return (GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata) super.clone();
+  public GenaiVertexV1AudioContentAudioMediaProcessing clone() {
+    return (GenaiVertexV1AudioContentAudioMediaProcessing) super.clone();
   }
 
 }

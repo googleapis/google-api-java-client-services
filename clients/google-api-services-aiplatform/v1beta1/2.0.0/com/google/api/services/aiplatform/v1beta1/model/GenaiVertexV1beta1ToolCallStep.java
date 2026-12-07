@@ -95,6 +95,12 @@ public final class GenaiVertexV1beta1ToolCallStep extends com.google.api.client.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GenaiVertexV1beta1ToolSearchCallStep toolSearchCall;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private GenaiVertexV1beta1UrlContextCallStep urlContextCall;
 
   /**
@@ -276,6 +282,21 @@ public final class GenaiVertexV1beta1ToolCallStep extends com.google.api.client.
    */
   public GenaiVertexV1beta1ToolCallStep encodeSignature(byte[] signature) {
     this.signature = com.google.api.client.util.Base64.encodeBase64URLSafeString(signature);
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1beta1ToolSearchCallStep getToolSearchCall() {
+    return toolSearchCall;
+  }
+
+  /**
+   * @param toolSearchCall toolSearchCall or {@code null} for none
+   */
+  public GenaiVertexV1beta1ToolCallStep setToolSearchCall(GenaiVertexV1beta1ToolSearchCallStep toolSearchCall) {
+    this.toolSearchCall = toolSearchCall;
     return this;
   }
 

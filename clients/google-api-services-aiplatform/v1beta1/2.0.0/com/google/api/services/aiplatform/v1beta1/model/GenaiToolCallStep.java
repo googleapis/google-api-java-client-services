@@ -95,6 +95,12 @@ public final class GenaiToolCallStep extends com.google.api.client.json.GenericJ
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GenaiToolSearchCallStep toolSearchCall;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private GenaiUrlContextCallStep urlContextCall;
 
   /**
@@ -276,6 +282,21 @@ public final class GenaiToolCallStep extends com.google.api.client.json.GenericJ
    */
   public GenaiToolCallStep encodeSignature(byte[] signature) {
     this.signature = com.google.api.client.util.Base64.encodeBase64URLSafeString(signature);
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiToolSearchCallStep getToolSearchCall() {
+    return toolSearchCall;
+  }
+
+  /**
+   * @param toolSearchCall toolSearchCall or {@code null} for none
+   */
+  public GenaiToolCallStep setToolSearchCall(GenaiToolSearchCallStep toolSearchCall) {
+    this.toolSearchCall = toolSearchCall;
     return this;
   }
 

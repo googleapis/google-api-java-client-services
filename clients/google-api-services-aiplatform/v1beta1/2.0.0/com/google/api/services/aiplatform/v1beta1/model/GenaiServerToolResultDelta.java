@@ -82,6 +82,12 @@ public final class GenaiServerToolResultDelta extends com.google.api.client.json
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GenaiToolSearchResultDelta toolSearchResult;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private GenaiUrlContextResultDelta urlContextResult;
 
   /**
@@ -231,6 +237,21 @@ public final class GenaiServerToolResultDelta extends com.google.api.client.json
    */
   public GenaiServerToolResultDelta encodeSignature(byte[] signature) {
     this.signature = com.google.api.client.util.Base64.encodeBase64URLSafeString(signature);
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiToolSearchResultDelta getToolSearchResult() {
+    return toolSearchResult;
+  }
+
+  /**
+   * @param toolSearchResult toolSearchResult or {@code null} for none
+   */
+  public GenaiServerToolResultDelta setToolSearchResult(GenaiToolSearchResultDelta toolSearchResult) {
+    this.toolSearchResult = toolSearchResult;
     return this;
   }
 

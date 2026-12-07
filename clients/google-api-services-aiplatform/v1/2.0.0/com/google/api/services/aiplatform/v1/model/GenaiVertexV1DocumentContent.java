@@ -45,6 +45,25 @@ public final class GenaiVertexV1DocumentContent extends com.google.api.client.js
   private java.lang.String mimeTypeString;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiVertexV1DocumentContentDocumentMediaProcessing processingConfig;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String processingType;
+
+  /**
+   * The resolution of the media. Applicable when PAGE_IMAGE is selected in content_layers.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String resolution;
+
+  /**
    * The URI of the document.
    * The value may be {@code null}.
    */
@@ -112,6 +131,53 @@ public final class GenaiVertexV1DocumentContent extends com.google.api.client.js
    */
   public GenaiVertexV1DocumentContent setMimeTypeString(java.lang.String mimeTypeString) {
     this.mimeTypeString = mimeTypeString;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1DocumentContentDocumentMediaProcessing getProcessingConfig() {
+    return processingConfig;
+  }
+
+  /**
+   * @param processingConfig processingConfig or {@code null} for none
+   */
+  public GenaiVertexV1DocumentContent setProcessingConfig(GenaiVertexV1DocumentContentDocumentMediaProcessing processingConfig) {
+    this.processingConfig = processingConfig;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getProcessingType() {
+    return processingType;
+  }
+
+  /**
+   * @param processingType processingType or {@code null} for none
+   */
+  public GenaiVertexV1DocumentContent setProcessingType(java.lang.String processingType) {
+    this.processingType = processingType;
+    return this;
+  }
+
+  /**
+   * The resolution of the media. Applicable when PAGE_IMAGE is selected in content_layers.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getResolution() {
+    return resolution;
+  }
+
+  /**
+   * The resolution of the media. Applicable when PAGE_IMAGE is selected in content_layers.
+   * @param resolution resolution or {@code null} for none
+   */
+  public GenaiVertexV1DocumentContent setResolution(java.lang.String resolution) {
+    this.resolution = resolution;
     return this;
   }
 

@@ -30,6 +30,13 @@ package com.google.api.services.aiplatform.v1.model;
 public final class GenaiVertexV1VideoContentStaticMediaProcessing extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Content layers to extract from the video.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> contentLayers;
+
+  /**
    * Optional. Segment end time. Specified as a decimal number of seconds followed by an 's' suffix,
    * e.g., "30s". Must be non-negative and greater than `start_offset` if `start_offset` is set.
    * The value may be {@code null}.
@@ -51,6 +58,23 @@ public final class GenaiVertexV1VideoContentStaticMediaProcessing extends com.go
    */
   @com.google.api.client.util.Key
   private String startOffset;
+
+  /**
+   * Optional. Content layers to extract from the video.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getContentLayers() {
+    return contentLayers;
+  }
+
+  /**
+   * Optional. Content layers to extract from the video.
+   * @param contentLayers contentLayers or {@code null} for none
+   */
+  public GenaiVertexV1VideoContentStaticMediaProcessing setContentLayers(java.util.List<java.lang.String> contentLayers) {
+    this.contentLayers = contentLayers;
+    return this;
+  }
 
   /**
    * Optional. Segment end time. Specified as a decimal number of seconds followed by an 's' suffix,

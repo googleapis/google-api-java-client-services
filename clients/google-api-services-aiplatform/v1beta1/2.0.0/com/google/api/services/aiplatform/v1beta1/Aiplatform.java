@@ -14420,6 +14420,190 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
   }
 
   /**
+   * An accessor for creating requests from the Environments collection.
+   *
+   * <p>The typical use is:</p>
+   * <pre>
+   *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+   *   {@code Aiplatform.Environments.List request = aiplatform.environments().list(parameters ...)}
+   * </pre>
+   *
+   * @return the resource collection
+   */
+  public Environments environments() {
+    return new Environments();
+  }
+
+  /**
+   * The "environments" collection of methods.
+   */
+  public class Environments {
+
+    /**
+     * An accessor for creating requests from the Operations collection.
+     *
+     * <p>The typical use is:</p>
+     * <pre>
+     *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+     *   {@code Aiplatform.Operations.List request = aiplatform.operations().list(parameters ...)}
+     * </pre>
+     *
+     * @return the resource collection
+     */
+    public Operations operations() {
+      return new Operations();
+    }
+
+    /**
+     * The "operations" collection of methods.
+     */
+    public class Operations {
+
+      /**
+       * Gets the latest state of a long-running operation. Clients can use this method to poll the
+       * operation result at intervals as recommended by the API service.
+       *
+       * Create a request for the method "operations.get".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource.
+       * @return the request
+       */
+      public Get get(java.lang.String name) throws java.io.IOException {
+        Get result = new Get(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+        private static final String REST_PATH = "v1beta1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^environments/[^/]+/operations/[^/]+$");
+
+        /**
+         * Gets the latest state of a long-running operation. Clients can use this method to poll the
+         * operation result at intervals as recommended by the API service.
+         *
+         * Create a request for the method "operations.get".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+         * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+         * must be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource.
+         * @since 1.13
+         */
+        protected Get(java.lang.String name) {
+          super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^environments/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+          return super.executeUsingHead();
+        }
+
+        @Override
+        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+          return super.buildHttpRequestUsingHead();
+        }
+
+        @Override
+        public Get set$Xgafv(java.lang.String $Xgafv) {
+          return (Get) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Get setAccessToken(java.lang.String accessToken) {
+          return (Get) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Get setAlt(java.lang.String alt) {
+          return (Get) super.setAlt(alt);
+        }
+
+        @Override
+        public Get setCallback(java.lang.String callback) {
+          return (Get) super.setCallback(callback);
+        }
+
+        @Override
+        public Get setFields(java.lang.String fields) {
+          return (Get) super.setFields(fields);
+        }
+
+        @Override
+        public Get setKey(java.lang.String key) {
+          return (Get) super.setKey(key);
+        }
+
+        @Override
+        public Get setOauthToken(java.lang.String oauthToken) {
+          return (Get) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Get) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Get setQuotaUser(java.lang.String quotaUser) {
+          return (Get) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Get setUploadType(java.lang.String uploadType) {
+          return (Get) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Get setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Get) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource. */
+        public Get setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^environments/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Get set(String parameterName, Object value) {
+          return (Get) super.set(parameterName, value);
+        }
+      }
+
+    }
+  }
+
+  /**
    * An accessor for creating requests from the EvaluationItems collection.
    *
    * <p>The typical use is:</p>
@@ -38733,6 +38917,853 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
   }
 
   /**
+   * An accessor for creating requests from the ModelDevelopmentSessions collection.
+   *
+   * <p>The typical use is:</p>
+   * <pre>
+   *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+   *   {@code Aiplatform.ModelDevelopmentSessions.List request = aiplatform.modelDevelopmentSessions().list(parameters ...)}
+   * </pre>
+   *
+   * @return the resource collection
+   */
+  public ModelDevelopmentSessions modelDevelopmentSessions() {
+    return new ModelDevelopmentSessions();
+  }
+
+  /**
+   * The "modelDevelopmentSessions" collection of methods.
+   */
+  public class ModelDevelopmentSessions {
+
+    /**
+     * An accessor for creating requests from the Operations collection.
+     *
+     * <p>The typical use is:</p>
+     * <pre>
+     *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+     *   {@code Aiplatform.Operations.List request = aiplatform.operations().list(parameters ...)}
+     * </pre>
+     *
+     * @return the resource collection
+     */
+    public Operations operations() {
+      return new Operations();
+    }
+
+    /**
+     * The "operations" collection of methods.
+     */
+    public class Operations {
+
+      /**
+       * Starts asynchronous cancellation on a long-running operation. The server makes a best effort to
+       * cancel the operation, but success is not guaranteed. If the server doesn't support this method,
+       * it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other
+       * methods to check whether the cancellation succeeded or whether the operation completed despite
+       * cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an
+       * operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to
+       * `Code.CANCELLED`.
+       *
+       * Create a request for the method "operations.cancel".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Cancel#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource to be cancelled.
+       * @return the request
+       */
+      public Cancel cancel(java.lang.String name) throws java.io.IOException {
+        Cancel result = new Cancel(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Cancel extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
+
+        private static final String REST_PATH = "v1beta1/{+name}:cancel";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+
+        /**
+         * Starts asynchronous cancellation on a long-running operation. The server makes a best effort to
+         * cancel the operation, but success is not guaranteed. If the server doesn't support this method,
+         * it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other
+         * methods to check whether the cancellation succeeded or whether the operation completed despite
+         * cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an
+         * operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to
+         * `Code.CANCELLED`.
+         *
+         * Create a request for the method "operations.cancel".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Cancel#execute()} method to invoke the remote operation.
+         * <p> {@link
+         * Cancel#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource to be cancelled.
+         * @since 1.13
+         */
+        protected Cancel(java.lang.String name) {
+          super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public Cancel set$Xgafv(java.lang.String $Xgafv) {
+          return (Cancel) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Cancel setAccessToken(java.lang.String accessToken) {
+          return (Cancel) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Cancel setAlt(java.lang.String alt) {
+          return (Cancel) super.setAlt(alt);
+        }
+
+        @Override
+        public Cancel setCallback(java.lang.String callback) {
+          return (Cancel) super.setCallback(callback);
+        }
+
+        @Override
+        public Cancel setFields(java.lang.String fields) {
+          return (Cancel) super.setFields(fields);
+        }
+
+        @Override
+        public Cancel setKey(java.lang.String key) {
+          return (Cancel) super.setKey(key);
+        }
+
+        @Override
+        public Cancel setOauthToken(java.lang.String oauthToken) {
+          return (Cancel) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Cancel setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Cancel) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Cancel setQuotaUser(java.lang.String quotaUser) {
+          return (Cancel) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Cancel setUploadType(java.lang.String uploadType) {
+          return (Cancel) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Cancel setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Cancel) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource to be cancelled. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource to be cancelled.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource to be cancelled. */
+        public Cancel setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Cancel set(String parameterName, Object value) {
+          return (Cancel) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Deletes a long-running operation. This method indicates that the client is no longer interested
+       * in the operation result. It does not cancel the operation. If the server doesn't support this
+       * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+       *
+       * Create a request for the method "operations.delete".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource to be deleted.
+       * @return the request
+       */
+      public Delete delete(java.lang.String name) throws java.io.IOException {
+        Delete result = new Delete(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
+
+        private static final String REST_PATH = "v1beta1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+
+        /**
+         * Deletes a long-running operation. This method indicates that the client is no longer interested
+         * in the operation result. It does not cancel the operation. If the server doesn't support this
+         * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+         *
+         * Create a request for the method "operations.delete".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+         * <p> {@link
+         * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource to be deleted.
+         * @since 1.13
+         */
+        protected Delete(java.lang.String name) {
+          super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public Delete set$Xgafv(java.lang.String $Xgafv) {
+          return (Delete) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Delete setAccessToken(java.lang.String accessToken) {
+          return (Delete) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Delete setAlt(java.lang.String alt) {
+          return (Delete) super.setAlt(alt);
+        }
+
+        @Override
+        public Delete setCallback(java.lang.String callback) {
+          return (Delete) super.setCallback(callback);
+        }
+
+        @Override
+        public Delete setFields(java.lang.String fields) {
+          return (Delete) super.setFields(fields);
+        }
+
+        @Override
+        public Delete setKey(java.lang.String key) {
+          return (Delete) super.setKey(key);
+        }
+
+        @Override
+        public Delete setOauthToken(java.lang.String oauthToken) {
+          return (Delete) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Delete) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Delete setQuotaUser(java.lang.String quotaUser) {
+          return (Delete) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Delete setUploadType(java.lang.String uploadType) {
+          return (Delete) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Delete) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource to be deleted. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource to be deleted.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource to be deleted. */
+        public Delete setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Delete set(String parameterName, Object value) {
+          return (Delete) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Gets the latest state of a long-running operation. Clients can use this method to poll the
+       * operation result at intervals as recommended by the API service.
+       *
+       * Create a request for the method "operations.get".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource.
+       * @return the request
+       */
+      public Get get(java.lang.String name) throws java.io.IOException {
+        Get result = new Get(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+        private static final String REST_PATH = "v1beta1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+
+        /**
+         * Gets the latest state of a long-running operation. Clients can use this method to poll the
+         * operation result at intervals as recommended by the API service.
+         *
+         * Create a request for the method "operations.get".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+         * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+         * must be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource.
+         * @since 1.13
+         */
+        protected Get(java.lang.String name) {
+          super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+          return super.executeUsingHead();
+        }
+
+        @Override
+        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+          return super.buildHttpRequestUsingHead();
+        }
+
+        @Override
+        public Get set$Xgafv(java.lang.String $Xgafv) {
+          return (Get) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Get setAccessToken(java.lang.String accessToken) {
+          return (Get) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Get setAlt(java.lang.String alt) {
+          return (Get) super.setAlt(alt);
+        }
+
+        @Override
+        public Get setCallback(java.lang.String callback) {
+          return (Get) super.setCallback(callback);
+        }
+
+        @Override
+        public Get setFields(java.lang.String fields) {
+          return (Get) super.setFields(fields);
+        }
+
+        @Override
+        public Get setKey(java.lang.String key) {
+          return (Get) super.setKey(key);
+        }
+
+        @Override
+        public Get setOauthToken(java.lang.String oauthToken) {
+          return (Get) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Get) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Get setQuotaUser(java.lang.String quotaUser) {
+          return (Get) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Get setUploadType(java.lang.String uploadType) {
+          return (Get) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Get setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Get) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource. */
+        public Get setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Get set(String parameterName, Object value) {
+          return (Get) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Lists operations that match the specified filter in the request. If the server doesn't support
+       * this method, it returns `UNIMPLEMENTED`.
+       *
+       * Create a request for the method "operations.list".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link List#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation's parent resource.
+       * @return the request
+       */
+      public List list(java.lang.String name) throws java.io.IOException {
+        List result = new List(name);
+        initialize(result);
+        return result;
+      }
+
+      public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse> {
+
+        private static final String REST_PATH = "v1beta1/{+name}/operations";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^modelDevelopmentSessions/[^/]+$");
+
+        /**
+         * Lists operations that match the specified filter in the request. If the server doesn't support
+         * this method, it returns `UNIMPLEMENTED`.
+         *
+         * Create a request for the method "operations.list".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+         * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+         * must be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation's parent resource.
+         * @since 1.13
+         */
+        protected List(java.lang.String name) {
+          super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+$");
+          }
+        }
+
+        @Override
+        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+          return super.executeUsingHead();
+        }
+
+        @Override
+        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+          return super.buildHttpRequestUsingHead();
+        }
+
+        @Override
+        public List set$Xgafv(java.lang.String $Xgafv) {
+          return (List) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public List setAccessToken(java.lang.String accessToken) {
+          return (List) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public List setAlt(java.lang.String alt) {
+          return (List) super.setAlt(alt);
+        }
+
+        @Override
+        public List setCallback(java.lang.String callback) {
+          return (List) super.setCallback(callback);
+        }
+
+        @Override
+        public List setFields(java.lang.String fields) {
+          return (List) super.setFields(fields);
+        }
+
+        @Override
+        public List setKey(java.lang.String key) {
+          return (List) super.setKey(key);
+        }
+
+        @Override
+        public List setOauthToken(java.lang.String oauthToken) {
+          return (List) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (List) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public List setQuotaUser(java.lang.String quotaUser) {
+          return (List) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public List setUploadType(java.lang.String uploadType) {
+          return (List) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public List setUploadProtocol(java.lang.String uploadProtocol) {
+          return (List) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation's parent resource. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation's parent resource.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation's parent resource. */
+        public List setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        /** The standard list filter. */
+        @com.google.api.client.util.Key
+        private java.lang.String filter;
+
+        /** The standard list filter.
+         */
+        public java.lang.String getFilter() {
+          return filter;
+        }
+
+        /** The standard list filter. */
+        public List setFilter(java.lang.String filter) {
+          this.filter = filter;
+          return this;
+        }
+
+        /** The standard list page size. */
+        @com.google.api.client.util.Key
+        private java.lang.Integer pageSize;
+
+        /** The standard list page size.
+         */
+        public java.lang.Integer getPageSize() {
+          return pageSize;
+        }
+
+        /** The standard list page size. */
+        public List setPageSize(java.lang.Integer pageSize) {
+          this.pageSize = pageSize;
+          return this;
+        }
+
+        /** The standard list page token. */
+        @com.google.api.client.util.Key
+        private java.lang.String pageToken;
+
+        /** The standard list page token.
+         */
+        public java.lang.String getPageToken() {
+          return pageToken;
+        }
+
+        /** The standard list page token. */
+        public List setPageToken(java.lang.String pageToken) {
+          this.pageToken = pageToken;
+          return this;
+        }
+
+        /**
+         * When set to `true`, operations that are reachable are returned as normal, and those that
+         * are unreachable are returned in the ListOperationsResponse.unreachable field. This can
+         * only be `true` when reading across collections. For example, when `parent` is set to
+         * `"projects/example/locations/-"`. This field is not supported by default and will result
+         * in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or
+         * product specific documentation.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.Boolean returnPartialSuccess;
+
+        /** When set to `true`, operations that are reachable are returned as normal, and those that are
+       unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true`
+       when reading across collections. For example, when `parent` is set to
+       `"projects/example/locations/-"`. This field is not supported by default and will result in an
+       `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific
+       documentation.
+         */
+        public java.lang.Boolean getReturnPartialSuccess() {
+          return returnPartialSuccess;
+        }
+
+        /**
+         * When set to `true`, operations that are reachable are returned as normal, and those that
+         * are unreachable are returned in the ListOperationsResponse.unreachable field. This can
+         * only be `true` when reading across collections. For example, when `parent` is set to
+         * `"projects/example/locations/-"`. This field is not supported by default and will result
+         * in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or
+         * product specific documentation.
+         */
+        public List setReturnPartialSuccess(java.lang.Boolean returnPartialSuccess) {
+          this.returnPartialSuccess = returnPartialSuccess;
+          return this;
+        }
+
+        @Override
+        public List set(String parameterName, Object value) {
+          return (List) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Waits until the specified long-running operation is done or reaches at most a specified timeout,
+       * returning the latest state. If the operation is already done, the latest state is immediately
+       * returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC
+       * timeout is used. If the server does not support this method, it returns
+       * `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return
+       * the latest state before the specified timeout (including immediately), meaning even an immediate
+       * response is no guarantee that the operation is done.
+       *
+       * Create a request for the method "operations.wait".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Wait#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource to wait on.
+       * @return the request
+       */
+      public Wait wait(java.lang.String name) throws java.io.IOException {
+        Wait result = new Wait(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Wait extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+        private static final String REST_PATH = "v1beta1/{+name}:wait";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+
+        /**
+         * Waits until the specified long-running operation is done or reaches at most a specified
+         * timeout, returning the latest state. If the operation is already done, the latest state is
+         * immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout,
+         * the HTTP/RPC timeout is used. If the server does not support this method, it returns
+         * `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return
+         * the latest state before the specified timeout (including immediately), meaning even an
+         * immediate response is no guarantee that the operation is done.
+         *
+         * Create a request for the method "operations.wait".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Wait#execute()} method to invoke the remote operation. <p>
+         * {@link Wait#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+         * must be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource to wait on.
+         * @since 1.13
+         */
+        protected Wait(java.lang.String name) {
+          super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public Wait set$Xgafv(java.lang.String $Xgafv) {
+          return (Wait) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Wait setAccessToken(java.lang.String accessToken) {
+          return (Wait) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Wait setAlt(java.lang.String alt) {
+          return (Wait) super.setAlt(alt);
+        }
+
+        @Override
+        public Wait setCallback(java.lang.String callback) {
+          return (Wait) super.setCallback(callback);
+        }
+
+        @Override
+        public Wait setFields(java.lang.String fields) {
+          return (Wait) super.setFields(fields);
+        }
+
+        @Override
+        public Wait setKey(java.lang.String key) {
+          return (Wait) super.setKey(key);
+        }
+
+        @Override
+        public Wait setOauthToken(java.lang.String oauthToken) {
+          return (Wait) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Wait setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Wait) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Wait setQuotaUser(java.lang.String quotaUser) {
+          return (Wait) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Wait setUploadType(java.lang.String uploadType) {
+          return (Wait) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Wait setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Wait) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource to wait on. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource to wait on.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource to wait on. */
+        public Wait setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        /**
+         * The maximum duration to wait before timing out. If left blank, the wait will be at most
+         * the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also
+         * specified, the shorter one will be used.
+         */
+        @com.google.api.client.util.Key
+        private String timeout;
+
+        /** The maximum duration to wait before timing out. If left blank, the wait will be at most the time
+       permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the
+       shorter one will be used.
+         */
+        public String getTimeout() {
+          return timeout;
+        }
+
+        /**
+         * The maximum duration to wait before timing out. If left blank, the wait will be at most
+         * the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also
+         * specified, the shorter one will be used.
+         */
+        public Wait setTimeout(String timeout) {
+          this.timeout = timeout;
+          return this;
+        }
+
+        @Override
+        public Wait set(String parameterName, Object value) {
+          return (Wait) super.set(parameterName, value);
+        }
+      }
+
+    }
+  }
+
+  /**
    * An accessor for creating requests from the ModelMonitors collection.
    *
    * <p>The typical use is:</p>
@@ -54009,6 +55040,371 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         public class Tasks {
 
           /**
+           * Gives the user control of the browser in a task's computer-use environment through one live view
+           * connection: the environment takes mouse and keyboard input from that connection only, keeps the
+           * task's other connections view-only, and refuses the agent's browser actions until
+           * ReleaseEnvironmentControl. If that connection closes, or sends no input for two minutes, the
+           * environment gives the browser back to the agent. An agent that is mid-turn is told the user is in
+           * control and ends its turn. Fails with `FAILED_PRECONDITION` when the task has no running
+           * computer-use environment, the environment does not support takeover, or another connection holds
+           * the browser, and for callers in a VPC Service Controls perimeter.
+           *
+           * Create a request for the method "tasks.acquireEnvironmentControl".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link AcquireEnvironmentControl#execute()} method to invoke the remote
+           * operation.
+           *
+           * @param task Required. The task whose environment's browser the user takes. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AcquireEnvironmentControlRequest}
+           * @return the request
+           */
+          public AcquireEnvironmentControl acquireEnvironmentControl(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AcquireEnvironmentControlRequest content) throws java.io.IOException {
+            AcquireEnvironmentControl result = new AcquireEnvironmentControl(task, content);
+            initialize(result);
+            return result;
+          }
+
+          public class AcquireEnvironmentControl extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1EnvironmentControl> {
+
+            private static final String REST_PATH = "v1beta1/{+task}:acquireEnvironmentControl";
+
+            private final java.util.regex.Pattern TASK_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+
+            /**
+             * Gives the user control of the browser in a task's computer-use environment through one live
+             * view connection: the environment takes mouse and keyboard input from that connection only,
+             * keeps the task's other connections view-only, and refuses the agent's browser actions until
+             * ReleaseEnvironmentControl. If that connection closes, or sends no input for two minutes, the
+             * environment gives the browser back to the agent. An agent that is mid-turn is told the user is
+             * in control and ends its turn. Fails with `FAILED_PRECONDITION` when the task has no running
+             * computer-use environment, the environment does not support takeover, or another connection
+             * holds the browser, and for callers in a VPC Service Controls perimeter.
+             *
+             * Create a request for the method "tasks.acquireEnvironmentControl".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link AcquireEnvironmentControl#execute()} method to invoke the
+             * remote operation. <p> {@link AcquireEnvironmentControl#initialize(com.google.api.client.googlea
+             * pis.services.AbstractGoogleClientRequest)} must be called to initialize this instance
+             * immediately after invoking the constructor. </p>
+             *
+             * @param task Required. The task whose environment's browser the user takes. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AcquireEnvironmentControlRequest}
+             * @since 1.13
+             */
+            protected AcquireEnvironmentControl(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AcquireEnvironmentControlRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1EnvironmentControl.class);
+              this.task = com.google.api.client.util.Preconditions.checkNotNull(task, "Required parameter task must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+            }
+
+            @Override
+            public AcquireEnvironmentControl set$Xgafv(java.lang.String $Xgafv) {
+              return (AcquireEnvironmentControl) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setAccessToken(java.lang.String accessToken) {
+              return (AcquireEnvironmentControl) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setAlt(java.lang.String alt) {
+              return (AcquireEnvironmentControl) super.setAlt(alt);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setCallback(java.lang.String callback) {
+              return (AcquireEnvironmentControl) super.setCallback(callback);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setFields(java.lang.String fields) {
+              return (AcquireEnvironmentControl) super.setFields(fields);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setKey(java.lang.String key) {
+              return (AcquireEnvironmentControl) super.setKey(key);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setOauthToken(java.lang.String oauthToken) {
+              return (AcquireEnvironmentControl) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (AcquireEnvironmentControl) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setQuotaUser(java.lang.String quotaUser) {
+              return (AcquireEnvironmentControl) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setUploadType(java.lang.String uploadType) {
+              return (AcquireEnvironmentControl) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public AcquireEnvironmentControl setUploadProtocol(java.lang.String uploadProtocol) {
+              return (AcquireEnvironmentControl) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The task whose environment's browser the user takes. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String task;
+
+            /** Required. The task whose environment's browser the user takes. Format:
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public java.lang.String getTask() {
+              return task;
+            }
+
+            /**
+             * Required. The task whose environment's browser the user takes. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public AcquireEnvironmentControl setTask(java.lang.String task) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+              this.task = task;
+              return this;
+            }
+
+            @Override
+            public AcquireEnvironmentControl set(String parameterName, Object value) {
+              return (AcquireEnvironmentControl) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Calls a tool (MCP `tools/call`) on an MCP server of `task`, for the client that renders an app of
+           * the task: an MCP App that a tool call of the task launched, or an HTML app (a Connected HTML App
+           * or a Dashboard) generated in the task. `mcp_server` names the app's MCP server. The server admits
+           * only MCP servers registered for the agent and in the task's tool scope, and the caller must be
+           * the agent's owner. `call_id` tells the two kinds of app apart: an MCP App sets it to the id of
+           * the tool call that launched it, and may call only tools that the server's live `tools/list` marks
+           * app-visible (`_meta.ui.visibility` includes `app`); an HTML app has no launch record, leaves it
+           * unset, and may call any tool the server lists. Errors carry a `google.rpc.ErrorInfo` with domain
+           * `aiplatform.googleapis.com` and one of these reasons: * `MCP_APP_EGRESS_DISABLED`
+           * (`FAILED_PRECONDITION`): MCP App actions are turned off in this deployment. *
+           * `MCP_APP_NOT_ENABLED` (`FAILED_PRECONDITION`): MCP App actions are not enabled for this request's
+           * project or user yet. * `MCP_APP_RATE_LIMITED` (`RESOURCE_EXHAUSTED`): the caller has too many MCP
+           * App actions in flight. * `MCP_APP_UNREGISTERED_SERVER` (`PERMISSION_DENIED`): `mcp_server` is not
+           * in the task's tool scope or is not registered for the agent. * `MCP_APP_RESIDENCY_MISMATCH`
+           * (`FAILED_PRECONDITION`): the task's location and the egress region of the agent's AI Application
+           * disagree. * `MCP_APP_TOOL_NOT_ALLOWED` (`PERMISSION_DENIED`): the server does not list
+           * `tool_name` (as an app-visible tool, when `call_id` is set), or the task scope excludes it. *
+           * `MCP_APP_CONNECTOR_AUTH_REQUIRED` (`PERMISSION_DENIED`): the user has to authorize the server's
+           * connector first. * `MCP_APP_ELICITATION_REQUIRED` (`PERMISSION_DENIED` when the call is not
+           * eligible for an automatic answer, `FAILED_PRECONDITION` when it is but the server's confirmation
+           * request could not be answered automatically): the call needs a confirmation that was not answered
+           * for the user. * `MCP_APP_HITL_ROUND_CAP_EXCEEDED` (`PERMISSION_DENIED`): the server asked for
+           * more confirmations than the server answers. * `MCP_APP_REDIRECT_REJECTED` (`PERMISSION_DENIED`):
+           * the server answered with an HTTP redirect, which is never followed. * `MCP_APP_RESULT_TOO_LARGE`
+           * (`RESOURCE_EXHAUSTED`): the server's response is larger than the limit. *
+           * `MCP_APP_RESULT_DEPTH_EXCEEDED` (`ABORTED`): the server's response nests deeper than the limit;
+           * the tool may have run. * `MCP_APP_UPSTREAM_TIMEOUT` (`DEADLINE_EXCEEDED` before the call was sent
+           * to the server, `ABORTED` after; the tool may then have run): the call did not finish before the
+           * deadline. * `MCP_APP_UPSTREAM_FAILED` (`ABORTED` for a failure at the MCP server, when the tool
+           * may have run; `FAILED_PRECONDITION`, `PERMISSION_DENIED`, `RESOURCE_EXHAUSTED` or `UNAVAILABLE`
+           * for a failure before the server was reached): the MCP server or the Agent Registry failed the
+           * request. A malformed request fails with `INVALID_ARGUMENT`, and a caller who is not the agent's
+           * owner with `PERMISSION_DENIED`, without a reason.
+           *
+           * Create a request for the method "tasks.callMcpTool".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link CallMcpTool#execute()} method to invoke the remote operation.
+           *
+           * @param task Required. The task that owns the app (the task whose tool call launched the MCP App, or in which the
+           *        HTML app was generated), at most 256 bytes long. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CallMcpToolRequest}
+           * @return the request
+           */
+          public CallMcpTool callMcpTool(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CallMcpToolRequest content) throws java.io.IOException {
+            CallMcpTool result = new CallMcpTool(task, content);
+            initialize(result);
+            return result;
+          }
+
+          public class CallMcpTool extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CallMcpToolResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+task}:callMcpTool";
+
+            private final java.util.regex.Pattern TASK_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+
+            /**
+             * Calls a tool (MCP `tools/call`) on an MCP server of `task`, for the client that renders an app
+             * of the task: an MCP App that a tool call of the task launched, or an HTML app (a Connected HTML
+             * App or a Dashboard) generated in the task. `mcp_server` names the app's MCP server. The server
+             * admits only MCP servers registered for the agent and in the task's tool scope, and the caller
+             * must be the agent's owner. `call_id` tells the two kinds of app apart: an MCP App sets it to
+             * the id of the tool call that launched it, and may call only tools that the server's live
+             * `tools/list` marks app-visible (`_meta.ui.visibility` includes `app`); an HTML app has no
+             * launch record, leaves it unset, and may call any tool the server lists. Errors carry a
+             * `google.rpc.ErrorInfo` with domain `aiplatform.googleapis.com` and one of these reasons: *
+             * `MCP_APP_EGRESS_DISABLED` (`FAILED_PRECONDITION`): MCP App actions are turned off in this
+             * deployment. * `MCP_APP_NOT_ENABLED` (`FAILED_PRECONDITION`): MCP App actions are not enabled
+             * for this request's project or user yet. * `MCP_APP_RATE_LIMITED` (`RESOURCE_EXHAUSTED`): the
+             * caller has too many MCP App actions in flight. * `MCP_APP_UNREGISTERED_SERVER`
+             * (`PERMISSION_DENIED`): `mcp_server` is not in the task's tool scope or is not registered for
+             * the agent. * `MCP_APP_RESIDENCY_MISMATCH` (`FAILED_PRECONDITION`): the task's location and the
+             * egress region of the agent's AI Application disagree. * `MCP_APP_TOOL_NOT_ALLOWED`
+             * (`PERMISSION_DENIED`): the server does not list `tool_name` (as an app-visible tool, when
+             * `call_id` is set), or the task scope excludes it. * `MCP_APP_CONNECTOR_AUTH_REQUIRED`
+             * (`PERMISSION_DENIED`): the user has to authorize the server's connector first. *
+             * `MCP_APP_ELICITATION_REQUIRED` (`PERMISSION_DENIED` when the call is not eligible for an
+             * automatic answer, `FAILED_PRECONDITION` when it is but the server's confirmation request could
+             * not be answered automatically): the call needs a confirmation that was not answered for the
+             * user. * `MCP_APP_HITL_ROUND_CAP_EXCEEDED` (`PERMISSION_DENIED`): the server asked for more
+             * confirmations than the server answers. * `MCP_APP_REDIRECT_REJECTED` (`PERMISSION_DENIED`): the
+             * server answered with an HTTP redirect, which is never followed. * `MCP_APP_RESULT_TOO_LARGE`
+             * (`RESOURCE_EXHAUSTED`): the server's response is larger than the limit. *
+             * `MCP_APP_RESULT_DEPTH_EXCEEDED` (`ABORTED`): the server's response nests deeper than the limit;
+             * the tool may have run. * `MCP_APP_UPSTREAM_TIMEOUT` (`DEADLINE_EXCEEDED` before the call was
+             * sent to the server, `ABORTED` after; the tool may then have run): the call did not finish
+             * before the deadline. * `MCP_APP_UPSTREAM_FAILED` (`ABORTED` for a failure at the MCP server,
+             * when the tool may have run; `FAILED_PRECONDITION`, `PERMISSION_DENIED`, `RESOURCE_EXHAUSTED` or
+             * `UNAVAILABLE` for a failure before the server was reached): the MCP server or the Agent
+             * Registry failed the request. A malformed request fails with `INVALID_ARGUMENT`, and a caller
+             * who is not the agent's owner with `PERMISSION_DENIED`, without a reason.
+             *
+             * Create a request for the method "tasks.callMcpTool".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link CallMcpTool#execute()} method to invoke the remote
+             * operation. <p> {@link
+             * CallMcpTool#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param task Required. The task that owns the app (the task whose tool call launched the MCP App, or in which the
+           *        HTML app was generated), at most 256 bytes long. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CallMcpToolRequest}
+             * @since 1.13
+             */
+            protected CallMcpTool(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CallMcpToolRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CallMcpToolResponse.class);
+              this.task = com.google.api.client.util.Preconditions.checkNotNull(task, "Required parameter task must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+            }
+
+            @Override
+            public CallMcpTool set$Xgafv(java.lang.String $Xgafv) {
+              return (CallMcpTool) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public CallMcpTool setAccessToken(java.lang.String accessToken) {
+              return (CallMcpTool) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public CallMcpTool setAlt(java.lang.String alt) {
+              return (CallMcpTool) super.setAlt(alt);
+            }
+
+            @Override
+            public CallMcpTool setCallback(java.lang.String callback) {
+              return (CallMcpTool) super.setCallback(callback);
+            }
+
+            @Override
+            public CallMcpTool setFields(java.lang.String fields) {
+              return (CallMcpTool) super.setFields(fields);
+            }
+
+            @Override
+            public CallMcpTool setKey(java.lang.String key) {
+              return (CallMcpTool) super.setKey(key);
+            }
+
+            @Override
+            public CallMcpTool setOauthToken(java.lang.String oauthToken) {
+              return (CallMcpTool) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public CallMcpTool setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (CallMcpTool) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public CallMcpTool setQuotaUser(java.lang.String quotaUser) {
+              return (CallMcpTool) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public CallMcpTool setUploadType(java.lang.String uploadType) {
+              return (CallMcpTool) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public CallMcpTool setUploadProtocol(java.lang.String uploadProtocol) {
+              return (CallMcpTool) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The task that owns the app (the task whose tool call launched the MCP App,
+             * or in which the HTML app was generated), at most 256 bytes long. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String task;
+
+            /** Required. The task that owns the app (the task whose tool call launched the MCP App, or in which
+           the HTML app was generated), at most 256 bytes long. Format:
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public java.lang.String getTask() {
+              return task;
+            }
+
+            /**
+             * Required. The task that owns the app (the task whose tool call launched the MCP App,
+             * or in which the HTML app was generated), at most 256 bytes long. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public CallMcpTool setTask(java.lang.String task) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+              this.task = task;
+              return this;
+            }
+
+            @Override
+            public CallMcpTool set(String parameterName, Object value) {
+              return (CallMcpTool) super.set(parameterName, value);
+            }
+          }
+          /**
            * Deprecated: use `CancelTaskLro` instead. This method keeps the same cancellation semantics but
            * returns `Task` directly, which forecloses the future cascade behaviour on recurring parents that
            * only an `Operation` return type can express. Cancels a task, out-of-band by id. Drains any in-
@@ -55216,6 +56612,159 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             }
           }
           /**
+           * Returns the STUN and TURN servers a client passes to its RTCPeerConnection to stream the screen
+           * of a task's computer-use environment. The TURN credentials are short-lived: call it right before
+           * SendEnvironmentSdpOffer. This method and the other live view methods (SendEnvironmentSdpOffer,
+           * SendEnvironmentIceCandidates, AcquireEnvironmentControl and ReleaseEnvironmentControl) may be
+           * temporary on TaskService: the long-term plan is to move them to EnvironmentService. Fails with
+           * `FAILED_PRECONDITION` when the task has no computer-use environment, and for callers in a VPC
+           * Service Controls perimeter.
+           *
+           * Create a request for the method "tasks.fetchEnvironmentIceConfig".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link FetchEnvironmentIceConfig#execute()} method to invoke the remote
+           * operation.
+           *
+           * @param task Required. The task whose environment the client will stream. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigRequest}
+           * @return the request
+           */
+          public FetchEnvironmentIceConfig fetchEnvironmentIceConfig(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigRequest content) throws java.io.IOException {
+            FetchEnvironmentIceConfig result = new FetchEnvironmentIceConfig(task, content);
+            initialize(result);
+            return result;
+          }
+
+          public class FetchEnvironmentIceConfig extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+task}:fetchEnvironmentIceConfig";
+
+            private final java.util.regex.Pattern TASK_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+
+            /**
+             * Returns the STUN and TURN servers a client passes to its RTCPeerConnection to stream the screen
+             * of a task's computer-use environment. The TURN credentials are short-lived: call it right
+             * before SendEnvironmentSdpOffer. This method and the other live view methods
+             * (SendEnvironmentSdpOffer, SendEnvironmentIceCandidates, AcquireEnvironmentControl and
+             * ReleaseEnvironmentControl) may be temporary on TaskService: the long-term plan is to move them
+             * to EnvironmentService. Fails with `FAILED_PRECONDITION` when the task has no computer-use
+             * environment, and for callers in a VPC Service Controls perimeter.
+             *
+             * Create a request for the method "tasks.fetchEnvironmentIceConfig".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link FetchEnvironmentIceConfig#execute()} method to invoke the
+             * remote operation. <p> {@link FetchEnvironmentIceConfig#initialize(com.google.api.client.googlea
+             * pis.services.AbstractGoogleClientRequest)} must be called to initialize this instance
+             * immediately after invoking the constructor. </p>
+             *
+             * @param task Required. The task whose environment the client will stream. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigRequest}
+             * @since 1.13
+             */
+            protected FetchEnvironmentIceConfig(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse.class);
+              this.task = com.google.api.client.util.Preconditions.checkNotNull(task, "Required parameter task must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig set$Xgafv(java.lang.String $Xgafv) {
+              return (FetchEnvironmentIceConfig) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setAccessToken(java.lang.String accessToken) {
+              return (FetchEnvironmentIceConfig) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setAlt(java.lang.String alt) {
+              return (FetchEnvironmentIceConfig) super.setAlt(alt);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setCallback(java.lang.String callback) {
+              return (FetchEnvironmentIceConfig) super.setCallback(callback);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setFields(java.lang.String fields) {
+              return (FetchEnvironmentIceConfig) super.setFields(fields);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setKey(java.lang.String key) {
+              return (FetchEnvironmentIceConfig) super.setKey(key);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setOauthToken(java.lang.String oauthToken) {
+              return (FetchEnvironmentIceConfig) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (FetchEnvironmentIceConfig) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setQuotaUser(java.lang.String quotaUser) {
+              return (FetchEnvironmentIceConfig) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setUploadType(java.lang.String uploadType) {
+              return (FetchEnvironmentIceConfig) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig setUploadProtocol(java.lang.String uploadProtocol) {
+              return (FetchEnvironmentIceConfig) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The task whose environment the client will stream. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String task;
+
+            /** Required. The task whose environment the client will stream. Format:
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public java.lang.String getTask() {
+              return task;
+            }
+
+            /**
+             * Required. The task whose environment the client will stream. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public FetchEnvironmentIceConfig setTask(java.lang.String task) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+              this.task = task;
+              return this;
+            }
+
+            @Override
+            public FetchEnvironmentIceConfig set(String parameterName, Object value) {
+              return (FetchEnvironmentIceConfig) super.set(parameterName, value);
+            }
+          }
+          /**
            * Gets a task.
            *
            * Create a request for the method "tasks.get".
@@ -55520,31 +57069,33 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Optional. A filter expression, e.g. "status=WORKING". Lineage filters pick how much
-             * of a task tree to fetch: * "parent_task_id=" -- direct children only (progressive
-             * disclosure, one level per call). * "root_task_id=" -- the whole tree in one flat
-             * collection. Label filters support filtering by task labels: * "labels.=" -- match
-             * tasks with the given label key and value. Multiple label filters can be combined with
-             * AND. Multiple values for the same key can be combined with OR, e.g., "labels.foo=bar
-             * OR labels.foo=baz". Status filters restrict the listing to tasks in the given
-             * statuses: * "status=" -- e.g. "status=WORKING". Multiple statuses can be combined
-             * with OR, e.g., "status=WORKING OR status=IDLE". Both page normally via
+             * of a task tree to fetch: * "parent_task=" -- direct children only, excluding the
+             * parent itself (progressive disclosure, one level per call). * "root_task_id=" -- all
+             * descendants at any depth in one flat collection, excluding the root task itself (use
+             * `GetTask` for the root). Label filters support filtering by task labels: * "labels.="
+             * -- match tasks with the given label key and value. Multiple label filters can be
+             * combined with AND. Multiple values for the same key can be combined with OR, e.g.,
+             * "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in
+             * the given statuses: * "status=" -- e.g. "status=WORKING". Multiple statuses can be
+             * combined with OR, e.g., "status=WORKING OR status=IDLE". Both page normally via
              * `page_size`/`page_token`, and both are ordered by `order_by` (default "create_time
-             * desc"), not by tree shape. A whole-tree page is therefore not a subtree: a child can
-             * arrive before its parent, so the client buffers by `parent_task_id` and renders as
-             * parents resolve.
+             * desc"), not by tree shape. A `root_task_id` page is therefore not a subtree: a child
+             * can arrive before its parent, so the client buffers by `parent_task_id` and renders
+             * as parents resolve.
              */
             @com.google.api.client.util.Key
             private java.lang.String filter;
 
             /** Optional. A filter expression, e.g. "status=WORKING". Lineage filters pick how much of a task tree
-           to fetch: * "parent_task_id=" -- direct children only (progressive disclosure, one level per call).
-           * "root_task_id=" -- the whole tree in one flat collection. Label filters support filtering by task
-           labels: * "labels.=" -- match tasks with the given label key and value. Multiple label filters can
-           be combined with AND. Multiple values for the same key can be combined with OR, e.g.,
-           "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in the given
+           to fetch: * "parent_task=" -- direct children only, excluding the parent itself (progressive
+           disclosure, one level per call). * "root_task_id=" -- all descendants at any depth in one flat
+           collection, excluding the root task itself (use `GetTask` for the root). Label filters support
+           filtering by task labels: * "labels.=" -- match tasks with the given label key and value. Multiple
+           label filters can be combined with AND. Multiple values for the same key can be combined with OR,
+           e.g., "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in the given
            statuses: * "status=" -- e.g. "status=WORKING". Multiple statuses can be combined with OR, e.g.,
            "status=WORKING OR status=IDLE". Both page normally via `page_size`/`page_token`, and both are
-           ordered by `order_by` (default "create_time desc"), not by tree shape. A whole-tree page is
+           ordered by `order_by` (default "create_time desc"), not by tree shape. A `root_task_id` page is
            therefore not a subtree: a child can arrive before its parent, so the client buffers by
            `parent_task_id` and renders as parents resolve.
              */
@@ -55554,18 +57105,19 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Optional. A filter expression, e.g. "status=WORKING". Lineage filters pick how much
-             * of a task tree to fetch: * "parent_task_id=" -- direct children only (progressive
-             * disclosure, one level per call). * "root_task_id=" -- the whole tree in one flat
-             * collection. Label filters support filtering by task labels: * "labels.=" -- match
-             * tasks with the given label key and value. Multiple label filters can be combined with
-             * AND. Multiple values for the same key can be combined with OR, e.g., "labels.foo=bar
-             * OR labels.foo=baz". Status filters restrict the listing to tasks in the given
-             * statuses: * "status=" -- e.g. "status=WORKING". Multiple statuses can be combined
-             * with OR, e.g., "status=WORKING OR status=IDLE". Both page normally via
+             * of a task tree to fetch: * "parent_task=" -- direct children only, excluding the
+             * parent itself (progressive disclosure, one level per call). * "root_task_id=" -- all
+             * descendants at any depth in one flat collection, excluding the root task itself (use
+             * `GetTask` for the root). Label filters support filtering by task labels: * "labels.="
+             * -- match tasks with the given label key and value. Multiple label filters can be
+             * combined with AND. Multiple values for the same key can be combined with OR, e.g.,
+             * "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in
+             * the given statuses: * "status=" -- e.g. "status=WORKING". Multiple statuses can be
+             * combined with OR, e.g., "status=WORKING OR status=IDLE". Both page normally via
              * `page_size`/`page_token`, and both are ordered by `order_by` (default "create_time
-             * desc"), not by tree shape. A whole-tree page is therefore not a subtree: a child can
-             * arrive before its parent, so the client buffers by `parent_task_id` and renders as
-             * parents resolve.
+             * desc"), not by tree shape. A `root_task_id` page is therefore not a subtree: a child
+             * can arrive before its parent, so the client buffers by `parent_task_id` and renders
+             * as parents resolve.
              */
             public List setFilter(java.lang.String filter) {
               this.filter = filter;
@@ -56268,6 +57820,350 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             }
           }
           /**
+           * Reads a `ui://` resource (MCP `resources/read`) from the MCP server of an MCP App that a tool
+           * call of `task` launched, for the client that renders the app. `call_id` names that tool call and
+           * `mcp_server` the app's MCP server. The server admits only MCP servers registered for the agent
+           * and in the task's tool scope, and serves only resources that the server's live `tools/list`
+           * declares in `_meta.ui.resourceUri`. The caller must pass the agent owner check that the other
+           * `TaskService` methods apply. Errors carry a `google.rpc.ErrorInfo` with domain
+           * `aiplatform.googleapis.com` and one of these reasons: * `MCP_APP_EGRESS_DISABLED`
+           * (`FAILED_PRECONDITION`): MCP App actions are turned off in this deployment. *
+           * `MCP_APP_NOT_ENABLED` (`FAILED_PRECONDITION`): MCP App actions are not enabled for this request's
+           * project or user yet. * `MCP_APP_RATE_LIMITED` (`RESOURCE_EXHAUSTED`): the caller has too many MCP
+           * App actions in flight. * `MCP_APP_UNREGISTERED_SERVER` (`PERMISSION_DENIED`): `mcp_server` is not
+           * in the task's tool scope or is not registered for the agent. * `MCP_APP_RESIDENCY_MISMATCH`
+           * (`FAILED_PRECONDITION`): the task's location and the egress region of the agent's AI Application
+           * disagree. * `MCP_APP_RESOURCE_NOT_AUTHORIZED` (`PERMISSION_DENIED`): no app-visible tool of the
+           * server declares `uri`. * `MCP_APP_CONNECTOR_AUTH_REQUIRED` (`PERMISSION_DENIED`): the user has to
+           * authorize the server's connector first. * `MCP_APP_ELICITATION_REQUIRED` (`PERMISSION_DENIED`):
+           * the server asked for a confirmation, which a read never answers. * `MCP_APP_REDIRECT_REJECTED`
+           * (`PERMISSION_DENIED`): the server answered with an HTTP redirect, which is never followed. *
+           * `MCP_APP_RESULT_TOO_LARGE` (`RESOURCE_EXHAUSTED`): the server's response is larger than the
+           * limit. * `MCP_APP_RESULT_DEPTH_EXCEEDED` (`RESOURCE_EXHAUSTED`): the server's response nests
+           * deeper than the limit. * `MCP_APP_UPSTREAM_TIMEOUT` (`DEADLINE_EXCEEDED`): the request did not
+           * finish before the deadline. * `MCP_APP_UPSTREAM_FAILED` (`FAILED_PRECONDITION`,
+           * `INVALID_ARGUMENT`, `NOT_FOUND`, `PERMISSION_DENIED`, `RESOURCE_EXHAUSTED` or `UNAVAILABLE`): the
+           * MCP server or the Agent Registry failed the request; the code says how. A malformed request fails
+           * with `INVALID_ARGUMENT`, and a caller the owner check rejects with `PERMISSION_DENIED`, without a
+           * reason.
+           *
+           * Create a request for the method "tasks.readMcpAppResource".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link ReadMcpAppResource#execute()} method to invoke the remote operation.
+           *
+           * @param task Required. The task whose tool call launched the MCP App, at most 256 bytes long. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReadMcpAppResourceRequest}
+           * @return the request
+           */
+          public ReadMcpAppResource readMcpAppResource(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReadMcpAppResourceRequest content) throws java.io.IOException {
+            ReadMcpAppResource result = new ReadMcpAppResource(task, content);
+            initialize(result);
+            return result;
+          }
+
+          public class ReadMcpAppResource extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReadMcpAppResourceResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+task}:readMcpAppResource";
+
+            private final java.util.regex.Pattern TASK_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+
+            /**
+             * Reads a `ui://` resource (MCP `resources/read`) from the MCP server of an MCP App that a tool
+             * call of `task` launched, for the client that renders the app. `call_id` names that tool call
+             * and `mcp_server` the app's MCP server. The server admits only MCP servers registered for the
+             * agent and in the task's tool scope, and serves only resources that the server's live
+             * `tools/list` declares in `_meta.ui.resourceUri`. The caller must pass the agent owner check
+             * that the other `TaskService` methods apply. Errors carry a `google.rpc.ErrorInfo` with domain
+             * `aiplatform.googleapis.com` and one of these reasons: * `MCP_APP_EGRESS_DISABLED`
+             * (`FAILED_PRECONDITION`): MCP App actions are turned off in this deployment. *
+             * `MCP_APP_NOT_ENABLED` (`FAILED_PRECONDITION`): MCP App actions are not enabled for this
+             * request's project or user yet. * `MCP_APP_RATE_LIMITED` (`RESOURCE_EXHAUSTED`): the caller has
+             * too many MCP App actions in flight. * `MCP_APP_UNREGISTERED_SERVER` (`PERMISSION_DENIED`):
+             * `mcp_server` is not in the task's tool scope or is not registered for the agent. *
+             * `MCP_APP_RESIDENCY_MISMATCH` (`FAILED_PRECONDITION`): the task's location and the egress region
+             * of the agent's AI Application disagree. * `MCP_APP_RESOURCE_NOT_AUTHORIZED`
+             * (`PERMISSION_DENIED`): no app-visible tool of the server declares `uri`. *
+             * `MCP_APP_CONNECTOR_AUTH_REQUIRED` (`PERMISSION_DENIED`): the user has to authorize the server's
+             * connector first. * `MCP_APP_ELICITATION_REQUIRED` (`PERMISSION_DENIED`): the server asked for a
+             * confirmation, which a read never answers. * `MCP_APP_REDIRECT_REJECTED` (`PERMISSION_DENIED`):
+             * the server answered with an HTTP redirect, which is never followed. *
+             * `MCP_APP_RESULT_TOO_LARGE` (`RESOURCE_EXHAUSTED`): the server's response is larger than the
+             * limit. * `MCP_APP_RESULT_DEPTH_EXCEEDED` (`RESOURCE_EXHAUSTED`): the server's response nests
+             * deeper than the limit. * `MCP_APP_UPSTREAM_TIMEOUT` (`DEADLINE_EXCEEDED`): the request did not
+             * finish before the deadline. * `MCP_APP_UPSTREAM_FAILED` (`FAILED_PRECONDITION`,
+             * `INVALID_ARGUMENT`, `NOT_FOUND`, `PERMISSION_DENIED`, `RESOURCE_EXHAUSTED` or `UNAVAILABLE`):
+             * the MCP server or the Agent Registry failed the request; the code says how. A malformed request
+             * fails with `INVALID_ARGUMENT`, and a caller the owner check rejects with `PERMISSION_DENIED`,
+             * without a reason.
+             *
+             * Create a request for the method "tasks.readMcpAppResource".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link ReadMcpAppResource#execute()} method to invoke the remote
+             * operation. <p> {@link ReadMcpAppResource#initialize(com.google.api.client.googleapis.services.A
+             * bstractGoogleClientRequest)} must be called to initialize this instance immediately after
+             * invoking the constructor. </p>
+             *
+             * @param task Required. The task whose tool call launched the MCP App, at most 256 bytes long. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReadMcpAppResourceRequest}
+             * @since 1.13
+             */
+            protected ReadMcpAppResource(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReadMcpAppResourceRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReadMcpAppResourceResponse.class);
+              this.task = com.google.api.client.util.Preconditions.checkNotNull(task, "Required parameter task must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+            }
+
+            @Override
+            public ReadMcpAppResource set$Xgafv(java.lang.String $Xgafv) {
+              return (ReadMcpAppResource) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public ReadMcpAppResource setAccessToken(java.lang.String accessToken) {
+              return (ReadMcpAppResource) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public ReadMcpAppResource setAlt(java.lang.String alt) {
+              return (ReadMcpAppResource) super.setAlt(alt);
+            }
+
+            @Override
+            public ReadMcpAppResource setCallback(java.lang.String callback) {
+              return (ReadMcpAppResource) super.setCallback(callback);
+            }
+
+            @Override
+            public ReadMcpAppResource setFields(java.lang.String fields) {
+              return (ReadMcpAppResource) super.setFields(fields);
+            }
+
+            @Override
+            public ReadMcpAppResource setKey(java.lang.String key) {
+              return (ReadMcpAppResource) super.setKey(key);
+            }
+
+            @Override
+            public ReadMcpAppResource setOauthToken(java.lang.String oauthToken) {
+              return (ReadMcpAppResource) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public ReadMcpAppResource setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (ReadMcpAppResource) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public ReadMcpAppResource setQuotaUser(java.lang.String quotaUser) {
+              return (ReadMcpAppResource) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public ReadMcpAppResource setUploadType(java.lang.String uploadType) {
+              return (ReadMcpAppResource) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public ReadMcpAppResource setUploadProtocol(java.lang.String uploadProtocol) {
+              return (ReadMcpAppResource) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The task whose tool call launched the MCP App, at most 256 bytes long.
+             * Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String task;
+
+            /** Required. The task whose tool call launched the MCP App, at most 256 bytes long. Format:
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public java.lang.String getTask() {
+              return task;
+            }
+
+            /**
+             * Required. The task whose tool call launched the MCP App, at most 256 bytes long.
+             * Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public ReadMcpAppResource setTask(java.lang.String task) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+              this.task = task;
+              return this;
+            }
+
+            @Override
+            public ReadMcpAppResource set(String parameterName, Object value) {
+              return (ReadMcpAppResource) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Gives control of the browser in a task's computer-use environment back to the agent: the
+           * environment stops taking the connection's input and runs the agent's browser actions again. Only
+           * the connection that holds the browser can release it; releasing a browser the agent already holds
+           * succeeds. The client then sends the user's message that the agent may continue; the agent looks
+           * at the page before it acts. Fails with `FAILED_PRECONDITION` when the task has no running
+           * computer-use environment, the environment does not support takeover, or another connection holds
+           * the browser, and for callers in a VPC Service Controls perimeter.
+           *
+           * Create a request for the method "tasks.releaseEnvironmentControl".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link ReleaseEnvironmentControl#execute()} method to invoke the remote
+           * operation.
+           *
+           * @param task Required. The task whose environment's browser goes back to the agent. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest}
+           * @return the request
+           */
+          public ReleaseEnvironmentControl releaseEnvironmentControl(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest content) throws java.io.IOException {
+            ReleaseEnvironmentControl result = new ReleaseEnvironmentControl(task, content);
+            initialize(result);
+            return result;
+          }
+
+          public class ReleaseEnvironmentControl extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1EnvironmentControl> {
+
+            private static final String REST_PATH = "v1beta1/{+task}:releaseEnvironmentControl";
+
+            private final java.util.regex.Pattern TASK_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+
+            /**
+             * Gives control of the browser in a task's computer-use environment back to the agent: the
+             * environment stops taking the connection's input and runs the agent's browser actions again.
+             * Only the connection that holds the browser can release it; releasing a browser the agent
+             * already holds succeeds. The client then sends the user's message that the agent may continue;
+             * the agent looks at the page before it acts. Fails with `FAILED_PRECONDITION` when the task has
+             * no running computer-use environment, the environment does not support takeover, or another
+             * connection holds the browser, and for callers in a VPC Service Controls perimeter.
+             *
+             * Create a request for the method "tasks.releaseEnvironmentControl".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link ReleaseEnvironmentControl#execute()} method to invoke the
+             * remote operation. <p> {@link ReleaseEnvironmentControl#initialize(com.google.api.client.googlea
+             * pis.services.AbstractGoogleClientRequest)} must be called to initialize this instance
+             * immediately after invoking the constructor. </p>
+             *
+             * @param task Required. The task whose environment's browser goes back to the agent. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest}
+             * @since 1.13
+             */
+            protected ReleaseEnvironmentControl(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1EnvironmentControl.class);
+              this.task = com.google.api.client.util.Preconditions.checkNotNull(task, "Required parameter task must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+            }
+
+            @Override
+            public ReleaseEnvironmentControl set$Xgafv(java.lang.String $Xgafv) {
+              return (ReleaseEnvironmentControl) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setAccessToken(java.lang.String accessToken) {
+              return (ReleaseEnvironmentControl) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setAlt(java.lang.String alt) {
+              return (ReleaseEnvironmentControl) super.setAlt(alt);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setCallback(java.lang.String callback) {
+              return (ReleaseEnvironmentControl) super.setCallback(callback);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setFields(java.lang.String fields) {
+              return (ReleaseEnvironmentControl) super.setFields(fields);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setKey(java.lang.String key) {
+              return (ReleaseEnvironmentControl) super.setKey(key);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setOauthToken(java.lang.String oauthToken) {
+              return (ReleaseEnvironmentControl) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (ReleaseEnvironmentControl) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setQuotaUser(java.lang.String quotaUser) {
+              return (ReleaseEnvironmentControl) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setUploadType(java.lang.String uploadType) {
+              return (ReleaseEnvironmentControl) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public ReleaseEnvironmentControl setUploadProtocol(java.lang.String uploadProtocol) {
+              return (ReleaseEnvironmentControl) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The task whose environment's browser goes back to the agent. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String task;
+
+            /** Required. The task whose environment's browser goes back to the agent. Format:
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public java.lang.String getTask() {
+              return task;
+            }
+
+            /**
+             * Required. The task whose environment's browser goes back to the agent. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public ReleaseEnvironmentControl setTask(java.lang.String task) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+              this.task = task;
+              return this;
+            }
+
+            @Override
+            public ReleaseEnvironmentControl set(String parameterName, Object value) {
+              return (ReleaseEnvironmentControl) super.set(parameterName, value);
+            }
+          }
+          /**
            * Resumes a suspended task, transitioning it back to an active state (WORKING or QUEUED).
            *
            * Create a request for the method "tasks.resume".
@@ -56405,6 +58301,304 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             @Override
             public Resume set(String parameterName, Object value) {
               return (Resume) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Sends the client's ICE candidates for a stream started by SendEnvironmentSdpOffer. Call it as the
+           * client gathers candidates. Fails with `NOT_FOUND` when the environment no longer has the
+           * connection, for example after the environment was paused, and with `FAILED_PRECONDITION` for
+           * callers in a VPC Service Controls perimeter.
+           *
+           * Create a request for the method "tasks.sendEnvironmentIceCandidates".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link SendEnvironmentIceCandidates#execute()} method to invoke the remote
+           * operation.
+           *
+           * @param task Required. The task whose environment the stream shows. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesRequest}
+           * @return the request
+           */
+          public SendEnvironmentIceCandidates sendEnvironmentIceCandidates(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesRequest content) throws java.io.IOException {
+            SendEnvironmentIceCandidates result = new SendEnvironmentIceCandidates(task, content);
+            initialize(result);
+            return result;
+          }
+
+          public class SendEnvironmentIceCandidates extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+task}:sendEnvironmentIceCandidates";
+
+            private final java.util.regex.Pattern TASK_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+
+            /**
+             * Sends the client's ICE candidates for a stream started by SendEnvironmentSdpOffer. Call it as
+             * the client gathers candidates. Fails with `NOT_FOUND` when the environment no longer has the
+             * connection, for example after the environment was paused, and with `FAILED_PRECONDITION` for
+             * callers in a VPC Service Controls perimeter.
+             *
+             * Create a request for the method "tasks.sendEnvironmentIceCandidates".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link SendEnvironmentIceCandidates#execute()} method to invoke
+             * the remote operation. <p> {@link SendEnvironmentIceCandidates#initialize(com.google.api.client.
+             * googleapis.services.AbstractGoogleClientRequest)} must be called to initialize this instance
+             * immediately after invoking the constructor. </p>
+             *
+             * @param task Required. The task whose environment the stream shows. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesRequest}
+             * @since 1.13
+             */
+            protected SendEnvironmentIceCandidates(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesResponse.class);
+              this.task = com.google.api.client.util.Preconditions.checkNotNull(task, "Required parameter task must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates set$Xgafv(java.lang.String $Xgafv) {
+              return (SendEnvironmentIceCandidates) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setAccessToken(java.lang.String accessToken) {
+              return (SendEnvironmentIceCandidates) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setAlt(java.lang.String alt) {
+              return (SendEnvironmentIceCandidates) super.setAlt(alt);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setCallback(java.lang.String callback) {
+              return (SendEnvironmentIceCandidates) super.setCallback(callback);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setFields(java.lang.String fields) {
+              return (SendEnvironmentIceCandidates) super.setFields(fields);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setKey(java.lang.String key) {
+              return (SendEnvironmentIceCandidates) super.setKey(key);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setOauthToken(java.lang.String oauthToken) {
+              return (SendEnvironmentIceCandidates) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (SendEnvironmentIceCandidates) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setQuotaUser(java.lang.String quotaUser) {
+              return (SendEnvironmentIceCandidates) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setUploadType(java.lang.String uploadType) {
+              return (SendEnvironmentIceCandidates) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates setUploadProtocol(java.lang.String uploadProtocol) {
+              return (SendEnvironmentIceCandidates) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The task whose environment the stream shows. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String task;
+
+            /** Required. The task whose environment the stream shows. Format:
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public java.lang.String getTask() {
+              return task;
+            }
+
+            /**
+             * Required. The task whose environment the stream shows. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public SendEnvironmentIceCandidates setTask(java.lang.String task) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+              this.task = task;
+              return this;
+            }
+
+            @Override
+            public SendEnvironmentIceCandidates set(String parameterName, Object value) {
+              return (SendEnvironmentIceCandidates) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Starts a view-only WebRTC stream of the screen of a task's computer-use environment: passes the
+           * client's SDP offer to the environment and returns its SDP answer, its ICE candidates, and a
+           * connection id for SendEnvironmentIceCandidates. Fails with `FAILED_PRECONDITION` when the task
+           * has no computer-use environment or the environment is not running, for example because it was
+           * paused while the agent was idle, and for callers in a VPC Service Controls perimeter. Starting a
+           * stream does not resume the environment.
+           *
+           * Create a request for the method "tasks.sendEnvironmentSdpOffer".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link SendEnvironmentSdpOffer#execute()} method to invoke the remote
+           * operation.
+           *
+           * @param task Required. The task whose environment to stream. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferRequest}
+           * @return the request
+           */
+          public SendEnvironmentSdpOffer sendEnvironmentSdpOffer(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferRequest content) throws java.io.IOException {
+            SendEnvironmentSdpOffer result = new SendEnvironmentSdpOffer(task, content);
+            initialize(result);
+            return result;
+          }
+
+          public class SendEnvironmentSdpOffer extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+task}:sendEnvironmentSdpOffer";
+
+            private final java.util.regex.Pattern TASK_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+
+            /**
+             * Starts a view-only WebRTC stream of the screen of a task's computer-use environment: passes the
+             * client's SDP offer to the environment and returns its SDP answer, its ICE candidates, and a
+             * connection id for SendEnvironmentIceCandidates. Fails with `FAILED_PRECONDITION` when the task
+             * has no computer-use environment or the environment is not running, for example because it was
+             * paused while the agent was idle, and for callers in a VPC Service Controls perimeter. Starting
+             * a stream does not resume the environment.
+             *
+             * Create a request for the method "tasks.sendEnvironmentSdpOffer".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link SendEnvironmentSdpOffer#execute()} method to invoke the
+             * remote operation. <p> {@link SendEnvironmentSdpOffer#initialize(com.google.api.client.googleapi
+             * s.services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+             * after invoking the constructor. </p>
+             *
+             * @param task Required. The task whose environment to stream. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferRequest}
+             * @since 1.13
+             */
+            protected SendEnvironmentSdpOffer(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferResponse.class);
+              this.task = com.google.api.client.util.Preconditions.checkNotNull(task, "Required parameter task must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer set$Xgafv(java.lang.String $Xgafv) {
+              return (SendEnvironmentSdpOffer) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setAccessToken(java.lang.String accessToken) {
+              return (SendEnvironmentSdpOffer) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setAlt(java.lang.String alt) {
+              return (SendEnvironmentSdpOffer) super.setAlt(alt);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setCallback(java.lang.String callback) {
+              return (SendEnvironmentSdpOffer) super.setCallback(callback);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setFields(java.lang.String fields) {
+              return (SendEnvironmentSdpOffer) super.setFields(fields);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setKey(java.lang.String key) {
+              return (SendEnvironmentSdpOffer) super.setKey(key);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setOauthToken(java.lang.String oauthToken) {
+              return (SendEnvironmentSdpOffer) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (SendEnvironmentSdpOffer) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setQuotaUser(java.lang.String quotaUser) {
+              return (SendEnvironmentSdpOffer) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setUploadType(java.lang.String uploadType) {
+              return (SendEnvironmentSdpOffer) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer setUploadProtocol(java.lang.String uploadProtocol) {
+              return (SendEnvironmentSdpOffer) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The task whose environment to stream. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String task;
+
+            /** Required. The task whose environment to stream. Format:
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public java.lang.String getTask() {
+              return task;
+            }
+
+            /**
+             * Required. The task whose environment to stream. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public SendEnvironmentSdpOffer setTask(java.lang.String task) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                    "Parameter task must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+              this.task = task;
+              return this;
+            }
+
+            @Override
+            public SendEnvironmentSdpOffer set(String parameterName, Object value) {
+              return (SendEnvironmentSdpOffer) super.set(parameterName, value);
             }
           }
           /**
@@ -57772,6 +59966,54 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                */
               public List setFilter(java.lang.String filter) {
                 this.filter = filter;
+                return this;
+              }
+
+              /**
+               * Optional. If `true`, also lists hidden entries, as `ls -a` does: files and
+               * directories whose own name starts with `.`, such as `/workspace/.mcp_apps`. With
+               * `recursive`, hidden directories are then descended into like any other. If `false`
+               * (the default), hidden entries are omitted and, with `recursive`, hidden directories
+               * are not descended into. A hidden directory named by `path` itself, e.g.
+               * `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted.
+               * Hidden directories hold the agent runtime's own state, e.g. `/workspace/.gemini/`
+               * (tool outputs, generated artifacts), which can be large. Prefer naming the hidden
+               * directory you need in `path` over a `recursive` listing of `/workspace` with
+               * `include_hidden`. `deliverables/manifest.json` is never listed, whatever this field
+               * says: the link files beside it already list what it names.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.Boolean includeHidden;
+
+              /** Optional. If `true`, also lists hidden entries, as `ls -a` does: files and directories whose own
+             name starts with `.`, such as `/workspace/.mcp_apps`. With `recursive`, hidden directories are then
+             descended into like any other. If `false` (the default), hidden entries are omitted and, with
+             `recursive`, hidden directories are not descended into. A hidden directory named by `path` itself,
+             e.g. `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted. Hidden
+             directories hold the agent runtime's own state, e.g. `/workspace/.gemini/` (tool outputs, generated
+             artifacts), which can be large. Prefer naming the hidden directory you need in `path` over a
+             `recursive` listing of `/workspace` with `include_hidden`. `deliverables/manifest.json` is never
+             listed, whatever this field says: the link files beside it already list what it names.
+               */
+              public java.lang.Boolean getIncludeHidden() {
+                return includeHidden;
+              }
+
+              /**
+               * Optional. If `true`, also lists hidden entries, as `ls -a` does: files and
+               * directories whose own name starts with `.`, such as `/workspace/.mcp_apps`. With
+               * `recursive`, hidden directories are then descended into like any other. If `false`
+               * (the default), hidden entries are omitted and, with `recursive`, hidden directories
+               * are not descended into. A hidden directory named by `path` itself, e.g.
+               * `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted.
+               * Hidden directories hold the agent runtime's own state, e.g. `/workspace/.gemini/`
+               * (tool outputs, generated artifacts), which can be large. Prefer naming the hidden
+               * directory you need in `path` over a `recursive` listing of `/workspace` with
+               * `include_hidden`. `deliverables/manifest.json` is never listed, whatever this field
+               * says: the link files beside it already list what it names.
+               */
+              public List setIncludeHidden(java.lang.Boolean includeHidden) {
+                this.includeHidden = includeHidden;
                 return this;
               }
 
@@ -61297,6 +63539,194 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           }
         }
         /**
+         * Gets the access control policy for a resource. Returns an empty policy if the resource exists and
+         * does not have a policy set.
+         *
+         * Create a request for the method "collaborativeProjects.getIamPolicy".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link GetIamPolicy#execute()} method to invoke the remote operation.
+         *
+         * @param resource REQUIRED: The resource for which the policy is being requested. See [Resource
+         *        names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for
+         *        this field.
+         * @return the request
+         */
+        public GetIamPolicy getIamPolicy(java.lang.String resource) throws java.io.IOException {
+          GetIamPolicy result = new GetIamPolicy(resource);
+          initialize(result);
+          return result;
+        }
+
+        public class GetIamPolicy extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1Policy> {
+
+          private static final String REST_PATH = "v1beta1/{+resource}:getIamPolicy";
+
+          private final java.util.regex.Pattern RESOURCE_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+          /**
+           * Gets the access control policy for a resource. Returns an empty policy if the resource exists
+           * and does not have a policy set.
+           *
+           * Create a request for the method "collaborativeProjects.getIamPolicy".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link GetIamPolicy#execute()} method to invoke the remote
+           * operation. <p> {@link
+           * GetIamPolicy#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param resource REQUIRED: The resource for which the policy is being requested. See [Resource
+         *        names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for
+         *        this field.
+           * @since 1.13
+           */
+          protected GetIamPolicy(java.lang.String resource) {
+            super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1Policy.class);
+            this.resource = com.google.api.client.util.Preconditions.checkNotNull(resource, "Required parameter resource must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(RESOURCE_PATTERN.matcher(resource).matches(),
+                  "Parameter resource must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+            }
+          }
+
+          @Override
+          public GetIamPolicy set$Xgafv(java.lang.String $Xgafv) {
+            return (GetIamPolicy) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public GetIamPolicy setAccessToken(java.lang.String accessToken) {
+            return (GetIamPolicy) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public GetIamPolicy setAlt(java.lang.String alt) {
+            return (GetIamPolicy) super.setAlt(alt);
+          }
+
+          @Override
+          public GetIamPolicy setCallback(java.lang.String callback) {
+            return (GetIamPolicy) super.setCallback(callback);
+          }
+
+          @Override
+          public GetIamPolicy setFields(java.lang.String fields) {
+            return (GetIamPolicy) super.setFields(fields);
+          }
+
+          @Override
+          public GetIamPolicy setKey(java.lang.String key) {
+            return (GetIamPolicy) super.setKey(key);
+          }
+
+          @Override
+          public GetIamPolicy setOauthToken(java.lang.String oauthToken) {
+            return (GetIamPolicy) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public GetIamPolicy setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (GetIamPolicy) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public GetIamPolicy setQuotaUser(java.lang.String quotaUser) {
+            return (GetIamPolicy) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public GetIamPolicy setUploadType(java.lang.String uploadType) {
+            return (GetIamPolicy) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public GetIamPolicy setUploadProtocol(java.lang.String uploadProtocol) {
+            return (GetIamPolicy) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * REQUIRED: The resource for which the policy is being requested. See [Resource
+           * names](https://cloud.google.com/apis/design/resource_names) for the appropriate value
+           * for this field.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String resource;
+
+          /** REQUIRED: The resource for which the policy is being requested. See [Resource
+         names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this
+         field.
+           */
+          public java.lang.String getResource() {
+            return resource;
+          }
+
+          /**
+           * REQUIRED: The resource for which the policy is being requested. See [Resource
+           * names](https://cloud.google.com/apis/design/resource_names) for the appropriate value
+           * for this field.
+           */
+          public GetIamPolicy setResource(java.lang.String resource) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(RESOURCE_PATTERN.matcher(resource).matches(),
+                  "Parameter resource must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+            }
+            this.resource = resource;
+            return this;
+          }
+
+          /**
+           * Optional. The maximum policy version that will be used to format the policy. Valid
+           * values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests
+           * for policies with any conditional role bindings must specify version 3. Policies with
+           * no conditional role bindings may specify any valid value or leave the field unset. The
+           * policy in the response might use the policy version that you specified, or it might use
+           * a lower policy version. For example, if you specify version 3, but the policy has no
+           * conditional role bindings, the response uses version 1. To learn which resources
+           * support conditions in their IAM policies, see the [IAM
+           * documentation](https://cloud.google.com/iam/help/conditions/resource-policies).
+           */
+          @com.google.api.client.util.Key("options.requestedPolicyVersion")
+          private java.lang.Integer optionsRequestedPolicyVersion;
+
+          /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1,
+         and 3. Requests specifying an invalid value will be rejected. Requests for policies with any
+         conditional role bindings must specify version 3. Policies with no conditional role bindings may
+         specify any valid value or leave the field unset. The policy in the response might use the policy
+         version that you specified, or it might use a lower policy version. For example, if you specify
+         version 3, but the policy has no conditional role bindings, the response uses version 1. To learn
+         which resources support conditions in their IAM policies, see the [IAM
+         documentation](https://cloud.google.com/iam/help/conditions/resource-policies).
+           */
+          public java.lang.Integer getOptionsRequestedPolicyVersion() {
+            return optionsRequestedPolicyVersion;
+          }
+
+          /**
+           * Optional. The maximum policy version that will be used to format the policy. Valid
+           * values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests
+           * for policies with any conditional role bindings must specify version 3. Policies with
+           * no conditional role bindings may specify any valid value or leave the field unset. The
+           * policy in the response might use the policy version that you specified, or it might use
+           * a lower policy version. For example, if you specify version 3, but the policy has no
+           * conditional role bindings, the response uses version 1. To learn which resources
+           * support conditions in their IAM policies, see the [IAM
+           * documentation](https://cloud.google.com/iam/help/conditions/resource-policies).
+           */
+          public GetIamPolicy setOptionsRequestedPolicyVersion(java.lang.Integer optionsRequestedPolicyVersion) {
+            this.optionsRequestedPolicyVersion = optionsRequestedPolicyVersion;
+            return this;
+          }
+
+          @Override
+          public GetIamPolicy set(String parameterName, Object value) {
+            return (GetIamPolicy) super.set(parameterName, value);
+          }
+        }
+        /**
          * Lists the caller's projects in a location, most recently created first.
          *
          * Create a request for the method "collaborativeProjects.list".
@@ -61641,6 +64071,328 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           @Override
           public Patch set(String parameterName, Object value) {
             return (Patch) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Sets the access control policy on the specified resource. Replaces any existing policy. Can
+         * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+         *
+         * Create a request for the method "collaborativeProjects.setIamPolicy".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link SetIamPolicy#execute()} method to invoke the remote operation.
+         *
+         * @param resource REQUIRED: The resource for which the policy is being specified. See [Resource
+         *        names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for
+         *        this field.
+         * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1SetIamPolicyRequest}
+         * @return the request
+         */
+        public SetIamPolicy setIamPolicy(java.lang.String resource, com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1SetIamPolicyRequest content) throws java.io.IOException {
+          SetIamPolicy result = new SetIamPolicy(resource, content);
+          initialize(result);
+          return result;
+        }
+
+        public class SetIamPolicy extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1Policy> {
+
+          private static final String REST_PATH = "v1beta1/{+resource}:setIamPolicy";
+
+          private final java.util.regex.Pattern RESOURCE_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+          /**
+           * Sets the access control policy on the specified resource. Replaces any existing policy. Can
+           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+           *
+           * Create a request for the method "collaborativeProjects.setIamPolicy".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link SetIamPolicy#execute()} method to invoke the remote
+           * operation. <p> {@link
+           * SetIamPolicy#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param resource REQUIRED: The resource for which the policy is being specified. See [Resource
+         *        names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for
+         *        this field.
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1SetIamPolicyRequest}
+           * @since 1.13
+           */
+          protected SetIamPolicy(java.lang.String resource, com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1SetIamPolicyRequest content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1Policy.class);
+            this.resource = com.google.api.client.util.Preconditions.checkNotNull(resource, "Required parameter resource must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(RESOURCE_PATTERN.matcher(resource).matches(),
+                  "Parameter resource must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+            }
+          }
+
+          @Override
+          public SetIamPolicy set$Xgafv(java.lang.String $Xgafv) {
+            return (SetIamPolicy) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public SetIamPolicy setAccessToken(java.lang.String accessToken) {
+            return (SetIamPolicy) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public SetIamPolicy setAlt(java.lang.String alt) {
+            return (SetIamPolicy) super.setAlt(alt);
+          }
+
+          @Override
+          public SetIamPolicy setCallback(java.lang.String callback) {
+            return (SetIamPolicy) super.setCallback(callback);
+          }
+
+          @Override
+          public SetIamPolicy setFields(java.lang.String fields) {
+            return (SetIamPolicy) super.setFields(fields);
+          }
+
+          @Override
+          public SetIamPolicy setKey(java.lang.String key) {
+            return (SetIamPolicy) super.setKey(key);
+          }
+
+          @Override
+          public SetIamPolicy setOauthToken(java.lang.String oauthToken) {
+            return (SetIamPolicy) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public SetIamPolicy setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (SetIamPolicy) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public SetIamPolicy setQuotaUser(java.lang.String quotaUser) {
+            return (SetIamPolicy) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public SetIamPolicy setUploadType(java.lang.String uploadType) {
+            return (SetIamPolicy) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public SetIamPolicy setUploadProtocol(java.lang.String uploadProtocol) {
+            return (SetIamPolicy) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * REQUIRED: The resource for which the policy is being specified. See [Resource
+           * names](https://cloud.google.com/apis/design/resource_names) for the appropriate value
+           * for this field.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String resource;
+
+          /** REQUIRED: The resource for which the policy is being specified. See [Resource
+         names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this
+         field.
+           */
+          public java.lang.String getResource() {
+            return resource;
+          }
+
+          /**
+           * REQUIRED: The resource for which the policy is being specified. See [Resource
+           * names](https://cloud.google.com/apis/design/resource_names) for the appropriate value
+           * for this field.
+           */
+          public SetIamPolicy setResource(java.lang.String resource) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(RESOURCE_PATTERN.matcher(resource).matches(),
+                  "Parameter resource must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+            }
+            this.resource = resource;
+            return this;
+          }
+
+          @Override
+          public SetIamPolicy set(String parameterName, Object value) {
+            return (SetIamPolicy) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Returns permissions that a caller has on the specified resource. If the resource does not exist,
+         * this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is
+         * designed to be used for building permission-aware UIs and command-line tools, not for
+         * authorization checking. This operation may "fail open" without warning.
+         *
+         * Create a request for the method "collaborativeProjects.testIamPermissions".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link TestIamPermissions#execute()} method to invoke the remote operation.
+         *
+         * @param resource REQUIRED: The resource for which the policy detail is being requested. See [Resource
+         *        names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for
+         *        this field.
+         * @return the request
+         */
+        public TestIamPermissions testIamPermissions(java.lang.String resource) throws java.io.IOException {
+          TestIamPermissions result = new TestIamPermissions(resource);
+          initialize(result);
+          return result;
+        }
+
+        public class TestIamPermissions extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1TestIamPermissionsResponse> {
+
+          private static final String REST_PATH = "v1beta1/{+resource}:testIamPermissions";
+
+          private final java.util.regex.Pattern RESOURCE_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+          /**
+           * Returns permissions that a caller has on the specified resource. If the resource does not
+           * exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This
+           * operation is designed to be used for building permission-aware UIs and command-line tools, not
+           * for authorization checking. This operation may "fail open" without warning.
+           *
+           * Create a request for the method "collaborativeProjects.testIamPermissions".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link TestIamPermissions#execute()} method to invoke the remote
+           * operation. <p> {@link TestIamPermissions#initialize(com.google.api.client.googleapis.services.A
+           * bstractGoogleClientRequest)} must be called to initialize this instance immediately after
+           * invoking the constructor. </p>
+           *
+           * @param resource REQUIRED: The resource for which the policy detail is being requested. See [Resource
+         *        names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for
+         *        this field.
+           * @since 1.13
+           */
+          protected TestIamPermissions(java.lang.String resource) {
+            super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleIamV1TestIamPermissionsResponse.class);
+            this.resource = com.google.api.client.util.Preconditions.checkNotNull(resource, "Required parameter resource must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(RESOURCE_PATTERN.matcher(resource).matches(),
+                  "Parameter resource must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+            }
+          }
+
+          @Override
+          public TestIamPermissions set$Xgafv(java.lang.String $Xgafv) {
+            return (TestIamPermissions) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public TestIamPermissions setAccessToken(java.lang.String accessToken) {
+            return (TestIamPermissions) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public TestIamPermissions setAlt(java.lang.String alt) {
+            return (TestIamPermissions) super.setAlt(alt);
+          }
+
+          @Override
+          public TestIamPermissions setCallback(java.lang.String callback) {
+            return (TestIamPermissions) super.setCallback(callback);
+          }
+
+          @Override
+          public TestIamPermissions setFields(java.lang.String fields) {
+            return (TestIamPermissions) super.setFields(fields);
+          }
+
+          @Override
+          public TestIamPermissions setKey(java.lang.String key) {
+            return (TestIamPermissions) super.setKey(key);
+          }
+
+          @Override
+          public TestIamPermissions setOauthToken(java.lang.String oauthToken) {
+            return (TestIamPermissions) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public TestIamPermissions setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (TestIamPermissions) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public TestIamPermissions setQuotaUser(java.lang.String quotaUser) {
+            return (TestIamPermissions) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public TestIamPermissions setUploadType(java.lang.String uploadType) {
+            return (TestIamPermissions) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public TestIamPermissions setUploadProtocol(java.lang.String uploadProtocol) {
+            return (TestIamPermissions) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * REQUIRED: The resource for which the policy detail is being requested. See [Resource
+           * names](https://cloud.google.com/apis/design/resource_names) for the appropriate value
+           * for this field.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String resource;
+
+          /** REQUIRED: The resource for which the policy detail is being requested. See [Resource
+         names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this
+         field.
+           */
+          public java.lang.String getResource() {
+            return resource;
+          }
+
+          /**
+           * REQUIRED: The resource for which the policy detail is being requested. See [Resource
+           * names](https://cloud.google.com/apis/design/resource_names) for the appropriate value
+           * for this field.
+           */
+          public TestIamPermissions setResource(java.lang.String resource) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(RESOURCE_PATTERN.matcher(resource).matches(),
+                  "Parameter resource must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+            }
+            this.resource = resource;
+            return this;
+          }
+
+          /**
+           * The set of permissions to check for the `resource`. Permissions with wildcards (such as
+           * `*` or `storage.*`) are not allowed. For more information see [IAM
+           * Overview](https://cloud.google.com/iam/docs/overview#permissions).
+           */
+          @com.google.api.client.util.Key
+          private java.util.List<java.lang.String> permissions;
+
+          /** The set of permissions to check for the `resource`. Permissions with wildcards (such as `*` or
+         `storage.*`) are not allowed. For more information see [IAM
+         Overview](https://cloud.google.com/iam/docs/overview#permissions).
+           */
+          public java.util.List<java.lang.String> getPermissions() {
+            return permissions;
+          }
+
+          /**
+           * The set of permissions to check for the `resource`. Permissions with wildcards (such as
+           * `*` or `storage.*`) are not allowed. For more information see [IAM
+           * Overview](https://cloud.google.com/iam/docs/overview#permissions).
+           */
+          public TestIamPermissions setPermissions(java.util.List<java.lang.String> permissions) {
+            this.permissions = permissions;
+            return this;
+          }
+
+          @Override
+          public TestIamPermissions set(String parameterName, Object value) {
+            return (TestIamPermissions) super.set(parameterName, value);
           }
         }
 
@@ -62020,6 +64772,54 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              */
             public List setFilter(java.lang.String filter) {
               this.filter = filter;
+              return this;
+            }
+
+            /**
+             * Optional. If `true`, also lists hidden entries, as `ls -a` does: files and
+             * directories whose own name starts with `.`, such as `/workspace/.mcp_apps`. With
+             * `recursive`, hidden directories are then descended into like any other. If `false`
+             * (the default), hidden entries are omitted and, with `recursive`, hidden directories
+             * are not descended into. A hidden directory named by `path` itself, e.g.
+             * `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted.
+             * Hidden directories hold the agent runtime's own state, e.g. `/workspace/.gemini/`
+             * (tool outputs, generated artifacts), which can be large. Prefer naming the hidden
+             * directory you need in `path` over a `recursive` listing of `/workspace` with
+             * `include_hidden`. `deliverables/manifest.json` is never listed, whatever this field
+             * says: the link files beside it already list what it names.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Boolean includeHidden;
+
+            /** Optional. If `true`, also lists hidden entries, as `ls -a` does: files and directories whose own
+           name starts with `.`, such as `/workspace/.mcp_apps`. With `recursive`, hidden directories are then
+           descended into like any other. If `false` (the default), hidden entries are omitted and, with
+           `recursive`, hidden directories are not descended into. A hidden directory named by `path` itself,
+           e.g. `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted. Hidden
+           directories hold the agent runtime's own state, e.g. `/workspace/.gemini/` (tool outputs, generated
+           artifacts), which can be large. Prefer naming the hidden directory you need in `path` over a
+           `recursive` listing of `/workspace` with `include_hidden`. `deliverables/manifest.json` is never
+           listed, whatever this field says: the link files beside it already list what it names.
+             */
+            public java.lang.Boolean getIncludeHidden() {
+              return includeHidden;
+            }
+
+            /**
+             * Optional. If `true`, also lists hidden entries, as `ls -a` does: files and
+             * directories whose own name starts with `.`, such as `/workspace/.mcp_apps`. With
+             * `recursive`, hidden directories are then descended into like any other. If `false`
+             * (the default), hidden entries are omitted and, with `recursive`, hidden directories
+             * are not descended into. A hidden directory named by `path` itself, e.g.
+             * `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted.
+             * Hidden directories hold the agent runtime's own state, e.g. `/workspace/.gemini/`
+             * (tool outputs, generated artifacts), which can be large. Prefer naming the hidden
+             * directory you need in `path` over a `recursive` listing of `/workspace` with
+             * `include_hidden`. `deliverables/manifest.json` is never listed, whatever this field
+             * says: the link files beside it already list what it names.
+             */
+            public List setIncludeHidden(java.lang.Boolean includeHidden) {
+              this.includeHidden = includeHidden;
               return this;
             }
 
@@ -62509,6 +65309,1725 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             @Override
             public Remove set(String parameterName, Object value) {
               return (Remove) super.set(parameterName, value);
+            }
+          }
+
+        }
+        /**
+         * An accessor for creating requests from the Memories collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+         *   {@code Aiplatform.Memories.List request = aiplatform.memories().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public Memories memories() {
+          return new Memories();
+        }
+
+        /**
+         * The "memories" collection of methods.
+         */
+        public class Memories {
+
+          /**
+           * Creates up to 100 memories. Either every memory is created or none is; the request fails with
+           * `ALREADY_EXISTS` if any path is already taken.
+           *
+           * Create a request for the method "memories.batchCreate".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link BatchCreate#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The project to create the memories in. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchCreateCollaborativeProjectMemoriesRequest}
+           * @return the request
+           */
+          public BatchCreate batchCreate(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchCreateCollaborativeProjectMemoriesRequest content) throws java.io.IOException {
+            BatchCreate result = new BatchCreate(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class BatchCreate extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchCreateCollaborativeProjectMemoriesResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+parent}/memories:batchCreate";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+            /**
+             * Creates up to 100 memories. Either every memory is created or none is; the request fails with
+             * `ALREADY_EXISTS` if any path is already taken.
+             *
+             * Create a request for the method "memories.batchCreate".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link BatchCreate#execute()} method to invoke the remote
+             * operation. <p> {@link
+             * BatchCreate#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The project to create the memories in. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchCreateCollaborativeProjectMemoriesRequest}
+             * @since 1.13
+             */
+            protected BatchCreate(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchCreateCollaborativeProjectMemoriesRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchCreateCollaborativeProjectMemoriesResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+            }
+
+            @Override
+            public BatchCreate set$Xgafv(java.lang.String $Xgafv) {
+              return (BatchCreate) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public BatchCreate setAccessToken(java.lang.String accessToken) {
+              return (BatchCreate) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public BatchCreate setAlt(java.lang.String alt) {
+              return (BatchCreate) super.setAlt(alt);
+            }
+
+            @Override
+            public BatchCreate setCallback(java.lang.String callback) {
+              return (BatchCreate) super.setCallback(callback);
+            }
+
+            @Override
+            public BatchCreate setFields(java.lang.String fields) {
+              return (BatchCreate) super.setFields(fields);
+            }
+
+            @Override
+            public BatchCreate setKey(java.lang.String key) {
+              return (BatchCreate) super.setKey(key);
+            }
+
+            @Override
+            public BatchCreate setOauthToken(java.lang.String oauthToken) {
+              return (BatchCreate) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public BatchCreate setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (BatchCreate) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public BatchCreate setQuotaUser(java.lang.String quotaUser) {
+              return (BatchCreate) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public BatchCreate setUploadType(java.lang.String uploadType) {
+              return (BatchCreate) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public BatchCreate setUploadProtocol(java.lang.String uploadProtocol) {
+              return (BatchCreate) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The project to create the memories in. Format: `projects/{project}/location
+             * s/{location}/collaborativeProjects/{collaborative_project}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The project to create the memories in. Format:
+           `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The project to create the memories in. Format: `projects/{project}/location
+             * s/{location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public BatchCreate setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public BatchCreate set(String parameterName, Object value) {
+              return (BatchCreate) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Deletes up to 100 memories of a project, each as `DeleteCollaborativeProjectMemory` does. Either
+           * every memory is deleted or none is; the request fails with `NOT_FOUND` if any memory does not
+           * exist or is already deleted, and with `ABORTED` if any `etag` does not match.
+           *
+           * Create a request for the method "memories.batchDelete".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link BatchDelete#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The project the memories belong to. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchDeleteCollaborativeProjectMemoriesRequest}
+           * @return the request
+           */
+          public BatchDelete batchDelete(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchDeleteCollaborativeProjectMemoriesRequest content) throws java.io.IOException {
+            BatchDelete result = new BatchDelete(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class BatchDelete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchDeleteCollaborativeProjectMemoriesResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+parent}/memories:batchDelete";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+            /**
+             * Deletes up to 100 memories of a project, each as `DeleteCollaborativeProjectMemory` does.
+             * Either every memory is deleted or none is; the request fails with `NOT_FOUND` if any memory
+             * does not exist or is already deleted, and with `ABORTED` if any `etag` does not match.
+             *
+             * Create a request for the method "memories.batchDelete".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link BatchDelete#execute()} method to invoke the remote
+             * operation. <p> {@link
+             * BatchDelete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The project the memories belong to. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchDeleteCollaborativeProjectMemoriesRequest}
+             * @since 1.13
+             */
+            protected BatchDelete(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchDeleteCollaborativeProjectMemoriesRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchDeleteCollaborativeProjectMemoriesResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+            }
+
+            @Override
+            public BatchDelete set$Xgafv(java.lang.String $Xgafv) {
+              return (BatchDelete) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public BatchDelete setAccessToken(java.lang.String accessToken) {
+              return (BatchDelete) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public BatchDelete setAlt(java.lang.String alt) {
+              return (BatchDelete) super.setAlt(alt);
+            }
+
+            @Override
+            public BatchDelete setCallback(java.lang.String callback) {
+              return (BatchDelete) super.setCallback(callback);
+            }
+
+            @Override
+            public BatchDelete setFields(java.lang.String fields) {
+              return (BatchDelete) super.setFields(fields);
+            }
+
+            @Override
+            public BatchDelete setKey(java.lang.String key) {
+              return (BatchDelete) super.setKey(key);
+            }
+
+            @Override
+            public BatchDelete setOauthToken(java.lang.String oauthToken) {
+              return (BatchDelete) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public BatchDelete setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (BatchDelete) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public BatchDelete setQuotaUser(java.lang.String quotaUser) {
+              return (BatchDelete) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public BatchDelete setUploadType(java.lang.String uploadType) {
+              return (BatchDelete) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public BatchDelete setUploadProtocol(java.lang.String uploadProtocol) {
+              return (BatchDelete) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The project the memories belong to. Format: `projects/{project}/locations/{
+             * location}/collaborativeProjects/{collaborative_project}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The project the memories belong to. Format:
+           `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The project the memories belong to. Format: `projects/{project}/locations/{
+             * location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public BatchDelete setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public BatchDelete set(String parameterName, Object value) {
+              return (BatchDelete) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Gets up to 100 memories of a project, including deleted ones (AIP-164). Either every memory is
+           * returned or the request fails; it fails with `NOT_FOUND` if any memory does not exist.
+           *
+           * Create a request for the method "memories.batchGet".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link BatchGet#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The project the memories belong to. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+           * @return the request
+           */
+          public BatchGet batchGet(java.lang.String parent) throws java.io.IOException {
+            BatchGet result = new BatchGet(parent);
+            initialize(result);
+            return result;
+          }
+
+          public class BatchGet extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchGetCollaborativeProjectMemoriesResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+parent}/memories:batchGet";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+            /**
+             * Gets up to 100 memories of a project, including deleted ones (AIP-164). Either every memory is
+             * returned or the request fails; it fails with `NOT_FOUND` if any memory does not exist.
+             *
+             * Create a request for the method "memories.batchGet".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link BatchGet#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * BatchGet#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The project the memories belong to. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             * @since 1.13
+             */
+            protected BatchGet(java.lang.String parent) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchGetCollaborativeProjectMemoriesResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public BatchGet set$Xgafv(java.lang.String $Xgafv) {
+              return (BatchGet) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public BatchGet setAccessToken(java.lang.String accessToken) {
+              return (BatchGet) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public BatchGet setAlt(java.lang.String alt) {
+              return (BatchGet) super.setAlt(alt);
+            }
+
+            @Override
+            public BatchGet setCallback(java.lang.String callback) {
+              return (BatchGet) super.setCallback(callback);
+            }
+
+            @Override
+            public BatchGet setFields(java.lang.String fields) {
+              return (BatchGet) super.setFields(fields);
+            }
+
+            @Override
+            public BatchGet setKey(java.lang.String key) {
+              return (BatchGet) super.setKey(key);
+            }
+
+            @Override
+            public BatchGet setOauthToken(java.lang.String oauthToken) {
+              return (BatchGet) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public BatchGet setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (BatchGet) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public BatchGet setQuotaUser(java.lang.String quotaUser) {
+              return (BatchGet) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public BatchGet setUploadType(java.lang.String uploadType) {
+              return (BatchGet) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public BatchGet setUploadProtocol(java.lang.String uploadProtocol) {
+              return (BatchGet) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The project the memories belong to. Format: `projects/{project}/locations/{
+             * location}/collaborativeProjects/{collaborative_project}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The project the memories belong to. Format:
+           `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The project the memories belong to. Format: `projects/{project}/locations/{
+             * location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public BatchGet setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            /**
+             * Required. The names of the memories to get, 1 to 100. Every memory must belong to
+             * `parent`. Format: `projects/{project}/locations/{location}/collaborativeProjects/{col
+             * laborative_project}/memories/{memory}`.
+             */
+            @com.google.api.client.util.Key
+            private java.util.List<java.lang.String> names;
+
+            /** Required. The names of the memories to get, 1 to 100. Every memory must belong to `parent`. Format:
+           `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{me
+           mory}`.
+             */
+            public java.util.List<java.lang.String> getNames() {
+              return names;
+            }
+
+            /**
+             * Required. The names of the memories to get, 1 to 100. Every memory must belong to
+             * `parent`. Format: `projects/{project}/locations/{location}/collaborativeProjects/{col
+             * laborative_project}/memories/{memory}`.
+             */
+            public BatchGet setNames(java.util.List<java.lang.String> names) {
+              this.names = names;
+              return this;
+            }
+
+            /**
+             * Optional. The view of the memories to return (AIP-157). Defaults to
+             * `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String view;
+
+            /** Optional. The view of the memories to return (AIP-157). Defaults to
+           `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`.
+             */
+            public java.lang.String getView() {
+              return view;
+            }
+
+            /**
+             * Optional. The view of the memories to return (AIP-157). Defaults to
+             * `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`.
+             */
+            public BatchGet setView(java.lang.String view) {
+              this.view = view;
+              return this;
+            }
+
+            @Override
+            public BatchGet set(String parameterName, Object value) {
+              return (BatchGet) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Updates up to 100 memories of a project. Either every memory is updated or none is; the request
+           * fails with `ABORTED` if any `etag` does not match.
+           *
+           * Create a request for the method "memories.batchUpdate".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link BatchUpdate#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The project the memories belong to. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchUpdateCollaborativeProjectMemoriesRequest}
+           * @return the request
+           */
+          public BatchUpdate batchUpdate(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchUpdateCollaborativeProjectMemoriesRequest content) throws java.io.IOException {
+            BatchUpdate result = new BatchUpdate(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class BatchUpdate extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchUpdateCollaborativeProjectMemoriesResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+parent}/memories:batchUpdate";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+            /**
+             * Updates up to 100 memories of a project. Either every memory is updated or none is; the request
+             * fails with `ABORTED` if any `etag` does not match.
+             *
+             * Create a request for the method "memories.batchUpdate".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link BatchUpdate#execute()} method to invoke the remote
+             * operation. <p> {@link
+             * BatchUpdate#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The project the memories belong to. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchUpdateCollaborativeProjectMemoriesRequest}
+             * @since 1.13
+             */
+            protected BatchUpdate(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchUpdateCollaborativeProjectMemoriesRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1BatchUpdateCollaborativeProjectMemoriesResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+            }
+
+            @Override
+            public BatchUpdate set$Xgafv(java.lang.String $Xgafv) {
+              return (BatchUpdate) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public BatchUpdate setAccessToken(java.lang.String accessToken) {
+              return (BatchUpdate) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public BatchUpdate setAlt(java.lang.String alt) {
+              return (BatchUpdate) super.setAlt(alt);
+            }
+
+            @Override
+            public BatchUpdate setCallback(java.lang.String callback) {
+              return (BatchUpdate) super.setCallback(callback);
+            }
+
+            @Override
+            public BatchUpdate setFields(java.lang.String fields) {
+              return (BatchUpdate) super.setFields(fields);
+            }
+
+            @Override
+            public BatchUpdate setKey(java.lang.String key) {
+              return (BatchUpdate) super.setKey(key);
+            }
+
+            @Override
+            public BatchUpdate setOauthToken(java.lang.String oauthToken) {
+              return (BatchUpdate) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public BatchUpdate setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (BatchUpdate) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public BatchUpdate setQuotaUser(java.lang.String quotaUser) {
+              return (BatchUpdate) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public BatchUpdate setUploadType(java.lang.String uploadType) {
+              return (BatchUpdate) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public BatchUpdate setUploadProtocol(java.lang.String uploadProtocol) {
+              return (BatchUpdate) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The project the memories belong to. Format: `projects/{project}/locations/{
+             * location}/collaborativeProjects/{collaborative_project}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The project the memories belong to. Format:
+           `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The project the memories belong to. Format: `projects/{project}/locations/{
+             * location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public BatchUpdate setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public BatchUpdate set(String parameterName, Object value) {
+              return (BatchUpdate) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Creates a memory at `collaborative_project_memory.path` in the category named by
+           * `collaborative_project_memory.category`. Fails with `ALREADY_EXISTS` if a memory already has that
+           * path.
+           *
+           * Create a request for the method "memories.create".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The project to create the memory in. Inside
+           *        `BatchCreateCollaborativeProjectMemoriesRequest.requests` it may be left empty; if set, it
+           *        must equal the batch's `parent`. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory}
+           * @return the request
+           */
+          public Create create(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory content) throws java.io.IOException {
+            Create result = new Create(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Create extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory> {
+
+            private static final String REST_PATH = "v1beta1/{+parent}/memories";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+            /**
+             * Creates a memory at `collaborative_project_memory.path` in the category named by
+             * `collaborative_project_memory.category`. Fails with `ALREADY_EXISTS` if a memory already has
+             * that path.
+             *
+             * Create a request for the method "memories.create".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The project to create the memory in. Inside
+           *        `BatchCreateCollaborativeProjectMemoriesRequest.requests` it may be left empty; if set, it
+           *        must equal the batch's `parent`. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory}
+             * @since 1.13
+             */
+            protected Create(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+            }
+
+            @Override
+            public Create set$Xgafv(java.lang.String $Xgafv) {
+              return (Create) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Create setAccessToken(java.lang.String accessToken) {
+              return (Create) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Create setAlt(java.lang.String alt) {
+              return (Create) super.setAlt(alt);
+            }
+
+            @Override
+            public Create setCallback(java.lang.String callback) {
+              return (Create) super.setCallback(callback);
+            }
+
+            @Override
+            public Create setFields(java.lang.String fields) {
+              return (Create) super.setFields(fields);
+            }
+
+            @Override
+            public Create setKey(java.lang.String key) {
+              return (Create) super.setKey(key);
+            }
+
+            @Override
+            public Create setOauthToken(java.lang.String oauthToken) {
+              return (Create) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Create) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Create setQuotaUser(java.lang.String quotaUser) {
+              return (Create) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Create setUploadType(java.lang.String uploadType) {
+              return (Create) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Create setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Create) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The project to create the memory in. Inside
+             * `BatchCreateCollaborativeProjectMemoriesRequest.requests` it may be left empty; if
+             * set, it must equal the batch's `parent`. Format: `projects/{project}/locations/{locat
+             * ion}/collaborativeProjects/{collaborative_project}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The project to create the memory in. Inside
+           `BatchCreateCollaborativeProjectMemoriesRequest.requests` it may be left empty; if set, it must
+           equal the batch's `parent`. Format:
+           `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The project to create the memory in. Inside
+             * `BatchCreateCollaborativeProjectMemoriesRequest.requests` it may be left empty; if
+             * set, it must equal the batch's `parent`. Format: `projects/{project}/locations/{locat
+             * ion}/collaborativeProjects/{collaborative_project}`.
+             */
+            public Create setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public Create set(String parameterName, Object value) {
+              return (Create) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Soft-deletes a memory (AIP-164): sets `delete_time` and excludes it from
+           * `ListCollaborativeProjectMemories`, but it remains gettable and can be restored with
+           * `UndeleteCollaborativeProjectMemory` until its `purge_time`, when it is permanently removed.
+           * Fails with `NOT_FOUND` if the memory does not exist or is already deleted.
+           *
+           * Create a request for the method "memories.delete".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the memory to delete. Format: `projects/{project}/locations/{location}/collabo
+           *        rativeProjects/{collaborative_project}/memories/{memory}`.
+           * @return the request
+           */
+          public Delete delete(java.lang.String name) throws java.io.IOException {
+            Delete result = new Delete(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+
+            /**
+             * Soft-deletes a memory (AIP-164): sets `delete_time` and excludes it from
+             * `ListCollaborativeProjectMemories`, but it remains gettable and can be restored with
+             * `UndeleteCollaborativeProjectMemory` until its `purge_time`, when it is permanently removed.
+             * Fails with `NOT_FOUND` if the memory does not exist or is already deleted.
+             *
+             * Create a request for the method "memories.delete".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the memory to delete. Format: `projects/{project}/locations/{location}/collabo
+           *        rativeProjects/{collaborative_project}/memories/{memory}`.
+             * @since 1.13
+             */
+            protected Delete(java.lang.String name) {
+              super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+              }
+            }
+
+            @Override
+            public Delete set$Xgafv(java.lang.String $Xgafv) {
+              return (Delete) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Delete setAccessToken(java.lang.String accessToken) {
+              return (Delete) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Delete setAlt(java.lang.String alt) {
+              return (Delete) super.setAlt(alt);
+            }
+
+            @Override
+            public Delete setCallback(java.lang.String callback) {
+              return (Delete) super.setCallback(callback);
+            }
+
+            @Override
+            public Delete setFields(java.lang.String fields) {
+              return (Delete) super.setFields(fields);
+            }
+
+            @Override
+            public Delete setKey(java.lang.String key) {
+              return (Delete) super.setKey(key);
+            }
+
+            @Override
+            public Delete setOauthToken(java.lang.String oauthToken) {
+              return (Delete) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Delete) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Delete setQuotaUser(java.lang.String quotaUser) {
+              return (Delete) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Delete setUploadType(java.lang.String uploadType) {
+              return (Delete) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Delete) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the memory to delete. Format: `projects/{project}/locations/{lo
+             * cation}/collaborativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the memory to delete. Format: `projects/{project}/locations/{location}/collab
+           orativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the memory to delete. Format: `projects/{project}/locations/{lo
+             * cation}/collaborativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            public Delete setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /**
+             * Optional. If set, the request fails with `ABORTED` unless this matches the stored
+             * memory's `etag`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String etag;
+
+            /** Optional. If set, the request fails with `ABORTED` unless this matches the stored memory's `etag`.
+             */
+            public java.lang.String getEtag() {
+              return etag;
+            }
+
+            /**
+             * Optional. If set, the request fails with `ABORTED` unless this matches the stored
+             * memory's `etag`.
+             */
+            public Delete setEtag(java.lang.String etag) {
+              this.etag = etag;
+              return this;
+            }
+
+            @Override
+            public Delete set(String parameterName, Object value) {
+              return (Delete) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Gets a memory, including a deleted one (AIP-164), so a client can inspect it before calling
+           * `UndeleteCollaborativeProjectMemory`.
+           *
+           * Create a request for the method "memories.get".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the memory. Format: `projects/{project}/locations/{location}/collaborativeProj
+           *        ects/{collaborative_project}/memories/{memory}`.
+           * @return the request
+           */
+          public Get get(java.lang.String name) throws java.io.IOException {
+            Get result = new Get(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+
+            /**
+             * Gets a memory, including a deleted one (AIP-164), so a client can inspect it before calling
+             * `UndeleteCollaborativeProjectMemory`.
+             *
+             * Create a request for the method "memories.get".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+             * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the memory. Format: `projects/{project}/locations/{location}/collaborativeProj
+           *        ects/{collaborative_project}/memories/{memory}`.
+             * @since 1.13
+             */
+            protected Get(java.lang.String name) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public Get set$Xgafv(java.lang.String $Xgafv) {
+              return (Get) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Get setAccessToken(java.lang.String accessToken) {
+              return (Get) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Get setAlt(java.lang.String alt) {
+              return (Get) super.setAlt(alt);
+            }
+
+            @Override
+            public Get setCallback(java.lang.String callback) {
+              return (Get) super.setCallback(callback);
+            }
+
+            @Override
+            public Get setFields(java.lang.String fields) {
+              return (Get) super.setFields(fields);
+            }
+
+            @Override
+            public Get setKey(java.lang.String key) {
+              return (Get) super.setKey(key);
+            }
+
+            @Override
+            public Get setOauthToken(java.lang.String oauthToken) {
+              return (Get) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Get) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Get setQuotaUser(java.lang.String quotaUser) {
+              return (Get) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Get setUploadType(java.lang.String uploadType) {
+              return (Get) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Get setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Get) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the memory. Format: `projects/{project}/locations/{location}/co
+             * llaborativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the memory. Format: `projects/{project}/locations/{location}/collaborativePro
+           jects/{collaborative_project}/memories/{memory}`.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the memory. Format: `projects/{project}/locations/{location}/co
+             * llaborativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            public Get setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /**
+             * Optional. The view of the memory to return (AIP-157). Defaults to
+             * `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String view;
+
+            /** Optional. The view of the memory to return (AIP-157). Defaults to
+           `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`.
+             */
+            public java.lang.String getView() {
+              return view;
+            }
+
+            /**
+             * Optional. The view of the memory to return (AIP-157). Defaults to
+             * `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`.
+             */
+            public Get setView(java.lang.String view) {
+              this.view = view;
+              return this;
+            }
+
+            @Override
+            public Get set(String parameterName, Object value) {
+              return (Get) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Lists a project's memories. Excludes deleted memories unless `show_deleted` is set.
+           *
+           * Create a request for the method "memories.list".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link List#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The project whose memories to list. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+           * @return the request
+           */
+          public List list(java.lang.String parent) throws java.io.IOException {
+            List result = new List(parent);
+            initialize(result);
+            return result;
+          }
+
+          public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ListCollaborativeProjectMemoriesResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+parent}/memories";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+
+            /**
+             * Lists a project's memories. Excludes deleted memories unless `show_deleted` is set.
+             *
+             * Create a request for the method "memories.list".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+             * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The project whose memories to list. Format:
+           *        `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             * @since 1.13
+             */
+            protected List(java.lang.String parent) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ListCollaborativeProjectMemoriesResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public List set$Xgafv(java.lang.String $Xgafv) {
+              return (List) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public List setAccessToken(java.lang.String accessToken) {
+              return (List) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public List setAlt(java.lang.String alt) {
+              return (List) super.setAlt(alt);
+            }
+
+            @Override
+            public List setCallback(java.lang.String callback) {
+              return (List) super.setCallback(callback);
+            }
+
+            @Override
+            public List setFields(java.lang.String fields) {
+              return (List) super.setFields(fields);
+            }
+
+            @Override
+            public List setKey(java.lang.String key) {
+              return (List) super.setKey(key);
+            }
+
+            @Override
+            public List setOauthToken(java.lang.String oauthToken) {
+              return (List) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (List) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public List setQuotaUser(java.lang.String quotaUser) {
+              return (List) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public List setUploadType(java.lang.String uploadType) {
+              return (List) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public List setUploadProtocol(java.lang.String uploadProtocol) {
+              return (List) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The project whose memories to list. Format: `projects/{project}/locations/{
+             * location}/collaborativeProjects/{collaborative_project}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The project whose memories to list. Format:
+           `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The project whose memories to list. Format: `projects/{project}/locations/{
+             * location}/collaborativeProjects/{collaborative_project}`.
+             */
+            public List setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            /**
+             * Optional. A single predicate on `category`, for example `category = "knowledge"` or
+             * `category != "knowledge"`. Any other filter fails with `INVALID_ARGUMENT`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String filter;
+
+            /** Optional. A single predicate on `category`, for example `category = "knowledge"` or `category !=
+           "knowledge"`. Any other filter fails with `INVALID_ARGUMENT`.
+             */
+            public java.lang.String getFilter() {
+              return filter;
+            }
+
+            /**
+             * Optional. A single predicate on `category`, for example `category = "knowledge"` or
+             * `category != "knowledge"`. Any other filter fails with `INVALID_ARGUMENT`.
+             */
+            public List setFilter(java.lang.String filter) {
+              this.filter = filter;
+              return this;
+            }
+
+            /**
+             * Optional. The maximum number of memories to return. The maximum is 100; larger values
+             * are coerced to 100. If not set, the default is 50. Negative values fail with
+             * `INVALID_ARGUMENT`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Integer pageSize;
+
+            /** Optional. The maximum number of memories to return. The maximum is 100; larger values are coerced
+           to 100. If not set, the default is 50. Negative values fail with `INVALID_ARGUMENT`.
+             */
+            public java.lang.Integer getPageSize() {
+              return pageSize;
+            }
+
+            /**
+             * Optional. The maximum number of memories to return. The maximum is 100; larger values
+             * are coerced to 100. If not set, the default is 50. Negative values fail with
+             * `INVALID_ARGUMENT`.
+             */
+            public List setPageSize(java.lang.Integer pageSize) {
+              this.pageSize = pageSize;
+              return this;
+            }
+
+            /** Optional. A page token from a previous call. */
+            @com.google.api.client.util.Key
+            private java.lang.String pageToken;
+
+            /** Optional. A page token from a previous call.
+             */
+            public java.lang.String getPageToken() {
+              return pageToken;
+            }
+
+            /** Optional. A page token from a previous call. */
+            public List setPageToken(java.lang.String pageToken) {
+              this.pageToken = pageToken;
+              return this;
+            }
+
+            /**
+             * Optional. If true, deleted memories are included in the results (AIP-164). Defaults
+             * to false.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Boolean showDeleted;
+
+            /** Optional. If true, deleted memories are included in the results (AIP-164). Defaults to false.
+             */
+            public java.lang.Boolean getShowDeleted() {
+              return showDeleted;
+            }
+
+            /**
+             * Optional. If true, deleted memories are included in the results (AIP-164). Defaults
+             * to false.
+             */
+            public List setShowDeleted(java.lang.Boolean showDeleted) {
+              this.showDeleted = showDeleted;
+              return this;
+            }
+
+            /**
+             * Optional. The view of the memories to return (AIP-157). Defaults to
+             * `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`. `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`
+             * is not supported; use `GetCollaborativeProjectMemory` for the full memory.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String view;
+
+            /** Optional. The view of the memories to return (AIP-157). Defaults to
+           `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`. `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL` is not
+           supported; use `GetCollaborativeProjectMemory` for the full memory.
+             */
+            public java.lang.String getView() {
+              return view;
+            }
+
+            /**
+             * Optional. The view of the memories to return (AIP-157). Defaults to
+             * `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`. `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`
+             * is not supported; use `GetCollaborativeProjectMemory` for the full memory.
+             */
+            public List setView(java.lang.String view) {
+              this.view = view;
+              return this;
+            }
+
+            @Override
+            public List set(String parameterName, Object value) {
+              return (List) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Updates the editable fields of a memory: `content`, `title` and `summary`.
+           *
+           * Create a request for the method "memories.patch".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+           *
+           * @param name Identifier. Resource name of the memory. `{memory}` is opaque and server-assigned. Format: `projects
+           *        /{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{me
+           *        mory}`.
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory}
+           * @return the request
+           */
+          public Patch patch(java.lang.String name, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory content) throws java.io.IOException {
+            Patch result = new Patch(name, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Patch extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+
+            /**
+             * Updates the editable fields of a memory: `content`, `title` and `summary`.
+             *
+             * Create a request for the method "memories.patch".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Identifier. Resource name of the memory. `{memory}` is opaque and server-assigned. Format: `projects
+           *        /{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{me
+           *        mory}`.
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory}
+             * @since 1.13
+             */
+            protected Patch(java.lang.String name, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory content) {
+              super(Aiplatform.this, "PATCH", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+              }
+            }
+
+            @Override
+            public Patch set$Xgafv(java.lang.String $Xgafv) {
+              return (Patch) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Patch setAccessToken(java.lang.String accessToken) {
+              return (Patch) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Patch setAlt(java.lang.String alt) {
+              return (Patch) super.setAlt(alt);
+            }
+
+            @Override
+            public Patch setCallback(java.lang.String callback) {
+              return (Patch) super.setCallback(callback);
+            }
+
+            @Override
+            public Patch setFields(java.lang.String fields) {
+              return (Patch) super.setFields(fields);
+            }
+
+            @Override
+            public Patch setKey(java.lang.String key) {
+              return (Patch) super.setKey(key);
+            }
+
+            @Override
+            public Patch setOauthToken(java.lang.String oauthToken) {
+              return (Patch) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Patch setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Patch) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Patch setQuotaUser(java.lang.String quotaUser) {
+              return (Patch) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Patch setUploadType(java.lang.String uploadType) {
+              return (Patch) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Patch setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Patch) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Identifier. Resource name of the memory. `{memory}` is opaque and server-assigned.
+             * Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative
+             * _project}/memories/{memory}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Identifier. Resource name of the memory. `{memory}` is opaque and server-assigned. Format: `project
+           s/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Identifier. Resource name of the memory. `{memory}` is opaque and server-assigned.
+             * Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative
+             * _project}/memories/{memory}`.
+             */
+            public Patch setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /**
+             * Optional. The fields to update: any of `content`, `title` and `summary`, or `*` to
+             * replace all three. If not set, every mutable field populated on
+             * `collaborative_project_memory` is updated (AIP-134). An empty mask changes nothing. A
+             * path naming `category` or `path` is ignored if the value is unchanged and fails with
+             * `INVALID_ARGUMENT` otherwise; output-only paths are ignored.
+             */
+            @com.google.api.client.util.Key
+            private String updateMask;
+
+            /** Optional. The fields to update: any of `content`, `title` and `summary`, or `*` to replace all
+           three. If not set, every mutable field populated on `collaborative_project_memory` is updated
+           (AIP-134). An empty mask changes nothing. A path naming `category` or `path` is ignored if the
+           value is unchanged and fails with `INVALID_ARGUMENT` otherwise; output-only paths are ignored.
+             */
+            public String getUpdateMask() {
+              return updateMask;
+            }
+
+            /**
+             * Optional. The fields to update: any of `content`, `title` and `summary`, or `*` to
+             * replace all three. If not set, every mutable field populated on
+             * `collaborative_project_memory` is updated (AIP-134). An empty mask changes nothing. A
+             * path naming `category` or `path` is ignored if the value is unchanged and fails with
+             * `INVALID_ARGUMENT` otherwise; output-only paths are ignored.
+             */
+            public Patch setUpdateMask(String updateMask) {
+              this.updateMask = updateMask;
+              return this;
+            }
+
+            @Override
+            public Patch set(String parameterName, Object value) {
+              return (Patch) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Restores a memory soft-deleted by `DeleteCollaborativeProjectMemory`. If the memory is not
+           * deleted, the service responds with `ALREADY_EXISTS` (AIP-164). Fails with `NOT_FOUND` if the
+           * memory does not exist or has been purged.
+           *
+           * Create a request for the method "memories.undelete".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Undelete#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the memory to restore. Format: `projects/{project}/locations/{location}/collab
+           *        orativeProjects/{collaborative_project}/memories/{memory}`.
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest}
+           * @return the request
+           */
+          public Undelete undelete(java.lang.String name, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest content) throws java.io.IOException {
+            Undelete result = new Undelete(name, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Undelete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory> {
+
+            private static final String REST_PATH = "v1beta1/{+name}:undelete";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+
+            /**
+             * Restores a memory soft-deleted by `DeleteCollaborativeProjectMemory`. If the memory is not
+             * deleted, the service responds with `ALREADY_EXISTS` (AIP-164). Fails with `NOT_FOUND` if the
+             * memory does not exist or has been purged.
+             *
+             * Create a request for the method "memories.undelete".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Undelete#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Undelete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the memory to restore. Format: `projects/{project}/locations/{location}/collab
+           *        orativeProjects/{collaborative_project}/memories/{memory}`.
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest}
+             * @since 1.13
+             */
+            protected Undelete(java.lang.String name, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CollaborativeProjectMemory.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+              }
+            }
+
+            @Override
+            public Undelete set$Xgafv(java.lang.String $Xgafv) {
+              return (Undelete) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Undelete setAccessToken(java.lang.String accessToken) {
+              return (Undelete) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Undelete setAlt(java.lang.String alt) {
+              return (Undelete) super.setAlt(alt);
+            }
+
+            @Override
+            public Undelete setCallback(java.lang.String callback) {
+              return (Undelete) super.setCallback(callback);
+            }
+
+            @Override
+            public Undelete setFields(java.lang.String fields) {
+              return (Undelete) super.setFields(fields);
+            }
+
+            @Override
+            public Undelete setKey(java.lang.String key) {
+              return (Undelete) super.setKey(key);
+            }
+
+            @Override
+            public Undelete setOauthToken(java.lang.String oauthToken) {
+              return (Undelete) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Undelete setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Undelete) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Undelete setQuotaUser(java.lang.String quotaUser) {
+              return (Undelete) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Undelete setUploadType(java.lang.String uploadType) {
+              return (Undelete) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Undelete setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Undelete) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the memory to restore. Format: `projects/{project}/locations/{l
+             * ocation}/collaborativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the memory to restore. Format: `projects/{project}/locations/{location}/colla
+           borativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the memory to restore. Format: `projects/{project}/locations/{l
+             * ocation}/collaborativeProjects/{collaborative_project}/memories/{memory}`.
+             */
+            public Undelete setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+/memories/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Undelete set(String parameterName, Object value) {
+              return (Undelete) super.set(parameterName, value);
             }
           }
 
@@ -85326,6 +89845,189 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                 com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
                     "Parameter name must conform to the pattern " +
                     "^projects/[^/]+/locations/[^/]+/endpoints/[^/]+/responses/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Get set(String parameterName, Object value) {
+              return (Get) super.set(parameterName, value);
+            }
+          }
+
+        }
+      }
+      /**
+       * An accessor for creating requests from the Environments collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+       *   {@code Aiplatform.Environments.List request = aiplatform.environments().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public Environments environments() {
+        return new Environments();
+      }
+
+      /**
+       * The "environments" collection of methods.
+       */
+      public class Environments {
+
+        /**
+         * An accessor for creating requests from the Operations collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+         *   {@code Aiplatform.Operations.List request = aiplatform.operations().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public Operations operations() {
+          return new Operations();
+        }
+
+        /**
+         * The "operations" collection of methods.
+         */
+        public class Operations {
+
+          /**
+           * Gets the latest state of a long-running operation. Clients can use this method to poll the
+           * operation result at intervals as recommended by the API service.
+           *
+           * Create a request for the method "operations.get".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource.
+           * @return the request
+           */
+          public Get get(java.lang.String name) throws java.io.IOException {
+            Get result = new Get(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/environments/[^/]+/operations/[^/]+$");
+
+            /**
+             * Gets the latest state of a long-running operation. Clients can use this method to poll the
+             * operation result at intervals as recommended by the API service.
+             *
+             * Create a request for the method "operations.get".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+             * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource.
+             * @since 1.13
+             */
+            protected Get(java.lang.String name) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/environments/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public Get set$Xgafv(java.lang.String $Xgafv) {
+              return (Get) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Get setAccessToken(java.lang.String accessToken) {
+              return (Get) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Get setAlt(java.lang.String alt) {
+              return (Get) super.setAlt(alt);
+            }
+
+            @Override
+            public Get setCallback(java.lang.String callback) {
+              return (Get) super.setCallback(callback);
+            }
+
+            @Override
+            public Get setFields(java.lang.String fields) {
+              return (Get) super.setFields(fields);
+            }
+
+            @Override
+            public Get setKey(java.lang.String key) {
+              return (Get) super.setKey(key);
+            }
+
+            @Override
+            public Get setOauthToken(java.lang.String oauthToken) {
+              return (Get) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Get) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Get setQuotaUser(java.lang.String quotaUser) {
+              return (Get) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Get setUploadType(java.lang.String uploadType) {
+              return (Get) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Get setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Get) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource. */
+            public Get setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/environments/[^/]+/operations/[^/]+$");
               }
               this.name = name;
               return this;
@@ -142716,6 +147418,852 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         }
       }
       /**
+       * An accessor for creating requests from the ModelDevelopmentSessions collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+       *   {@code Aiplatform.ModelDevelopmentSessions.List request = aiplatform.modelDevelopmentSessions().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public ModelDevelopmentSessions modelDevelopmentSessions() {
+        return new ModelDevelopmentSessions();
+      }
+
+      /**
+       * The "modelDevelopmentSessions" collection of methods.
+       */
+      public class ModelDevelopmentSessions {
+
+        /**
+         * An accessor for creating requests from the Operations collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+         *   {@code Aiplatform.Operations.List request = aiplatform.operations().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public Operations operations() {
+          return new Operations();
+        }
+
+        /**
+         * The "operations" collection of methods.
+         */
+        public class Operations {
+
+          /**
+           * Starts asynchronous cancellation on a long-running operation. The server makes a best effort to
+           * cancel the operation, but success is not guaranteed. If the server doesn't support this method,
+           * it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other
+           * methods to check whether the cancellation succeeded or whether the operation completed despite
+           * cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an
+           * operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to
+           * `Code.CANCELLED`.
+           *
+           * Create a request for the method "operations.cancel".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Cancel#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource to be cancelled.
+           * @return the request
+           */
+          public Cancel cancel(java.lang.String name) throws java.io.IOException {
+            Cancel result = new Cancel(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Cancel extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
+
+            private static final String REST_PATH = "v1beta1/{+name}:cancel";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+
+            /**
+             * Starts asynchronous cancellation on a long-running operation. The server makes a best effort to
+             * cancel the operation, but success is not guaranteed. If the server doesn't support this method,
+             * it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other
+             * methods to check whether the cancellation succeeded or whether the operation completed despite
+             * cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an
+             * operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to
+             * `Code.CANCELLED`.
+             *
+             * Create a request for the method "operations.cancel".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Cancel#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Cancel#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource to be cancelled.
+             * @since 1.13
+             */
+            protected Cancel(java.lang.String name) {
+              super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public Cancel set$Xgafv(java.lang.String $Xgafv) {
+              return (Cancel) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Cancel setAccessToken(java.lang.String accessToken) {
+              return (Cancel) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Cancel setAlt(java.lang.String alt) {
+              return (Cancel) super.setAlt(alt);
+            }
+
+            @Override
+            public Cancel setCallback(java.lang.String callback) {
+              return (Cancel) super.setCallback(callback);
+            }
+
+            @Override
+            public Cancel setFields(java.lang.String fields) {
+              return (Cancel) super.setFields(fields);
+            }
+
+            @Override
+            public Cancel setKey(java.lang.String key) {
+              return (Cancel) super.setKey(key);
+            }
+
+            @Override
+            public Cancel setOauthToken(java.lang.String oauthToken) {
+              return (Cancel) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Cancel setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Cancel) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Cancel setQuotaUser(java.lang.String quotaUser) {
+              return (Cancel) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Cancel setUploadType(java.lang.String uploadType) {
+              return (Cancel) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Cancel setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Cancel) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource to be cancelled. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource to be cancelled.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource to be cancelled. */
+            public Cancel setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Cancel set(String parameterName, Object value) {
+              return (Cancel) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Deletes a long-running operation. This method indicates that the client is no longer interested
+           * in the operation result. It does not cancel the operation. If the server doesn't support this
+           * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+           *
+           * Create a request for the method "operations.delete".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource to be deleted.
+           * @return the request
+           */
+          public Delete delete(java.lang.String name) throws java.io.IOException {
+            Delete result = new Delete(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+
+            /**
+             * Deletes a long-running operation. This method indicates that the client is no longer interested
+             * in the operation result. It does not cancel the operation. If the server doesn't support this
+             * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+             *
+             * Create a request for the method "operations.delete".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource to be deleted.
+             * @since 1.13
+             */
+            protected Delete(java.lang.String name) {
+              super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public Delete set$Xgafv(java.lang.String $Xgafv) {
+              return (Delete) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Delete setAccessToken(java.lang.String accessToken) {
+              return (Delete) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Delete setAlt(java.lang.String alt) {
+              return (Delete) super.setAlt(alt);
+            }
+
+            @Override
+            public Delete setCallback(java.lang.String callback) {
+              return (Delete) super.setCallback(callback);
+            }
+
+            @Override
+            public Delete setFields(java.lang.String fields) {
+              return (Delete) super.setFields(fields);
+            }
+
+            @Override
+            public Delete setKey(java.lang.String key) {
+              return (Delete) super.setKey(key);
+            }
+
+            @Override
+            public Delete setOauthToken(java.lang.String oauthToken) {
+              return (Delete) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Delete) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Delete setQuotaUser(java.lang.String quotaUser) {
+              return (Delete) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Delete setUploadType(java.lang.String uploadType) {
+              return (Delete) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Delete) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource to be deleted. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource to be deleted.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource to be deleted. */
+            public Delete setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Delete set(String parameterName, Object value) {
+              return (Delete) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Gets the latest state of a long-running operation. Clients can use this method to poll the
+           * operation result at intervals as recommended by the API service.
+           *
+           * Create a request for the method "operations.get".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource.
+           * @return the request
+           */
+          public Get get(java.lang.String name) throws java.io.IOException {
+            Get result = new Get(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+
+            /**
+             * Gets the latest state of a long-running operation. Clients can use this method to poll the
+             * operation result at intervals as recommended by the API service.
+             *
+             * Create a request for the method "operations.get".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+             * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource.
+             * @since 1.13
+             */
+            protected Get(java.lang.String name) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public Get set$Xgafv(java.lang.String $Xgafv) {
+              return (Get) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Get setAccessToken(java.lang.String accessToken) {
+              return (Get) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Get setAlt(java.lang.String alt) {
+              return (Get) super.setAlt(alt);
+            }
+
+            @Override
+            public Get setCallback(java.lang.String callback) {
+              return (Get) super.setCallback(callback);
+            }
+
+            @Override
+            public Get setFields(java.lang.String fields) {
+              return (Get) super.setFields(fields);
+            }
+
+            @Override
+            public Get setKey(java.lang.String key) {
+              return (Get) super.setKey(key);
+            }
+
+            @Override
+            public Get setOauthToken(java.lang.String oauthToken) {
+              return (Get) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Get) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Get setQuotaUser(java.lang.String quotaUser) {
+              return (Get) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Get setUploadType(java.lang.String uploadType) {
+              return (Get) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Get setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Get) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource. */
+            public Get setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Get set(String parameterName, Object value) {
+              return (Get) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Lists operations that match the specified filter in the request. If the server doesn't support
+           * this method, it returns `UNIMPLEMENTED`.
+           *
+           * Create a request for the method "operations.list".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link List#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation's parent resource.
+           * @return the request
+           */
+          public List list(java.lang.String name) throws java.io.IOException {
+            List result = new List(name);
+            initialize(result);
+            return result;
+          }
+
+          public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+name}/operations";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+$");
+
+            /**
+             * Lists operations that match the specified filter in the request. If the server doesn't support
+             * this method, it returns `UNIMPLEMENTED`.
+             *
+             * Create a request for the method "operations.list".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+             * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation's parent resource.
+             * @since 1.13
+             */
+            protected List(java.lang.String name) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public List set$Xgafv(java.lang.String $Xgafv) {
+              return (List) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public List setAccessToken(java.lang.String accessToken) {
+              return (List) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public List setAlt(java.lang.String alt) {
+              return (List) super.setAlt(alt);
+            }
+
+            @Override
+            public List setCallback(java.lang.String callback) {
+              return (List) super.setCallback(callback);
+            }
+
+            @Override
+            public List setFields(java.lang.String fields) {
+              return (List) super.setFields(fields);
+            }
+
+            @Override
+            public List setKey(java.lang.String key) {
+              return (List) super.setKey(key);
+            }
+
+            @Override
+            public List setOauthToken(java.lang.String oauthToken) {
+              return (List) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (List) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public List setQuotaUser(java.lang.String quotaUser) {
+              return (List) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public List setUploadType(java.lang.String uploadType) {
+              return (List) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public List setUploadProtocol(java.lang.String uploadProtocol) {
+              return (List) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation's parent resource. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation's parent resource.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation's parent resource. */
+            public List setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /** The standard list filter. */
+            @com.google.api.client.util.Key
+            private java.lang.String filter;
+
+            /** The standard list filter.
+             */
+            public java.lang.String getFilter() {
+              return filter;
+            }
+
+            /** The standard list filter. */
+            public List setFilter(java.lang.String filter) {
+              this.filter = filter;
+              return this;
+            }
+
+            /** The standard list page size. */
+            @com.google.api.client.util.Key
+            private java.lang.Integer pageSize;
+
+            /** The standard list page size.
+             */
+            public java.lang.Integer getPageSize() {
+              return pageSize;
+            }
+
+            /** The standard list page size. */
+            public List setPageSize(java.lang.Integer pageSize) {
+              this.pageSize = pageSize;
+              return this;
+            }
+
+            /** The standard list page token. */
+            @com.google.api.client.util.Key
+            private java.lang.String pageToken;
+
+            /** The standard list page token.
+             */
+            public java.lang.String getPageToken() {
+              return pageToken;
+            }
+
+            /** The standard list page token. */
+            public List setPageToken(java.lang.String pageToken) {
+              this.pageToken = pageToken;
+              return this;
+            }
+
+            /**
+             * When set to `true`, operations that are reachable are returned as normal, and those
+             * that are unreachable are returned in the ListOperationsResponse.unreachable field.
+             * This can only be `true` when reading across collections. For example, when `parent`
+             * is set to `"projects/example/locations/-"`. This field is not supported by default
+             * and will result in an `UNIMPLEMENTED` error if set unless explicitly documented
+             * otherwise in service or product specific documentation.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Boolean returnPartialSuccess;
+
+            /** When set to `true`, operations that are reachable are returned as normal, and those that are
+           unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true`
+           when reading across collections. For example, when `parent` is set to
+           `"projects/example/locations/-"`. This field is not supported by default and will result in an
+           `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific
+           documentation.
+             */
+            public java.lang.Boolean getReturnPartialSuccess() {
+              return returnPartialSuccess;
+            }
+
+            /**
+             * When set to `true`, operations that are reachable are returned as normal, and those
+             * that are unreachable are returned in the ListOperationsResponse.unreachable field.
+             * This can only be `true` when reading across collections. For example, when `parent`
+             * is set to `"projects/example/locations/-"`. This field is not supported by default
+             * and will result in an `UNIMPLEMENTED` error if set unless explicitly documented
+             * otherwise in service or product specific documentation.
+             */
+            public List setReturnPartialSuccess(java.lang.Boolean returnPartialSuccess) {
+              this.returnPartialSuccess = returnPartialSuccess;
+              return this;
+            }
+
+            @Override
+            public List set(String parameterName, Object value) {
+              return (List) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Waits until the specified long-running operation is done or reaches at most a specified timeout,
+           * returning the latest state. If the operation is already done, the latest state is immediately
+           * returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC
+           * timeout is used. If the server does not support this method, it returns
+           * `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return
+           * the latest state before the specified timeout (including immediately), meaning even an immediate
+           * response is no guarantee that the operation is done.
+           *
+           * Create a request for the method "operations.wait".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Wait#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource to wait on.
+           * @return the request
+           */
+          public Wait wait(java.lang.String name) throws java.io.IOException {
+            Wait result = new Wait(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Wait extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+            private static final String REST_PATH = "v1beta1/{+name}:wait";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+
+            /**
+             * Waits until the specified long-running operation is done or reaches at most a specified
+             * timeout, returning the latest state. If the operation is already done, the latest state is
+             * immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout,
+             * the HTTP/RPC timeout is used. If the server does not support this method, it returns
+             * `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return
+             * the latest state before the specified timeout (including immediately), meaning even an
+             * immediate response is no guarantee that the operation is done.
+             *
+             * Create a request for the method "operations.wait".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Wait#execute()} method to invoke the remote operation. <p>
+             * {@link Wait#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource to wait on.
+             * @since 1.13
+             */
+            protected Wait(java.lang.String name) {
+              super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public Wait set$Xgafv(java.lang.String $Xgafv) {
+              return (Wait) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Wait setAccessToken(java.lang.String accessToken) {
+              return (Wait) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Wait setAlt(java.lang.String alt) {
+              return (Wait) super.setAlt(alt);
+            }
+
+            @Override
+            public Wait setCallback(java.lang.String callback) {
+              return (Wait) super.setCallback(callback);
+            }
+
+            @Override
+            public Wait setFields(java.lang.String fields) {
+              return (Wait) super.setFields(fields);
+            }
+
+            @Override
+            public Wait setKey(java.lang.String key) {
+              return (Wait) super.setKey(key);
+            }
+
+            @Override
+            public Wait setOauthToken(java.lang.String oauthToken) {
+              return (Wait) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Wait setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Wait) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Wait setQuotaUser(java.lang.String quotaUser) {
+              return (Wait) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Wait setUploadType(java.lang.String uploadType) {
+              return (Wait) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Wait setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Wait) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource to wait on. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource to wait on.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource to wait on. */
+            public Wait setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/modelDevelopmentSessions/[^/]+/operations/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /**
+             * The maximum duration to wait before timing out. If left blank, the wait will be at
+             * most the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline
+             * is also specified, the shorter one will be used.
+             */
+            @com.google.api.client.util.Key
+            private String timeout;
+
+            /** The maximum duration to wait before timing out. If left blank, the wait will be at most the time
+           permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the
+           shorter one will be used.
+             */
+            public String getTimeout() {
+              return timeout;
+            }
+
+            /**
+             * The maximum duration to wait before timing out. If left blank, the wait will be at
+             * most the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline
+             * is also specified, the shorter one will be used.
+             */
+            public Wait setTimeout(String timeout) {
+              this.timeout = timeout;
+              return this;
+            }
+
+            @Override
+            public Wait set(String parameterName, Object value) {
+              return (Wait) super.set(parameterName, value);
+            }
+          }
+
+        }
+      }
+      /**
        * An accessor for creating requests from the ModelMonitors collection.
        *
        * <p>The typical use is:</p>
@@ -150668,9 +156216,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
          * location's scope, use the `-` wildcard agent segment for the name field:
          * `projects/{project}/locations/{location}/monitoredAgents/-` This is the on-demand data-deletion
          * path for customers who have deleted the underlying logs / observability data a model was trained
-         * on. It deletes only the derived model artifacts in the tenant project (it does NOT delete the
-         * scope, tenant project, or monitoring). To stop monitoring an agent entirely, disable it via
-         * DisableMonitoredAgent. See go/aad-clear-training-data.
+         * on. It deletes only the derived model artifacts (it does NOT delete the scope or stop
+         * monitoring). To stop monitoring an agent entirely, disable it via DisableMonitoredAgent.
          *
          * Create a request for the method "monitoredAgents.clearTrainingData".
          *
@@ -150702,9 +156249,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * location's scope, use the `-` wildcard agent segment for the name field:
            * `projects/{project}/locations/{location}/monitoredAgents/-` This is the on-demand data-deletion
            * path for customers who have deleted the underlying logs / observability data a model was
-           * trained on. It deletes only the derived model artifacts in the tenant project (it does NOT
-           * delete the scope, tenant project, or monitoring). To stop monitoring an agent entirely, disable
-           * it via DisableMonitoredAgent. See go/aad-clear-training-data.
+           * trained on. It deletes only the derived model artifacts (it does NOT delete the scope or stop
+           * monitoring). To stop monitoring an agent entirely, disable it via DisableMonitoredAgent.
            *
            * Create a request for the method "monitoredAgents.clearTrainingData".
            *
@@ -208088,6 +213634,852 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
       }
       /**
+       * An accessor for creating requests from the SemanticGovernancePolicySets collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+       *   {@code Aiplatform.SemanticGovernancePolicySets.List request = aiplatform.semanticGovernancePolicySets().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public SemanticGovernancePolicySets semanticGovernancePolicySets() {
+        return new SemanticGovernancePolicySets();
+      }
+
+      /**
+       * The "semanticGovernancePolicySets" collection of methods.
+       */
+      public class SemanticGovernancePolicySets {
+
+        /**
+         * An accessor for creating requests from the Operations collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+         *   {@code Aiplatform.Operations.List request = aiplatform.operations().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public Operations operations() {
+          return new Operations();
+        }
+
+        /**
+         * The "operations" collection of methods.
+         */
+        public class Operations {
+
+          /**
+           * Starts asynchronous cancellation on a long-running operation. The server makes a best effort to
+           * cancel the operation, but success is not guaranteed. If the server doesn't support this method,
+           * it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other
+           * methods to check whether the cancellation succeeded or whether the operation completed despite
+           * cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an
+           * operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to
+           * `Code.CANCELLED`.
+           *
+           * Create a request for the method "operations.cancel".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Cancel#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource to be cancelled.
+           * @return the request
+           */
+          public Cancel cancel(java.lang.String name) throws java.io.IOException {
+            Cancel result = new Cancel(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Cancel extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
+
+            private static final String REST_PATH = "v1beta1/{+name}:cancel";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+
+            /**
+             * Starts asynchronous cancellation on a long-running operation. The server makes a best effort to
+             * cancel the operation, but success is not guaranteed. If the server doesn't support this method,
+             * it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other
+             * methods to check whether the cancellation succeeded or whether the operation completed despite
+             * cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an
+             * operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to
+             * `Code.CANCELLED`.
+             *
+             * Create a request for the method "operations.cancel".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Cancel#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Cancel#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource to be cancelled.
+             * @since 1.13
+             */
+            protected Cancel(java.lang.String name) {
+              super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public Cancel set$Xgafv(java.lang.String $Xgafv) {
+              return (Cancel) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Cancel setAccessToken(java.lang.String accessToken) {
+              return (Cancel) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Cancel setAlt(java.lang.String alt) {
+              return (Cancel) super.setAlt(alt);
+            }
+
+            @Override
+            public Cancel setCallback(java.lang.String callback) {
+              return (Cancel) super.setCallback(callback);
+            }
+
+            @Override
+            public Cancel setFields(java.lang.String fields) {
+              return (Cancel) super.setFields(fields);
+            }
+
+            @Override
+            public Cancel setKey(java.lang.String key) {
+              return (Cancel) super.setKey(key);
+            }
+
+            @Override
+            public Cancel setOauthToken(java.lang.String oauthToken) {
+              return (Cancel) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Cancel setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Cancel) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Cancel setQuotaUser(java.lang.String quotaUser) {
+              return (Cancel) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Cancel setUploadType(java.lang.String uploadType) {
+              return (Cancel) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Cancel setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Cancel) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource to be cancelled. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource to be cancelled.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource to be cancelled. */
+            public Cancel setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Cancel set(String parameterName, Object value) {
+              return (Cancel) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Deletes a long-running operation. This method indicates that the client is no longer interested
+           * in the operation result. It does not cancel the operation. If the server doesn't support this
+           * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+           *
+           * Create a request for the method "operations.delete".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource to be deleted.
+           * @return the request
+           */
+          public Delete delete(java.lang.String name) throws java.io.IOException {
+            Delete result = new Delete(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+
+            /**
+             * Deletes a long-running operation. This method indicates that the client is no longer interested
+             * in the operation result. It does not cancel the operation. If the server doesn't support this
+             * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+             *
+             * Create a request for the method "operations.delete".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource to be deleted.
+             * @since 1.13
+             */
+            protected Delete(java.lang.String name) {
+              super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public Delete set$Xgafv(java.lang.String $Xgafv) {
+              return (Delete) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Delete setAccessToken(java.lang.String accessToken) {
+              return (Delete) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Delete setAlt(java.lang.String alt) {
+              return (Delete) super.setAlt(alt);
+            }
+
+            @Override
+            public Delete setCallback(java.lang.String callback) {
+              return (Delete) super.setCallback(callback);
+            }
+
+            @Override
+            public Delete setFields(java.lang.String fields) {
+              return (Delete) super.setFields(fields);
+            }
+
+            @Override
+            public Delete setKey(java.lang.String key) {
+              return (Delete) super.setKey(key);
+            }
+
+            @Override
+            public Delete setOauthToken(java.lang.String oauthToken) {
+              return (Delete) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Delete) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Delete setQuotaUser(java.lang.String quotaUser) {
+              return (Delete) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Delete setUploadType(java.lang.String uploadType) {
+              return (Delete) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Delete) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource to be deleted. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource to be deleted.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource to be deleted. */
+            public Delete setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Delete set(String parameterName, Object value) {
+              return (Delete) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Gets the latest state of a long-running operation. Clients can use this method to poll the
+           * operation result at intervals as recommended by the API service.
+           *
+           * Create a request for the method "operations.get".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource.
+           * @return the request
+           */
+          public Get get(java.lang.String name) throws java.io.IOException {
+            Get result = new Get(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+
+            /**
+             * Gets the latest state of a long-running operation. Clients can use this method to poll the
+             * operation result at intervals as recommended by the API service.
+             *
+             * Create a request for the method "operations.get".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+             * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource.
+             * @since 1.13
+             */
+            protected Get(java.lang.String name) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public Get set$Xgafv(java.lang.String $Xgafv) {
+              return (Get) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Get setAccessToken(java.lang.String accessToken) {
+              return (Get) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Get setAlt(java.lang.String alt) {
+              return (Get) super.setAlt(alt);
+            }
+
+            @Override
+            public Get setCallback(java.lang.String callback) {
+              return (Get) super.setCallback(callback);
+            }
+
+            @Override
+            public Get setFields(java.lang.String fields) {
+              return (Get) super.setFields(fields);
+            }
+
+            @Override
+            public Get setKey(java.lang.String key) {
+              return (Get) super.setKey(key);
+            }
+
+            @Override
+            public Get setOauthToken(java.lang.String oauthToken) {
+              return (Get) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Get) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Get setQuotaUser(java.lang.String quotaUser) {
+              return (Get) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Get setUploadType(java.lang.String uploadType) {
+              return (Get) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Get setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Get) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource. */
+            public Get setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Get set(String parameterName, Object value) {
+              return (Get) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Lists operations that match the specified filter in the request. If the server doesn't support
+           * this method, it returns `UNIMPLEMENTED`.
+           *
+           * Create a request for the method "operations.list".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link List#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation's parent resource.
+           * @return the request
+           */
+          public List list(java.lang.String name) throws java.io.IOException {
+            List result = new List(name);
+            initialize(result);
+            return result;
+          }
+
+          public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+name}/operations";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+$");
+
+            /**
+             * Lists operations that match the specified filter in the request. If the server doesn't support
+             * this method, it returns `UNIMPLEMENTED`.
+             *
+             * Create a request for the method "operations.list".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+             * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation's parent resource.
+             * @since 1.13
+             */
+            protected List(java.lang.String name) {
+              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public List set$Xgafv(java.lang.String $Xgafv) {
+              return (List) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public List setAccessToken(java.lang.String accessToken) {
+              return (List) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public List setAlt(java.lang.String alt) {
+              return (List) super.setAlt(alt);
+            }
+
+            @Override
+            public List setCallback(java.lang.String callback) {
+              return (List) super.setCallback(callback);
+            }
+
+            @Override
+            public List setFields(java.lang.String fields) {
+              return (List) super.setFields(fields);
+            }
+
+            @Override
+            public List setKey(java.lang.String key) {
+              return (List) super.setKey(key);
+            }
+
+            @Override
+            public List setOauthToken(java.lang.String oauthToken) {
+              return (List) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (List) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public List setQuotaUser(java.lang.String quotaUser) {
+              return (List) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public List setUploadType(java.lang.String uploadType) {
+              return (List) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public List setUploadProtocol(java.lang.String uploadProtocol) {
+              return (List) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation's parent resource. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation's parent resource.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation's parent resource. */
+            public List setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /** The standard list filter. */
+            @com.google.api.client.util.Key
+            private java.lang.String filter;
+
+            /** The standard list filter.
+             */
+            public java.lang.String getFilter() {
+              return filter;
+            }
+
+            /** The standard list filter. */
+            public List setFilter(java.lang.String filter) {
+              this.filter = filter;
+              return this;
+            }
+
+            /** The standard list page size. */
+            @com.google.api.client.util.Key
+            private java.lang.Integer pageSize;
+
+            /** The standard list page size.
+             */
+            public java.lang.Integer getPageSize() {
+              return pageSize;
+            }
+
+            /** The standard list page size. */
+            public List setPageSize(java.lang.Integer pageSize) {
+              this.pageSize = pageSize;
+              return this;
+            }
+
+            /** The standard list page token. */
+            @com.google.api.client.util.Key
+            private java.lang.String pageToken;
+
+            /** The standard list page token.
+             */
+            public java.lang.String getPageToken() {
+              return pageToken;
+            }
+
+            /** The standard list page token. */
+            public List setPageToken(java.lang.String pageToken) {
+              this.pageToken = pageToken;
+              return this;
+            }
+
+            /**
+             * When set to `true`, operations that are reachable are returned as normal, and those
+             * that are unreachable are returned in the ListOperationsResponse.unreachable field.
+             * This can only be `true` when reading across collections. For example, when `parent`
+             * is set to `"projects/example/locations/-"`. This field is not supported by default
+             * and will result in an `UNIMPLEMENTED` error if set unless explicitly documented
+             * otherwise in service or product specific documentation.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Boolean returnPartialSuccess;
+
+            /** When set to `true`, operations that are reachable are returned as normal, and those that are
+           unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true`
+           when reading across collections. For example, when `parent` is set to
+           `"projects/example/locations/-"`. This field is not supported by default and will result in an
+           `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific
+           documentation.
+             */
+            public java.lang.Boolean getReturnPartialSuccess() {
+              return returnPartialSuccess;
+            }
+
+            /**
+             * When set to `true`, operations that are reachable are returned as normal, and those
+             * that are unreachable are returned in the ListOperationsResponse.unreachable field.
+             * This can only be `true` when reading across collections. For example, when `parent`
+             * is set to `"projects/example/locations/-"`. This field is not supported by default
+             * and will result in an `UNIMPLEMENTED` error if set unless explicitly documented
+             * otherwise in service or product specific documentation.
+             */
+            public List setReturnPartialSuccess(java.lang.Boolean returnPartialSuccess) {
+              this.returnPartialSuccess = returnPartialSuccess;
+              return this;
+            }
+
+            @Override
+            public List set(String parameterName, Object value) {
+              return (List) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Waits until the specified long-running operation is done or reaches at most a specified timeout,
+           * returning the latest state. If the operation is already done, the latest state is immediately
+           * returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC
+           * timeout is used. If the server does not support this method, it returns
+           * `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return
+           * the latest state before the specified timeout (including immediately), meaning even an immediate
+           * response is no guarantee that the operation is done.
+           *
+           * Create a request for the method "operations.wait".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Wait#execute()} method to invoke the remote operation.
+           *
+           * @param name The name of the operation resource to wait on.
+           * @return the request
+           */
+          public Wait wait(java.lang.String name) throws java.io.IOException {
+            Wait result = new Wait(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Wait extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+            private static final String REST_PATH = "v1beta1/{+name}:wait";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+
+            /**
+             * Waits until the specified long-running operation is done or reaches at most a specified
+             * timeout, returning the latest state. If the operation is already done, the latest state is
+             * immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout,
+             * the HTTP/RPC timeout is used. If the server does not support this method, it returns
+             * `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return
+             * the latest state before the specified timeout (including immediately), meaning even an
+             * immediate response is no guarantee that the operation is done.
+             *
+             * Create a request for the method "operations.wait".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Wait#execute()} method to invoke the remote operation. <p>
+             * {@link Wait#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name The name of the operation resource to wait on.
+             * @since 1.13
+             */
+            protected Wait(java.lang.String name) {
+              super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+              }
+            }
+
+            @Override
+            public Wait set$Xgafv(java.lang.String $Xgafv) {
+              return (Wait) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Wait setAccessToken(java.lang.String accessToken) {
+              return (Wait) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Wait setAlt(java.lang.String alt) {
+              return (Wait) super.setAlt(alt);
+            }
+
+            @Override
+            public Wait setCallback(java.lang.String callback) {
+              return (Wait) super.setCallback(callback);
+            }
+
+            @Override
+            public Wait setFields(java.lang.String fields) {
+              return (Wait) super.setFields(fields);
+            }
+
+            @Override
+            public Wait setKey(java.lang.String key) {
+              return (Wait) super.setKey(key);
+            }
+
+            @Override
+            public Wait setOauthToken(java.lang.String oauthToken) {
+              return (Wait) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Wait setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Wait) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Wait setQuotaUser(java.lang.String quotaUser) {
+              return (Wait) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Wait setUploadType(java.lang.String uploadType) {
+              return (Wait) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Wait setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Wait) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /** The name of the operation resource to wait on. */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** The name of the operation resource to wait on.
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /** The name of the operation resource to wait on. */
+            public Wait setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /**
+             * The maximum duration to wait before timing out. If left blank, the wait will be at
+             * most the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline
+             * is also specified, the shorter one will be used.
+             */
+            @com.google.api.client.util.Key
+            private String timeout;
+
+            /** The maximum duration to wait before timing out. If left blank, the wait will be at most the time
+           permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the
+           shorter one will be used.
+             */
+            public String getTimeout() {
+              return timeout;
+            }
+
+            /**
+             * The maximum duration to wait before timing out. If left blank, the wait will be at
+             * most the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline
+             * is also specified, the shorter one will be used.
+             */
+            public Wait setTimeout(String timeout) {
+              this.timeout = timeout;
+              return this;
+            }
+
+            @Override
+            public Wait set(String parameterName, Object value) {
+              return (Wait) super.set(parameterName, value);
+            }
+          }
+
+        }
+      }
+      /**
        * An accessor for creating requests from the ServingProfiles collection.
        *
        * <p>The typical use is:</p>
@@ -211917,545 +218309,6 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             /** Optional. The standard list page token. */
             public List setPageToken(java.lang.String pageToken) {
               this.pageToken = pageToken;
-              return this;
-            }
-
-            @Override
-            public List set(String parameterName, Object value) {
-              return (List) super.set(parameterName, value);
-            }
-          }
-
-        }
-      }
-      /**
-       * An accessor for creating requests from the Solvers collection.
-       *
-       * <p>The typical use is:</p>
-       * <pre>
-       *   {@code Aiplatform aiplatform = new Aiplatform(...);}
-       *   {@code Aiplatform.Solvers.List request = aiplatform.solvers().list(parameters ...)}
-       * </pre>
-       *
-       * @return the resource collection
-       */
-      public Solvers solvers() {
-        return new Solvers();
-      }
-
-      /**
-       * The "solvers" collection of methods.
-       */
-      public class Solvers {
-
-        /**
-         * An accessor for creating requests from the Operations collection.
-         *
-         * <p>The typical use is:</p>
-         * <pre>
-         *   {@code Aiplatform aiplatform = new Aiplatform(...);}
-         *   {@code Aiplatform.Operations.List request = aiplatform.operations().list(parameters ...)}
-         * </pre>
-         *
-         * @return the resource collection
-         */
-        public Operations operations() {
-          return new Operations();
-        }
-
-        /**
-         * The "operations" collection of methods.
-         */
-        public class Operations {
-
-          /**
-           * Deletes a long-running operation. This method indicates that the client is no longer interested
-           * in the operation result. It does not cancel the operation. If the server doesn't support this
-           * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
-           *
-           * Create a request for the method "operations.delete".
-           *
-           * This request holds the parameters needed by the aiplatform server.  After setting any optional
-           * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
-           *
-           * @param name The name of the operation resource to be deleted.
-           * @return the request
-           */
-          public Delete delete(java.lang.String name) throws java.io.IOException {
-            Delete result = new Delete(name);
-            initialize(result);
-            return result;
-          }
-
-          public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
-
-            private static final String REST_PATH = "v1beta1/{+name}";
-
-            private final java.util.regex.Pattern NAME_PATTERN =
-                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/solvers/[^/]+/operations/[^/]+$");
-
-            /**
-             * Deletes a long-running operation. This method indicates that the client is no longer interested
-             * in the operation result. It does not cancel the operation. If the server doesn't support this
-             * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
-             *
-             * Create a request for the method "operations.delete".
-             *
-             * This request holds the parameters needed by the the aiplatform server.  After setting any
-             * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
-             * <p> {@link
-             * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
-             * be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * @param name The name of the operation resource to be deleted.
-             * @since 1.13
-             */
-            protected Delete(java.lang.String name) {
-              super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
-              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                    "Parameter name must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/solvers/[^/]+/operations/[^/]+$");
-              }
-            }
-
-            @Override
-            public Delete set$Xgafv(java.lang.String $Xgafv) {
-              return (Delete) super.set$Xgafv($Xgafv);
-            }
-
-            @Override
-            public Delete setAccessToken(java.lang.String accessToken) {
-              return (Delete) super.setAccessToken(accessToken);
-            }
-
-            @Override
-            public Delete setAlt(java.lang.String alt) {
-              return (Delete) super.setAlt(alt);
-            }
-
-            @Override
-            public Delete setCallback(java.lang.String callback) {
-              return (Delete) super.setCallback(callback);
-            }
-
-            @Override
-            public Delete setFields(java.lang.String fields) {
-              return (Delete) super.setFields(fields);
-            }
-
-            @Override
-            public Delete setKey(java.lang.String key) {
-              return (Delete) super.setKey(key);
-            }
-
-            @Override
-            public Delete setOauthToken(java.lang.String oauthToken) {
-              return (Delete) super.setOauthToken(oauthToken);
-            }
-
-            @Override
-            public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
-              return (Delete) super.setPrettyPrint(prettyPrint);
-            }
-
-            @Override
-            public Delete setQuotaUser(java.lang.String quotaUser) {
-              return (Delete) super.setQuotaUser(quotaUser);
-            }
-
-            @Override
-            public Delete setUploadType(java.lang.String uploadType) {
-              return (Delete) super.setUploadType(uploadType);
-            }
-
-            @Override
-            public Delete setUploadProtocol(java.lang.String uploadProtocol) {
-              return (Delete) super.setUploadProtocol(uploadProtocol);
-            }
-
-            /** The name of the operation resource to be deleted. */
-            @com.google.api.client.util.Key
-            private java.lang.String name;
-
-            /** The name of the operation resource to be deleted.
-             */
-            public java.lang.String getName() {
-              return name;
-            }
-
-            /** The name of the operation resource to be deleted. */
-            public Delete setName(java.lang.String name) {
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                    "Parameter name must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/solvers/[^/]+/operations/[^/]+$");
-              }
-              this.name = name;
-              return this;
-            }
-
-            @Override
-            public Delete set(String parameterName, Object value) {
-              return (Delete) super.set(parameterName, value);
-            }
-          }
-          /**
-           * Gets the latest state of a long-running operation. Clients can use this method to poll the
-           * operation result at intervals as recommended by the API service.
-           *
-           * Create a request for the method "operations.get".
-           *
-           * This request holds the parameters needed by the aiplatform server.  After setting any optional
-           * parameters, call the {@link Get#execute()} method to invoke the remote operation.
-           *
-           * @param name The name of the operation resource.
-           * @return the request
-           */
-          public Get get(java.lang.String name) throws java.io.IOException {
-            Get result = new Get(name);
-            initialize(result);
-            return result;
-          }
-
-          public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
-
-            private static final String REST_PATH = "v1beta1/{+name}";
-
-            private final java.util.regex.Pattern NAME_PATTERN =
-                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/solvers/[^/]+/operations/[^/]+$");
-
-            /**
-             * Gets the latest state of a long-running operation. Clients can use this method to poll the
-             * operation result at intervals as recommended by the API service.
-             *
-             * Create a request for the method "operations.get".
-             *
-             * This request holds the parameters needed by the the aiplatform server.  After setting any
-             * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
-             * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
-             * must be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * @param name The name of the operation resource.
-             * @since 1.13
-             */
-            protected Get(java.lang.String name) {
-              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
-              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                    "Parameter name must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/solvers/[^/]+/operations/[^/]+$");
-              }
-            }
-
-            @Override
-            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
-              return super.executeUsingHead();
-            }
-
-            @Override
-            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
-              return super.buildHttpRequestUsingHead();
-            }
-
-            @Override
-            public Get set$Xgafv(java.lang.String $Xgafv) {
-              return (Get) super.set$Xgafv($Xgafv);
-            }
-
-            @Override
-            public Get setAccessToken(java.lang.String accessToken) {
-              return (Get) super.setAccessToken(accessToken);
-            }
-
-            @Override
-            public Get setAlt(java.lang.String alt) {
-              return (Get) super.setAlt(alt);
-            }
-
-            @Override
-            public Get setCallback(java.lang.String callback) {
-              return (Get) super.setCallback(callback);
-            }
-
-            @Override
-            public Get setFields(java.lang.String fields) {
-              return (Get) super.setFields(fields);
-            }
-
-            @Override
-            public Get setKey(java.lang.String key) {
-              return (Get) super.setKey(key);
-            }
-
-            @Override
-            public Get setOauthToken(java.lang.String oauthToken) {
-              return (Get) super.setOauthToken(oauthToken);
-            }
-
-            @Override
-            public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
-              return (Get) super.setPrettyPrint(prettyPrint);
-            }
-
-            @Override
-            public Get setQuotaUser(java.lang.String quotaUser) {
-              return (Get) super.setQuotaUser(quotaUser);
-            }
-
-            @Override
-            public Get setUploadType(java.lang.String uploadType) {
-              return (Get) super.setUploadType(uploadType);
-            }
-
-            @Override
-            public Get setUploadProtocol(java.lang.String uploadProtocol) {
-              return (Get) super.setUploadProtocol(uploadProtocol);
-            }
-
-            /** The name of the operation resource. */
-            @com.google.api.client.util.Key
-            private java.lang.String name;
-
-            /** The name of the operation resource.
-             */
-            public java.lang.String getName() {
-              return name;
-            }
-
-            /** The name of the operation resource. */
-            public Get setName(java.lang.String name) {
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                    "Parameter name must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/solvers/[^/]+/operations/[^/]+$");
-              }
-              this.name = name;
-              return this;
-            }
-
-            @Override
-            public Get set(String parameterName, Object value) {
-              return (Get) super.set(parameterName, value);
-            }
-          }
-          /**
-           * Lists operations that match the specified filter in the request. If the server doesn't support
-           * this method, it returns `UNIMPLEMENTED`.
-           *
-           * Create a request for the method "operations.list".
-           *
-           * This request holds the parameters needed by the aiplatform server.  After setting any optional
-           * parameters, call the {@link List#execute()} method to invoke the remote operation.
-           *
-           * @param name The name of the operation's parent resource.
-           * @return the request
-           */
-          public List list(java.lang.String name) throws java.io.IOException {
-            List result = new List(name);
-            initialize(result);
-            return result;
-          }
-
-          public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse> {
-
-            private static final String REST_PATH = "v1beta1/{+name}/operations";
-
-            private final java.util.regex.Pattern NAME_PATTERN =
-                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/solvers/[^/]+$");
-
-            /**
-             * Lists operations that match the specified filter in the request. If the server doesn't support
-             * this method, it returns `UNIMPLEMENTED`.
-             *
-             * Create a request for the method "operations.list".
-             *
-             * This request holds the parameters needed by the the aiplatform server.  After setting any
-             * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
-             * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
-             * must be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * @param name The name of the operation's parent resource.
-             * @since 1.13
-             */
-            protected List(java.lang.String name) {
-              super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse.class);
-              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                    "Parameter name must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/solvers/[^/]+$");
-              }
-            }
-
-            @Override
-            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
-              return super.executeUsingHead();
-            }
-
-            @Override
-            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
-              return super.buildHttpRequestUsingHead();
-            }
-
-            @Override
-            public List set$Xgafv(java.lang.String $Xgafv) {
-              return (List) super.set$Xgafv($Xgafv);
-            }
-
-            @Override
-            public List setAccessToken(java.lang.String accessToken) {
-              return (List) super.setAccessToken(accessToken);
-            }
-
-            @Override
-            public List setAlt(java.lang.String alt) {
-              return (List) super.setAlt(alt);
-            }
-
-            @Override
-            public List setCallback(java.lang.String callback) {
-              return (List) super.setCallback(callback);
-            }
-
-            @Override
-            public List setFields(java.lang.String fields) {
-              return (List) super.setFields(fields);
-            }
-
-            @Override
-            public List setKey(java.lang.String key) {
-              return (List) super.setKey(key);
-            }
-
-            @Override
-            public List setOauthToken(java.lang.String oauthToken) {
-              return (List) super.setOauthToken(oauthToken);
-            }
-
-            @Override
-            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
-              return (List) super.setPrettyPrint(prettyPrint);
-            }
-
-            @Override
-            public List setQuotaUser(java.lang.String quotaUser) {
-              return (List) super.setQuotaUser(quotaUser);
-            }
-
-            @Override
-            public List setUploadType(java.lang.String uploadType) {
-              return (List) super.setUploadType(uploadType);
-            }
-
-            @Override
-            public List setUploadProtocol(java.lang.String uploadProtocol) {
-              return (List) super.setUploadProtocol(uploadProtocol);
-            }
-
-            /** The name of the operation's parent resource. */
-            @com.google.api.client.util.Key
-            private java.lang.String name;
-
-            /** The name of the operation's parent resource.
-             */
-            public java.lang.String getName() {
-              return name;
-            }
-
-            /** The name of the operation's parent resource. */
-            public List setName(java.lang.String name) {
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                    "Parameter name must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+/solvers/[^/]+$");
-              }
-              this.name = name;
-              return this;
-            }
-
-            /** The standard list filter. */
-            @com.google.api.client.util.Key
-            private java.lang.String filter;
-
-            /** The standard list filter.
-             */
-            public java.lang.String getFilter() {
-              return filter;
-            }
-
-            /** The standard list filter. */
-            public List setFilter(java.lang.String filter) {
-              this.filter = filter;
-              return this;
-            }
-
-            /** The standard list page size. */
-            @com.google.api.client.util.Key
-            private java.lang.Integer pageSize;
-
-            /** The standard list page size.
-             */
-            public java.lang.Integer getPageSize() {
-              return pageSize;
-            }
-
-            /** The standard list page size. */
-            public List setPageSize(java.lang.Integer pageSize) {
-              this.pageSize = pageSize;
-              return this;
-            }
-
-            /** The standard list page token. */
-            @com.google.api.client.util.Key
-            private java.lang.String pageToken;
-
-            /** The standard list page token.
-             */
-            public java.lang.String getPageToken() {
-              return pageToken;
-            }
-
-            /** The standard list page token. */
-            public List setPageToken(java.lang.String pageToken) {
-              this.pageToken = pageToken;
-              return this;
-            }
-
-            /**
-             * When set to `true`, operations that are reachable are returned as normal, and those
-             * that are unreachable are returned in the ListOperationsResponse.unreachable field.
-             * This can only be `true` when reading across collections. For example, when `parent`
-             * is set to `"projects/example/locations/-"`. This field is not supported by default
-             * and will result in an `UNIMPLEMENTED` error if set unless explicitly documented
-             * otherwise in service or product specific documentation.
-             */
-            @com.google.api.client.util.Key
-            private java.lang.Boolean returnPartialSuccess;
-
-            /** When set to `true`, operations that are reachable are returned as normal, and those that are
-           unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true`
-           when reading across collections. For example, when `parent` is set to
-           `"projects/example/locations/-"`. This field is not supported by default and will result in an
-           `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific
-           documentation.
-             */
-            public java.lang.Boolean getReturnPartialSuccess() {
-              return returnPartialSuccess;
-            }
-
-            /**
-             * When set to `true`, operations that are reachable are returned as normal, and those
-             * that are unreachable are returned in the ListOperationsResponse.unreachable field.
-             * This can only be `true` when reading across collections. For example, when `parent`
-             * is set to `"projects/example/locations/-"`. This field is not supported by default
-             * and will result in an `UNIMPLEMENTED` error if set unless explicitly documented
-             * otherwise in service or product specific documentation.
-             */
-            public List setReturnPartialSuccess(java.lang.Boolean returnPartialSuccess) {
-              this.returnPartialSuccess = returnPartialSuccess;
               return this;
             }
 
@@ -220387,30 +226240,33 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
           /**
            * Optional. A filter expression, e.g. "status=WORKING". Lineage filters pick how much of
-           * a task tree to fetch: * "parent_task_id=" -- direct children only (progressive
-           * disclosure, one level per call). * "root_task_id=" -- the whole tree in one flat
-           * collection. Label filters support filtering by task labels: * "labels.=" -- match tasks
-           * with the given label key and value. Multiple label filters can be combined with AND.
-           * Multiple values for the same key can be combined with OR, e.g., "labels.foo=bar OR
-           * labels.foo=baz". Status filters restrict the listing to tasks in the given statuses: *
-           * "status=" -- e.g. "status=WORKING". Multiple statuses can be combined with OR, e.g.,
-           * "status=WORKING OR status=IDLE". Both page normally via `page_size`/`page_token`, and
-           * both are ordered by `order_by` (default "create_time desc"), not by tree shape. A
-           * whole-tree page is therefore not a subtree: a child can arrive before its parent, so
-           * the client buffers by `parent_task_id` and renders as parents resolve.
+           * a task tree to fetch: * "parent_task=" -- direct children only, excluding the parent
+           * itself (progressive disclosure, one level per call). * "root_task_id=" -- all
+           * descendants at any depth in one flat collection, excluding the root task itself (use
+           * `GetTask` for the root). Label filters support filtering by task labels: * "labels.="
+           * -- match tasks with the given label key and value. Multiple label filters can be
+           * combined with AND. Multiple values for the same key can be combined with OR, e.g.,
+           * "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in the
+           * given statuses: * "status=" -- e.g. "status=WORKING". Multiple statuses can be combined
+           * with OR, e.g., "status=WORKING OR status=IDLE". Both page normally via
+           * `page_size`/`page_token`, and both are ordered by `order_by` (default "create_time
+           * desc"), not by tree shape. A `root_task_id` page is therefore not a subtree: a child
+           * can arrive before its parent, so the client buffers by `parent_task_id` and renders as
+           * parents resolve.
            */
           @com.google.api.client.util.Key
           private java.lang.String filter;
 
           /** Optional. A filter expression, e.g. "status=WORKING". Lineage filters pick how much of a task tree
-         to fetch: * "parent_task_id=" -- direct children only (progressive disclosure, one level per call).
-         * "root_task_id=" -- the whole tree in one flat collection. Label filters support filtering by task
-         labels: * "labels.=" -- match tasks with the given label key and value. Multiple label filters can
-         be combined with AND. Multiple values for the same key can be combined with OR, e.g.,
-         "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in the given
+         to fetch: * "parent_task=" -- direct children only, excluding the parent itself (progressive
+         disclosure, one level per call). * "root_task_id=" -- all descendants at any depth in one flat
+         collection, excluding the root task itself (use `GetTask` for the root). Label filters support
+         filtering by task labels: * "labels.=" -- match tasks with the given label key and value. Multiple
+         label filters can be combined with AND. Multiple values for the same key can be combined with OR,
+         e.g., "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in the given
          statuses: * "status=" -- e.g. "status=WORKING". Multiple statuses can be combined with OR, e.g.,
          "status=WORKING OR status=IDLE". Both page normally via `page_size`/`page_token`, and both are
-         ordered by `order_by` (default "create_time desc"), not by tree shape. A whole-tree page is
+         ordered by `order_by` (default "create_time desc"), not by tree shape. A `root_task_id` page is
          therefore not a subtree: a child can arrive before its parent, so the client buffers by
          `parent_task_id` and renders as parents resolve.
            */
@@ -220420,17 +226276,19 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
           /**
            * Optional. A filter expression, e.g. "status=WORKING". Lineage filters pick how much of
-           * a task tree to fetch: * "parent_task_id=" -- direct children only (progressive
-           * disclosure, one level per call). * "root_task_id=" -- the whole tree in one flat
-           * collection. Label filters support filtering by task labels: * "labels.=" -- match tasks
-           * with the given label key and value. Multiple label filters can be combined with AND.
-           * Multiple values for the same key can be combined with OR, e.g., "labels.foo=bar OR
-           * labels.foo=baz". Status filters restrict the listing to tasks in the given statuses: *
-           * "status=" -- e.g. "status=WORKING". Multiple statuses can be combined with OR, e.g.,
-           * "status=WORKING OR status=IDLE". Both page normally via `page_size`/`page_token`, and
-           * both are ordered by `order_by` (default "create_time desc"), not by tree shape. A
-           * whole-tree page is therefore not a subtree: a child can arrive before its parent, so
-           * the client buffers by `parent_task_id` and renders as parents resolve.
+           * a task tree to fetch: * "parent_task=" -- direct children only, excluding the parent
+           * itself (progressive disclosure, one level per call). * "root_task_id=" -- all
+           * descendants at any depth in one flat collection, excluding the root task itself (use
+           * `GetTask` for the root). Label filters support filtering by task labels: * "labels.="
+           * -- match tasks with the given label key and value. Multiple label filters can be
+           * combined with AND. Multiple values for the same key can be combined with OR, e.g.,
+           * "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in the
+           * given statuses: * "status=" -- e.g. "status=WORKING". Multiple statuses can be combined
+           * with OR, e.g., "status=WORKING OR status=IDLE". Both page normally via
+           * `page_size`/`page_token`, and both are ordered by `order_by` (default "create_time
+           * desc"), not by tree shape. A `root_task_id` page is therefore not a subtree: a child
+           * can arrive before its parent, so the client buffers by `parent_task_id` and renders as
+           * parents resolve.
            */
           public List setFilter(java.lang.String filter) {
             this.filter = filter;
@@ -232787,7 +238645,7 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         }
         /**
          * Gets a custom stored voice (`store = true`) by resource name. Prebuilt catalog voices
-         * (`VOICE_TYPE_PREBUILT`) cannot be retrieved via `GetVoice`; use `ListVoices` instead.
+         * (`VOICE_TYPE_PREBUILT`) can't be retrieved this way; list voices instead.
          *
          * Create a request for the method "voices.get".
          *
@@ -232813,7 +238671,7 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
           /**
            * Gets a custom stored voice (`store = true`) by resource name. Prebuilt catalog voices
-           * (`VOICE_TYPE_PREBUILT`) cannot be retrieved via `GetVoice`; use `ListVoices` instead.
+           * (`VOICE_TYPE_PREBUILT`) can't be retrieved this way; list voices instead.
            *
            * Create a request for the method "voices.get".
            *
@@ -233205,8 +239063,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           }
 
           /**
-           * A page token, received from a previous `ListVoices` call. Provide this to retrieve the
-           * subsequent page. When paginating, all filter query parameters (`language_code`,
+           * A page token, received from a previous call to list voices. Provide this to retrieve
+           * the subsequent page. When paginating, all filter query parameters (`language_code`,
            * `region_code`, `accent`, `persona`, `context`, `gender`, `pitch`, `type`, and `search`)
            * must match the call that returned this token; otherwise the request fails with
            * `INVALID_ARGUMENT`. `page_size` may change between pages.
@@ -233214,7 +239072,7 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           @com.google.api.client.util.Key
           private java.lang.String pageToken;
 
-          /** A page token, received from a previous `ListVoices` call. Provide this to retrieve the subsequent
+          /** A page token, received from a previous call to list voices. Provide this to retrieve the subsequent
          page. When paginating, all filter query parameters (`language_code`, `region_code`, `accent`,
          `persona`, `context`, `gender`, `pitch`, `type`, and `search`) must match the call that returned
          this token; otherwise the request fails with `INVALID_ARGUMENT`. `page_size` may change between
@@ -233225,8 +239083,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           }
 
           /**
-           * A page token, received from a previous `ListVoices` call. Provide this to retrieve the
-           * subsequent page. When paginating, all filter query parameters (`language_code`,
+           * A page token, received from a previous call to list voices. Provide this to retrieve
+           * the subsequent page. When paginating, all filter query parameters (`language_code`,
            * `region_code`, `accent`, `persona`, `context`, `gender`, `pitch`, `type`, and `search`)
            * must match the call that returned this token; otherwise the request fails with
            * `INVALID_ARGUMENT`. `page_size` may change between pages.
@@ -263047,6 +268905,853 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
   }
 
   /**
+   * An accessor for creating requests from the SemanticGovernancePolicySets collection.
+   *
+   * <p>The typical use is:</p>
+   * <pre>
+   *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+   *   {@code Aiplatform.SemanticGovernancePolicySets.List request = aiplatform.semanticGovernancePolicySets().list(parameters ...)}
+   * </pre>
+   *
+   * @return the resource collection
+   */
+  public SemanticGovernancePolicySets semanticGovernancePolicySets() {
+    return new SemanticGovernancePolicySets();
+  }
+
+  /**
+   * The "semanticGovernancePolicySets" collection of methods.
+   */
+  public class SemanticGovernancePolicySets {
+
+    /**
+     * An accessor for creating requests from the Operations collection.
+     *
+     * <p>The typical use is:</p>
+     * <pre>
+     *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+     *   {@code Aiplatform.Operations.List request = aiplatform.operations().list(parameters ...)}
+     * </pre>
+     *
+     * @return the resource collection
+     */
+    public Operations operations() {
+      return new Operations();
+    }
+
+    /**
+     * The "operations" collection of methods.
+     */
+    public class Operations {
+
+      /**
+       * Starts asynchronous cancellation on a long-running operation. The server makes a best effort to
+       * cancel the operation, but success is not guaranteed. If the server doesn't support this method,
+       * it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other
+       * methods to check whether the cancellation succeeded or whether the operation completed despite
+       * cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an
+       * operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to
+       * `Code.CANCELLED`.
+       *
+       * Create a request for the method "operations.cancel".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Cancel#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource to be cancelled.
+       * @return the request
+       */
+      public Cancel cancel(java.lang.String name) throws java.io.IOException {
+        Cancel result = new Cancel(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Cancel extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
+
+        private static final String REST_PATH = "v1beta1/{+name}:cancel";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+
+        /**
+         * Starts asynchronous cancellation on a long-running operation. The server makes a best effort to
+         * cancel the operation, but success is not guaranteed. If the server doesn't support this method,
+         * it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other
+         * methods to check whether the cancellation succeeded or whether the operation completed despite
+         * cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an
+         * operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to
+         * `Code.CANCELLED`.
+         *
+         * Create a request for the method "operations.cancel".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Cancel#execute()} method to invoke the remote operation.
+         * <p> {@link
+         * Cancel#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource to be cancelled.
+         * @since 1.13
+         */
+        protected Cancel(java.lang.String name) {
+          super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public Cancel set$Xgafv(java.lang.String $Xgafv) {
+          return (Cancel) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Cancel setAccessToken(java.lang.String accessToken) {
+          return (Cancel) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Cancel setAlt(java.lang.String alt) {
+          return (Cancel) super.setAlt(alt);
+        }
+
+        @Override
+        public Cancel setCallback(java.lang.String callback) {
+          return (Cancel) super.setCallback(callback);
+        }
+
+        @Override
+        public Cancel setFields(java.lang.String fields) {
+          return (Cancel) super.setFields(fields);
+        }
+
+        @Override
+        public Cancel setKey(java.lang.String key) {
+          return (Cancel) super.setKey(key);
+        }
+
+        @Override
+        public Cancel setOauthToken(java.lang.String oauthToken) {
+          return (Cancel) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Cancel setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Cancel) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Cancel setQuotaUser(java.lang.String quotaUser) {
+          return (Cancel) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Cancel setUploadType(java.lang.String uploadType) {
+          return (Cancel) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Cancel setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Cancel) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource to be cancelled. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource to be cancelled.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource to be cancelled. */
+        public Cancel setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Cancel set(String parameterName, Object value) {
+          return (Cancel) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Deletes a long-running operation. This method indicates that the client is no longer interested
+       * in the operation result. It does not cancel the operation. If the server doesn't support this
+       * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+       *
+       * Create a request for the method "operations.delete".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource to be deleted.
+       * @return the request
+       */
+      public Delete delete(java.lang.String name) throws java.io.IOException {
+        Delete result = new Delete(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
+
+        private static final String REST_PATH = "v1beta1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+
+        /**
+         * Deletes a long-running operation. This method indicates that the client is no longer interested
+         * in the operation result. It does not cancel the operation. If the server doesn't support this
+         * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
+         *
+         * Create a request for the method "operations.delete".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+         * <p> {@link
+         * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource to be deleted.
+         * @since 1.13
+         */
+        protected Delete(java.lang.String name) {
+          super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public Delete set$Xgafv(java.lang.String $Xgafv) {
+          return (Delete) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Delete setAccessToken(java.lang.String accessToken) {
+          return (Delete) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Delete setAlt(java.lang.String alt) {
+          return (Delete) super.setAlt(alt);
+        }
+
+        @Override
+        public Delete setCallback(java.lang.String callback) {
+          return (Delete) super.setCallback(callback);
+        }
+
+        @Override
+        public Delete setFields(java.lang.String fields) {
+          return (Delete) super.setFields(fields);
+        }
+
+        @Override
+        public Delete setKey(java.lang.String key) {
+          return (Delete) super.setKey(key);
+        }
+
+        @Override
+        public Delete setOauthToken(java.lang.String oauthToken) {
+          return (Delete) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Delete) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Delete setQuotaUser(java.lang.String quotaUser) {
+          return (Delete) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Delete setUploadType(java.lang.String uploadType) {
+          return (Delete) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Delete) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource to be deleted. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource to be deleted.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource to be deleted. */
+        public Delete setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Delete set(String parameterName, Object value) {
+          return (Delete) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Gets the latest state of a long-running operation. Clients can use this method to poll the
+       * operation result at intervals as recommended by the API service.
+       *
+       * Create a request for the method "operations.get".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource.
+       * @return the request
+       */
+      public Get get(java.lang.String name) throws java.io.IOException {
+        Get result = new Get(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+        private static final String REST_PATH = "v1beta1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+
+        /**
+         * Gets the latest state of a long-running operation. Clients can use this method to poll the
+         * operation result at intervals as recommended by the API service.
+         *
+         * Create a request for the method "operations.get".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+         * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+         * must be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource.
+         * @since 1.13
+         */
+        protected Get(java.lang.String name) {
+          super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+          return super.executeUsingHead();
+        }
+
+        @Override
+        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+          return super.buildHttpRequestUsingHead();
+        }
+
+        @Override
+        public Get set$Xgafv(java.lang.String $Xgafv) {
+          return (Get) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Get setAccessToken(java.lang.String accessToken) {
+          return (Get) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Get setAlt(java.lang.String alt) {
+          return (Get) super.setAlt(alt);
+        }
+
+        @Override
+        public Get setCallback(java.lang.String callback) {
+          return (Get) super.setCallback(callback);
+        }
+
+        @Override
+        public Get setFields(java.lang.String fields) {
+          return (Get) super.setFields(fields);
+        }
+
+        @Override
+        public Get setKey(java.lang.String key) {
+          return (Get) super.setKey(key);
+        }
+
+        @Override
+        public Get setOauthToken(java.lang.String oauthToken) {
+          return (Get) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Get) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Get setQuotaUser(java.lang.String quotaUser) {
+          return (Get) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Get setUploadType(java.lang.String uploadType) {
+          return (Get) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Get setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Get) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource. */
+        public Get setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Get set(String parameterName, Object value) {
+          return (Get) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Lists operations that match the specified filter in the request. If the server doesn't support
+       * this method, it returns `UNIMPLEMENTED`.
+       *
+       * Create a request for the method "operations.list".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link List#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation's parent resource.
+       * @return the request
+       */
+      public List list(java.lang.String name) throws java.io.IOException {
+        List result = new List(name);
+        initialize(result);
+        return result;
+      }
+
+      public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse> {
+
+        private static final String REST_PATH = "v1beta1/{+name}/operations";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^semanticGovernancePolicySets/[^/]+$");
+
+        /**
+         * Lists operations that match the specified filter in the request. If the server doesn't support
+         * this method, it returns `UNIMPLEMENTED`.
+         *
+         * Create a request for the method "operations.list".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+         * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+         * must be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation's parent resource.
+         * @since 1.13
+         */
+        protected List(java.lang.String name) {
+          super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+$");
+          }
+        }
+
+        @Override
+        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+          return super.executeUsingHead();
+        }
+
+        @Override
+        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+          return super.buildHttpRequestUsingHead();
+        }
+
+        @Override
+        public List set$Xgafv(java.lang.String $Xgafv) {
+          return (List) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public List setAccessToken(java.lang.String accessToken) {
+          return (List) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public List setAlt(java.lang.String alt) {
+          return (List) super.setAlt(alt);
+        }
+
+        @Override
+        public List setCallback(java.lang.String callback) {
+          return (List) super.setCallback(callback);
+        }
+
+        @Override
+        public List setFields(java.lang.String fields) {
+          return (List) super.setFields(fields);
+        }
+
+        @Override
+        public List setKey(java.lang.String key) {
+          return (List) super.setKey(key);
+        }
+
+        @Override
+        public List setOauthToken(java.lang.String oauthToken) {
+          return (List) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (List) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public List setQuotaUser(java.lang.String quotaUser) {
+          return (List) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public List setUploadType(java.lang.String uploadType) {
+          return (List) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public List setUploadProtocol(java.lang.String uploadProtocol) {
+          return (List) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation's parent resource. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation's parent resource.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation's parent resource. */
+        public List setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        /** The standard list filter. */
+        @com.google.api.client.util.Key
+        private java.lang.String filter;
+
+        /** The standard list filter.
+         */
+        public java.lang.String getFilter() {
+          return filter;
+        }
+
+        /** The standard list filter. */
+        public List setFilter(java.lang.String filter) {
+          this.filter = filter;
+          return this;
+        }
+
+        /** The standard list page size. */
+        @com.google.api.client.util.Key
+        private java.lang.Integer pageSize;
+
+        /** The standard list page size.
+         */
+        public java.lang.Integer getPageSize() {
+          return pageSize;
+        }
+
+        /** The standard list page size. */
+        public List setPageSize(java.lang.Integer pageSize) {
+          this.pageSize = pageSize;
+          return this;
+        }
+
+        /** The standard list page token. */
+        @com.google.api.client.util.Key
+        private java.lang.String pageToken;
+
+        /** The standard list page token.
+         */
+        public java.lang.String getPageToken() {
+          return pageToken;
+        }
+
+        /** The standard list page token. */
+        public List setPageToken(java.lang.String pageToken) {
+          this.pageToken = pageToken;
+          return this;
+        }
+
+        /**
+         * When set to `true`, operations that are reachable are returned as normal, and those that
+         * are unreachable are returned in the ListOperationsResponse.unreachable field. This can
+         * only be `true` when reading across collections. For example, when `parent` is set to
+         * `"projects/example/locations/-"`. This field is not supported by default and will result
+         * in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or
+         * product specific documentation.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.Boolean returnPartialSuccess;
+
+        /** When set to `true`, operations that are reachable are returned as normal, and those that are
+       unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true`
+       when reading across collections. For example, when `parent` is set to
+       `"projects/example/locations/-"`. This field is not supported by default and will result in an
+       `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific
+       documentation.
+         */
+        public java.lang.Boolean getReturnPartialSuccess() {
+          return returnPartialSuccess;
+        }
+
+        /**
+         * When set to `true`, operations that are reachable are returned as normal, and those that
+         * are unreachable are returned in the ListOperationsResponse.unreachable field. This can
+         * only be `true` when reading across collections. For example, when `parent` is set to
+         * `"projects/example/locations/-"`. This field is not supported by default and will result
+         * in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or
+         * product specific documentation.
+         */
+        public List setReturnPartialSuccess(java.lang.Boolean returnPartialSuccess) {
+          this.returnPartialSuccess = returnPartialSuccess;
+          return this;
+        }
+
+        @Override
+        public List set(String parameterName, Object value) {
+          return (List) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Waits until the specified long-running operation is done or reaches at most a specified timeout,
+       * returning the latest state. If the operation is already done, the latest state is immediately
+       * returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC
+       * timeout is used. If the server does not support this method, it returns
+       * `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return
+       * the latest state before the specified timeout (including immediately), meaning even an immediate
+       * response is no guarantee that the operation is done.
+       *
+       * Create a request for the method "operations.wait".
+       *
+       * This request holds the parameters needed by the aiplatform server.  After setting any optional
+       * parameters, call the {@link Wait#execute()} method to invoke the remote operation.
+       *
+       * @param name The name of the operation resource to wait on.
+       * @return the request
+       */
+      public Wait wait(java.lang.String name) throws java.io.IOException {
+        Wait result = new Wait(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Wait extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+        private static final String REST_PATH = "v1beta1/{+name}:wait";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+
+        /**
+         * Waits until the specified long-running operation is done or reaches at most a specified
+         * timeout, returning the latest state. If the operation is already done, the latest state is
+         * immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout,
+         * the HTTP/RPC timeout is used. If the server does not support this method, it returns
+         * `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return
+         * the latest state before the specified timeout (including immediately), meaning even an
+         * immediate response is no guarantee that the operation is done.
+         *
+         * Create a request for the method "operations.wait".
+         *
+         * This request holds the parameters needed by the the aiplatform server.  After setting any
+         * optional parameters, call the {@link Wait#execute()} method to invoke the remote operation. <p>
+         * {@link Wait#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+         * must be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name The name of the operation resource to wait on.
+         * @since 1.13
+         */
+        protected Wait(java.lang.String name) {
+          super(Aiplatform.this, "POST", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+          }
+        }
+
+        @Override
+        public Wait set$Xgafv(java.lang.String $Xgafv) {
+          return (Wait) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Wait setAccessToken(java.lang.String accessToken) {
+          return (Wait) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Wait setAlt(java.lang.String alt) {
+          return (Wait) super.setAlt(alt);
+        }
+
+        @Override
+        public Wait setCallback(java.lang.String callback) {
+          return (Wait) super.setCallback(callback);
+        }
+
+        @Override
+        public Wait setFields(java.lang.String fields) {
+          return (Wait) super.setFields(fields);
+        }
+
+        @Override
+        public Wait setKey(java.lang.String key) {
+          return (Wait) super.setKey(key);
+        }
+
+        @Override
+        public Wait setOauthToken(java.lang.String oauthToken) {
+          return (Wait) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Wait setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Wait) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Wait setQuotaUser(java.lang.String quotaUser) {
+          return (Wait) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Wait setUploadType(java.lang.String uploadType) {
+          return (Wait) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Wait setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Wait) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** The name of the operation resource to wait on. */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** The name of the operation resource to wait on.
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** The name of the operation resource to wait on. */
+        public Wait setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^semanticGovernancePolicySets/[^/]+/operations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        /**
+         * The maximum duration to wait before timing out. If left blank, the wait will be at most
+         * the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also
+         * specified, the shorter one will be used.
+         */
+        @com.google.api.client.util.Key
+        private String timeout;
+
+        /** The maximum duration to wait before timing out. If left blank, the wait will be at most the time
+       permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the
+       shorter one will be used.
+         */
+        public String getTimeout() {
+          return timeout;
+        }
+
+        /**
+         * The maximum duration to wait before timing out. If left blank, the wait will be at most
+         * the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also
+         * specified, the shorter one will be used.
+         */
+        public Wait setTimeout(String timeout) {
+          this.timeout = timeout;
+          return this;
+        }
+
+        @Override
+        public Wait set(String parameterName, Object value) {
+          return (Wait) super.set(parameterName, value);
+        }
+      }
+
+    }
+  }
+
+  /**
    * An accessor for creating requests from the ServingProfiles collection.
    *
    * <p>The typical use is:</p>
@@ -264734,546 +271439,6 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         @Override
         public Wait set(String parameterName, Object value) {
           return (Wait) super.set(parameterName, value);
-        }
-      }
-
-    }
-  }
-
-  /**
-   * An accessor for creating requests from the Solvers collection.
-   *
-   * <p>The typical use is:</p>
-   * <pre>
-   *   {@code Aiplatform aiplatform = new Aiplatform(...);}
-   *   {@code Aiplatform.Solvers.List request = aiplatform.solvers().list(parameters ...)}
-   * </pre>
-   *
-   * @return the resource collection
-   */
-  public Solvers solvers() {
-    return new Solvers();
-  }
-
-  /**
-   * The "solvers" collection of methods.
-   */
-  public class Solvers {
-
-    /**
-     * An accessor for creating requests from the Operations collection.
-     *
-     * <p>The typical use is:</p>
-     * <pre>
-     *   {@code Aiplatform aiplatform = new Aiplatform(...);}
-     *   {@code Aiplatform.Operations.List request = aiplatform.operations().list(parameters ...)}
-     * </pre>
-     *
-     * @return the resource collection
-     */
-    public Operations operations() {
-      return new Operations();
-    }
-
-    /**
-     * The "operations" collection of methods.
-     */
-    public class Operations {
-
-      /**
-       * Deletes a long-running operation. This method indicates that the client is no longer interested
-       * in the operation result. It does not cancel the operation. If the server doesn't support this
-       * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
-       *
-       * Create a request for the method "operations.delete".
-       *
-       * This request holds the parameters needed by the aiplatform server.  After setting any optional
-       * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
-       *
-       * @param name The name of the operation resource to be deleted.
-       * @return the request
-       */
-      public Delete delete(java.lang.String name) throws java.io.IOException {
-        Delete result = new Delete(name);
-        initialize(result);
-        return result;
-      }
-
-      public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty> {
-
-        private static final String REST_PATH = "v1beta1/{+name}";
-
-        private final java.util.regex.Pattern NAME_PATTERN =
-            java.util.regex.Pattern.compile("^solvers/[^/]+/operations/[^/]+$");
-
-        /**
-         * Deletes a long-running operation. This method indicates that the client is no longer interested
-         * in the operation result. It does not cancel the operation. If the server doesn't support this
-         * method, it returns `google.rpc.Code.UNIMPLEMENTED`.
-         *
-         * Create a request for the method "operations.delete".
-         *
-         * This request holds the parameters needed by the the aiplatform server.  After setting any
-         * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
-         * <p> {@link
-         * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
-         * be called to initialize this instance immediately after invoking the constructor. </p>
-         *
-         * @param name The name of the operation resource to be deleted.
-         * @since 1.13
-         */
-        protected Delete(java.lang.String name) {
-          super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleProtobufEmpty.class);
-          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
-          if (!getSuppressPatternChecks()) {
-            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                "Parameter name must conform to the pattern " +
-                "^solvers/[^/]+/operations/[^/]+$");
-          }
-        }
-
-        @Override
-        public Delete set$Xgafv(java.lang.String $Xgafv) {
-          return (Delete) super.set$Xgafv($Xgafv);
-        }
-
-        @Override
-        public Delete setAccessToken(java.lang.String accessToken) {
-          return (Delete) super.setAccessToken(accessToken);
-        }
-
-        @Override
-        public Delete setAlt(java.lang.String alt) {
-          return (Delete) super.setAlt(alt);
-        }
-
-        @Override
-        public Delete setCallback(java.lang.String callback) {
-          return (Delete) super.setCallback(callback);
-        }
-
-        @Override
-        public Delete setFields(java.lang.String fields) {
-          return (Delete) super.setFields(fields);
-        }
-
-        @Override
-        public Delete setKey(java.lang.String key) {
-          return (Delete) super.setKey(key);
-        }
-
-        @Override
-        public Delete setOauthToken(java.lang.String oauthToken) {
-          return (Delete) super.setOauthToken(oauthToken);
-        }
-
-        @Override
-        public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
-          return (Delete) super.setPrettyPrint(prettyPrint);
-        }
-
-        @Override
-        public Delete setQuotaUser(java.lang.String quotaUser) {
-          return (Delete) super.setQuotaUser(quotaUser);
-        }
-
-        @Override
-        public Delete setUploadType(java.lang.String uploadType) {
-          return (Delete) super.setUploadType(uploadType);
-        }
-
-        @Override
-        public Delete setUploadProtocol(java.lang.String uploadProtocol) {
-          return (Delete) super.setUploadProtocol(uploadProtocol);
-        }
-
-        /** The name of the operation resource to be deleted. */
-        @com.google.api.client.util.Key
-        private java.lang.String name;
-
-        /** The name of the operation resource to be deleted.
-         */
-        public java.lang.String getName() {
-          return name;
-        }
-
-        /** The name of the operation resource to be deleted. */
-        public Delete setName(java.lang.String name) {
-          if (!getSuppressPatternChecks()) {
-            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                "Parameter name must conform to the pattern " +
-                "^solvers/[^/]+/operations/[^/]+$");
-          }
-          this.name = name;
-          return this;
-        }
-
-        @Override
-        public Delete set(String parameterName, Object value) {
-          return (Delete) super.set(parameterName, value);
-        }
-      }
-      /**
-       * Gets the latest state of a long-running operation. Clients can use this method to poll the
-       * operation result at intervals as recommended by the API service.
-       *
-       * Create a request for the method "operations.get".
-       *
-       * This request holds the parameters needed by the aiplatform server.  After setting any optional
-       * parameters, call the {@link Get#execute()} method to invoke the remote operation.
-       *
-       * @param name The name of the operation resource.
-       * @return the request
-       */
-      public Get get(java.lang.String name) throws java.io.IOException {
-        Get result = new Get(name);
-        initialize(result);
-        return result;
-      }
-
-      public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
-
-        private static final String REST_PATH = "v1beta1/{+name}";
-
-        private final java.util.regex.Pattern NAME_PATTERN =
-            java.util.regex.Pattern.compile("^solvers/[^/]+/operations/[^/]+$");
-
-        /**
-         * Gets the latest state of a long-running operation. Clients can use this method to poll the
-         * operation result at intervals as recommended by the API service.
-         *
-         * Create a request for the method "operations.get".
-         *
-         * This request holds the parameters needed by the the aiplatform server.  After setting any
-         * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
-         * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
-         * must be called to initialize this instance immediately after invoking the constructor. </p>
-         *
-         * @param name The name of the operation resource.
-         * @since 1.13
-         */
-        protected Get(java.lang.String name) {
-          super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
-          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
-          if (!getSuppressPatternChecks()) {
-            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                "Parameter name must conform to the pattern " +
-                "^solvers/[^/]+/operations/[^/]+$");
-          }
-        }
-
-        @Override
-        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
-          return super.executeUsingHead();
-        }
-
-        @Override
-        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
-          return super.buildHttpRequestUsingHead();
-        }
-
-        @Override
-        public Get set$Xgafv(java.lang.String $Xgafv) {
-          return (Get) super.set$Xgafv($Xgafv);
-        }
-
-        @Override
-        public Get setAccessToken(java.lang.String accessToken) {
-          return (Get) super.setAccessToken(accessToken);
-        }
-
-        @Override
-        public Get setAlt(java.lang.String alt) {
-          return (Get) super.setAlt(alt);
-        }
-
-        @Override
-        public Get setCallback(java.lang.String callback) {
-          return (Get) super.setCallback(callback);
-        }
-
-        @Override
-        public Get setFields(java.lang.String fields) {
-          return (Get) super.setFields(fields);
-        }
-
-        @Override
-        public Get setKey(java.lang.String key) {
-          return (Get) super.setKey(key);
-        }
-
-        @Override
-        public Get setOauthToken(java.lang.String oauthToken) {
-          return (Get) super.setOauthToken(oauthToken);
-        }
-
-        @Override
-        public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
-          return (Get) super.setPrettyPrint(prettyPrint);
-        }
-
-        @Override
-        public Get setQuotaUser(java.lang.String quotaUser) {
-          return (Get) super.setQuotaUser(quotaUser);
-        }
-
-        @Override
-        public Get setUploadType(java.lang.String uploadType) {
-          return (Get) super.setUploadType(uploadType);
-        }
-
-        @Override
-        public Get setUploadProtocol(java.lang.String uploadProtocol) {
-          return (Get) super.setUploadProtocol(uploadProtocol);
-        }
-
-        /** The name of the operation resource. */
-        @com.google.api.client.util.Key
-        private java.lang.String name;
-
-        /** The name of the operation resource.
-         */
-        public java.lang.String getName() {
-          return name;
-        }
-
-        /** The name of the operation resource. */
-        public Get setName(java.lang.String name) {
-          if (!getSuppressPatternChecks()) {
-            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                "Parameter name must conform to the pattern " +
-                "^solvers/[^/]+/operations/[^/]+$");
-          }
-          this.name = name;
-          return this;
-        }
-
-        @Override
-        public Get set(String parameterName, Object value) {
-          return (Get) super.set(parameterName, value);
-        }
-      }
-      /**
-       * Lists operations that match the specified filter in the request. If the server doesn't support
-       * this method, it returns `UNIMPLEMENTED`.
-       *
-       * Create a request for the method "operations.list".
-       *
-       * This request holds the parameters needed by the aiplatform server.  After setting any optional
-       * parameters, call the {@link List#execute()} method to invoke the remote operation.
-       *
-       * @param name The name of the operation's parent resource.
-       * @return the request
-       */
-      public List list(java.lang.String name) throws java.io.IOException {
-        List result = new List(name);
-        initialize(result);
-        return result;
-      }
-
-      public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse> {
-
-        private static final String REST_PATH = "v1beta1/{+name}/operations";
-
-        private final java.util.regex.Pattern NAME_PATTERN =
-            java.util.regex.Pattern.compile("^solvers/[^/]+$");
-
-        /**
-         * Lists operations that match the specified filter in the request. If the server doesn't support
-         * this method, it returns `UNIMPLEMENTED`.
-         *
-         * Create a request for the method "operations.list".
-         *
-         * This request holds the parameters needed by the the aiplatform server.  After setting any
-         * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
-         * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
-         * must be called to initialize this instance immediately after invoking the constructor. </p>
-         *
-         * @param name The name of the operation's parent resource.
-         * @since 1.13
-         */
-        protected List(java.lang.String name) {
-          super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningListOperationsResponse.class);
-          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
-          if (!getSuppressPatternChecks()) {
-            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                "Parameter name must conform to the pattern " +
-                "^solvers/[^/]+$");
-          }
-        }
-
-        @Override
-        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
-          return super.executeUsingHead();
-        }
-
-        @Override
-        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
-          return super.buildHttpRequestUsingHead();
-        }
-
-        @Override
-        public List set$Xgafv(java.lang.String $Xgafv) {
-          return (List) super.set$Xgafv($Xgafv);
-        }
-
-        @Override
-        public List setAccessToken(java.lang.String accessToken) {
-          return (List) super.setAccessToken(accessToken);
-        }
-
-        @Override
-        public List setAlt(java.lang.String alt) {
-          return (List) super.setAlt(alt);
-        }
-
-        @Override
-        public List setCallback(java.lang.String callback) {
-          return (List) super.setCallback(callback);
-        }
-
-        @Override
-        public List setFields(java.lang.String fields) {
-          return (List) super.setFields(fields);
-        }
-
-        @Override
-        public List setKey(java.lang.String key) {
-          return (List) super.setKey(key);
-        }
-
-        @Override
-        public List setOauthToken(java.lang.String oauthToken) {
-          return (List) super.setOauthToken(oauthToken);
-        }
-
-        @Override
-        public List setPrettyPrint(java.lang.Boolean prettyPrint) {
-          return (List) super.setPrettyPrint(prettyPrint);
-        }
-
-        @Override
-        public List setQuotaUser(java.lang.String quotaUser) {
-          return (List) super.setQuotaUser(quotaUser);
-        }
-
-        @Override
-        public List setUploadType(java.lang.String uploadType) {
-          return (List) super.setUploadType(uploadType);
-        }
-
-        @Override
-        public List setUploadProtocol(java.lang.String uploadProtocol) {
-          return (List) super.setUploadProtocol(uploadProtocol);
-        }
-
-        /** The name of the operation's parent resource. */
-        @com.google.api.client.util.Key
-        private java.lang.String name;
-
-        /** The name of the operation's parent resource.
-         */
-        public java.lang.String getName() {
-          return name;
-        }
-
-        /** The name of the operation's parent resource. */
-        public List setName(java.lang.String name) {
-          if (!getSuppressPatternChecks()) {
-            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
-                "Parameter name must conform to the pattern " +
-                "^solvers/[^/]+$");
-          }
-          this.name = name;
-          return this;
-        }
-
-        /** The standard list filter. */
-        @com.google.api.client.util.Key
-        private java.lang.String filter;
-
-        /** The standard list filter.
-         */
-        public java.lang.String getFilter() {
-          return filter;
-        }
-
-        /** The standard list filter. */
-        public List setFilter(java.lang.String filter) {
-          this.filter = filter;
-          return this;
-        }
-
-        /** The standard list page size. */
-        @com.google.api.client.util.Key
-        private java.lang.Integer pageSize;
-
-        /** The standard list page size.
-         */
-        public java.lang.Integer getPageSize() {
-          return pageSize;
-        }
-
-        /** The standard list page size. */
-        public List setPageSize(java.lang.Integer pageSize) {
-          this.pageSize = pageSize;
-          return this;
-        }
-
-        /** The standard list page token. */
-        @com.google.api.client.util.Key
-        private java.lang.String pageToken;
-
-        /** The standard list page token.
-         */
-        public java.lang.String getPageToken() {
-          return pageToken;
-        }
-
-        /** The standard list page token. */
-        public List setPageToken(java.lang.String pageToken) {
-          this.pageToken = pageToken;
-          return this;
-        }
-
-        /**
-         * When set to `true`, operations that are reachable are returned as normal, and those that
-         * are unreachable are returned in the ListOperationsResponse.unreachable field. This can
-         * only be `true` when reading across collections. For example, when `parent` is set to
-         * `"projects/example/locations/-"`. This field is not supported by default and will result
-         * in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or
-         * product specific documentation.
-         */
-        @com.google.api.client.util.Key
-        private java.lang.Boolean returnPartialSuccess;
-
-        /** When set to `true`, operations that are reachable are returned as normal, and those that are
-       unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true`
-       when reading across collections. For example, when `parent` is set to
-       `"projects/example/locations/-"`. This field is not supported by default and will result in an
-       `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific
-       documentation.
-         */
-        public java.lang.Boolean getReturnPartialSuccess() {
-          return returnPartialSuccess;
-        }
-
-        /**
-         * When set to `true`, operations that are reachable are returned as normal, and those that
-         * are unreachable are returned in the ListOperationsResponse.unreachable field. This can
-         * only be `true` when reading across collections. For example, when `parent` is set to
-         * `"projects/example/locations/-"`. This field is not supported by default and will result
-         * in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or
-         * product specific documentation.
-         */
-        public List setReturnPartialSuccess(java.lang.Boolean returnPartialSuccess) {
-          this.returnPartialSuccess = returnPartialSuccess;
-          return this;
-        }
-
-        @Override
-        public List set(String parameterName, Object value) {
-          return (List) super.set(parameterName, value);
         }
       }
 

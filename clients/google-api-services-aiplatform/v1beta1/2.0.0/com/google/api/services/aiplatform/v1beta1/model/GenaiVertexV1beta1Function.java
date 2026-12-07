@@ -30,6 +30,13 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiVertexV1beta1Function extends com.google.api.client.json.GenericJson {
 
   /**
+   * If true, the function's loading is deferred.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean deferLoading;
+
+  /**
    * A description of the function.
    * The value may be {@code null}.
    */
@@ -51,6 +58,31 @@ public final class GenaiVertexV1beta1Function extends com.google.api.client.json
    */
   @com.google.api.client.util.Key
   private GenaiVertexV1beta1Value parameters;
+
+  /**
+   * A brief description of the function, shown to the model as a short summary of functions with
+   * `defer_loading` set to true.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String shortDescription;
+
+  /**
+   * If true, the function's loading is deferred.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getDeferLoading() {
+    return deferLoading;
+  }
+
+  /**
+   * If true, the function's loading is deferred.
+   * @param deferLoading deferLoading or {@code null} for none
+   */
+  public GenaiVertexV1beta1Function setDeferLoading(java.lang.Boolean deferLoading) {
+    this.deferLoading = deferLoading;
+    return this;
+  }
 
   /**
    * A description of the function.
@@ -104,6 +136,25 @@ public final class GenaiVertexV1beta1Function extends com.google.api.client.json
    */
   public GenaiVertexV1beta1Function setParameters(GenaiVertexV1beta1Value parameters) {
     this.parameters = parameters;
+    return this;
+  }
+
+  /**
+   * A brief description of the function, shown to the model as a short summary of functions with
+   * `defer_loading` set to true.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getShortDescription() {
+    return shortDescription;
+  }
+
+  /**
+   * A brief description of the function, shown to the model as a short summary of functions with
+   * `defer_loading` set to true.
+   * @param shortDescription shortDescription or {@code null} for none
+   */
+  public GenaiVertexV1beta1Function setShortDescription(java.lang.String shortDescription) {
+    this.shortDescription = shortDescription;
     return this;
   }
 

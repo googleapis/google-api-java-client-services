@@ -45,8 +45,8 @@ public final class GenaiVertexV1Interaction extends com.google.api.client.json.G
 
   /**
    * Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and
-   * decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to
-   * continue decoding.
+   * decoding can be resumed. Input: pass the latest token back unchanged when creating the next
+   * interaction to continue decoding.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -238,8 +238,8 @@ public final class GenaiVertexV1Interaction extends com.google.api.client.json.G
 
   /**
    * Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and
-   * decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to
-   * continue decoding.
+   * decoding can be resumed. Input: pass the latest token back unchanged when creating the next
+   * interaction to continue decoding.
    * @see #decodeContinuationToken()
    * @return value or {@code null} for none
    */
@@ -249,8 +249,8 @@ public final class GenaiVertexV1Interaction extends com.google.api.client.json.G
 
   /**
    * Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and
-   * decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to
-   * continue decoding.
+   * decoding can be resumed. Input: pass the latest token back unchanged when creating the next
+   * interaction to continue decoding.
    * @see #getContinuationToken()
    * @return Base64 decoded value or {@code null} for none
    *
@@ -262,8 +262,8 @@ public final class GenaiVertexV1Interaction extends com.google.api.client.json.G
 
   /**
    * Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and
-   * decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to
-   * continue decoding.
+   * decoding can be resumed. Input: pass the latest token back unchanged when creating the next
+   * interaction to continue decoding.
    * @see #encodeContinuationToken()
    * @param continuationToken continuationToken or {@code null} for none
    */
@@ -274,8 +274,8 @@ public final class GenaiVertexV1Interaction extends com.google.api.client.json.G
 
   /**
    * Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and
-   * decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to
-   * continue decoding.
+   * decoding can be resumed. Input: pass the latest token back unchanged when creating the next
+   * interaction to continue decoding.
    * @see #setContinuationToken()
    *
    * <p>

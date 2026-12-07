@@ -82,6 +82,12 @@ public final class GenaiVertexV1beta1ServerToolResultDelta extends com.google.ap
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GenaiVertexV1beta1ToolSearchResultDelta toolSearchResult;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private GenaiVertexV1beta1UrlContextResultDelta urlContextResult;
 
   /**
@@ -231,6 +237,21 @@ public final class GenaiVertexV1beta1ServerToolResultDelta extends com.google.ap
    */
   public GenaiVertexV1beta1ServerToolResultDelta encodeSignature(byte[] signature) {
     this.signature = com.google.api.client.util.Base64.encodeBase64URLSafeString(signature);
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1beta1ToolSearchResultDelta getToolSearchResult() {
+    return toolSearchResult;
+  }
+
+  /**
+   * @param toolSearchResult toolSearchResult or {@code null} for none
+   */
+  public GenaiVertexV1beta1ServerToolResultDelta setToolSearchResult(GenaiVertexV1beta1ToolSearchResultDelta toolSearchResult) {
+    this.toolSearchResult = toolSearchResult;
     return this;
   }
 

@@ -59,6 +59,13 @@ public final class GoogleCloudAiplatformV1beta1A2ATaskRecordEvent extends com.go
   private java.util.Map<String, java.lang.Object> metadata;
 
   /**
+   * Output only. The sequence number of the task after this event is applied.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long sequenceNumber;
+
+  /**
    * Output only. The time at which the event was created.
    * @return value or {@code null} for none
    */
@@ -125,6 +132,23 @@ public final class GoogleCloudAiplatformV1beta1A2ATaskRecordEvent extends com.go
    */
   public GoogleCloudAiplatformV1beta1A2ATaskRecordEvent setMetadata(java.util.Map<String, java.lang.Object> metadata) {
     this.metadata = metadata;
+    return this;
+  }
+
+  /**
+   * Output only. The sequence number of the task after this event is applied.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSequenceNumber() {
+    return sequenceNumber;
+  }
+
+  /**
+   * Output only. The sequence number of the task after this event is applied.
+   * @param sequenceNumber sequenceNumber or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1A2ATaskRecordEvent setSequenceNumber(java.lang.Long sequenceNumber) {
+    this.sequenceNumber = sequenceNumber;
     return this;
   }
 

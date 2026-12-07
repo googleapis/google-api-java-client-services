@@ -46,6 +46,13 @@ public final class GenaiVertexV1beta1Value extends com.google.api.client.json.Ge
   private GenaiVertexV1beta1Content contentValue;
 
   /**
+   * Represents a function schema (for client-side tool search results).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiVertexV1beta1Function functionValue;
+
+  /**
    * Represents a repeated `Value`.
    * The value may be {@code null}.
    */
@@ -111,6 +118,23 @@ public final class GenaiVertexV1beta1Value extends com.google.api.client.json.Ge
    */
   public GenaiVertexV1beta1Value setContentValue(GenaiVertexV1beta1Content contentValue) {
     this.contentValue = contentValue;
+    return this;
+  }
+
+  /**
+   * Represents a function schema (for client-side tool search results).
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1beta1Function getFunctionValue() {
+    return functionValue;
+  }
+
+  /**
+   * Represents a function schema (for client-side tool search results).
+   * @param functionValue functionValue or {@code null} for none
+   */
+  public GenaiVertexV1beta1Value setFunctionValue(GenaiVertexV1beta1Function functionValue) {
+    this.functionValue = functionValue;
     return this;
   }
 

@@ -86,6 +86,14 @@ public final class GenaiVertexV1beta1Tool extends com.google.api.client.json.Gen
   private GenaiVertexV1beta1Retrieval retrieval;
 
   /**
+   * A tool that allows the model to dynamically search for and load tools into the model’s context
+   * on demand.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiVertexV1beta1ToolSearch toolSearch;
+
+  /**
    * A tool that can be used by the model to fetch URL context.
    * The value may be {@code null}.
    */
@@ -225,6 +233,25 @@ public final class GenaiVertexV1beta1Tool extends com.google.api.client.json.Gen
    */
   public GenaiVertexV1beta1Tool setRetrieval(GenaiVertexV1beta1Retrieval retrieval) {
     this.retrieval = retrieval;
+    return this;
+  }
+
+  /**
+   * A tool that allows the model to dynamically search for and load tools into the model’s context
+   * on demand.
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1beta1ToolSearch getToolSearch() {
+    return toolSearch;
+  }
+
+  /**
+   * A tool that allows the model to dynamically search for and load tools into the model’s context
+   * on demand.
+   * @param toolSearch toolSearch or {@code null} for none
+   */
+  public GenaiVertexV1beta1Tool setToolSearch(GenaiVertexV1beta1ToolSearch toolSearch) {
+    this.toolSearch = toolSearch;
     return this;
   }
 

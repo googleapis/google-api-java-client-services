@@ -51,8 +51,7 @@ public final class GoogleCloudAiplatformV1AgentResource extends com.google.api.c
    * `/k8s/namespaces/{namespace}/apps/deployments/{deployment}` or `/{service}`. For example,
    * `aws_lambda:123456789012:us-east-2:inventory-agent`. * `AGENT_TYPE_OTHER`: a stable identifier
    * for the agent, such as the full resource name of its runtime or its OpenTelemetry
-   * `service.name`. * `CODING_HARNESS`: the agent name its capture plugin reports, such as
-   * `claude_code`.
+   * `service.name`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -103,8 +102,7 @@ public final class GoogleCloudAiplatformV1AgentResource extends com.google.api.c
    * `/k8s/namespaces/{namespace}/apps/deployments/{deployment}` or `/{service}`. For example,
    * `aws_lambda:123456789012:us-east-2:inventory-agent`. * `AGENT_TYPE_OTHER`: a stable identifier
    * for the agent, such as the full resource name of its runtime or its OpenTelemetry
-   * `service.name`. * `CODING_HARNESS`: the agent name its capture plugin reports, such as
-   * `claude_code`.
+   * `service.name`.
    * @return value or {@code null} for none
    */
   public java.lang.String getAgent() {
@@ -133,8 +131,7 @@ public final class GoogleCloudAiplatformV1AgentResource extends com.google.api.c
    * `/k8s/namespaces/{namespace}/apps/deployments/{deployment}` or `/{service}`. For example,
    * `aws_lambda:123456789012:us-east-2:inventory-agent`. * `AGENT_TYPE_OTHER`: a stable identifier
    * for the agent, such as the full resource name of its runtime or its OpenTelemetry
-   * `service.name`. * `CODING_HARNESS`: the agent name its capture plugin reports, such as
-   * `claude_code`.
+   * `service.name`.
    * @param agent agent or {@code null} for none
    */
   public GoogleCloudAiplatformV1AgentResource setAgent(java.lang.String agent) {

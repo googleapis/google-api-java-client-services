@@ -17,8 +17,8 @@
 package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
- * A voice resource representing either a custom voice (created via `CreateVoice`) or a prebuilt
- * system voice (returned by `ListVoices`).
+ * A voice resource representing either a custom voice that you create or a prebuilt system voice
+ * (returned when listing voices).
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -62,8 +62,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   /**
    * Output only. The timestamp at which a custom stored voice (`store = true`) or replicated voice
    * key (`store = false`) expires. For custom stored voices (`store = true`), this expiration time
-   * is extended when the voice is used for speech synthesis or as a `base_voice` in `CreateVoice`.
-   * Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
+   * is extended when the voice is used for speech synthesis or as a `base_voice` when creating
+   * another voice. Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -79,10 +79,10 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   /**
    * Output only. The unique identifier of the voice. * For Google-managed custom voices (`store =
    * true`), this is a generated ID with prefix `voice_` (for example, `voice_abc123def456`). Pass
-   * `voices/{id}` as the `name` in `GetVoice` and `DeleteVoice`, and pass `{id}` directly to
+   * `voices/{id}` as the `name` when getting or deleting the voice, and pass `{id}` directly to
    * `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis. * For
-   * prebuilt catalog voices (`"prebuilt"` returned by `ListVoices`), this is the speaker name (for
-   * example, `Puck` or `Charon`). * Unset when `CreateVoice` is called with `store = false`.
+   * prebuilt catalog voices (`"prebuilt"` returned when listing voices), this is the speaker name
+   * (for example, `Puck` or `Charon`). * Unset when the voice is created with `store = false`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -90,7 +90,7 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. The client-managed voice replication key (with prefix `voicekey_`). Returned only
-   * by `CreateVoice` when `type` is `"replicated"` and `store` is `false`. Pass this key to
+   * when creating a voice with `type` `"replicated"` and `store` `false`. Pass this key to
    * `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis.
    * The value may be {@code null}.
    */
@@ -105,11 +105,10 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   private java.lang.String languageCode;
 
   /**
-   * Optional. The model used to design or replicate the voice. If omitted in `CreateVoice`,
-   * defaults to the latest supported voice design model. Returned in `CreateVoice`, `GetVoice`, and
-   * `ListVoices` responses for custom voices (`"prompted"` and `"replicated"`); unset for
-   * `"prebuilt"` voices. Created voices can be synthesized across any supported TTS synthesis
-   * model.
+   * Optional. The model used to design or replicate the voice. If omitted when creating a voice,
+   * defaults to the latest supported voice design model. Returned when creating, getting, or
+   * listing custom voices (`"prompted"` and `"replicated"`); unset for `"prebuilt"` voices. Created
+   * voices can be synthesized across any supported TTS synthesis model.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -130,9 +129,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   private java.lang.String pitch;
 
   /**
-   * Parameters for prompted voice generation. Required in `CreateVoice` when `type` is
-   * `"prompted"`. Returned in `CreateVoice`, `GetVoice`, and `ListVoices` responses for prompted
-   * voices.
+   * Parameters for prompted voice generation. Required when creating a voice with `type`
+   * `"prompted"`. Returned when creating, getting, or listing prompted voices.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -155,16 +153,16 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. Sample audio (synthesizer prompt audio) generated for a prompted voice. Populated
-   * only in `CreateVoice` and `GetVoice` responses when `type` is `"prompted"`; unset in
-   * `ListVoices` responses and for `"replicated"` or `"prebuilt"` voices.
+   * only when creating or getting a voice with `type` `"prompted"`; unset when listing voices and
+   * for `"replicated"` or `"prebuilt"` voices.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private GenaiVertexV1beta1AudioData sampleAudio;
 
   /**
-   * Required. The type of the voice. In `CreateVoice`, must be `"replicated"` or `"prompted"`. In
-   * `ListVoices` responses, may also be `"prebuilt"`.
+   * Required. The type of the voice. When creating a voice, must be `"replicated"` or `"prompted"`.
+   * When listing voices, may also be `"prebuilt"`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -172,8 +170,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. Token usage statistics for the voice creation request. Populated only in the
-   * response of `CreateVoice` when `type` is `"prompted"`; unset for `"replicated"` and in
-   * `GetVoice` and `ListVoices` responses.
+   * response when creating a voice with `type` `"prompted"`; unset for `"replicated"` and when
+   * getting or listing voices.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -252,8 +250,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   /**
    * Output only. The timestamp at which a custom stored voice (`store = true`) or replicated voice
    * key (`store = false`) expires. For custom stored voices (`store = true`), this expiration time
-   * is extended when the voice is used for speech synthesis or as a `base_voice` in `CreateVoice`.
-   * Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
+   * is extended when the voice is used for speech synthesis or as a `base_voice` when creating
+   * another voice. Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
    * @return value or {@code null} for none
    */
   public String getExpireTime() {
@@ -263,8 +261,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   /**
    * Output only. The timestamp at which a custom stored voice (`store = true`) or replicated voice
    * key (`store = false`) expires. For custom stored voices (`store = true`), this expiration time
-   * is extended when the voice is used for speech synthesis or as a `base_voice` in `CreateVoice`.
-   * Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
+   * is extended when the voice is used for speech synthesis or as a `base_voice` when creating
+   * another voice. Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire.
    * @param expireTime expireTime or {@code null} for none
    */
   public GenaiVertexV1beta1Voice setExpireTime(String expireTime) {
@@ -292,10 +290,10 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   /**
    * Output only. The unique identifier of the voice. * For Google-managed custom voices (`store =
    * true`), this is a generated ID with prefix `voice_` (for example, `voice_abc123def456`). Pass
-   * `voices/{id}` as the `name` in `GetVoice` and `DeleteVoice`, and pass `{id}` directly to
+   * `voices/{id}` as the `name` when getting or deleting the voice, and pass `{id}` directly to
    * `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis. * For
-   * prebuilt catalog voices (`"prebuilt"` returned by `ListVoices`), this is the speaker name (for
-   * example, `Puck` or `Charon`). * Unset when `CreateVoice` is called with `store = false`.
+   * prebuilt catalog voices (`"prebuilt"` returned when listing voices), this is the speaker name
+   * (for example, `Puck` or `Charon`). * Unset when the voice is created with `store = false`.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -305,10 +303,10 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   /**
    * Output only. The unique identifier of the voice. * For Google-managed custom voices (`store =
    * true`), this is a generated ID with prefix `voice_` (for example, `voice_abc123def456`). Pass
-   * `voices/{id}` as the `name` in `GetVoice` and `DeleteVoice`, and pass `{id}` directly to
+   * `voices/{id}` as the `name` when getting or deleting the voice, and pass `{id}` directly to
    * `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis. * For
-   * prebuilt catalog voices (`"prebuilt"` returned by `ListVoices`), this is the speaker name (for
-   * example, `Puck` or `Charon`). * Unset when `CreateVoice` is called with `store = false`.
+   * prebuilt catalog voices (`"prebuilt"` returned when listing voices), this is the speaker name
+   * (for example, `Puck` or `Charon`). * Unset when the voice is created with `store = false`.
    * @param id id or {@code null} for none
    */
   public GenaiVertexV1beta1Voice setId(java.lang.String id) {
@@ -318,7 +316,7 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. The client-managed voice replication key (with prefix `voicekey_`). Returned only
-   * by `CreateVoice` when `type` is `"replicated"` and `store` is `false`. Pass this key to
+   * when creating a voice with `type` `"replicated"` and `store` `false`. Pass this key to
    * `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis.
    * @return value or {@code null} for none
    */
@@ -328,7 +326,7 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. The client-managed voice replication key (with prefix `voicekey_`). Returned only
-   * by `CreateVoice` when `type` is `"replicated"` and `store` is `false`. Pass this key to
+   * when creating a voice with `type` `"replicated"` and `store` `false`. Pass this key to
    * `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis.
    * @param key key or {@code null} for none
    */
@@ -355,11 +353,10 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   }
 
   /**
-   * Optional. The model used to design or replicate the voice. If omitted in `CreateVoice`,
-   * defaults to the latest supported voice design model. Returned in `CreateVoice`, `GetVoice`, and
-   * `ListVoices` responses for custom voices (`"prompted"` and `"replicated"`); unset for
-   * `"prebuilt"` voices. Created voices can be synthesized across any supported TTS synthesis
-   * model.
+   * Optional. The model used to design or replicate the voice. If omitted when creating a voice,
+   * defaults to the latest supported voice design model. Returned when creating, getting, or
+   * listing custom voices (`"prompted"` and `"replicated"`); unset for `"prebuilt"` voices. Created
+   * voices can be synthesized across any supported TTS synthesis model.
    * @return value or {@code null} for none
    */
   public java.lang.String getModel() {
@@ -367,11 +364,10 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   }
 
   /**
-   * Optional. The model used to design or replicate the voice. If omitted in `CreateVoice`,
-   * defaults to the latest supported voice design model. Returned in `CreateVoice`, `GetVoice`, and
-   * `ListVoices` responses for custom voices (`"prompted"` and `"replicated"`); unset for
-   * `"prebuilt"` voices. Created voices can be synthesized across any supported TTS synthesis
-   * model.
+   * Optional. The model used to design or replicate the voice. If omitted when creating a voice,
+   * defaults to the latest supported voice design model. Returned when creating, getting, or
+   * listing custom voices (`"prompted"` and `"replicated"`); unset for `"prebuilt"` voices. Created
+   * voices can be synthesized across any supported TTS synthesis model.
    * @param model model or {@code null} for none
    */
   public GenaiVertexV1beta1Voice setModel(java.lang.String model) {
@@ -414,9 +410,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   }
 
   /**
-   * Parameters for prompted voice generation. Required in `CreateVoice` when `type` is
-   * `"prompted"`. Returned in `CreateVoice`, `GetVoice`, and `ListVoices` responses for prompted
-   * voices.
+   * Parameters for prompted voice generation. Required when creating a voice with `type`
+   * `"prompted"`. Returned when creating, getting, or listing prompted voices.
    * @return value or {@code null} for none
    */
   public GenaiVertexV1beta1VoicePromptedVoice getPrompted() {
@@ -424,9 +419,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   }
 
   /**
-   * Parameters for prompted voice generation. Required in `CreateVoice` when `type` is
-   * `"prompted"`. Returned in `CreateVoice`, `GetVoice`, and `ListVoices` responses for prompted
-   * voices.
+   * Parameters for prompted voice generation. Required when creating a voice with `type`
+   * `"prompted"`. Returned when creating, getting, or listing prompted voices.
    * @param prompted prompted or {@code null} for none
    */
   public GenaiVertexV1beta1Voice setPrompted(GenaiVertexV1beta1VoicePromptedVoice prompted) {
@@ -472,8 +466,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. Sample audio (synthesizer prompt audio) generated for a prompted voice. Populated
-   * only in `CreateVoice` and `GetVoice` responses when `type` is `"prompted"`; unset in
-   * `ListVoices` responses and for `"replicated"` or `"prebuilt"` voices.
+   * only when creating or getting a voice with `type` `"prompted"`; unset when listing voices and
+   * for `"replicated"` or `"prebuilt"` voices.
    * @return value or {@code null} for none
    */
   public GenaiVertexV1beta1AudioData getSampleAudio() {
@@ -482,8 +476,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. Sample audio (synthesizer prompt audio) generated for a prompted voice. Populated
-   * only in `CreateVoice` and `GetVoice` responses when `type` is `"prompted"`; unset in
-   * `ListVoices` responses and for `"replicated"` or `"prebuilt"` voices.
+   * only when creating or getting a voice with `type` `"prompted"`; unset when listing voices and
+   * for `"replicated"` or `"prebuilt"` voices.
    * @param sampleAudio sampleAudio or {@code null} for none
    */
   public GenaiVertexV1beta1Voice setSampleAudio(GenaiVertexV1beta1AudioData sampleAudio) {
@@ -492,8 +486,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   }
 
   /**
-   * Required. The type of the voice. In `CreateVoice`, must be `"replicated"` or `"prompted"`. In
-   * `ListVoices` responses, may also be `"prebuilt"`.
+   * Required. The type of the voice. When creating a voice, must be `"replicated"` or `"prompted"`.
+   * When listing voices, may also be `"prebuilt"`.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -501,8 +495,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
   }
 
   /**
-   * Required. The type of the voice. In `CreateVoice`, must be `"replicated"` or `"prompted"`. In
-   * `ListVoices` responses, may also be `"prebuilt"`.
+   * Required. The type of the voice. When creating a voice, must be `"replicated"` or `"prompted"`.
+   * When listing voices, may also be `"prebuilt"`.
    * @param type type or {@code null} for none
    */
   public GenaiVertexV1beta1Voice setType(java.lang.String type) {
@@ -512,8 +506,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. Token usage statistics for the voice creation request. Populated only in the
-   * response of `CreateVoice` when `type` is `"prompted"`; unset for `"replicated"` and in
-   * `GetVoice` and `ListVoices` responses.
+   * response when creating a voice with `type` `"prompted"`; unset for `"replicated"` and when
+   * getting or listing voices.
    * @return value or {@code null} for none
    */
   public GenaiVertexV1beta1InteractionUsage getUsage() {
@@ -522,8 +516,8 @@ public final class GenaiVertexV1beta1Voice extends com.google.api.client.json.Ge
 
   /**
    * Output only. Token usage statistics for the voice creation request. Populated only in the
-   * response of `CreateVoice` when `type` is `"prompted"`; unset for `"replicated"` and in
-   * `GetVoice` and `ListVoices` responses.
+   * response when creating a voice with `type` `"prompted"`; unset for `"replicated"` and when
+   * getting or listing voices.
    * @param usage usage or {@code null} for none
    */
   public GenaiVertexV1beta1Voice setUsage(GenaiVertexV1beta1InteractionUsage usage) {

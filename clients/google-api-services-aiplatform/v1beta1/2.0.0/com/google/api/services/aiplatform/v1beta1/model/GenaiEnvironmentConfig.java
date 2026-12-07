@@ -46,7 +46,8 @@ public final class GenaiEnvironmentConfig extends com.google.api.client.json.Gen
 
   /**
    * Optional. The environment ID for the interaction. If specified, the request will update the
-   * existing environment instead of creating a new one.
+   * existing environment instead of creating a new one; creation-only fields (`env` and `sources`)
+   * cannot be updated when resuming an existing environment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -126,7 +127,8 @@ public final class GenaiEnvironmentConfig extends com.google.api.client.json.Gen
 
   /**
    * Optional. The environment ID for the interaction. If specified, the request will update the
-   * existing environment instead of creating a new one.
+   * existing environment instead of creating a new one; creation-only fields (`env` and `sources`)
+   * cannot be updated when resuming an existing environment.
    * @return value or {@code null} for none
    */
   public java.lang.String getEnvironmentId() {
@@ -135,7 +137,8 @@ public final class GenaiEnvironmentConfig extends com.google.api.client.json.Gen
 
   /**
    * Optional. The environment ID for the interaction. If specified, the request will update the
-   * existing environment instead of creating a new one.
+   * existing environment instead of creating a new one; creation-only fields (`env` and `sources`)
+   * cannot be updated when resuming an existing environment.
    * @param environmentId environmentId or {@code null} for none
    */
   public GenaiEnvironmentConfig setEnvironmentId(java.lang.String environmentId) {

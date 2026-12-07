@@ -194,7 +194,8 @@ public final class ComputeEngineTargetDefaults extends com.google.api.client.jso
   private java.lang.Boolean secureBoot;
 
   /**
-   * Optional. The service account to associate the VM with.
+   * Optional. The service account to associate the VM with. The caller must have the
+   * `iam.serviceAccounts.actAs` permission on this service account.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -610,7 +611,8 @@ public final class ComputeEngineTargetDefaults extends com.google.api.client.jso
   }
 
   /**
-   * Optional. The service account to associate the VM with.
+   * Optional. The service account to associate the VM with. The caller must have the
+   * `iam.serviceAccounts.actAs` permission on this service account.
    * @return value or {@code null} for none
    */
   public java.lang.String getServiceAccount() {
@@ -618,7 +620,8 @@ public final class ComputeEngineTargetDefaults extends com.google.api.client.jso
   }
 
   /**
-   * Optional. The service account to associate the VM with.
+   * Optional. The service account to associate the VM with. The caller must have the
+   * `iam.serviceAccounts.actAs` permission on this service account.
    * @param serviceAccount serviceAccount or {@code null} for none
    */
   public ComputeEngineTargetDefaults setServiceAccount(java.lang.String serviceAccount) {

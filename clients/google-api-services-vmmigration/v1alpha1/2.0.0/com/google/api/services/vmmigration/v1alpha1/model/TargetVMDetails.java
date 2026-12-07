@@ -157,7 +157,8 @@ public final class TargetVMDetails extends com.google.api.client.json.GenericJso
   private java.lang.Boolean secureBoot;
 
   /**
-   * The service account to associate the VM with.
+   * The service account to associate the VM with. The caller must have the
+   * `iam.serviceAccounts.actAs` permission on this service account.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -479,7 +480,8 @@ public final class TargetVMDetails extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The service account to associate the VM with.
+   * The service account to associate the VM with. The caller must have the
+   * `iam.serviceAccounts.actAs` permission on this service account.
    * @return value or {@code null} for none
    */
   public java.lang.String getServiceAccount() {
@@ -487,7 +489,8 @@ public final class TargetVMDetails extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The service account to associate the VM with.
+   * The service account to associate the VM with. The caller must have the
+   * `iam.serviceAccounts.actAs` permission on this service account.
    * @param serviceAccount serviceAccount or {@code null} for none
    */
   public TargetVMDetails setServiceAccount(java.lang.String serviceAccount) {

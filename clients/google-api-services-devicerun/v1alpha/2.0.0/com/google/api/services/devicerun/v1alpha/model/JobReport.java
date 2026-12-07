@@ -30,7 +30,9 @@ package com.google.api.services.devicerun.v1alpha.model;
 public final class JobReport extends com.google.api.client.json.GenericJson {
 
   /**
-   * Output only. The display_name set by users in the JobConfig.
+   * Output only. The display name of the job, which is unique within the session. It is the
+   * display_name set by users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the
+   * position of the job in the session if it is not set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,7 +108,9 @@ public final class JobReport extends com.google.api.client.json.GenericJson {
   private java.util.List<Warning> warnings;
 
   /**
-   * Output only. The display_name set by users in the JobConfig.
+   * Output only. The display name of the job, which is unique within the session. It is the
+   * display_name set by users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the
+   * position of the job in the session if it is not set.
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayName() {
@@ -114,7 +118,9 @@ public final class JobReport extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The display_name set by users in the JobConfig.
+   * Output only. The display name of the job, which is unique within the session. It is the
+   * display_name set by users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the
+   * position of the job in the session if it is not set.
    * @param displayName displayName or {@code null} for none
    */
   public JobReport setDisplayName(java.lang.String displayName) {

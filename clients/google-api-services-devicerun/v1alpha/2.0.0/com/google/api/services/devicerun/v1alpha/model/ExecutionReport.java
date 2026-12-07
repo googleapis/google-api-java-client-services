@@ -30,7 +30,10 @@ package com.google.api.services.devicerun.v1alpha.model;
 public final class ExecutionReport extends com.google.api.client.json.GenericJson {
 
   /**
-   * Output only. The display_name set by users in the ExecutionConfig.
+   * Output only. The display name of the execution, e.g. `execution-000` or
+   * `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and
+   * the retry attempt of the execution, and is also the name of the execution directory in the
+   * output directory if set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -86,7 +89,10 @@ public final class ExecutionReport extends com.google.api.client.json.GenericJso
   private java.util.List<Warning> warnings;
 
   /**
-   * Output only. The display_name set by users in the ExecutionConfig.
+   * Output only. The display name of the execution, e.g. `execution-000` or
+   * `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and
+   * the retry attempt of the execution, and is also the name of the execution directory in the
+   * output directory if set.
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayName() {
@@ -94,7 +100,10 @@ public final class ExecutionReport extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * Output only. The display_name set by users in the ExecutionConfig.
+   * Output only. The display name of the execution, e.g. `execution-000` or
+   * `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and
+   * the retry attempt of the execution, and is also the name of the execution directory in the
+   * output directory if set.
    * @param displayName displayName or {@code null} for none
    */
   public ExecutionReport setDisplayName(java.lang.String displayName) {

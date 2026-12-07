@@ -5459,7 +5459,8 @@ public class BigQueryReservation extends com.google.api.client.googleapis.servic
             }
           }
           /**
-           * Updates an existing assignment. Only the `priority` field can be updated.
+           * Updates an existing assignment. You can update only the `scheduling_policy` field on scheduling
+           * policy assignments.
            *
            * Create a request for the method "assignments.patch".
            *
@@ -5487,7 +5488,8 @@ public class BigQueryReservation extends com.google.api.client.googleapis.servic
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/reservations/[^/]+/assignments/[^/]+$");
 
             /**
-             * Updates an existing assignment. Only the `priority` field can be updated.
+             * Updates an existing assignment. You can update only the `scheduling_policy` field on scheduling
+             * policy assignments.
              *
              * Create a request for the method "assignments.patch".
              *

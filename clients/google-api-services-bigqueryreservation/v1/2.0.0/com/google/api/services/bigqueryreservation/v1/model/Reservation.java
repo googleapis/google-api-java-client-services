@@ -63,6 +63,13 @@ public final class Reservation extends com.google.api.client.json.GenericJson {
   private java.lang.String edition;
 
   /**
+   * Output only. Information about the most recent failover operation on this reservation.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private FailoverEvent failoverEvent;
+
+  /**
    * Optional. If false, any query or pipeline job using this reservation will use idle slots from
    * other reservations within the same admin project. If true, a query or pipeline job using this
    * reservation will execute with the slot capacity specified in the slot_capacity field at most.
@@ -304,6 +311,23 @@ public final class Reservation extends com.google.api.client.json.GenericJson {
    */
   public Reservation setEdition(java.lang.String edition) {
     this.edition = edition;
+    return this;
+  }
+
+  /**
+   * Output only. Information about the most recent failover operation on this reservation.
+   * @return value or {@code null} for none
+   */
+  public FailoverEvent getFailoverEvent() {
+    return failoverEvent;
+  }
+
+  /**
+   * Output only. Information about the most recent failover operation on this reservation.
+   * @param failoverEvent failoverEvent or {@code null} for none
+   */
+  public Reservation setFailoverEvent(FailoverEvent failoverEvent) {
+    this.failoverEvent = failoverEvent;
     return this;
   }
 

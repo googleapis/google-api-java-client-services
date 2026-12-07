@@ -129,10 +129,11 @@ public final class GoogleCloudAiplatformV1beta1Task extends com.google.api.clien
   /**
    * Output only. Lineage group key: the root of this task's tree, materialized from
    * `parent_task_id` (a root task's own short-form name). Same short form, and for the same reason,
-   * as `parent_task_id`. One `ListTasks(filter: "root_task_id=")` returns the whole tree as a flat,
-   * paginated collection, instead of a level-by-level walk that costs one round trip per depth. The
-   * client reassembles the tree from `parent_task_id`; a page may therefore contain a task whose
-   * parent lands on a later page.
+   * as `parent_task_id`. One `ListTasks(filter: "root_task_id=")` returns all descendants of the
+   * root task at any depth as a flat, paginated collection (excluding the root task itself,
+   * matching `parent_task`), instead of a level-by-level walk that costs one round trip per depth.
+   * The client reassembles the tree from `parent_task_id`; a page may therefore contain a task
+   * whose parent lands on a later page.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -394,10 +395,11 @@ public final class GoogleCloudAiplatformV1beta1Task extends com.google.api.clien
   /**
    * Output only. Lineage group key: the root of this task's tree, materialized from
    * `parent_task_id` (a root task's own short-form name). Same short form, and for the same reason,
-   * as `parent_task_id`. One `ListTasks(filter: "root_task_id=")` returns the whole tree as a flat,
-   * paginated collection, instead of a level-by-level walk that costs one round trip per depth. The
-   * client reassembles the tree from `parent_task_id`; a page may therefore contain a task whose
-   * parent lands on a later page.
+   * as `parent_task_id`. One `ListTasks(filter: "root_task_id=")` returns all descendants of the
+   * root task at any depth as a flat, paginated collection (excluding the root task itself,
+   * matching `parent_task`), instead of a level-by-level walk that costs one round trip per depth.
+   * The client reassembles the tree from `parent_task_id`; a page may therefore contain a task
+   * whose parent lands on a later page.
    * @return value or {@code null} for none
    */
   public java.lang.String getRootTaskId() {
@@ -407,10 +409,11 @@ public final class GoogleCloudAiplatformV1beta1Task extends com.google.api.clien
   /**
    * Output only. Lineage group key: the root of this task's tree, materialized from
    * `parent_task_id` (a root task's own short-form name). Same short form, and for the same reason,
-   * as `parent_task_id`. One `ListTasks(filter: "root_task_id=")` returns the whole tree as a flat,
-   * paginated collection, instead of a level-by-level walk that costs one round trip per depth. The
-   * client reassembles the tree from `parent_task_id`; a page may therefore contain a task whose
-   * parent lands on a later page.
+   * as `parent_task_id`. One `ListTasks(filter: "root_task_id=")` returns all descendants of the
+   * root task at any depth as a flat, paginated collection (excluding the root task itself,
+   * matching `parent_task`), instead of a level-by-level walk that costs one round trip per depth.
+   * The client reassembles the tree from `parent_task_id`; a page may therefore contain a task
+   * whose parent lands on a later page.
    * @param rootTaskId rootTaskId or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1Task setRootTaskId(java.lang.String rootTaskId) {

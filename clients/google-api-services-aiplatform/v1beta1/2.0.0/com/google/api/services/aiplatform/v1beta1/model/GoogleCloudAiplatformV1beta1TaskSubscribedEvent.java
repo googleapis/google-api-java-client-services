@@ -57,6 +57,14 @@ public final class GoogleCloudAiplatformV1beta1TaskSubscribedEvent extends com.g
   private java.lang.String status;
 
   /**
+   * Output only. Machine-readable reason and details for why the task is in `status` (e.g.
+   * `SUSPENDED`), when `status` alone is not enough to act on.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1TaskStatusDetail statusDetail;
+
+  /**
    * The client identifier bound to this stream connection (either echoed from SubscribeTaskEvent or
    * server-generated). Use this ID in subsequent SubscribeTaskEvent messages to maintain sequence
    * continuity.
@@ -116,6 +124,25 @@ public final class GoogleCloudAiplatformV1beta1TaskSubscribedEvent extends com.g
    */
   public GoogleCloudAiplatformV1beta1TaskSubscribedEvent setStatus(java.lang.String status) {
     this.status = status;
+    return this;
+  }
+
+  /**
+   * Output only. Machine-readable reason and details for why the task is in `status` (e.g.
+   * `SUSPENDED`), when `status` alone is not enough to act on.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskStatusDetail getStatusDetail() {
+    return statusDetail;
+  }
+
+  /**
+   * Output only. Machine-readable reason and details for why the task is in `status` (e.g.
+   * `SUSPENDED`), when `status` alone is not enough to act on.
+   * @param statusDetail statusDetail or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskSubscribedEvent setStatusDetail(GoogleCloudAiplatformV1beta1TaskStatusDetail statusDetail) {
+    this.statusDetail = statusDetail;
     return this;
   }
 

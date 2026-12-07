@@ -31,6 +31,16 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1TaskSpec extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Enables the task to utilize a browser-based environment. By setting this field, the
+   * client must also specify the server side `environment` field in the `environment_config` so
+   * that environment provides the browser capability. Setting this field also provides the agent
+   * with enhanced capabilities in navigating such an environment.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1BrowserUse browserUse;
+
+  /**
    * Optional. Optional holistic budget caps metered across the entire task lifetime.
    * The value may be {@code null}.
    */
@@ -151,6 +161,29 @@ public final class GoogleCloudAiplatformV1beta1TaskSpec extends com.google.api.c
    */
   @com.google.api.client.util.Key
   private java.lang.String systemInstruction;
+
+  /**
+   * Optional. Enables the task to utilize a browser-based environment. By setting this field, the
+   * client must also specify the server side `environment` field in the `environment_config` so
+   * that environment provides the browser capability. Setting this field also provides the agent
+   * with enhanced capabilities in navigating such an environment.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1BrowserUse getBrowserUse() {
+    return browserUse;
+  }
+
+  /**
+   * Optional. Enables the task to utilize a browser-based environment. By setting this field, the
+   * client must also specify the server side `environment` field in the `environment_config` so
+   * that environment provides the browser capability. Setting this field also provides the agent
+   * with enhanced capabilities in navigating such an environment.
+   * @param browserUse browserUse or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskSpec setBrowserUse(GoogleCloudAiplatformV1beta1BrowserUse browserUse) {
+    this.browserUse = browserUse;
+    return this;
+  }
 
   /**
    * Optional. Optional holistic budget caps metered across the entire task lifetime.

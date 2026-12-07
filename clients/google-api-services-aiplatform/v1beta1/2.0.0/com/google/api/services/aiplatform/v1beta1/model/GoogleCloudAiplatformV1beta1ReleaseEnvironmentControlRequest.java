@@ -17,7 +17,7 @@
 package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
- * Runtime operation information for SolverService.CreateSolver.
+ * Request for TaskService.ReleaseEnvironmentControl.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -27,40 +27,40 @@ package com.google.api.services.aiplatform.v1beta1.model;
  * @author Google, Inc.
  */
 @SuppressWarnings("javadoc")
-public final class GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata extends com.google.api.client.json.GenericJson {
+public final class GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest extends com.google.api.client.json.GenericJson {
 
   /**
-   * The generic operation information.
+   * Required. The connection that holds the browser, as passed to AcquireEnvironmentControl.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata;
+  private java.lang.String connectionId;
 
   /**
-   * The generic operation information.
+   * Required. The connection that holds the browser, as passed to AcquireEnvironmentControl.
    * @return value or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1GenericOperationMetadata getGenericMetadata() {
-    return genericMetadata;
+  public java.lang.String getConnectionId() {
+    return connectionId;
   }
 
   /**
-   * The generic operation information.
-   * @param genericMetadata genericMetadata or {@code null} for none
+   * Required. The connection that holds the browser, as passed to AcquireEnvironmentControl.
+   * @param connectionId connectionId or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata setGenericMetadata(GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata) {
-    this.genericMetadata = genericMetadata;
+  public GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest setConnectionId(java.lang.String connectionId) {
+    this.connectionId = connectionId;
     return this;
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata set(String fieldName, Object value) {
-    return (GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata) super.set(fieldName, value);
+  public GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest set(String fieldName, Object value) {
+    return (GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest) super.set(fieldName, value);
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata clone() {
-    return (GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata) super.clone();
+  public GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest clone() {
+    return (GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest) super.clone();
   }
 
 }

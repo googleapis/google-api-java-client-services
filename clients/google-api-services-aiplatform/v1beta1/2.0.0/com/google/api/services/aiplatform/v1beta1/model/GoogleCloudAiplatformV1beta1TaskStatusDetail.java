@@ -33,7 +33,7 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1TaskStatusDetail extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional human-readable explanation, so a surface can render something without its own
+   * Optional. Human-readable explanation, so a surface can render something without its own
    * StatusReason -> string table. Not localized; clients needing localization should render from
    * `reason` instead. Not a `google.rpc.Status`: RPC codes do not map onto lifecycle states, and
    * `TaskOutcome.status` already covers terminal failures.
@@ -43,15 +43,15 @@ public final class GoogleCloudAiplatformV1beta1TaskStatusDetail extends com.goog
   private java.lang.String detail;
 
   /**
-   * Machine-readable reason. Clients switch on this to pick a recovery affordance (upsell CTA,
-   * admin contact, retry).
+   * Optional. Machine-readable reason. Clients switch on this to pick a recovery affordance (upsell
+   * CTA, admin contact, retry).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String reason;
 
   /**
-   * Optional human-readable explanation, so a surface can render something without its own
+   * Optional. Human-readable explanation, so a surface can render something without its own
    * StatusReason -> string table. Not localized; clients needing localization should render from
    * `reason` instead. Not a `google.rpc.Status`: RPC codes do not map onto lifecycle states, and
    * `TaskOutcome.status` already covers terminal failures.
@@ -62,7 +62,7 @@ public final class GoogleCloudAiplatformV1beta1TaskStatusDetail extends com.goog
   }
 
   /**
-   * Optional human-readable explanation, so a surface can render something without its own
+   * Optional. Human-readable explanation, so a surface can render something without its own
    * StatusReason -> string table. Not localized; clients needing localization should render from
    * `reason` instead. Not a `google.rpc.Status`: RPC codes do not map onto lifecycle states, and
    * `TaskOutcome.status` already covers terminal failures.
@@ -74,8 +74,8 @@ public final class GoogleCloudAiplatformV1beta1TaskStatusDetail extends com.goog
   }
 
   /**
-   * Machine-readable reason. Clients switch on this to pick a recovery affordance (upsell CTA,
-   * admin contact, retry).
+   * Optional. Machine-readable reason. Clients switch on this to pick a recovery affordance (upsell
+   * CTA, admin contact, retry).
    * @return value or {@code null} for none
    */
   public java.lang.String getReason() {
@@ -83,8 +83,8 @@ public final class GoogleCloudAiplatformV1beta1TaskStatusDetail extends com.goog
   }
 
   /**
-   * Machine-readable reason. Clients switch on this to pick a recovery affordance (upsell CTA,
-   * admin contact, retry).
+   * Optional. Machine-readable reason. Clients switch on this to pick a recovery affordance (upsell
+   * CTA, admin contact, retry).
    * @param reason reason or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskStatusDetail setReason(java.lang.String reason) {

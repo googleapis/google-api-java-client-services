@@ -17,7 +17,7 @@
 package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
- * Runtime operation information for SolverService.DeploySolver.
+ * Response for TaskService.FetchEnvironmentIceConfig.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -27,40 +27,40 @@ package com.google.api.services.aiplatform.v1beta1.model;
  * @author Google, Inc.
  */
 @SuppressWarnings("javadoc")
-public final class GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata extends com.google.api.client.json.GenericJson {
+public final class GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse extends com.google.api.client.json.GenericJson {
 
   /**
-   * The generic operation information.
+   * The servers to pass to the client's RTCPeerConnection as `iceServers`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata;
+  private java.util.List<GoogleCloudAiplatformV1beta1IceServer> iceServers;
 
   /**
-   * The generic operation information.
+   * The servers to pass to the client's RTCPeerConnection as `iceServers`.
    * @return value or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1GenericOperationMetadata getGenericMetadata() {
-    return genericMetadata;
+  public java.util.List<GoogleCloudAiplatformV1beta1IceServer> getIceServers() {
+    return iceServers;
   }
 
   /**
-   * The generic operation information.
-   * @param genericMetadata genericMetadata or {@code null} for none
+   * The servers to pass to the client's RTCPeerConnection as `iceServers`.
+   * @param iceServers iceServers or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata setGenericMetadata(GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata) {
-    this.genericMetadata = genericMetadata;
+  public GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse setIceServers(java.util.List<GoogleCloudAiplatformV1beta1IceServer> iceServers) {
+    this.iceServers = iceServers;
     return this;
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata set(String fieldName, Object value) {
-    return (GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata) super.set(fieldName, value);
+  public GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse set(String fieldName, Object value) {
+    return (GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse) super.set(fieldName, value);
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata clone() {
-    return (GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata) super.clone();
+  public GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse clone() {
+    return (GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse) super.clone();
   }
 
 }

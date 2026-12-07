@@ -68,6 +68,14 @@ public final class GoogleCloudAiplatformV1beta1EvaluationResult extends com.goog
   private java.lang.String evaluationRun;
 
   /**
+   * Output only. The Harbor task that was run. Set for results of evaluation runs over HARBOR_TASK
+   * items.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1HarborTask harborTask;
+
+  /**
    * Optional. Metadata about the evaluation result.
    * The value may be {@code null}.
    */
@@ -161,6 +169,25 @@ public final class GoogleCloudAiplatformV1beta1EvaluationResult extends com.goog
    */
   public GoogleCloudAiplatformV1beta1EvaluationResult setEvaluationRun(java.lang.String evaluationRun) {
     this.evaluationRun = evaluationRun;
+    return this;
+  }
+
+  /**
+   * Output only. The Harbor task that was run. Set for results of evaluation runs over HARBOR_TASK
+   * items.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1HarborTask getHarborTask() {
+    return harborTask;
+  }
+
+  /**
+   * Output only. The Harbor task that was run. Set for results of evaluation runs over HARBOR_TASK
+   * items.
+   * @param harborTask harborTask or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1EvaluationResult setHarborTask(GoogleCloudAiplatformV1beta1HarborTask harborTask) {
+    this.harborTask = harborTask;
     return this;
   }
 

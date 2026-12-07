@@ -30,15 +30,20 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1EvaluateInstancesRequest extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. Allows judge model calls to be made in a region other than the request location. The
-   * service picks the region for each judge model call as follows: 1. If this flag is true and the
-   * model is a fully-qualified publisher model name
-   * (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}`), the call is
-   * made in `{location}`. 2. If this flag is true and the model is given by ID only, or is chosen
-   * by the service (for example, for predefined metrics), the call is made in the model family's
-   * default location: `global` for Gemini models, or a fixed regional endpoint for supported
-   * partner models. 3. Otherwise, the call is made in the request location. Without this flag, the
-   * location in a fully-qualified model name is ignored.
+   * Optional. Allows judge models to be called outside the data residency jurisdiction of the
+   * request location (for example, on the `global` endpoint). A jurisdiction is the boundary ML
+   * processing is guaranteed to stay in, such as the US for `us-central1`. The service picks where
+   * to call each judge model as follows: 1. Fully-qualified model name
+   * (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` or
+   * `projects/{project}/locations/{location}/endpoints/{endpoint}`): called in `{location}`. If
+   * `{location}` is outside the request location's jurisdiction, this flag must be true or the
+   * request fails. 2. Gemini model given by ID, or chosen by the service (for example, for
+   * predefined metrics): called in the request location. If the model isn't served there, it's
+   * called on the jurisdiction's multi-region endpoint (`us` for `us-*` regions). If it isn't
+   * served in the jurisdiction either, it's called on the `global` endpoint when this flag is true;
+   * otherwise the request fails. 3. Partner model given by ID: called in the model's default
+   * region. If that region is outside the request location's jurisdiction, this flag must be true
+   * or the request fails.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -311,15 +316,20 @@ public final class GoogleCloudAiplatformV1beta1EvaluateInstancesRequest extends 
   private GoogleCloudAiplatformV1beta1TrajectorySingleToolUseInput trajectorySingleToolUseInput;
 
   /**
-   * Optional. Allows judge model calls to be made in a region other than the request location. The
-   * service picks the region for each judge model call as follows: 1. If this flag is true and the
-   * model is a fully-qualified publisher model name
-   * (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}`), the call is
-   * made in `{location}`. 2. If this flag is true and the model is given by ID only, or is chosen
-   * by the service (for example, for predefined metrics), the call is made in the model family's
-   * default location: `global` for Gemini models, or a fixed regional endpoint for supported
-   * partner models. 3. Otherwise, the call is made in the request location. Without this flag, the
-   * location in a fully-qualified model name is ignored.
+   * Optional. Allows judge models to be called outside the data residency jurisdiction of the
+   * request location (for example, on the `global` endpoint). A jurisdiction is the boundary ML
+   * processing is guaranteed to stay in, such as the US for `us-central1`. The service picks where
+   * to call each judge model as follows: 1. Fully-qualified model name
+   * (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` or
+   * `projects/{project}/locations/{location}/endpoints/{endpoint}`): called in `{location}`. If
+   * `{location}` is outside the request location's jurisdiction, this flag must be true or the
+   * request fails. 2. Gemini model given by ID, or chosen by the service (for example, for
+   * predefined metrics): called in the request location. If the model isn't served there, it's
+   * called on the jurisdiction's multi-region endpoint (`us` for `us-*` regions). If it isn't
+   * served in the jurisdiction either, it's called on the `global` endpoint when this flag is true;
+   * otherwise the request fails. 3. Partner model given by ID: called in the model's default
+   * region. If that region is outside the request location's jurisdiction, this flag must be true
+   * or the request fails.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getAllowCrossRegionModel() {
@@ -327,15 +337,20 @@ public final class GoogleCloudAiplatformV1beta1EvaluateInstancesRequest extends 
   }
 
   /**
-   * Optional. Allows judge model calls to be made in a region other than the request location. The
-   * service picks the region for each judge model call as follows: 1. If this flag is true and the
-   * model is a fully-qualified publisher model name
-   * (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}`), the call is
-   * made in `{location}`. 2. If this flag is true and the model is given by ID only, or is chosen
-   * by the service (for example, for predefined metrics), the call is made in the model family's
-   * default location: `global` for Gemini models, or a fixed regional endpoint for supported
-   * partner models. 3. Otherwise, the call is made in the request location. Without this flag, the
-   * location in a fully-qualified model name is ignored.
+   * Optional. Allows judge models to be called outside the data residency jurisdiction of the
+   * request location (for example, on the `global` endpoint). A jurisdiction is the boundary ML
+   * processing is guaranteed to stay in, such as the US for `us-central1`. The service picks where
+   * to call each judge model as follows: 1. Fully-qualified model name
+   * (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` or
+   * `projects/{project}/locations/{location}/endpoints/{endpoint}`): called in `{location}`. If
+   * `{location}` is outside the request location's jurisdiction, this flag must be true or the
+   * request fails. 2. Gemini model given by ID, or chosen by the service (for example, for
+   * predefined metrics): called in the request location. If the model isn't served there, it's
+   * called on the jurisdiction's multi-region endpoint (`us` for `us-*` regions). If it isn't
+   * served in the jurisdiction either, it's called on the `global` endpoint when this flag is true;
+   * otherwise the request fails. 3. Partner model given by ID: called in the model's default
+   * region. If that region is outside the request location's jurisdiction, this flag must be true
+   * or the request fails.
    * @param allowCrossRegionModel allowCrossRegionModel or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1EvaluateInstancesRequest setAllowCrossRegionModel(java.lang.Boolean allowCrossRegionModel) {

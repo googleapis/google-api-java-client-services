@@ -38,11 +38,12 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   private java.lang.String assignedAgentIdentity;
 
   /**
-   * The task's events, in the order they were delivered: the same events, with the same `seq_num`,
-   * that StreamTask returns with `snapshot` set. Each event also carries a `continuation_token`
-   * wherever StreamTask issues one. A page carries a `status_changed` event only where the status
-   * changed, so the status in effect when the page starts is not repeated on it; read the current
-   * status with GetTask.
+   * The task's events, in the order they were delivered. A page starts after the last event of the
+   * page that returned `page_token`, or at the task's first event when `page_token` is empty.
+   * `seq_num` counts from 1 on each page. Each event also carries a `continuation_token` wherever
+   * StreamTask issues one. A page carries a `status_changed` event only where the status changed,
+   * so the status in effect when the page starts is not repeated on it; read the current status of
+   * a task that is not over with GetTask. How a task that is over ended is in `task_completed`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -56,6 +57,15 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
    */
   @com.google.api.client.util.Key
   private java.lang.String nextPageToken;
+
+  /**
+   * How the task ended. Set only on the last page, the one whose `next_page_token` is empty: the
+   * end signal that StreamTask ends with. It is a field of the response, not one of `events`, so
+   * the events listed are the same as the stream's.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1TaskCompletedEvent taskCompleted;
 
   /**
    * The resolved Agent Identity (SPIFFE ID) of the `Agent` this task is assigned to, as StreamTask
@@ -77,11 +87,12 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   }
 
   /**
-   * The task's events, in the order they were delivered: the same events, with the same `seq_num`,
-   * that StreamTask returns with `snapshot` set. Each event also carries a `continuation_token`
-   * wherever StreamTask issues one. A page carries a `status_changed` event only where the status
-   * changed, so the status in effect when the page starts is not repeated on it; read the current
-   * status with GetTask.
+   * The task's events, in the order they were delivered. A page starts after the last event of the
+   * page that returned `page_token`, or at the task's first event when `page_token` is empty.
+   * `seq_num` counts from 1 on each page. Each event also carries a `continuation_token` wherever
+   * StreamTask issues one. A page carries a `status_changed` event only where the status changed,
+   * so the status in effect when the page starts is not repeated on it; read the current status of
+   * a task that is not over with GetTask. How a task that is over ended is in `task_completed`.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleCloudAiplatformV1beta1TaskServerEvent> getEvents() {
@@ -89,11 +100,12 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   }
 
   /**
-   * The task's events, in the order they were delivered: the same events, with the same `seq_num`,
-   * that StreamTask returns with `snapshot` set. Each event also carries a `continuation_token`
-   * wherever StreamTask issues one. A page carries a `status_changed` event only where the status
-   * changed, so the status in effect when the page starts is not repeated on it; read the current
-   * status with GetTask.
+   * The task's events, in the order they were delivered. A page starts after the last event of the
+   * page that returned `page_token`, or at the task's first event when `page_token` is empty.
+   * `seq_num` counts from 1 on each page. Each event also carries a `continuation_token` wherever
+   * StreamTask issues one. A page carries a `status_changed` event only where the status changed,
+   * so the status in effect when the page starts is not repeated on it; read the current status of
+   * a task that is not over with GetTask. How a task that is over ended is in `task_completed`.
    * @param events events or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ListTaskEventsResponse setEvents(java.util.List<GoogleCloudAiplatformV1beta1TaskServerEvent> events) {
@@ -119,6 +131,27 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
    */
   public GoogleCloudAiplatformV1beta1ListTaskEventsResponse setNextPageToken(java.lang.String nextPageToken) {
     this.nextPageToken = nextPageToken;
+    return this;
+  }
+
+  /**
+   * How the task ended. Set only on the last page, the one whose `next_page_token` is empty: the
+   * end signal that StreamTask ends with. It is a field of the response, not one of `events`, so
+   * the events listed are the same as the stream's.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskCompletedEvent getTaskCompleted() {
+    return taskCompleted;
+  }
+
+  /**
+   * How the task ended. Set only on the last page, the one whose `next_page_token` is empty: the
+   * end signal that StreamTask ends with. It is a field of the response, not one of `events`, so
+   * the events listed are the same as the stream's.
+   * @param taskCompleted taskCompleted or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1ListTaskEventsResponse setTaskCompleted(GoogleCloudAiplatformV1beta1TaskCompletedEvent taskCompleted) {
+    this.taskCompleted = taskCompleted;
     return this;
   }
 

@@ -30,16 +30,16 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1EventSchedule extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. Identifier of a registered event source / webhook subscription whose events fire the
-   * task.
+   * Optional. Deprecated: the identifier of a legacy webhook subscription. Unused when
+   * `channel_monitors` is set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String eventSource;
 
   /**
-   * Required. Identifier of a registered event source / webhook subscription whose events fire the
-   * task.
+   * Optional. Deprecated: the identifier of a legacy webhook subscription. Unused when
+   * `channel_monitors` is set.
    * @return value or {@code null} for none
    */
   public java.lang.String getEventSource() {
@@ -47,8 +47,8 @@ public final class GoogleCloudAiplatformV1beta1EventSchedule extends com.google.
   }
 
   /**
-   * Required. Identifier of a registered event source / webhook subscription whose events fire the
-   * task.
+   * Optional. Deprecated: the identifier of a legacy webhook subscription. Unused when
+   * `channel_monitors` is set.
    * @param eventSource eventSource or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1EventSchedule setEventSource(java.lang.String eventSource) {

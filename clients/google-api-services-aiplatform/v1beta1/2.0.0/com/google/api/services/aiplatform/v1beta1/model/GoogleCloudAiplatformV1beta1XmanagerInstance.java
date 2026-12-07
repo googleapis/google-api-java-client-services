@@ -69,6 +69,16 @@ public final class GoogleCloudAiplatformV1beta1XmanagerInstance extends com.goog
   private java.lang.String network;
 
   /**
+   * Optional. Immutable. An existing subnetwork in `network` and in the cluster's region where the
+   * Private Service Connect (PSC) endpoints for this instance will be created. Must be a regular
+   * subnet (purpose `PRIVATE`, `PRIVATE_RFC_1918`, or unset). If omitted, a dedicated subnet is
+   * created in `network`. Format: projects/{project}/regions/{region}/subnetworks/{subnetwork}
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String pscEndpointSubnetwork;
+
+  /**
    * Output only. The resource names of the ModelDevelopmentClusters registered with this instance.
    * A maximum of 100 clusters can be registered.
    * The value may be {@code null}.
@@ -202,6 +212,29 @@ public final class GoogleCloudAiplatformV1beta1XmanagerInstance extends com.goog
    */
   public GoogleCloudAiplatformV1beta1XmanagerInstance setNetwork(java.lang.String network) {
     this.network = network;
+    return this;
+  }
+
+  /**
+   * Optional. Immutable. An existing subnetwork in `network` and in the cluster's region where the
+   * Private Service Connect (PSC) endpoints for this instance will be created. Must be a regular
+   * subnet (purpose `PRIVATE`, `PRIVATE_RFC_1918`, or unset). If omitted, a dedicated subnet is
+   * created in `network`. Format: projects/{project}/regions/{region}/subnetworks/{subnetwork}
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getPscEndpointSubnetwork() {
+    return pscEndpointSubnetwork;
+  }
+
+  /**
+   * Optional. Immutable. An existing subnetwork in `network` and in the cluster's region where the
+   * Private Service Connect (PSC) endpoints for this instance will be created. Must be a regular
+   * subnet (purpose `PRIVATE`, `PRIVATE_RFC_1918`, or unset). If omitted, a dedicated subnet is
+   * created in `network`. Format: projects/{project}/regions/{region}/subnetworks/{subnetwork}
+   * @param pscEndpointSubnetwork pscEndpointSubnetwork or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1XmanagerInstance setPscEndpointSubnetwork(java.lang.String pscEndpointSubnetwork) {
+    this.pscEndpointSubnetwork = pscEndpointSubnetwork;
     return this;
   }
 

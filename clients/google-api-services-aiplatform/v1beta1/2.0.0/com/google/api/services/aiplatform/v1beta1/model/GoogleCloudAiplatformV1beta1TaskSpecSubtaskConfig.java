@@ -30,6 +30,15 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1TaskSpecSubtaskConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Whether subtasks of this task may use a browser (set `browser_use`). Unset on a root
+   * task means false. Unset on a subtask inherits the parent's value, and a subtask can never allow
+   * it when its parent does not.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean allowBrowserUse;
+
+  /**
    * Optional. The maximum depth of subtask hierarchy allowed under this task. Must be between 0 and
    * 5, inclusive. When unset on a root task, defaults to 5. For a subtask, it is clamped to at most
    * parent.max_depth - 1 (defaulting to parent.max_depth - 1 if unspecified). A value of 0 means
@@ -38,6 +47,27 @@ public final class GoogleCloudAiplatformV1beta1TaskSpecSubtaskConfig extends com
    */
   @com.google.api.client.util.Key
   private java.lang.Integer maxDepth;
+
+  /**
+   * Optional. Whether subtasks of this task may use a browser (set `browser_use`). Unset on a root
+   * task means false. Unset on a subtask inherits the parent's value, and a subtask can never allow
+   * it when its parent does not.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getAllowBrowserUse() {
+    return allowBrowserUse;
+  }
+
+  /**
+   * Optional. Whether subtasks of this task may use a browser (set `browser_use`). Unset on a root
+   * task means false. Unset on a subtask inherits the parent's value, and a subtask can never allow
+   * it when its parent does not.
+   * @param allowBrowserUse allowBrowserUse or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskSpecSubtaskConfig setAllowBrowserUse(java.lang.Boolean allowBrowserUse) {
+    this.allowBrowserUse = allowBrowserUse;
+    return this;
+  }
 
   /**
    * Optional. The maximum depth of subtask hierarchy allowed under this task. Must be between 0 and

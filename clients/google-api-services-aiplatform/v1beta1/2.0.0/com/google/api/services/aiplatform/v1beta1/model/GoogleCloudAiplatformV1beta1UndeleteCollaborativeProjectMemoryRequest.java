@@ -17,7 +17,7 @@
 package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
- * Runtime operation information for SolverService.UndeploySolver.
+ * Request message for CollaborativeProjectService.UndeleteCollaborativeProjectMemory.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -27,40 +27,43 @@ package com.google.api.services.aiplatform.v1beta1.model;
  * @author Google, Inc.
  */
 @SuppressWarnings("javadoc")
-public final class GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata extends com.google.api.client.json.GenericJson {
+public final class GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest extends com.google.api.client.json.GenericJson {
 
   /**
-   * The generic operation information.
+   * Optional. If set, the request fails with `ABORTED` unless this matches the stored memory's
+   * `etag`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata;
+  private java.lang.String etag;
 
   /**
-   * The generic operation information.
+   * Optional. If set, the request fails with `ABORTED` unless this matches the stored memory's
+   * `etag`.
    * @return value or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1GenericOperationMetadata getGenericMetadata() {
-    return genericMetadata;
+  public java.lang.String getEtag() {
+    return etag;
   }
 
   /**
-   * The generic operation information.
-   * @param genericMetadata genericMetadata or {@code null} for none
+   * Optional. If set, the request fails with `ABORTED` unless this matches the stored memory's
+   * `etag`.
+   * @param etag etag or {@code null} for none
    */
-  public GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata setGenericMetadata(GoogleCloudAiplatformV1beta1GenericOperationMetadata genericMetadata) {
-    this.genericMetadata = genericMetadata;
+  public GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest setEtag(java.lang.String etag) {
+    this.etag = etag;
     return this;
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata set(String fieldName, Object value) {
-    return (GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata) super.set(fieldName, value);
+  public GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest set(String fieldName, Object value) {
+    return (GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest) super.set(fieldName, value);
   }
 
   @Override
-  public GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata clone() {
-    return (GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata) super.clone();
+  public GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest clone() {
+    return (GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest) super.clone();
   }
 
 }

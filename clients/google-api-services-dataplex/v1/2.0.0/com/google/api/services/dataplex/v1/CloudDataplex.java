@@ -2625,7 +2625,10 @@ public class CloudDataplex extends com.google.api.client.googleapis.services.jso
         }
       }
       /**
-       * Looks up LLM Context for the specified resources.
+       * Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves
+       * up to 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level
+       * schema fields by default (when all_schema_fields is false, subject to context_budget). On wide
+       * tables with many column-level glossary terms, some linked terms may not be returned.
        *
        * Create a request for the method "locations.lookupContext".
        *
@@ -2651,7 +2654,11 @@ public class CloudDataplex extends com.google.api.client.googleapis.services.jso
             java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
 
         /**
-         * Looks up LLM Context for the specified resources.
+         * Looks up LLM Context for the specified resources.Note: For each resource, LookupContext
+         * retrieves up to 5 linked Business Glossary terms (definition entry links) and includes up to 25
+         * top-level schema fields by default (when all_schema_fields is false, subject to
+         * context_budget). On wide tables with many column-level glossary terms, some linked terms may
+         * not be returned.
          *
          * Create a request for the method "locations.lookupContext".
          *
@@ -19125,6 +19132,242 @@ public class CloudDataplex extends com.google.api.client.googleapis.services.jso
             }
           }
           /**
+           * Lists Entry Links within an Entry Group.
+           *
+           * Create a request for the method "entryLinks.list".
+           *
+           * This request holds the parameters needed by the dataplex server.  After setting any optional
+           * parameters, call the {@link List#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The resource name of the EntryGroup, of the form:
+           *        projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}.
+           * @return the request
+           */
+          public List list(java.lang.String parent) throws java.io.IOException {
+            List result = new List(parent);
+            initialize(result);
+            return result;
+          }
+
+          public class List extends CloudDataplexRequest<com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1ListEntryLinksResponse> {
+
+            private static final String REST_PATH = "v1/{+parent}/entryLinks";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+$");
+
+            /**
+             * Lists Entry Links within an Entry Group.
+             *
+             * Create a request for the method "entryLinks.list".
+             *
+             * This request holds the parameters needed by the the dataplex server.  After setting any
+             * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+             * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The resource name of the EntryGroup, of the form:
+           *        projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}.
+             * @since 1.13
+             */
+            protected List(java.lang.String parent) {
+              super(CloudDataplex.this, "GET", REST_PATH, null, com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1ListEntryLinksResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public List set$Xgafv(java.lang.String $Xgafv) {
+              return (List) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public List setAccessToken(java.lang.String accessToken) {
+              return (List) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public List setAlt(java.lang.String alt) {
+              return (List) super.setAlt(alt);
+            }
+
+            @Override
+            public List setCallback(java.lang.String callback) {
+              return (List) super.setCallback(callback);
+            }
+
+            @Override
+            public List setFields(java.lang.String fields) {
+              return (List) super.setFields(fields);
+            }
+
+            @Override
+            public List setKey(java.lang.String key) {
+              return (List) super.setKey(key);
+            }
+
+            @Override
+            public List setOauthToken(java.lang.String oauthToken) {
+              return (List) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (List) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public List setQuotaUser(java.lang.String quotaUser) {
+              return (List) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public List setUploadType(java.lang.String uploadType) {
+              return (List) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public List setUploadProtocol(java.lang.String uploadProtocol) {
+              return (List) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The resource name of the EntryGroup, of the form:
+             * projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The resource name of the EntryGroup, of the form:
+           projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The resource name of the EntryGroup, of the form:
+             * projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}.
+             */
+            public List setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            /**
+             * A filter on the entry links to return. Filters are case-sensitive. You can filter the
+             * request by the following fields: entry_link_type: Filters all the entry links of the
+             * specified entry link type. entry_references.name: Filters all the entry links that
+             * have the specified entry as a reference.Example filter expressions: entry_link_type="
+             * projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}" e
+             * ntry_references.name="projects/{project_number}/locations/{location_id}/entryGroups/{
+             * entry_group_id}/entries/{entry_id}"Note that filter supports only project number in
+             * the filter expression. Project ID is not supported.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String filter;
+
+            /** A filter on the entry links to return. Filters are case-sensitive. You can filter the request by
+           the following fields: entry_link_type: Filters all the entry links of the specified entry link
+           type. entry_references.name: Filters all the entry links that have the specified entry as a
+           reference.Example filter expressions: entry_link_type="projects/{project_number}/locations/{locatio
+           n_id}/entryLinkTypes/{entry_link_type}" entry_references.name="projects/{project_number}/locations/
+           {location_id}/entryGroups/{entry_group_id}/entries/{entry_id}"Note that filter supports only
+           project number in the filter expression. Project ID is not supported.
+             */
+            public java.lang.String getFilter() {
+              return filter;
+            }
+
+            /**
+             * A filter on the entry links to return. Filters are case-sensitive. You can filter the
+             * request by the following fields: entry_link_type: Filters all the entry links of the
+             * specified entry link type. entry_references.name: Filters all the entry links that
+             * have the specified entry as a reference.Example filter expressions: entry_link_type="
+             * projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}" e
+             * ntry_references.name="projects/{project_number}/locations/{location_id}/entryGroups/{
+             * entry_group_id}/entries/{entry_id}"Note that filter supports only project number in
+             * the filter expression. Project ID is not supported.
+             */
+            public List setFilter(java.lang.String filter) {
+              this.filter = filter;
+              return this;
+            }
+
+            /**
+             * Maximum number of EntryLinks to return. The service may return fewer than this value.
+             * If unspecified, at most 10 EntryLinks will be returned. The maximum value is 1000;
+             * values above 1000 will be coerced to 1000.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Integer pageSize;
+
+            /** Maximum number of EntryLinks to return. The service may return fewer than this value. If
+           unspecified, at most 10 EntryLinks will be returned. The maximum value is 1000; values above 1000
+           will be coerced to 1000.
+             */
+            public java.lang.Integer getPageSize() {
+              return pageSize;
+            }
+
+            /**
+             * Maximum number of EntryLinks to return. The service may return fewer than this value.
+             * If unspecified, at most 10 EntryLinks will be returned. The maximum value is 1000;
+             * values above 1000 will be coerced to 1000.
+             */
+            public List setPageSize(java.lang.Integer pageSize) {
+              this.pageSize = pageSize;
+              return this;
+            }
+
+            /**
+             * Page token received from a previous ListEntryLinks call. Provide this to retrieve the
+             * subsequent page.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String pageToken;
+
+            /** Page token received from a previous ListEntryLinks call. Provide this to retrieve the subsequent
+           page.
+             */
+            public java.lang.String getPageToken() {
+              return pageToken;
+            }
+
+            /**
+             * Page token received from a previous ListEntryLinks call. Provide this to retrieve the
+             * subsequent page.
+             */
+            public List setPageToken(java.lang.String pageToken) {
+              this.pageToken = pageToken;
+              return this;
+            }
+
+            @Override
+            public List set(String parameterName, Object value) {
+              return (List) super.set(parameterName, value);
+            }
+          }
+          /**
            * Updates an Entry Link.
            *
            * Create a request for the method "entryLinks.patch".
@@ -19343,6 +19586,507 @@ public class CloudDataplex extends com.google.api.client.googleapis.services.jso
       public class EntryLinkTypes {
 
         /**
+         * Creates an EntryLinkType
+         *
+         * Create a request for the method "entryLinkTypes.create".
+         *
+         * This request holds the parameters needed by the dataplex server.  After setting any optional
+         * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the parent Location, of the form:
+         *        projects/{project_number}/locations/{location_id} where location_id refers to a Google
+         *        Cloud region.
+         * @param content the {@link com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType}
+         * @return the request
+         */
+        public Create create(java.lang.String parent, com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType content) throws java.io.IOException {
+          Create result = new Create(parent, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Create extends CloudDataplexRequest<com.google.api.services.dataplex.v1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1/{+parent}/entryLinkTypes";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Creates an EntryLinkType
+           *
+           * Create a request for the method "entryLinkTypes.create".
+           *
+           * This request holds the parameters needed by the the dataplex server.  After setting any
+           * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the parent Location, of the form:
+         *        projects/{project_number}/locations/{location_id} where location_id refers to a Google
+         *        Cloud region.
+           * @param content the {@link com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType}
+           * @since 1.13
+           */
+          protected Create(java.lang.String parent, com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType content) {
+            super(CloudDataplex.this, "POST", REST_PATH, content, com.google.api.services.dataplex.v1.model.GoogleLongrunningOperation.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Create set$Xgafv(java.lang.String $Xgafv) {
+            return (Create) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Create setAccessToken(java.lang.String accessToken) {
+            return (Create) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Create setAlt(java.lang.String alt) {
+            return (Create) super.setAlt(alt);
+          }
+
+          @Override
+          public Create setCallback(java.lang.String callback) {
+            return (Create) super.setCallback(callback);
+          }
+
+          @Override
+          public Create setFields(java.lang.String fields) {
+            return (Create) super.setFields(fields);
+          }
+
+          @Override
+          public Create setKey(java.lang.String key) {
+            return (Create) super.setKey(key);
+          }
+
+          @Override
+          public Create setOauthToken(java.lang.String oauthToken) {
+            return (Create) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Create) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Create setQuotaUser(java.lang.String quotaUser) {
+            return (Create) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Create setUploadType(java.lang.String uploadType) {
+            return (Create) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Create setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Create) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the parent Location, of the form:
+           * projects/{project_number}/locations/{location_id} where location_id refers to a Google
+           * Cloud region.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the parent Location, of the form:
+         projects/{project_number}/locations/{location_id} where location_id refers to a Google Cloud
+         region.
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the parent Location, of the form:
+           * projects/{project_number}/locations/{location_id} where location_id refers to a Google
+           * Cloud region.
+           */
+          public Create setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Required. EntryLinkType identifier. * Must contain only lowercase letters, numbers and
+           * hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with
+           * a number or a letter. * Must be unique within the Project.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String entryLinkTypeId;
+
+          /** Required. EntryLinkType identifier. * Must contain only lowercase letters, numbers and hyphens. *
+         Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter.
+         * Must be unique within the Project.
+           */
+          public java.lang.String getEntryLinkTypeId() {
+            return entryLinkTypeId;
+          }
+
+          /**
+           * Required. EntryLinkType identifier. * Must contain only lowercase letters, numbers and
+           * hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with
+           * a number or a letter. * Must be unique within the Project.
+           */
+          public Create setEntryLinkTypeId(java.lang.String entryLinkTypeId) {
+            this.entryLinkTypeId = entryLinkTypeId;
+            return this;
+          }
+
+          /**
+           * Optional. The service validates the request without performing any mutations. The
+           * default is false.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean validateOnly;
+
+          /** Optional. The service validates the request without performing any mutations. The default is false.
+           */
+          public java.lang.Boolean getValidateOnly() {
+            return validateOnly;
+          }
+
+          /**
+           * Optional. The service validates the request without performing any mutations. The
+           * default is false.
+           */
+          public Create setValidateOnly(java.lang.Boolean validateOnly) {
+            this.validateOnly = validateOnly;
+            return this;
+          }
+
+          @Override
+          public Create set(String parameterName, Object value) {
+            return (Create) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Deletes an EntryLinkType resource.
+         *
+         * Create a request for the method "entryLinkTypes.delete".
+         *
+         * This request holds the parameters needed by the dataplex server.  After setting any optional
+         * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the EntryLinkType:
+         *        projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}
+         * @return the request
+         */
+        public Delete delete(java.lang.String name) throws java.io.IOException {
+          Delete result = new Delete(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Delete extends CloudDataplexRequest<com.google.api.services.dataplex.v1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+
+          /**
+           * Deletes an EntryLinkType resource.
+           *
+           * Create a request for the method "entryLinkTypes.delete".
+           *
+           * This request holds the parameters needed by the the dataplex server.  After setting any
+           * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the EntryLinkType:
+         *        projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}
+           * @since 1.13
+           */
+          protected Delete(java.lang.String name) {
+            super(CloudDataplex.this, "DELETE", REST_PATH, null, com.google.api.services.dataplex.v1.model.GoogleLongrunningOperation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+            }
+          }
+
+          @Override
+          public Delete set$Xgafv(java.lang.String $Xgafv) {
+            return (Delete) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Delete setAccessToken(java.lang.String accessToken) {
+            return (Delete) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Delete setAlt(java.lang.String alt) {
+            return (Delete) super.setAlt(alt);
+          }
+
+          @Override
+          public Delete setCallback(java.lang.String callback) {
+            return (Delete) super.setCallback(callback);
+          }
+
+          @Override
+          public Delete setFields(java.lang.String fields) {
+            return (Delete) super.setFields(fields);
+          }
+
+          @Override
+          public Delete setKey(java.lang.String key) {
+            return (Delete) super.setKey(key);
+          }
+
+          @Override
+          public Delete setOauthToken(java.lang.String oauthToken) {
+            return (Delete) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Delete) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Delete setQuotaUser(java.lang.String quotaUser) {
+            return (Delete) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Delete setUploadType(java.lang.String uploadType) {
+            return (Delete) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Delete) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the EntryLinkType:
+           * projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the EntryLinkType:
+         projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the EntryLinkType:
+           * projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}
+           */
+          public Delete setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          /**
+           * Optional. If the client provided etag value does not match the current etag value, the
+           * DeleteEntryLinkType method returns an ABORTED error response.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String etag;
+
+          /** Optional. If the client provided etag value does not match the current etag value, the
+         DeleteEntryLinkType method returns an ABORTED error response.
+           */
+          public java.lang.String getEtag() {
+            return etag;
+          }
+
+          /**
+           * Optional. If the client provided etag value does not match the current etag value, the
+           * DeleteEntryLinkType method returns an ABORTED error response.
+           */
+          public Delete setEtag(java.lang.String etag) {
+            this.etag = etag;
+            return this;
+          }
+
+          @Override
+          public Delete set(String parameterName, Object value) {
+            return (Delete) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Retrieves an EntryLinkType resource.
+         *
+         * Create a request for the method "entryLinkTypes.get".
+         *
+         * This request holds the parameters needed by the dataplex server.  After setting any optional
+         * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the EntryLinkType:
+         *        projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+         * @return the request
+         */
+        public Get get(java.lang.String name) throws java.io.IOException {
+          Get result = new Get(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Get extends CloudDataplexRequest<com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+
+          /**
+           * Retrieves an EntryLinkType resource.
+           *
+           * Create a request for the method "entryLinkTypes.get".
+           *
+           * This request holds the parameters needed by the the dataplex server.  After setting any
+           * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+           * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the EntryLinkType:
+         *        projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+           * @since 1.13
+           */
+          protected Get(java.lang.String name) {
+            super(CloudDataplex.this, "GET", REST_PATH, null, com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public Get set$Xgafv(java.lang.String $Xgafv) {
+            return (Get) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Get setAccessToken(java.lang.String accessToken) {
+            return (Get) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Get setAlt(java.lang.String alt) {
+            return (Get) super.setAlt(alt);
+          }
+
+          @Override
+          public Get setCallback(java.lang.String callback) {
+            return (Get) super.setCallback(callback);
+          }
+
+          @Override
+          public Get setFields(java.lang.String fields) {
+            return (Get) super.setFields(fields);
+          }
+
+          @Override
+          public Get setKey(java.lang.String key) {
+            return (Get) super.setKey(key);
+          }
+
+          @Override
+          public Get setOauthToken(java.lang.String oauthToken) {
+            return (Get) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Get) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Get setQuotaUser(java.lang.String quotaUser) {
+            return (Get) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Get setUploadType(java.lang.String uploadType) {
+            return (Get) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Get setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Get) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the EntryLinkType:
+           * projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the EntryLinkType:
+         projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the EntryLinkType:
+           * projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+           */
+          public Get setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Get set(String parameterName, Object value) {
+            return (Get) super.set(parameterName, value);
+          }
+        }
+        /**
          * Gets the access control policy for a resource. Returns an empty policy if the resource exists and
          * does not have a policy set.
          *
@@ -19537,6 +20281,439 @@ public class CloudDataplex extends com.google.api.client.googleapis.services.jso
           @Override
           public GetIamPolicy set(String parameterName, Object value) {
             return (GetIamPolicy) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Lists EntryLinkType resources in a project and location.
+         *
+         * Create a request for the method "entryLinkTypes.list".
+         *
+         * This request holds the parameters needed by the dataplex server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the EntryLinkType location, of the form:
+         *        projects/{project_number}/locations/{location_id} where location_id refers to a Google
+         *        Cloud region.
+         * @return the request
+         */
+        public List list(java.lang.String parent) throws java.io.IOException {
+          List result = new List(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class List extends CloudDataplexRequest<com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1ListEntryLinkTypesResponse> {
+
+          private static final String REST_PATH = "v1/{+parent}/entryLinkTypes";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Lists EntryLinkType resources in a project and location.
+           *
+           * Create a request for the method "entryLinkTypes.list".
+           *
+           * This request holds the parameters needed by the the dataplex server.  After setting any
+           * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+           * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the EntryLinkType location, of the form:
+         *        projects/{project_number}/locations/{location_id} where location_id refers to a Google
+         *        Cloud region.
+           * @since 1.13
+           */
+          protected List(java.lang.String parent) {
+            super(CloudDataplex.this, "GET", REST_PATH, null, com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1ListEntryLinkTypesResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public List set$Xgafv(java.lang.String $Xgafv) {
+            return (List) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public List setAccessToken(java.lang.String accessToken) {
+            return (List) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public List setAlt(java.lang.String alt) {
+            return (List) super.setAlt(alt);
+          }
+
+          @Override
+          public List setCallback(java.lang.String callback) {
+            return (List) super.setCallback(callback);
+          }
+
+          @Override
+          public List setFields(java.lang.String fields) {
+            return (List) super.setFields(fields);
+          }
+
+          @Override
+          public List setKey(java.lang.String key) {
+            return (List) super.setKey(key);
+          }
+
+          @Override
+          public List setOauthToken(java.lang.String oauthToken) {
+            return (List) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (List) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public List setQuotaUser(java.lang.String quotaUser) {
+            return (List) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public List setUploadType(java.lang.String uploadType) {
+            return (List) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public List setUploadProtocol(java.lang.String uploadProtocol) {
+            return (List) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the EntryLinkType location, of the form:
+           * projects/{project_number}/locations/{location_id} where location_id refers to a Google
+           * Cloud region.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the EntryLinkType location, of the form:
+         projects/{project_number}/locations/{location_id} where location_id refers to a Google Cloud
+         region.
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the EntryLinkType location, of the form:
+           * projects/{project_number}/locations/{location_id} where location_id refers to a Google
+           * Cloud region.
+           */
+          public List setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. Filter request. Filters are case-sensitive. The service supports the
+           * following formats: labels.key1 = "value1" labels:key1 name = "value"These restrictions
+           * can be combined using logical operators AND and OR, and negation operators NOT and -.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String filter;
+
+          /** Optional. Filter request. Filters are case-sensitive. The service supports the following formats:
+         labels.key1 = "value1" labels:key1 name = "value"These restrictions can be combined using logical
+         operators AND and OR, and negation operators NOT and -.
+           */
+          public java.lang.String getFilter() {
+            return filter;
+          }
+
+          /**
+           * Optional. Filter request. Filters are case-sensitive. The service supports the
+           * following formats: labels.key1 = "value1" labels:key1 name = "value"These restrictions
+           * can be combined using logical operators AND and OR, and negation operators NOT and -.
+           */
+          public List setFilter(java.lang.String filter) {
+            this.filter = filter;
+            return this;
+          }
+
+          /**
+           * Optional. Orders the result by name or create_time fields. If not specified, the
+           * ordering is undefined.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String orderBy;
+
+          /** Optional. Orders the result by name or create_time fields. If not specified, the ordering is
+         undefined.
+           */
+          public java.lang.String getOrderBy() {
+            return orderBy;
+          }
+
+          /**
+           * Optional. Orders the result by name or create_time fields. If not specified, the
+           * ordering is undefined.
+           */
+          public List setOrderBy(java.lang.String orderBy) {
+            this.orderBy = orderBy;
+            return this;
+          }
+
+          /**
+           * Optional. Maximum number of EntryLinkTypes to return. The service may return fewer than
+           * this value. If unspecified, the service returns at most 10 EntryLinkTypes. The maximum
+           * value is 1000; values above 1000 will be coerced to 1000.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. Maximum number of EntryLinkTypes to return. The service may return fewer than this value.
+         If unspecified, the service returns at most 10 EntryLinkTypes. The maximum value is 1000; values
+         above 1000 will be coerced to 1000.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /**
+           * Optional. Maximum number of EntryLinkTypes to return. The service may return fewer than
+           * this value. If unspecified, the service returns at most 10 EntryLinkTypes. The maximum
+           * value is 1000; values above 1000 will be coerced to 1000.
+           */
+          public List setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /**
+           * Optional. Page token received from a previous ListEntryLinkTypes call. Provide this to
+           * retrieve the subsequent page. When paginating, all other parameters you provided to
+           * ListEntryLinkTypes must match the call that provided the page token.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. Page token received from a previous ListEntryLinkTypes call. Provide this to retrieve the
+         subsequent page. When paginating, all other parameters you provided to ListEntryLinkTypes must
+         match the call that provided the page token.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /**
+           * Optional. Page token received from a previous ListEntryLinkTypes call. Provide this to
+           * retrieve the subsequent page. When paginating, all other parameters you provided to
+           * ListEntryLinkTypes must match the call that provided the page token.
+           */
+          public List setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          @Override
+          public List set(String parameterName, Object value) {
+            return (List) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Updates an EntryLinkType resource.
+         *
+         * Create a request for the method "entryLinkTypes.patch".
+         *
+         * This request holds the parameters needed by the dataplex server.  After setting any optional
+         * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+         *
+         * @param name Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form:
+         *        projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+         * @param content the {@link com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType}
+         * @return the request
+         */
+        public Patch patch(java.lang.String name, com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType content) throws java.io.IOException {
+          Patch result = new Patch(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Patch extends CloudDataplexRequest<com.google.api.services.dataplex.v1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+
+          /**
+           * Updates an EntryLinkType resource.
+           *
+           * Create a request for the method "entryLinkTypes.patch".
+           *
+           * This request holds the parameters needed by the the dataplex server.  After setting any
+           * optional parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form:
+         *        projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+           * @param content the {@link com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType}
+           * @since 1.13
+           */
+          protected Patch(java.lang.String name, com.google.api.services.dataplex.v1.model.GoogleCloudDataplexV1EntryLinkType content) {
+            super(CloudDataplex.this, "PATCH", REST_PATH, content, com.google.api.services.dataplex.v1.model.GoogleLongrunningOperation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+            }
+          }
+
+          @Override
+          public Patch set$Xgafv(java.lang.String $Xgafv) {
+            return (Patch) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Patch setAccessToken(java.lang.String accessToken) {
+            return (Patch) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Patch setAlt(java.lang.String alt) {
+            return (Patch) super.setAlt(alt);
+          }
+
+          @Override
+          public Patch setCallback(java.lang.String callback) {
+            return (Patch) super.setCallback(callback);
+          }
+
+          @Override
+          public Patch setFields(java.lang.String fields) {
+            return (Patch) super.setFields(fields);
+          }
+
+          @Override
+          public Patch setKey(java.lang.String key) {
+            return (Patch) super.setKey(key);
+          }
+
+          @Override
+          public Patch setOauthToken(java.lang.String oauthToken) {
+            return (Patch) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Patch setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Patch) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Patch setQuotaUser(java.lang.String quotaUser) {
+            return (Patch) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Patch setUploadType(java.lang.String uploadType) {
+            return (Patch) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Patch setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Patch) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the
+           * form:
+           * projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form:
+         projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the
+           * form:
+           * projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.
+           */
+          public Patch setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          /** Required. Mask of fields to update. */
+          @com.google.api.client.util.Key
+          private String updateMask;
+
+          /** Required. Mask of fields to update.
+           */
+          public String getUpdateMask() {
+            return updateMask;
+          }
+
+          /** Required. Mask of fields to update. */
+          public Patch setUpdateMask(String updateMask) {
+            this.updateMask = updateMask;
+            return this;
+          }
+
+          /**
+           * Optional. Only validate the request, but do not perform mutations. The default is
+           * false.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean validateOnly;
+
+          /** Optional. Only validate the request, but do not perform mutations. The default is false.
+           */
+          public java.lang.Boolean getValidateOnly() {
+            return validateOnly;
+          }
+
+          /**
+           * Optional. Only validate the request, but do not perform mutations. The default is
+           * false.
+           */
+          public Patch setValidateOnly(java.lang.Boolean validateOnly) {
+            this.validateOnly = validateOnly;
+            return this;
+          }
+
+          @Override
+          public Patch set(String parameterName, Object value) {
+            return (Patch) super.set(parameterName, value);
           }
         }
         /**

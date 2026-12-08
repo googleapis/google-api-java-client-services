@@ -90,7 +90,8 @@ public final class MachineImageTargetDetails extends com.google.api.client.json.
   private ImageImportOsAdaptationParameters osAdaptationParameters;
 
   /**
-   * Optional. The service account to assign to the instance created by the machine image.
+   * Optional. The service account to assign to the instance created by the machine image. The
+   * caller must have the `iam.serviceAccounts.actAs` permission on this service account.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -278,7 +279,8 @@ public final class MachineImageTargetDetails extends com.google.api.client.json.
   }
 
   /**
-   * Optional. The service account to assign to the instance created by the machine image.
+   * Optional. The service account to assign to the instance created by the machine image. The
+   * caller must have the `iam.serviceAccounts.actAs` permission on this service account.
    * @return value or {@code null} for none
    */
   public ServiceAccount getServiceAccount() {
@@ -286,7 +288,8 @@ public final class MachineImageTargetDetails extends com.google.api.client.json.
   }
 
   /**
-   * Optional. The service account to assign to the instance created by the machine image.
+   * Optional. The service account to assign to the instance created by the machine image. The
+   * caller must have the `iam.serviceAccounts.actAs` permission on this service account.
    * @param serviceAccount serviceAccount or {@code null} for none
    */
   public MachineImageTargetDetails setServiceAccount(ServiceAccount serviceAccount) {

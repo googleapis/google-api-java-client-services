@@ -50,8 +50,7 @@ public final class ListInstancesResponse extends com.google.api.client.json.Gene
   private java.lang.String nextPageToken;
 
   /**
-   * Unordered list. Locations that could not be reached. For example,
-   * ['projects/{project_id}/locations/us-west1-a', 'projects/{project_id}/locations/us-
+   * Unordered list. Locations that could not be reached. For example, ['us-west1-a', 'us-
    * central1-b']. A ListInstancesResponse will only contain either instances or unreachables,
    * The value may be {@code null}.
    */
@@ -93,8 +92,7 @@ public final class ListInstancesResponse extends com.google.api.client.json.Gene
   }
 
   /**
-   * Unordered list. Locations that could not be reached. For example,
-   * ['projects/{project_id}/locations/us-west1-a', 'projects/{project_id}/locations/us-
+   * Unordered list. Locations that could not be reached. For example, ['us-west1-a', 'us-
    * central1-b']. A ListInstancesResponse will only contain either instances or unreachables,
    * @return value or {@code null} for none
    */
@@ -103,8 +101,7 @@ public final class ListInstancesResponse extends com.google.api.client.json.Gene
   }
 
   /**
-   * Unordered list. Locations that could not be reached. For example,
-   * ['projects/{project_id}/locations/us-west1-a', 'projects/{project_id}/locations/us-
+   * Unordered list. Locations that could not be reached. For example, ['us-west1-a', 'us-
    * central1-b']. A ListInstancesResponse will only contain either instances or unreachables,
    * @param unreachable unreachable or {@code null} for none
    */

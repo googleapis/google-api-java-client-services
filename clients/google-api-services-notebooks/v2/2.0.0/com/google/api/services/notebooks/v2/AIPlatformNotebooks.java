@@ -1928,9 +1928,7 @@ public class AIPlatformNotebooks extends com.google.api.client.googleapis.servic
          * This request holds the parameters needed by the notebooks server.  After setting any optional
          * parameters, call the {@link List#execute()} method to invoke the remote operation.
          *
-         * @param parent Required. The parent of the instance. Formats: - `projects/{project_id}/locations/{location}` to
-         *        list instances in a specific zone. - `projects/{project_id}/locations/-` to list instances
-         *        in all locations.
+         * @param parent Required. Format: `parent=projects/{project_id}/locations/{location}`
          * @return the request
          */
         public List list(java.lang.String parent) throws java.io.IOException {
@@ -1956,9 +1954,7 @@ public class AIPlatformNotebooks extends com.google.api.client.googleapis.servic
            * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
            * must be called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param parent Required. The parent of the instance. Formats: - `projects/{project_id}/locations/{location}` to
-         *        list instances in a specific zone. - `projects/{project_id}/locations/-` to list instances
-         *        in all locations.
+           * @param parent Required. Format: `parent=projects/{project_id}/locations/{location}`
            * @since 1.13
            */
           protected List(java.lang.String parent) {
@@ -2036,27 +2032,17 @@ public class AIPlatformNotebooks extends com.google.api.client.googleapis.servic
             return (List) super.setUploadProtocol(uploadProtocol);
           }
 
-          /**
-           * Required. The parent of the instance. Formats: -
-           * `projects/{project_id}/locations/{location}` to list instances in a specific zone. -
-           * `projects/{project_id}/locations/-` to list instances in all locations.
-           */
+          /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
           @com.google.api.client.util.Key
           private java.lang.String parent;
 
-          /** Required. The parent of the instance. Formats: - `projects/{project_id}/locations/{location}` to
-         list instances in a specific zone. - `projects/{project_id}/locations/-` to list instances in all
-         locations.
+          /** Required. Format: `parent=projects/{project_id}/locations/{location}`
            */
           public java.lang.String getParent() {
             return parent;
           }
 
-          /**
-           * Required. The parent of the instance. Formats: -
-           * `projects/{project_id}/locations/{location}` to list instances in a specific zone. -
-           * `projects/{project_id}/locations/-` to list instances in all locations.
-           */
+          /** Required. Format: `parent=projects/{project_id}/locations/{location}` */
           public List setParent(java.lang.String parent) {
             if (!getSuppressPatternChecks()) {
               com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
@@ -2506,6 +2492,143 @@ public class AIPlatformNotebooks extends com.google.api.client.googleapis.servic
           @Override
           public ReportInfoSystem set(String parameterName, Object value) {
             return (ReportInfoSystem) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Called by the telemetry agent on Workbench Instances to report usage events, such as notebook
+         * file actions in JupyterLab. Do not use this method directly. Design doc: go/wbi_telemetry
+         *
+         * Create a request for the method "instances.reportTelemetry".
+         *
+         * This request holds the parameters needed by the notebooks server.  After setting any optional
+         * parameters, call the {@link ReportTelemetry#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`
+         * @param content the {@link com.google.api.services.notebooks.v2.model.ReportInstanceTelemetryRequest}
+         * @return the request
+         */
+        public ReportTelemetry reportTelemetry(java.lang.String name, com.google.api.services.notebooks.v2.model.ReportInstanceTelemetryRequest content) throws java.io.IOException {
+          ReportTelemetry result = new ReportTelemetry(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class ReportTelemetry extends AIPlatformNotebooksRequest<com.google.api.services.notebooks.v2.model.ReportInstanceTelemetryResponse> {
+
+          private static final String REST_PATH = "v2/{+name}:reportTelemetry";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/instances/[^/]+$");
+
+          /**
+           * Called by the telemetry agent on Workbench Instances to report usage events, such as notebook
+           * file actions in JupyterLab. Do not use this method directly. Design doc: go/wbi_telemetry
+           *
+           * Create a request for the method "instances.reportTelemetry".
+           *
+           * This request holds the parameters needed by the the notebooks server.  After setting any
+           * optional parameters, call the {@link ReportTelemetry#execute()} method to invoke the remote
+           * operation. <p> {@link ReportTelemetry#initialize(com.google.api.client.googleapis.services.Abst
+           * ractGoogleClientRequest)} must be called to initialize this instance immediately after invoking
+           * the constructor. </p>
+           *
+           * @param name Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`
+           * @param content the {@link com.google.api.services.notebooks.v2.model.ReportInstanceTelemetryRequest}
+           * @since 1.13
+           */
+          protected ReportTelemetry(java.lang.String name, com.google.api.services.notebooks.v2.model.ReportInstanceTelemetryRequest content) {
+            super(AIPlatformNotebooks.this, "POST", REST_PATH, content, com.google.api.services.notebooks.v2.model.ReportInstanceTelemetryResponse.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/instances/[^/]+$");
+            }
+          }
+
+          @Override
+          public ReportTelemetry set$Xgafv(java.lang.String $Xgafv) {
+            return (ReportTelemetry) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public ReportTelemetry setAccessToken(java.lang.String accessToken) {
+            return (ReportTelemetry) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public ReportTelemetry setAlt(java.lang.String alt) {
+            return (ReportTelemetry) super.setAlt(alt);
+          }
+
+          @Override
+          public ReportTelemetry setCallback(java.lang.String callback) {
+            return (ReportTelemetry) super.setCallback(callback);
+          }
+
+          @Override
+          public ReportTelemetry setFields(java.lang.String fields) {
+            return (ReportTelemetry) super.setFields(fields);
+          }
+
+          @Override
+          public ReportTelemetry setKey(java.lang.String key) {
+            return (ReportTelemetry) super.setKey(key);
+          }
+
+          @Override
+          public ReportTelemetry setOauthToken(java.lang.String oauthToken) {
+            return (ReportTelemetry) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public ReportTelemetry setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (ReportTelemetry) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public ReportTelemetry setQuotaUser(java.lang.String quotaUser) {
+            return (ReportTelemetry) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public ReportTelemetry setUploadType(java.lang.String uploadType) {
+            return (ReportTelemetry) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public ReportTelemetry setUploadProtocol(java.lang.String uploadProtocol) {
+            return (ReportTelemetry) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`
+           */
+          public ReportTelemetry setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/instances/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public ReportTelemetry set(String parameterName, Object value) {
+            return (ReportTelemetry) super.set(parameterName, value);
           }
         }
         /**

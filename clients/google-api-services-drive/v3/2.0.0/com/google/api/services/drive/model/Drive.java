@@ -31,9 +31,7 @@ package com.google.api.services.drive.model;
 public final class Drive extends com.google.api.client.json.GenericJson {
 
   /**
-   * An image file and cropping parameters from which a background image for this shared drive is
-   * set. This is a write only field; it can only be set on `drive.drives.update` requests that
-   * don't set `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+   * An image file and cropping parameters from which a background image for a shared drive is set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -47,7 +45,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   private java.lang.String backgroundImageLink;
 
   /**
-   * Output only. Capabilities the current user has on this shared drive.
+   * Capabilities a user has on a shared drive.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,9 +104,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   private java.lang.String orgUnitId;
 
   /**
-   * A set of restrictions that apply to this shared drive or items inside this shared drive. Note
-   * that restrictions can't be set when creating a shared drive. To add a restriction, first create
-   * a shared drive and then use `drives.update` to add restrictions.
+   * A set of restrictions that apply to a shared drive or items inside a shared drive.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -126,9 +122,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   private java.lang.String themeId;
 
   /**
-   * An image file and cropping parameters from which a background image for this shared drive is
-   * set. This is a write only field; it can only be set on `drive.drives.update` requests that
-   * don't set `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+   * An image file and cropping parameters from which a background image for a shared drive is set.
    * @return value or {@code null} for none
    */
   public BackgroundImageFile getBackgroundImageFile() {
@@ -136,9 +130,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * An image file and cropping parameters from which a background image for this shared drive is
-   * set. This is a write only field; it can only be set on `drive.drives.update` requests that
-   * don't set `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+   * An image file and cropping parameters from which a background image for a shared drive is set.
    * @param backgroundImageFile backgroundImageFile or {@code null} for none
    */
   public Drive setBackgroundImageFile(BackgroundImageFile backgroundImageFile) {
@@ -164,7 +156,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Capabilities the current user has on this shared drive.
+   * Capabilities a user has on a shared drive.
    * @return value or {@code null} for none
    */
   public Capabilities getCapabilities() {
@@ -172,7 +164,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Capabilities the current user has on this shared drive.
+   * Capabilities a user has on a shared drive.
    * @param capabilities capabilities or {@code null} for none
    */
   public Drive setCapabilities(Capabilities capabilities) {
@@ -306,9 +298,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A set of restrictions that apply to this shared drive or items inside this shared drive. Note
-   * that restrictions can't be set when creating a shared drive. To add a restriction, first create
-   * a shared drive and then use `drives.update` to add restrictions.
+   * A set of restrictions that apply to a shared drive or items inside a shared drive.
    * @return value or {@code null} for none
    */
   public Restrictions getRestrictions() {
@@ -316,9 +306,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A set of restrictions that apply to this shared drive or items inside this shared drive. Note
-   * that restrictions can't be set when creating a shared drive. To add a restriction, first create
-   * a shared drive and then use `drives.update` to add restrictions.
+   * A set of restrictions that apply to a shared drive or items inside a shared drive.
    * @param restrictions restrictions or {@code null} for none
    */
   public Drive setRestrictions(Restrictions restrictions) {
@@ -362,9 +350,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * An image file and cropping parameters from which a background image for this shared drive is set.
-   * This is a write only field; it can only be set on `drive.drives.update` requests that don't set
-   * `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+   * An image file and cropping parameters from which a background image for a shared drive is set.
    */
   public static final class BackgroundImageFile extends com.google.api.client.json.GenericJson {
 
@@ -504,7 +490,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Capabilities the current user has on this shared drive.
+   * Capabilities a user has on a shared drive.
    */
   public static final class Capabilities extends com.google.api.client.json.GenericJson {
 
@@ -1049,9 +1035,7 @@ public final class Drive extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * A set of restrictions that apply to this shared drive or items inside this shared drive. Note
-   * that restrictions can't be set when creating a shared drive. To add a restriction, first create a
-   * shared drive and then use `drives.update` to add restrictions.
+   * A set of restrictions that apply to a shared drive or items inside a shared drive.
    */
   public static final class Restrictions extends com.google.api.client.json.GenericJson {
 

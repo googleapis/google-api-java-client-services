@@ -39,6 +39,22 @@ public final class GoogleCloudRecaptchaenterpriseV1RiskAnalysis extends com.goog
   private java.lang.String challenge;
 
   /**
+   * Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in
+   * the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no
+   * bots are detected, and typically contains at most one entry unless multiple bot signatures
+   * match the event.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudRecaptchaenterpriseV1Bot> detectedBots;
+
+  static {
+    // hack to force ProGuard to consider GoogleCloudRecaptchaenterpriseV1Bot used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(GoogleCloudRecaptchaenterpriseV1Bot.class);
+  }
+
+  /**
    * Output only. Additional reasons contributing to the risk analysis verdict. These reasons are
    * available to Enterprise tier projects only. Contact sales for more information. The set of
    * reasons is subject to change.
@@ -101,6 +117,29 @@ public final class GoogleCloudRecaptchaenterpriseV1RiskAnalysis extends com.goog
    */
   public GoogleCloudRecaptchaenterpriseV1RiskAnalysis setChallenge(java.lang.String challenge) {
     this.challenge = challenge;
+    return this;
+  }
+
+  /**
+   * Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in
+   * the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no
+   * bots are detected, and typically contains at most one entry unless multiple bot signatures
+   * match the event.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudRecaptchaenterpriseV1Bot> getDetectedBots() {
+    return detectedBots;
+  }
+
+  /**
+   * Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in
+   * the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no
+   * bots are detected, and typically contains at most one entry unless multiple bot signatures
+   * match the event.
+   * @param detectedBots detectedBots or {@code null} for none
+   */
+  public GoogleCloudRecaptchaenterpriseV1RiskAnalysis setDetectedBots(java.util.List<GoogleCloudRecaptchaenterpriseV1Bot> detectedBots) {
+    this.detectedBots = detectedBots;
     return this;
   }
 

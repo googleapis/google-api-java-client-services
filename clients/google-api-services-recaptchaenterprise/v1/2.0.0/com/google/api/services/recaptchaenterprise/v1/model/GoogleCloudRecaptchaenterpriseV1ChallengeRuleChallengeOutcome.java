@@ -17,8 +17,7 @@
 package com.google.api.services.recaptchaenterprise.v1.model;
 
 /**
- * An outcome that indicates that a challenge of a specified difficulty should be presented to the
- * user.
+ * Indicates that a challenge should be presented to the user.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the reCAPTCHA Enterprise API. For a detailed explanation

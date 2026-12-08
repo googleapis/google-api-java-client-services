@@ -31,6 +31,14 @@ package com.google.api.services.backupdr.v1beta.model;
 public final class RuleConfigInfo extends com.google.api.client.json.GenericJson {
 
   /**
+   * Output only. The DataSource in the vault targeted by this rule. Format:
+   * projects/{project}/locations/{location}/backupVaults/{backup_vault}/dataSources/{data_source}
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String dataSource;
+
+  /**
    * Output only. google.rpc.Status object to store the last backup error.
    * The value may be {@code null}.
    */
@@ -57,6 +65,25 @@ public final class RuleConfigInfo extends com.google.api.client.json.GenericJson
    */
   @com.google.api.client.util.Key
   private java.lang.String ruleId;
+
+  /**
+   * Output only. The DataSource in the vault targeted by this rule. Format:
+   * projects/{project}/locations/{location}/backupVaults/{backup_vault}/dataSources/{data_source}
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getDataSource() {
+    return dataSource;
+  }
+
+  /**
+   * Output only. The DataSource in the vault targeted by this rule. Format:
+   * projects/{project}/locations/{location}/backupVaults/{backup_vault}/dataSources/{data_source}
+   * @param dataSource dataSource or {@code null} for none
+   */
+  public RuleConfigInfo setDataSource(java.lang.String dataSource) {
+    this.dataSource = dataSource;
+    return this;
+  }
 
   /**
    * Output only. google.rpc.Status object to store the last backup error.

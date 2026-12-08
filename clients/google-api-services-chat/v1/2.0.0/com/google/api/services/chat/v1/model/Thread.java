@@ -52,6 +52,14 @@ public final class Thread extends com.google.api.client.json.GenericJson {
   private java.lang.String threadKey;
 
   /**
+   * Optional. Thread metadata for rendering and managing this thread as a session. For details, see
+   * [Organize conversations into sessions](https://developers.google.com/workspace/chat/sessions).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ThreadMetadata threadMetadata;
+
+  /**
    * Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}`
    * @return value or {@code null} for none
    */
@@ -90,6 +98,25 @@ public final class Thread extends com.google.api.client.json.GenericJson {
    */
   public Thread setThreadKey(java.lang.String threadKey) {
     this.threadKey = threadKey;
+    return this;
+  }
+
+  /**
+   * Optional. Thread metadata for rendering and managing this thread as a session. For details, see
+   * [Organize conversations into sessions](https://developers.google.com/workspace/chat/sessions).
+   * @return value or {@code null} for none
+   */
+  public ThreadMetadata getThreadMetadata() {
+    return threadMetadata;
+  }
+
+  /**
+   * Optional. Thread metadata for rendering and managing this thread as a session. For details, see
+   * [Organize conversations into sessions](https://developers.google.com/workspace/chat/sessions).
+   * @param threadMetadata threadMetadata or {@code null} for none
+   */
+  public Thread setThreadMetadata(ThreadMetadata threadMetadata) {
+    this.threadMetadata = threadMetadata;
     return this;
   }
 

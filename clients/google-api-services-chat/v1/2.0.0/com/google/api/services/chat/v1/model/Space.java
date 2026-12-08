@@ -170,6 +170,21 @@ public final class Space extends com.google.api.client.json.GenericJson {
   private java.lang.String predefinedPermissionSettings;
 
   /**
+   * Output only. Timestamp at which the space's session support status becomes supported. Unset if
+   * the space does not have session support enabled.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private String sessionEnableTime;
+
+  /**
+   * Output only. Session state of the space.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String sessionState;
+
+  /**
    * Optional. Whether the space is a DM between a Chat app and a single human.
    * The value may be {@code null}.
    */
@@ -541,6 +556,42 @@ public final class Space extends com.google.api.client.json.GenericJson {
    */
   public Space setPredefinedPermissionSettings(java.lang.String predefinedPermissionSettings) {
     this.predefinedPermissionSettings = predefinedPermissionSettings;
+    return this;
+  }
+
+  /**
+   * Output only. Timestamp at which the space's session support status becomes supported. Unset if
+   * the space does not have session support enabled.
+   * @return value or {@code null} for none
+   */
+  public String getSessionEnableTime() {
+    return sessionEnableTime;
+  }
+
+  /**
+   * Output only. Timestamp at which the space's session support status becomes supported. Unset if
+   * the space does not have session support enabled.
+   * @param sessionEnableTime sessionEnableTime or {@code null} for none
+   */
+  public Space setSessionEnableTime(String sessionEnableTime) {
+    this.sessionEnableTime = sessionEnableTime;
+    return this;
+  }
+
+  /**
+   * Output only. Session state of the space.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getSessionState() {
+    return sessionState;
+  }
+
+  /**
+   * Output only. Session state of the space.
+   * @param sessionState sessionState or {@code null} for none
+   */
+  public Space setSessionState(java.lang.String sessionState) {
+    this.sessionState = sessionState;
     return this;
   }
 

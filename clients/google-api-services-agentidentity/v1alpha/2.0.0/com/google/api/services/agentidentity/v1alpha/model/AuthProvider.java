@@ -100,6 +100,14 @@ public final class AuthProvider extends com.google.api.client.json.GenericJson {
   private java.lang.String name;
 
   /**
+   * Output only. The IAM principal identifiers for this auth provider's resource identity, used to
+   * represent this resource in IAM policies.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ResourcePolicyMember policyMember;
+
+  /**
    * Output only. The state of the auth provider.
    * The value may be {@code null}.
    */
@@ -286,6 +294,25 @@ public final class AuthProvider extends com.google.api.client.json.GenericJson {
    */
   public AuthProvider setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * Output only. The IAM principal identifiers for this auth provider's resource identity, used to
+   * represent this resource in IAM policies.
+   * @return value or {@code null} for none
+   */
+  public ResourcePolicyMember getPolicyMember() {
+    return policyMember;
+  }
+
+  /**
+   * Output only. The IAM principal identifiers for this auth provider's resource identity, used to
+   * represent this resource in IAM policies.
+   * @param policyMember policyMember or {@code null} for none
+   */
+  public AuthProvider setPolicyMember(ResourcePolicyMember policyMember) {
+    this.policyMember = policyMember;
     return this;
   }
 

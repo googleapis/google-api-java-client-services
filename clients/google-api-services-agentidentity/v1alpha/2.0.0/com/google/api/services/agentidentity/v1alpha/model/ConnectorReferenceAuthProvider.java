@@ -17,7 +17,7 @@
 package com.google.api.services.agentidentity.v1alpha.model;
 
 /**
- * Configuration parameters for the Connector Reference auth provider.
+ * Provides configuration parameters for the Connector Reference auth provider.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Identity API. For a detailed explanation see:
@@ -38,7 +38,10 @@ public final class ConnectorReferenceAuthProvider extends com.google.api.client.
   private java.util.List<java.util.Map<String, java.lang.Object>> authorizationDetails;
 
   /**
-   * Required. The name of the referenced connector.
+   * Required. The name of the referenced connector. For Gemini Enterprise, this is either a Data
+   * Connector name
+   * (`projects/{project}/locations/{location}/collections/{collection}/dataConnector`) or an
+   * Authorization name (`projects/{project}/locations/{location}/authorizations/{authorization}`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -64,7 +67,10 @@ public final class ConnectorReferenceAuthProvider extends com.google.api.client.
   }
 
   /**
-   * Required. The name of the referenced connector.
+   * Required. The name of the referenced connector. For Gemini Enterprise, this is either a Data
+   * Connector name
+   * (`projects/{project}/locations/{location}/collections/{collection}/dataConnector`) or an
+   * Authorization name (`projects/{project}/locations/{location}/authorizations/{authorization}`).
    * @return value or {@code null} for none
    */
   public java.lang.String getConnector() {
@@ -72,7 +78,10 @@ public final class ConnectorReferenceAuthProvider extends com.google.api.client.
   }
 
   /**
-   * Required. The name of the referenced connector.
+   * Required. The name of the referenced connector. For Gemini Enterprise, this is either a Data
+   * Connector name
+   * (`projects/{project}/locations/{location}/collections/{collection}/dataConnector`) or an
+   * Authorization name (`projects/{project}/locations/{location}/authorizations/{authorization}`).
    * @param connector connector or {@code null} for none
    */
   public ConnectorReferenceAuthProvider setConnector(java.lang.String connector) {

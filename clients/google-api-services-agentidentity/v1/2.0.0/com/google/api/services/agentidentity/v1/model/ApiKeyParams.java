@@ -17,7 +17,7 @@
 package com.google.api.services.agentidentity.v1.model;
 
 /**
- * Configuration for API key authentication.
+ * Provides configuration for API key authentication.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Identity API. For a detailed explanation see:
@@ -37,6 +37,14 @@ public final class ApiKeyParams extends com.google.api.client.json.GenericJson {
   private java.lang.String apiKey;
 
   /**
+   * Optional. Secret Manager secret version for the API key. This field is mutually exclusive with
+   * `api_key`. If both are provided, the request will fail.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String apiKeySecretVersion;
+
+  /**
    * Optional. Input only. The API key for this auth provider.
    * @return value or {@code null} for none
    */
@@ -50,6 +58,25 @@ public final class ApiKeyParams extends com.google.api.client.json.GenericJson {
    */
   public ApiKeyParams setApiKey(java.lang.String apiKey) {
     this.apiKey = apiKey;
+    return this;
+  }
+
+  /**
+   * Optional. Secret Manager secret version for the API key. This field is mutually exclusive with
+   * `api_key`. If both are provided, the request will fail.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getApiKeySecretVersion() {
+    return apiKeySecretVersion;
+  }
+
+  /**
+   * Optional. Secret Manager secret version for the API key. This field is mutually exclusive with
+   * `api_key`. If both are provided, the request will fail.
+   * @param apiKeySecretVersion apiKeySecretVersion or {@code null} for none
+   */
+  public ApiKeyParams setApiKeySecretVersion(java.lang.String apiKeySecretVersion) {
+    this.apiKeySecretVersion = apiKeySecretVersion;
     return this;
   }
 

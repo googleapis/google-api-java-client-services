@@ -17,7 +17,7 @@
 package com.google.api.services.agentidentity.v1alpha.model;
 
 /**
- * Configuration for 3-legged OAuth (3LO) authentication.
+ * Provides configuration for 3-legged OAuth (3LO) authentication.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Identity API. For a detailed explanation see:
@@ -50,6 +50,14 @@ public final class ThreeLeggedOAuth extends com.google.api.client.json.GenericJs
    */
   @com.google.api.client.util.Key
   private java.lang.String clientSecret;
+
+  /**
+   * Optional. Secret Manager secret version for the client secret. This field is mutually exclusive
+   * with `client_secret`. If both are provided, the request will fail.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String clientSecretSecretVersion;
 
   /**
    * Optional. The default continue URI for the 3LO flow, used when no continue URI is provided in
@@ -133,6 +141,25 @@ public final class ThreeLeggedOAuth extends com.google.api.client.json.GenericJs
    */
   public ThreeLeggedOAuth setClientSecret(java.lang.String clientSecret) {
     this.clientSecret = clientSecret;
+    return this;
+  }
+
+  /**
+   * Optional. Secret Manager secret version for the client secret. This field is mutually exclusive
+   * with `client_secret`. If both are provided, the request will fail.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getClientSecretSecretVersion() {
+    return clientSecretSecretVersion;
+  }
+
+  /**
+   * Optional. Secret Manager secret version for the client secret. This field is mutually exclusive
+   * with `client_secret`. If both are provided, the request will fail.
+   * @param clientSecretSecretVersion clientSecretSecretVersion or {@code null} for none
+   */
+  public ThreeLeggedOAuth setClientSecretSecretVersion(java.lang.String clientSecretSecretVersion) {
+    this.clientSecretSecretVersion = clientSecretSecretVersion;
     return this;
   }
 

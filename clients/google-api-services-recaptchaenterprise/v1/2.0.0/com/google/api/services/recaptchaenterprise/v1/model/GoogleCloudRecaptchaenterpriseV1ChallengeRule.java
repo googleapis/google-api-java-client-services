@@ -31,7 +31,7 @@ package com.google.api.services.recaptchaenterprise.v1.model;
 public final class GoogleCloudRecaptchaenterpriseV1ChallengeRule extends com.google.api.client.json.GenericJson {
 
   /**
-   * Present a challenge to the user.
+   * Indicates that a challenge should be presented to the user.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -49,14 +49,14 @@ public final class GoogleCloudRecaptchaenterpriseV1ChallengeRule extends com.goo
   private java.lang.String condition;
 
   /**
-   * Do not present a challenge to the user.
+   * Indicates that no challenge should be presented to the user.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome noChallenge;
 
   /**
-   * Present a challenge to the user.
+   * Indicates that a challenge should be presented to the user.
    * @return value or {@code null} for none
    */
   public GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome getChallenge() {
@@ -64,7 +64,7 @@ public final class GoogleCloudRecaptchaenterpriseV1ChallengeRule extends com.goo
   }
 
   /**
-   * Present a challenge to the user.
+   * Indicates that a challenge should be presented to the user.
    * @param challenge challenge or {@code null} for none
    */
   public GoogleCloudRecaptchaenterpriseV1ChallengeRule setChallenge(GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome challenge) {
@@ -98,7 +98,7 @@ public final class GoogleCloudRecaptchaenterpriseV1ChallengeRule extends com.goo
   }
 
   /**
-   * Do not present a challenge to the user.
+   * Indicates that no challenge should be presented to the user.
    * @return value or {@code null} for none
    */
   public GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome getNoChallenge() {
@@ -106,7 +106,7 @@ public final class GoogleCloudRecaptchaenterpriseV1ChallengeRule extends com.goo
   }
 
   /**
-   * Do not present a challenge to the user.
+   * Indicates that no challenge should be presented to the user.
    * @param noChallenge noChallenge or {@code null} for none
    */
   public GoogleCloudRecaptchaenterpriseV1ChallengeRule setNoChallenge(GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome noChallenge) {

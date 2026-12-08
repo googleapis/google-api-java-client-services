@@ -40,7 +40,8 @@ public final class SortSpec extends com.google.api.client.json.GenericJson {
   /**
    * The background fill color to sort by; cells with this fill color are sorted to the top.
    * Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is
-   * also set, this field takes precedence.
+   * also set, this field takes precedence. Theme colors can be used by converting them to RGB
+   * colors before setting based on SpreadsheetTheme.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -71,7 +72,8 @@ public final class SortSpec extends com.google.api.client.json.GenericJson {
   /**
    * The foreground color to sort by; cells with this foreground color are sorted to the top.
    * Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is
-   * also set, this field takes precedence.
+   * also set, this field takes precedence. Theme colors can be used by converting them to RGB
+   * colors before setting based on SpreadsheetTheme.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,7 +108,8 @@ public final class SortSpec extends com.google.api.client.json.GenericJson {
   /**
    * The background fill color to sort by; cells with this fill color are sorted to the top.
    * Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is
-   * also set, this field takes precedence.
+   * also set, this field takes precedence. Theme colors can be used by converting them to RGB
+   * colors before setting based on SpreadsheetTheme.
    * @return value or {@code null} for none
    */
   public ColorStyle getBackgroundColorStyle() {
@@ -116,7 +119,8 @@ public final class SortSpec extends com.google.api.client.json.GenericJson {
   /**
    * The background fill color to sort by; cells with this fill color are sorted to the top.
    * Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is
-   * also set, this field takes precedence.
+   * also set, this field takes precedence. Theme colors can be used by converting them to RGB
+   * colors before setting based on SpreadsheetTheme.
    * @param backgroundColorStyle backgroundColorStyle or {@code null} for none
    */
   public SortSpec setBackgroundColorStyle(ColorStyle backgroundColorStyle) {
@@ -180,7 +184,8 @@ public final class SortSpec extends com.google.api.client.json.GenericJson {
   /**
    * The foreground color to sort by; cells with this foreground color are sorted to the top.
    * Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is
-   * also set, this field takes precedence.
+   * also set, this field takes precedence. Theme colors can be used by converting them to RGB
+   * colors before setting based on SpreadsheetTheme.
    * @return value or {@code null} for none
    */
   public ColorStyle getForegroundColorStyle() {
@@ -190,7 +195,8 @@ public final class SortSpec extends com.google.api.client.json.GenericJson {
   /**
    * The foreground color to sort by; cells with this foreground color are sorted to the top.
    * Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is
-   * also set, this field takes precedence.
+   * also set, this field takes precedence. Theme colors can be used by converting them to RGB
+   * colors before setting based on SpreadsheetTheme.
    * @param foregroundColorStyle foregroundColorStyle or {@code null} for none
    */
   public SortSpec setForegroundColorStyle(ColorStyle foregroundColorStyle) {

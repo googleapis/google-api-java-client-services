@@ -55,7 +55,8 @@ public final class FilterCriteria extends com.google.api.client.json.GenericJson
   /**
    * The background fill color to filter by; only cells with this fill color are shown. This field
    * is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If
-   * visible_background_color is also set, this field takes precedence.
+   * visible_background_color is also set, this field takes precedence. Theme colors can be used by
+   * converting them to RGB colors before setting based on SpreadsheetTheme.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -72,7 +73,8 @@ public final class FilterCriteria extends com.google.api.client.json.GenericJson
   /**
    * The foreground color to filter by; only cells with this foreground color are shown. This field
    * is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If
-   * visible_foreground_color is also set, this field takes precedence.
+   * visible_foreground_color is also set, this field takes precedence. Theme colors can be used by
+   * converting them to RGB colors before setting based on SpreadsheetTheme.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -136,7 +138,8 @@ public final class FilterCriteria extends com.google.api.client.json.GenericJson
   /**
    * The background fill color to filter by; only cells with this fill color are shown. This field
    * is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If
-   * visible_background_color is also set, this field takes precedence.
+   * visible_background_color is also set, this field takes precedence. Theme colors can be used by
+   * converting them to RGB colors before setting based on SpreadsheetTheme.
    * @return value or {@code null} for none
    */
   public ColorStyle getVisibleBackgroundColorStyle() {
@@ -146,7 +149,8 @@ public final class FilterCriteria extends com.google.api.client.json.GenericJson
   /**
    * The background fill color to filter by; only cells with this fill color are shown. This field
    * is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If
-   * visible_background_color is also set, this field takes precedence.
+   * visible_background_color is also set, this field takes precedence. Theme colors can be used by
+   * converting them to RGB colors before setting based on SpreadsheetTheme.
    * @param visibleBackgroundColorStyle visibleBackgroundColorStyle or {@code null} for none
    */
   public FilterCriteria setVisibleBackgroundColorStyle(ColorStyle visibleBackgroundColorStyle) {
@@ -176,7 +180,8 @@ public final class FilterCriteria extends com.google.api.client.json.GenericJson
   /**
    * The foreground color to filter by; only cells with this foreground color are shown. This field
    * is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If
-   * visible_foreground_color is also set, this field takes precedence.
+   * visible_foreground_color is also set, this field takes precedence. Theme colors can be used by
+   * converting them to RGB colors before setting based on SpreadsheetTheme.
    * @return value or {@code null} for none
    */
   public ColorStyle getVisibleForegroundColorStyle() {
@@ -186,7 +191,8 @@ public final class FilterCriteria extends com.google.api.client.json.GenericJson
   /**
    * The foreground color to filter by; only cells with this foreground color are shown. This field
    * is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If
-   * visible_foreground_color is also set, this field takes precedence.
+   * visible_foreground_color is also set, this field takes precedence. Theme colors can be used by
+   * converting them to RGB colors before setting based on SpreadsheetTheme.
    * @param visibleForegroundColorStyle visibleForegroundColorStyle or {@code null} for none
    */
   public FilterCriteria setVisibleForegroundColorStyle(ColorStyle visibleForegroundColorStyle) {

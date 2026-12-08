@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-notebooks</artifactId>
-  <version>v2-rev20261006-2.9.3</version>
-  <name>Notebooks API v2-rev20261006-2.9.3</name>
+  <version>v2-rev20261130-2.9.3</version>
+  <name>Notebooks API v2-rev20261130-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

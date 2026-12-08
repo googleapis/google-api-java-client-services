@@ -58,6 +58,18 @@ public final class Kubernetes extends com.google.api.client.json.GenericJson {
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudSecuritycenterV1KubernetesCluster> clusters;
+
+  static {
+    // hack to force ProGuard to consider GoogleCloudSecuritycenterV1KubernetesCluster used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(GoogleCloudSecuritycenterV1KubernetesCluster.class);
+  }
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private java.util.List<NodePool> nodePools;
 
   /**
@@ -111,6 +123,21 @@ public final class Kubernetes extends com.google.api.client.json.GenericJson {
    */
   public Kubernetes setBindings(java.util.List<GoogleCloudSecuritycenterV1Binding> bindings) {
     this.bindings = bindings;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudSecuritycenterV1KubernetesCluster> getClusters() {
+    return clusters;
+  }
+
+  /**
+   * @param clusters clusters or {@code null} for none
+   */
+  public Kubernetes setClusters(java.util.List<GoogleCloudSecuritycenterV1KubernetesCluster> clusters) {
+    this.clusters = clusters;
     return this;
   }
 

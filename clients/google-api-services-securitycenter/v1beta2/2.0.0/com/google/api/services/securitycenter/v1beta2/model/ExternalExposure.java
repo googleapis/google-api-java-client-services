@@ -46,6 +46,12 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private java.lang.String detector;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private java.lang.String exposedApplication;
 
   /**
@@ -59,6 +65,60 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
    */
   @com.google.api.client.util.Key
   private java.lang.String exposedService;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String firewallDirection;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Integer firewallPolicyPriority;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Integer firewallPriority;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String firewallRuleType;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> firewallSecureTargetTags;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String firewallServiceAccount;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> firewallSourceRanges;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> firewallTargetTags;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String firewallTargetType;
 
   /**
    * The value may be {@code null}.
@@ -82,6 +142,12 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private java.lang.Boolean iapEnabled;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private java.lang.String instanceGroup;
 
   /**
@@ -100,7 +166,19 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private java.lang.String loadBalancerType;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private java.lang.String networkEndpointGroup;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String networkEndpointGroupType;
 
   /**
    * The value may be {@code null}.
@@ -189,6 +267,21 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
   /**
    * @return value or {@code null} for none
    */
+  public java.lang.String getDetector() {
+    return detector;
+  }
+
+  /**
+   * @param detector detector or {@code null} for none
+   */
+  public ExternalExposure setDetector(java.lang.String detector) {
+    this.detector = detector;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
   public java.lang.String getExposedApplication() {
     return exposedApplication;
   }
@@ -228,6 +321,141 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
    */
   public ExternalExposure setExposedService(java.lang.String exposedService) {
     this.exposedService = exposedService;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getFirewallDirection() {
+    return firewallDirection;
+  }
+
+  /**
+   * @param firewallDirection firewallDirection or {@code null} for none
+   */
+  public ExternalExposure setFirewallDirection(java.lang.String firewallDirection) {
+    this.firewallDirection = firewallDirection;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.Integer getFirewallPolicyPriority() {
+    return firewallPolicyPriority;
+  }
+
+  /**
+   * @param firewallPolicyPriority firewallPolicyPriority or {@code null} for none
+   */
+  public ExternalExposure setFirewallPolicyPriority(java.lang.Integer firewallPolicyPriority) {
+    this.firewallPolicyPriority = firewallPolicyPriority;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.Integer getFirewallPriority() {
+    return firewallPriority;
+  }
+
+  /**
+   * @param firewallPriority firewallPriority or {@code null} for none
+   */
+  public ExternalExposure setFirewallPriority(java.lang.Integer firewallPriority) {
+    this.firewallPriority = firewallPriority;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getFirewallRuleType() {
+    return firewallRuleType;
+  }
+
+  /**
+   * @param firewallRuleType firewallRuleType or {@code null} for none
+   */
+  public ExternalExposure setFirewallRuleType(java.lang.String firewallRuleType) {
+    this.firewallRuleType = firewallRuleType;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getFirewallSecureTargetTags() {
+    return firewallSecureTargetTags;
+  }
+
+  /**
+   * @param firewallSecureTargetTags firewallSecureTargetTags or {@code null} for none
+   */
+  public ExternalExposure setFirewallSecureTargetTags(java.util.List<java.lang.String> firewallSecureTargetTags) {
+    this.firewallSecureTargetTags = firewallSecureTargetTags;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getFirewallServiceAccount() {
+    return firewallServiceAccount;
+  }
+
+  /**
+   * @param firewallServiceAccount firewallServiceAccount or {@code null} for none
+   */
+  public ExternalExposure setFirewallServiceAccount(java.lang.String firewallServiceAccount) {
+    this.firewallServiceAccount = firewallServiceAccount;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getFirewallSourceRanges() {
+    return firewallSourceRanges;
+  }
+
+  /**
+   * @param firewallSourceRanges firewallSourceRanges or {@code null} for none
+   */
+  public ExternalExposure setFirewallSourceRanges(java.util.List<java.lang.String> firewallSourceRanges) {
+    this.firewallSourceRanges = firewallSourceRanges;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getFirewallTargetTags() {
+    return firewallTargetTags;
+  }
+
+  /**
+   * @param firewallTargetTags firewallTargetTags or {@code null} for none
+   */
+  public ExternalExposure setFirewallTargetTags(java.util.List<java.lang.String> firewallTargetTags) {
+    this.firewallTargetTags = firewallTargetTags;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getFirewallTargetType() {
+    return firewallTargetType;
+  }
+
+  /**
+   * @param firewallTargetType firewallTargetType or {@code null} for none
+   */
+  public ExternalExposure setFirewallTargetType(java.lang.String firewallTargetType) {
+    this.firewallTargetType = firewallTargetType;
     return this;
   }
 
@@ -279,6 +507,21 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
   /**
    * @return value or {@code null} for none
    */
+  public java.lang.Boolean getIapEnabled() {
+    return iapEnabled;
+  }
+
+  /**
+   * @param iapEnabled iapEnabled or {@code null} for none
+   */
+  public ExternalExposure setIapEnabled(java.lang.Boolean iapEnabled) {
+    this.iapEnabled = iapEnabled;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
   public java.lang.String getInstanceGroup() {
     return instanceGroup;
   }
@@ -324,6 +567,21 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
   /**
    * @return value or {@code null} for none
    */
+  public java.lang.String getLoadBalancerType() {
+    return loadBalancerType;
+  }
+
+  /**
+   * @param loadBalancerType loadBalancerType or {@code null} for none
+   */
+  public ExternalExposure setLoadBalancerType(java.lang.String loadBalancerType) {
+    this.loadBalancerType = loadBalancerType;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
   public java.lang.String getNetworkEndpointGroup() {
     return networkEndpointGroup;
   }
@@ -333,6 +591,21 @@ public final class ExternalExposure extends com.google.api.client.json.GenericJs
    */
   public ExternalExposure setNetworkEndpointGroup(java.lang.String networkEndpointGroup) {
     this.networkEndpointGroup = networkEndpointGroup;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getNetworkEndpointGroupType() {
+    return networkEndpointGroupType;
+  }
+
+  /**
+   * @param networkEndpointGroupType networkEndpointGroupType or {@code null} for none
+   */
+  public ExternalExposure setNetworkEndpointGroupType(java.lang.String networkEndpointGroupType) {
+    this.networkEndpointGroupType = networkEndpointGroupType;
     return this;
   }
 

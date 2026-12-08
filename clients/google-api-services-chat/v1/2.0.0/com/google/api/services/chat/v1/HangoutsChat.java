@@ -49,7 +49,7 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.2 of the Google Chat API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.3 of the Google Chat API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -8811,6 +8811,551 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
         @Override
         public List set(String parameterName, Object value) {
           return (List) super.set(parameterName, value);
+        }
+      }
+
+    }
+    /**
+     * An accessor for creating requests from the Threads collection.
+     *
+     * <p>The typical use is:</p>
+     * <pre>
+     *   {@code HangoutsChat chat = new HangoutsChat(...);}
+     *   {@code HangoutsChat.Threads.List request = chat.threads().list(parameters ...)}
+     * </pre>
+     *
+     * @return the resource collection
+     */
+    public Threads threads() {
+      return new Threads();
+    }
+
+    /**
+     * The "threads" collection of methods.
+     */
+    public class Threads {
+
+      /**
+       * Gets details about a thread in a 1:1 App DM space. Supports the following types of
+       * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1
+       * App DM spaces. Calls in other space types or using user authentication will return an error.
+       *
+       * Create a request for the method "threads.get".
+       *
+       * This request holds the parameters needed by the chat server.  After setting any optional
+       * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+       *
+       * @param name Required. Resource name of the thread to retrieve. Format: `spaces/{space}/threads/{thread}`
+       * @return the request
+       */
+      public Get get(java.lang.String name) throws java.io.IOException {
+        Get result = new Get(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Get extends HangoutsChatRequest<com.google.api.services.chat.v1.model.Thread> {
+
+        private static final String REST_PATH = "v1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^spaces/[^/]+/threads/[^/]+$");
+
+        /**
+         * Gets details about a thread in a 1:1 App DM space. Supports the following types of
+         * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+         * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in
+         * 1:1 App DM spaces. Calls in other space types or using user authentication will return an
+         * error.
+         *
+         * Create a request for the method "threads.get".
+         *
+         * This request holds the parameters needed by the the chat server.  After setting any optional
+         * parameters, call the {@link Get#execute()} method to invoke the remote operation. <p> {@link
+         * Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
+         * called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name Required. Resource name of the thread to retrieve. Format: `spaces/{space}/threads/{thread}`
+         * @since 1.13
+         */
+        protected Get(java.lang.String name) {
+          super(HangoutsChat.this, "GET", REST_PATH, null, com.google.api.services.chat.v1.model.Thread.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/threads/[^/]+$");
+          }
+        }
+
+        @Override
+        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+          return super.executeUsingHead();
+        }
+
+        @Override
+        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+          return super.buildHttpRequestUsingHead();
+        }
+
+        @Override
+        public Get set$Xgafv(java.lang.String $Xgafv) {
+          return (Get) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Get setAccessToken(java.lang.String accessToken) {
+          return (Get) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Get setAlt(java.lang.String alt) {
+          return (Get) super.setAlt(alt);
+        }
+
+        @Override
+        public Get setCallback(java.lang.String callback) {
+          return (Get) super.setCallback(callback);
+        }
+
+        @Override
+        public Get setFields(java.lang.String fields) {
+          return (Get) super.setFields(fields);
+        }
+
+        @Override
+        public Get setKey(java.lang.String key) {
+          return (Get) super.setKey(key);
+        }
+
+        @Override
+        public Get setOauthToken(java.lang.String oauthToken) {
+          return (Get) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Get) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Get setQuotaUser(java.lang.String quotaUser) {
+          return (Get) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Get setUploadType(java.lang.String uploadType) {
+          return (Get) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Get setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Get) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. Resource name of the thread to retrieve. Format:
+         * `spaces/{space}/threads/{thread}`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Required. Resource name of the thread to retrieve. Format: `spaces/{space}/threads/{thread}`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Required. Resource name of the thread to retrieve. Format:
+         * `spaces/{space}/threads/{thread}`
+         */
+        public Get setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/threads/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Get set(String parameterName, Object value) {
+          return (Get) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Lists threads in a 1:1 App DM space. Supports the following types of
+       * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1
+       * App DM spaces. Calls in other space types or using user authentication will return an error.
+       *
+       * Create a request for the method "threads.list".
+       *
+       * This request holds the parameters needed by the chat server.  After setting any optional
+       * parameters, call the {@link List#execute()} method to invoke the remote operation.
+       *
+       * @param parent Required. The resource name of the space to list threads from. Format: `spaces/{space}`
+       * @return the request
+       */
+      public List list(java.lang.String parent) throws java.io.IOException {
+        List result = new List(parent);
+        initialize(result);
+        return result;
+      }
+
+      public class List extends HangoutsChatRequest<com.google.api.services.chat.v1.model.ListThreadsResponse> {
+
+        private static final String REST_PATH = "v1/{+parent}/threads";
+
+        private final java.util.regex.Pattern PARENT_PATTERN =
+            java.util.regex.Pattern.compile("^spaces/[^/]+$");
+
+        /**
+         * Lists threads in a 1:1 App DM space. Supports the following types of
+         * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+         * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in
+         * 1:1 App DM spaces. Calls in other space types or using user authentication will return an
+         * error.
+         *
+         * Create a request for the method "threads.list".
+         *
+         * This request holds the parameters needed by the the chat server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation. <p> {@link
+         * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
+         * called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param parent Required. The resource name of the space to list threads from. Format: `spaces/{space}`
+         * @since 1.13
+         */
+        protected List(java.lang.String parent) {
+          super(HangoutsChat.this, "GET", REST_PATH, null, com.google.api.services.chat.v1.model.ListThreadsResponse.class);
+          this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                "Parameter parent must conform to the pattern " +
+                "^spaces/[^/]+$");
+          }
+        }
+
+        @Override
+        public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+          return super.executeUsingHead();
+        }
+
+        @Override
+        public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+          return super.buildHttpRequestUsingHead();
+        }
+
+        @Override
+        public List set$Xgafv(java.lang.String $Xgafv) {
+          return (List) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public List setAccessToken(java.lang.String accessToken) {
+          return (List) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public List setAlt(java.lang.String alt) {
+          return (List) super.setAlt(alt);
+        }
+
+        @Override
+        public List setCallback(java.lang.String callback) {
+          return (List) super.setCallback(callback);
+        }
+
+        @Override
+        public List setFields(java.lang.String fields) {
+          return (List) super.setFields(fields);
+        }
+
+        @Override
+        public List setKey(java.lang.String key) {
+          return (List) super.setKey(key);
+        }
+
+        @Override
+        public List setOauthToken(java.lang.String oauthToken) {
+          return (List) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (List) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public List setQuotaUser(java.lang.String quotaUser) {
+          return (List) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public List setUploadType(java.lang.String uploadType) {
+          return (List) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public List setUploadProtocol(java.lang.String uploadProtocol) {
+          return (List) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The resource name of the space to list threads from. Format: `spaces/{space}`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String parent;
+
+        /** Required. The resource name of the space to list threads from. Format: `spaces/{space}`
+         */
+        public java.lang.String getParent() {
+          return parent;
+        }
+
+        /**
+         * Required. The resource name of the space to list threads from. Format: `spaces/{space}`
+         */
+        public List setParent(java.lang.String parent) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                "Parameter parent must conform to the pattern " +
+                "^spaces/[^/]+$");
+          }
+          this.parent = parent;
+          return this;
+        }
+
+        /**
+         * Optional. The maximum number of threads to return. The service may return fewer than this
+         * value. If unspecified, at most 50 threads will be returned. The maximum value is 1000;
+         * values above 1000 will be coerced to 1000.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.Integer pageSize;
+
+        /** Optional. The maximum number of threads to return. The service may return fewer than this value. If
+       unspecified, at most 50 threads will be returned. The maximum value is 1000; values above 1000 will
+       be coerced to 1000.
+         */
+        public java.lang.Integer getPageSize() {
+          return pageSize;
+        }
+
+        /**
+         * Optional. The maximum number of threads to return. The service may return fewer than this
+         * value. If unspecified, at most 50 threads will be returned. The maximum value is 1000;
+         * values above 1000 will be coerced to 1000.
+         */
+        public List setPageSize(java.lang.Integer pageSize) {
+          this.pageSize = pageSize;
+          return this;
+        }
+
+        /**
+         * Optional. A page token received from a previous `ListThreads` call. Provide this to
+         * retrieve the subsequent page.
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String pageToken;
+
+        /** Optional. A page token received from a previous `ListThreads` call. Provide this to retrieve the
+       subsequent page.
+         */
+        public java.lang.String getPageToken() {
+          return pageToken;
+        }
+
+        /**
+         * Optional. A page token received from a previous `ListThreads` call. Provide this to
+         * retrieve the subsequent page.
+         */
+        public List setPageToken(java.lang.String pageToken) {
+          this.pageToken = pageToken;
+          return this;
+        }
+
+        @Override
+        public List set(String parameterName, Object value) {
+          return (List) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Updates a thread in a 1:1 App DM space. Supports the following types of
+       * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1
+       * App DM spaces. Calls in other space types or using user authentication will return an error.
+       *
+       * Create a request for the method "threads.patch".
+       *
+       * This request holds the parameters needed by the chat server.  After setting any optional
+       * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+       *
+       * @param name Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}`
+       * @param content the {@link com.google.api.services.chat.v1.model.Thread}
+       * @return the request
+       */
+      public Patch patch(java.lang.String name, com.google.api.services.chat.v1.model.Thread content) throws java.io.IOException {
+        Patch result = new Patch(name, content);
+        initialize(result);
+        return result;
+      }
+
+      public class Patch extends HangoutsChatRequest<com.google.api.services.chat.v1.model.Thread> {
+
+        private static final String REST_PATH = "v1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^spaces/[^/]+/threads/[^/]+$");
+
+        /**
+         * Updates a thread in a 1:1 App DM space. Supports the following types of
+         * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+         * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in
+         * 1:1 App DM spaces. Calls in other space types or using user authentication will return an
+         * error.
+         *
+         * Create a request for the method "threads.patch".
+         *
+         * This request holds the parameters needed by the the chat server.  After setting any optional
+         * parameters, call the {@link Patch#execute()} method to invoke the remote operation. <p> {@link
+         * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}`
+         * @param content the {@link com.google.api.services.chat.v1.model.Thread}
+         * @since 1.13
+         */
+        protected Patch(java.lang.String name, com.google.api.services.chat.v1.model.Thread content) {
+          super(HangoutsChat.this, "PATCH", REST_PATH, content, com.google.api.services.chat.v1.model.Thread.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/threads/[^/]+$");
+          }
+        }
+
+        @Override
+        public Patch set$Xgafv(java.lang.String $Xgafv) {
+          return (Patch) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Patch setAccessToken(java.lang.String accessToken) {
+          return (Patch) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Patch setAlt(java.lang.String alt) {
+          return (Patch) super.setAlt(alt);
+        }
+
+        @Override
+        public Patch setCallback(java.lang.String callback) {
+          return (Patch) super.setCallback(callback);
+        }
+
+        @Override
+        public Patch setFields(java.lang.String fields) {
+          return (Patch) super.setFields(fields);
+        }
+
+        @Override
+        public Patch setKey(java.lang.String key) {
+          return (Patch) super.setKey(key);
+        }
+
+        @Override
+        public Patch setOauthToken(java.lang.String oauthToken) {
+          return (Patch) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Patch setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Patch) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Patch setQuotaUser(java.lang.String quotaUser) {
+          return (Patch) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Patch setUploadType(java.lang.String uploadType) {
+          return (Patch) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Patch setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Patch) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}` */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /** Identifier. Resource name of the thread. Example: `spaces/{space}/threads/{thread}` */
+        public Patch setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/threads/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        /**
+         * Required. The list of fields to update. Specifying `*` or `thread_metadata` replaces all
+         * `thread_metadata` fields, so the request must include both `title` and `icon`. To update
+         * a single field, specify `thread_metadata.title` or `thread_metadata.icon`. Currently
+         * supported field paths: - `thread_metadata` - `thread_metadata.title` -
+         * `thread_metadata.icon`
+         */
+        @com.google.api.client.util.Key
+        private String updateMask;
+
+        /** Required. The list of fields to update. Specifying `*` or `thread_metadata` replaces all
+       `thread_metadata` fields, so the request must include both `title` and `icon`. To update a single
+       field, specify `thread_metadata.title` or `thread_metadata.icon`. Currently supported field paths:
+       - `thread_metadata` - `thread_metadata.title` - `thread_metadata.icon`
+         */
+        public String getUpdateMask() {
+          return updateMask;
+        }
+
+        /**
+         * Required. The list of fields to update. Specifying `*` or `thread_metadata` replaces all
+         * `thread_metadata` fields, so the request must include both `title` and `icon`. To update
+         * a single field, specify `thread_metadata.title` or `thread_metadata.icon`. Currently
+         * supported field paths: - `thread_metadata` - `thread_metadata.title` -
+         * `thread_metadata.icon`
+         */
+        public Patch setUpdateMask(String updateMask) {
+          this.updateMask = updateMask;
+          return this;
+        }
+
+        @Override
+        public Patch set(String parameterName, Object value) {
+          return (Patch) super.set(parameterName, value);
         }
       }
 

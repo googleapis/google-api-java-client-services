@@ -256,6 +256,12 @@ public final class Finding extends com.google.api.client.json.GenericJson {
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private Dataproc dataproc;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
@@ -945,6 +951,21 @@ public final class Finding extends com.google.api.client.json.GenericJson {
    */
   public Finding setDatabase(Database database) {
     this.database = database;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public Dataproc getDataproc() {
+    return dataproc;
+  }
+
+  /**
+   * @param dataproc dataproc or {@code null} for none
+   */
+  public Finding setDataproc(Dataproc dataproc) {
+    this.dataproc = dataproc;
     return this;
   }
 

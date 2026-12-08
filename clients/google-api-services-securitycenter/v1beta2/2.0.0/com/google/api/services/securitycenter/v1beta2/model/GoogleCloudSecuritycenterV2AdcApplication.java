@@ -43,6 +43,12 @@ public final class GoogleCloudSecuritycenterV2AdcApplication extends com.google.
   private java.lang.String name;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String targetResource;
+
+  /**
    * @return value or {@code null} for none
    */
   public GoogleCloudSecuritycenterV2ResourceApplicationAttributes getAttributes() {
@@ -69,6 +75,21 @@ public final class GoogleCloudSecuritycenterV2AdcApplication extends com.google.
    */
   public GoogleCloudSecuritycenterV2AdcApplication setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getTargetResource() {
+    return targetResource;
+  }
+
+  /**
+   * @param targetResource targetResource or {@code null} for none
+   */
+  public GoogleCloudSecuritycenterV2AdcApplication setTargetResource(java.lang.String targetResource) {
+    this.targetResource = targetResource;
     return this;
   }
 

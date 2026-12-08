@@ -37,6 +37,12 @@ public final class AdcSharedTemplateRevision extends com.google.api.client.json.
   private java.lang.String name;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String targetResource;
+
+  /**
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -48,6 +54,21 @@ public final class AdcSharedTemplateRevision extends com.google.api.client.json.
    */
   public AdcSharedTemplateRevision setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getTargetResource() {
+    return targetResource;
+  }
+
+  /**
+   * @param targetResource targetResource or {@code null} for none
+   */
+  public AdcSharedTemplateRevision setTargetResource(java.lang.String targetResource) {
+    this.targetResource = targetResource;
     return this;
   }
 

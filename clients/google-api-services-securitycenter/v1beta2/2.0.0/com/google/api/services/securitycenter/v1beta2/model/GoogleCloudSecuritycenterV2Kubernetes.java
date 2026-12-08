@@ -58,6 +58,12 @@ public final class GoogleCloudSecuritycenterV2Kubernetes extends com.google.api.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudSecuritycenterV2KubernetesCluster> clusters;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private java.util.List<GoogleCloudSecuritycenterV2NodePool> nodePools;
 
   /**
@@ -111,6 +117,21 @@ public final class GoogleCloudSecuritycenterV2Kubernetes extends com.google.api.
    */
   public GoogleCloudSecuritycenterV2Kubernetes setBindings(java.util.List<GoogleCloudSecuritycenterV2Binding> bindings) {
     this.bindings = bindings;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudSecuritycenterV2KubernetesCluster> getClusters() {
+    return clusters;
+  }
+
+  /**
+   * @param clusters clusters or {@code null} for none
+   */
+  public GoogleCloudSecuritycenterV2Kubernetes setClusters(java.util.List<GoogleCloudSecuritycenterV2KubernetesCluster> clusters) {
+    this.clusters = clusters;
     return this;
   }
 

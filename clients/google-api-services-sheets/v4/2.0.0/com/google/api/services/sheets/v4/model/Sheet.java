@@ -133,6 +133,32 @@ public final class Sheet extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * The drawings on this sheet. This field is read-only.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<Drawing> drawings;
+
+  static {
+    // hack to force ProGuard to consider Drawing used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(Drawing.class);
+  }
+
+  /**
+   * The embedded images on this sheet. This field is read-only.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<EmbeddedImage> embeddedImages;
+
+  static {
+    // hack to force ProGuard to consider EmbeddedImage used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(EmbeddedImage.class);
+  }
+
+  /**
    * The filter views in this sheet.
    * The value may be {@code null}.
    */
@@ -348,6 +374,40 @@ public final class Sheet extends com.google.api.client.json.GenericJson {
    */
   public Sheet setDeveloperMetadata(java.util.List<DeveloperMetadata> developerMetadata) {
     this.developerMetadata = developerMetadata;
+    return this;
+  }
+
+  /**
+   * The drawings on this sheet. This field is read-only.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<Drawing> getDrawings() {
+    return drawings;
+  }
+
+  /**
+   * The drawings on this sheet. This field is read-only.
+   * @param drawings drawings or {@code null} for none
+   */
+  public Sheet setDrawings(java.util.List<Drawing> drawings) {
+    this.drawings = drawings;
+    return this;
+  }
+
+  /**
+   * The embedded images on this sheet. This field is read-only.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<EmbeddedImage> getEmbeddedImages() {
+    return embeddedImages;
+  }
+
+  /**
+   * The embedded images on this sheet. This field is read-only.
+   * @param embeddedImages embeddedImages or {@code null} for none
+   */
+  public Sheet setEmbeddedImages(java.util.List<EmbeddedImage> embeddedImages) {
+    this.embeddedImages = embeddedImages;
     return this;
   }
 

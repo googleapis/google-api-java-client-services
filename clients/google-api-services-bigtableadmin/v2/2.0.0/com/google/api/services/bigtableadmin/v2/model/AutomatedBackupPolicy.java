@@ -67,8 +67,8 @@ public final class AutomatedBackupPolicy extends com.google.api.client.json.Gene
   private java.util.List<java.lang.String> locations;
 
   /**
-   * Required. How long the automated backups should be retained. Values must be at least 3 days and
-   * at most 90 days.
+   * Optional. How long the automated backups should be retained. Values must be at least 3 days and
+   * at most 90 days. Required unless automated backups are disabled.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -159,8 +159,8 @@ public final class AutomatedBackupPolicy extends com.google.api.client.json.Gene
   }
 
   /**
-   * Required. How long the automated backups should be retained. Values must be at least 3 days and
-   * at most 90 days.
+   * Optional. How long the automated backups should be retained. Values must be at least 3 days and
+   * at most 90 days. Required unless automated backups are disabled.
    * @return value or {@code null} for none
    */
   public String getRetentionPeriod() {
@@ -168,8 +168,8 @@ public final class AutomatedBackupPolicy extends com.google.api.client.json.Gene
   }
 
   /**
-   * Required. How long the automated backups should be retained. Values must be at least 3 days and
-   * at most 90 days.
+   * Optional. How long the automated backups should be retained. Values must be at least 3 days and
+   * at most 90 days. Required unless automated backups are disabled.
    * @param retentionPeriod retentionPeriod or {@code null} for none
    */
   public AutomatedBackupPolicy setRetentionPeriod(String retentionPeriod) {

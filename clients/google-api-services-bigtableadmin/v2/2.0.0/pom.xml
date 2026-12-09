@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-bigtableadmin</artifactId>
-  <version>v2-rev20261112-2.9.3</version>
-  <name>Cloud Bigtable Admin API v2-rev20261112-2.9.3</name>
+  <version>v2-rev20261204-2.9.3</version>
+  <name>Cloud Bigtable Admin API v2-rev20261204-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

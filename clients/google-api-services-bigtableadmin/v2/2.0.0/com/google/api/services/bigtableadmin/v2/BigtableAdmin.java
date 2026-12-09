@@ -9395,7 +9395,7 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
         /**
          * Generates a consistency token for a Table, which can be used in CheckConsistency to check whether
          * mutations to the table that finished before this call started have been replicated. The tokens
-         * will be available for 90 days.
+         * will be available for 30 days.
          *
          * Create a request for the method "tables.generateConsistencyToken".
          *
@@ -9424,7 +9424,7 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
           /**
            * Generates a consistency token for a Table, which can be used in CheckConsistency to check
            * whether mutations to the table that finished before this call started have been replicated. The
-           * tokens will be available for 90 days.
+           * tokens will be available for 30 days.
            *
            * Create a request for the method "tables.generateConsistencyToken".
            *
@@ -10356,17 +10356,36 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
             return this;
           }
 
-          /** Optional. If true, ignore safety checks when updating the table. */
+          /**
+           * Optional. If true, ignore the following safety checks when updating the table: *
+           * Clearing `row_key_schema` on the table, which might be a backward-incompatible change.
+           * Otherwise, clearing an existing `row_key_schema` fails with an `INVALID_ARGUMENT`
+           * error. * Enabling `tiered_storage_config` on an existing table, which can increase read
+           * latency if appropriate time range filters are missing. Otherwise, enabling tiered
+           * storage on an existing table fails with a `FAILED_PRECONDITION` error.
+           */
           @com.google.api.client.util.Key
           private java.lang.Boolean ignoreWarnings;
 
-          /** Optional. If true, ignore safety checks when updating the table.
+          /** Optional. If true, ignore the following safety checks when updating the table: * Clearing
+         `row_key_schema` on the table, which might be a backward-incompatible change. Otherwise, clearing
+         an existing `row_key_schema` fails with an `INVALID_ARGUMENT` error. * Enabling
+         `tiered_storage_config` on an existing table, which can increase read latency if appropriate time
+         range filters are missing. Otherwise, enabling tiered storage on an existing table fails with a
+         `FAILED_PRECONDITION` error.
            */
           public java.lang.Boolean getIgnoreWarnings() {
             return ignoreWarnings;
           }
 
-          /** Optional. If true, ignore safety checks when updating the table. */
+          /**
+           * Optional. If true, ignore the following safety checks when updating the table: *
+           * Clearing `row_key_schema` on the table, which might be a backward-incompatible change.
+           * Otherwise, clearing an existing `row_key_schema` fails with an `INVALID_ARGUMENT`
+           * error. * Enabling `tiered_storage_config` on an existing table, which can increase read
+           * latency if appropriate time range filters are missing. Otherwise, enabling tiered
+           * storage on an existing table fails with a `FAILED_PRECONDITION` error.
+           */
           public Patch setIgnoreWarnings(java.lang.Boolean ignoreWarnings) {
             this.ignoreWarnings = ignoreWarnings;
             return this;
@@ -10380,8 +10399,10 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
            * `change_stream_config` * `change_stream_config.retention_period` *
            * `deletion_protection` * `automated_backup_policy` *
            * `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` *
-           * `automated_backup_policy.locations` * `row_key_schema` If `column_families` is set in
-           * `update_mask`, it will return an UNIMPLEMENTED error.
+           * `automated_backup_policy.locations` * `row_key_schema` * `tiered_storage_config` *
+           * `tiered_storage_config.infrequent_access` *
+           * `tiered_storage_config.infrequent_access.include_if_older_than` If `column_families` is
+           * set in `update_mask`, it will return an UNIMPLEMENTED error.
            */
           @com.google.api.client.util.Key
           private String updateMask;
@@ -10392,7 +10413,9 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
          Currently UpdateTable is only supported for the following fields: * `change_stream_config` *
          `change_stream_config.retention_period` * `deletion_protection` * `automated_backup_policy` *
          `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` *
-         `automated_backup_policy.locations` * `row_key_schema` If `column_families` is set in
+         `automated_backup_policy.locations` * `row_key_schema` * `tiered_storage_config` *
+         `tiered_storage_config.infrequent_access` *
+         `tiered_storage_config.infrequent_access.include_if_older_than` If `column_families` is set in
          `update_mask`, it will return an UNIMPLEMENTED error.
            */
           public String getUpdateMask() {
@@ -10407,8 +10430,10 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
            * `change_stream_config` * `change_stream_config.retention_period` *
            * `deletion_protection` * `automated_backup_policy` *
            * `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` *
-           * `automated_backup_policy.locations` * `row_key_schema` If `column_families` is set in
-           * `update_mask`, it will return an UNIMPLEMENTED error.
+           * `automated_backup_policy.locations` * `row_key_schema` * `tiered_storage_config` *
+           * `tiered_storage_config.infrequent_access` *
+           * `tiered_storage_config.infrequent_access.include_if_older_than` If `column_families` is
+           * set in `update_mask`, it will return an UNIMPLEMENTED error.
            */
           public Patch setUpdateMask(String updateMask) {
             this.updateMask = updateMask;

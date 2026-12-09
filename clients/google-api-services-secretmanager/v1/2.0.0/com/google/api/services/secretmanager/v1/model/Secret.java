@@ -126,6 +126,13 @@ public final class Secret extends com.google.api.client.json.GenericJson {
   private java.lang.String secretType;
 
   /**
+   * Output only. The current state of the Secret.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String state;
+
+  /**
    * Optional. Input only. Immutable. Mapping of Tag keys/values directly bound to this resource.
    * For example: "123/environment": "production", "123/costCenter": "marketing" Tags are used to
    * organize and group resources. Tags can be used to control policy evaluation for the resource.
@@ -391,6 +398,23 @@ public final class Secret extends com.google.api.client.json.GenericJson {
    */
   public Secret setSecretType(java.lang.String secretType) {
     this.secretType = secretType;
+    return this;
+  }
+
+  /**
+   * Output only. The current state of the Secret.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getState() {
+    return state;
+  }
+
+  /**
+   * Output only. The current state of the Secret.
+   * @param state state or {@code null} for none
+   */
+  public Secret setState(java.lang.String state) {
+    this.state = state;
     return this;
   }
 

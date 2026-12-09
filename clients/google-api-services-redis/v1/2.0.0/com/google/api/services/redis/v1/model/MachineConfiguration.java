@@ -38,8 +38,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   private java.lang.Long baselineSlots;
 
   /**
-   * The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482) add proto validations
-   * again after bug fix.
+   * The number of CPUs. Deprecated. Use vcpu_count instead.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -53,7 +52,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   private java.lang.Long maxReservationSlots;
 
   /**
-   * Memory size in bytes. TODO(b/342344482) add proto validations again after bug fix.
+   * Memory size in bytes.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -67,7 +66,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   private java.lang.Integer shardCount;
 
   /**
-   * Optional. The number of vCPUs. TODO(b/342344482) add proto validations again after bug fix.
+   * Optional. The number of vCPUs.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -91,8 +90,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   }
 
   /**
-   * The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482) add proto validations
-   * again after bug fix.
+   * The number of CPUs. Deprecated. Use vcpu_count instead.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getCpuCount() {
@@ -100,8 +98,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   }
 
   /**
-   * The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482) add proto validations
-   * again after bug fix.
+   * The number of CPUs. Deprecated. Use vcpu_count instead.
    * @param cpuCount cpuCount or {@code null} for none
    */
   public MachineConfiguration setCpuCount(java.lang.Integer cpuCount) {
@@ -127,7 +124,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   }
 
   /**
-   * Memory size in bytes. TODO(b/342344482) add proto validations again after bug fix.
+   * Memory size in bytes.
    * @return value or {@code null} for none
    */
   public java.lang.Long getMemorySizeInBytes() {
@@ -135,7 +132,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   }
 
   /**
-   * Memory size in bytes. TODO(b/342344482) add proto validations again after bug fix.
+   * Memory size in bytes.
    * @param memorySizeInBytes memorySizeInBytes or {@code null} for none
    */
   public MachineConfiguration setMemorySizeInBytes(java.lang.Long memorySizeInBytes) {
@@ -161,7 +158,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   }
 
   /**
-   * Optional. The number of vCPUs. TODO(b/342344482) add proto validations again after bug fix.
+   * Optional. The number of vCPUs.
    * @return value or {@code null} for none
    */
   public java.lang.Double getVcpuCount() {
@@ -169,7 +166,7 @@ public final class MachineConfiguration extends com.google.api.client.json.Gener
   }
 
   /**
-   * Optional. The number of vCPUs. TODO(b/342344482) add proto validations again after bug fix.
+   * Optional. The number of vCPUs.
    * @param vcpuCount vcpuCount or {@code null} for none
    */
   public MachineConfiguration setVcpuCount(java.lang.Double vcpuCount) {

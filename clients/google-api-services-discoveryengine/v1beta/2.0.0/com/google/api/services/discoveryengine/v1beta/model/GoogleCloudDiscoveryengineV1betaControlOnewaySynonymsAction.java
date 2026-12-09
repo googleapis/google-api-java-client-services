@@ -19,8 +19,9 @@ package com.google.api.services.discoveryengine.v1beta.model;
 /**
  * Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act
  * as synonyms for each of the specified search terms. The search terms will not act as synonyms for
- * each other. Example: Query with "shoes" will also be considered as query with "running shoes",
- * but query with "running shoes" will not be considered as query with "shoes".
+ * each other. Example: With term "sandals" and synonyms "flip-flops" and "slides", a query with
+ * "sandals" will also be considered as a query with "flip-flops" and "slides", but a query with
+ * "flip-flops" will not be considered as a query with "sandals" or "slides".
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Discovery Engine API. For a detailed explanation see:

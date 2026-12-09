@@ -56,6 +56,13 @@ public final class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfig
   private java.util.List<java.lang.String> regions;
 
   /**
+   * Output only. Whether this model's prompts and responses may be logged for abuse monitoring.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean sensitivePromptLogging;
+
+  /**
    * Output only. Whether the admin can toggle this model's enabled/disabled state via
    * `UiSettings.model_configs`. Derived from `MODEL_TAG_ADMIN_OVERRIDABLE`. When false, the model
    * is "forced" and its state is governed by `enabled_by_default`.
@@ -109,6 +116,23 @@ public final class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfig
    */
   public GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModelAdminView setRegions(java.util.List<java.lang.String> regions) {
     this.regions = regions;
+    return this;
+  }
+
+  /**
+   * Output only. Whether this model's prompts and responses may be logged for abuse monitoring.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getSensitivePromptLogging() {
+    return sensitivePromptLogging;
+  }
+
+  /**
+   * Output only. Whether this model's prompts and responses may be logged for abuse monitoring.
+   * @param sensitivePromptLogging sensitivePromptLogging or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModelAdminView setSensitivePromptLogging(java.lang.Boolean sensitivePromptLogging) {
+    this.sensitivePromptLogging = sensitivePromptLogging;
     return this;
   }
 

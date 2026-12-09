@@ -82,6 +82,13 @@ public final class AssistantSession extends com.google.api.client.json.GenericJs
   private java.lang.String name;
 
   /**
+   * Optional. Indicates whether the assistant session is pinned as a favorite by the user.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean pinned;
+
+  /**
    * Output only. The user who initiated the session.
    * The value may be {@code null}.
    */
@@ -229,6 +236,23 @@ public final class AssistantSession extends com.google.api.client.json.GenericJs
    */
   public AssistantSession setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * Optional. Indicates whether the assistant session is pinned as a favorite by the user.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getPinned() {
+    return pinned;
+  }
+
+  /**
+   * Optional. Indicates whether the assistant session is pinned as a favorite by the user.
+   * @param pinned pinned or {@code null} for none
+   */
+  public AssistantSession setPinned(java.lang.Boolean pinned) {
+    this.pinned = pinned;
     return this;
   }
 

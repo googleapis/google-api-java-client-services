@@ -3838,6 +3838,26 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
               return this;
             }
 
+            /**
+             * Optional. Specifies whether response should include all fields or just the metadata.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String view;
+
+            /** Optional. Specifies whether response should include all fields or just the metadata.
+             */
+            public java.lang.String getView() {
+              return view;
+            }
+
+            /**
+             * Optional. Specifies whether response should include all fields or just the metadata.
+             */
+            public List setView(java.lang.String view) {
+              this.view = view;
+              return this;
+            }
+
             @Override
             public List set(String parameterName, Object value) {
               return (List) super.set(parameterName, value);

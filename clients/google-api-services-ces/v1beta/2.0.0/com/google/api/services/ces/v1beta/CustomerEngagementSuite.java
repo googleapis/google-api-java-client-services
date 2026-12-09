@@ -1023,6 +1023,287 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
           }
         }
         /**
+         * Commits local console changes and pushes them to the remote Git repository.
+         *
+         * Create a request for the method "apps.commitAndPushAppConfig".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link CommitAndPushAppConfig#execute()} method to invoke the remote
+         * operation.
+         *
+         * @param name Required. The resource name of the app to commit and push. Format:
+         *        projects/{project}/locations/{location}/apps/{app}
+         * @param content the {@link com.google.api.services.ces.v1beta.model.CommitAndPushAppConfigRequest}
+         * @return the request
+         */
+        public CommitAndPushAppConfig commitAndPushAppConfig(java.lang.String name, com.google.api.services.ces.v1beta.model.CommitAndPushAppConfigRequest content) throws java.io.IOException {
+          CommitAndPushAppConfig result = new CommitAndPushAppConfig(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class CommitAndPushAppConfig extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.Operation> {
+
+          private static final String REST_PATH = "v1beta/{+name}:commitAndPushAppConfig";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+          /**
+           * Commits local console changes and pushes them to the remote Git repository.
+           *
+           * Create a request for the method "apps.commitAndPushAppConfig".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link CommitAndPushAppConfig#execute()} method to invoke the remote
+           * operation. <p> {@link CommitAndPushAppConfig#initialize(com.google.api.client.googleapis.servic
+           * es.AbstractGoogleClientRequest)} must be called to initialize this instance immediately after
+           * invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the app to commit and push. Format:
+         *        projects/{project}/locations/{location}/apps/{app}
+           * @param content the {@link com.google.api.services.ces.v1beta.model.CommitAndPushAppConfigRequest}
+           * @since 1.13
+           */
+          protected CommitAndPushAppConfig(java.lang.String name, com.google.api.services.ces.v1beta.model.CommitAndPushAppConfigRequest content) {
+            super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.Operation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+          }
+
+          @Override
+          public CommitAndPushAppConfig set$Xgafv(java.lang.String $Xgafv) {
+            return (CommitAndPushAppConfig) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setAccessToken(java.lang.String accessToken) {
+            return (CommitAndPushAppConfig) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setAlt(java.lang.String alt) {
+            return (CommitAndPushAppConfig) super.setAlt(alt);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setCallback(java.lang.String callback) {
+            return (CommitAndPushAppConfig) super.setCallback(callback);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setFields(java.lang.String fields) {
+            return (CommitAndPushAppConfig) super.setFields(fields);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setKey(java.lang.String key) {
+            return (CommitAndPushAppConfig) super.setKey(key);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setOauthToken(java.lang.String oauthToken) {
+            return (CommitAndPushAppConfig) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (CommitAndPushAppConfig) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setQuotaUser(java.lang.String quotaUser) {
+            return (CommitAndPushAppConfig) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setUploadType(java.lang.String uploadType) {
+            return (CommitAndPushAppConfig) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public CommitAndPushAppConfig setUploadProtocol(java.lang.String uploadProtocol) {
+            return (CommitAndPushAppConfig) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the app to commit and push. Format:
+           * projects/{project}/locations/{location}/apps/{app}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the app to commit and push. Format:
+         projects/{project}/locations/{location}/apps/{app}
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the app to commit and push. Format:
+           * projects/{project}/locations/{location}/apps/{app}
+           */
+          public CommitAndPushAppConfig setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public CommitAndPushAppConfig set(String parameterName, Object value) {
+            return (CommitAndPushAppConfig) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Copies an existing app.
+         *
+         * Create a request for the method "apps.copyApp".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link CopyApp#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the source app to copy. Format:
+         *        projects/{project}/locations/{location}/apps/{app}
+         * @param content the {@link com.google.api.services.ces.v1beta.model.CopyAppRequest}
+         * @return the request
+         */
+        public CopyApp copyApp(java.lang.String name, com.google.api.services.ces.v1beta.model.CopyAppRequest content) throws java.io.IOException {
+          CopyApp result = new CopyApp(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class CopyApp extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.Operation> {
+
+          private static final String REST_PATH = "v1beta/{+name}:copyApp";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+          /**
+           * Copies an existing app.
+           *
+           * Create a request for the method "apps.copyApp".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link CopyApp#execute()} method to invoke the remote operation. <p>
+           * {@link
+           * CopyApp#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the source app to copy. Format:
+         *        projects/{project}/locations/{location}/apps/{app}
+           * @param content the {@link com.google.api.services.ces.v1beta.model.CopyAppRequest}
+           * @since 1.13
+           */
+          protected CopyApp(java.lang.String name, com.google.api.services.ces.v1beta.model.CopyAppRequest content) {
+            super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.Operation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+          }
+
+          @Override
+          public CopyApp set$Xgafv(java.lang.String $Xgafv) {
+            return (CopyApp) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public CopyApp setAccessToken(java.lang.String accessToken) {
+            return (CopyApp) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public CopyApp setAlt(java.lang.String alt) {
+            return (CopyApp) super.setAlt(alt);
+          }
+
+          @Override
+          public CopyApp setCallback(java.lang.String callback) {
+            return (CopyApp) super.setCallback(callback);
+          }
+
+          @Override
+          public CopyApp setFields(java.lang.String fields) {
+            return (CopyApp) super.setFields(fields);
+          }
+
+          @Override
+          public CopyApp setKey(java.lang.String key) {
+            return (CopyApp) super.setKey(key);
+          }
+
+          @Override
+          public CopyApp setOauthToken(java.lang.String oauthToken) {
+            return (CopyApp) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public CopyApp setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (CopyApp) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public CopyApp setQuotaUser(java.lang.String quotaUser) {
+            return (CopyApp) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public CopyApp setUploadType(java.lang.String uploadType) {
+            return (CopyApp) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public CopyApp setUploadProtocol(java.lang.String uploadProtocol) {
+            return (CopyApp) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the source app to copy. Format:
+           * projects/{project}/locations/{location}/apps/{app}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the source app to copy. Format:
+         projects/{project}/locations/{location}/apps/{app}
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the source app to copy. Format:
+           * projects/{project}/locations/{location}/apps/{app}
+           */
+          public CopyApp setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public CopyApp set(String parameterName, Object value) {
+            return (CopyApp) super.set(parameterName, value);
+          }
+        }
+        /**
          * Creates a new app in the given project and location.
          *
          * Create a request for the method "apps.create".
@@ -1598,6 +1879,145 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
           @Override
           public ExportApp set(String parameterName, Object value) {
             return (ExportApp) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Fetches the Git status of the app configuration.
+         *
+         * Create a request for the method "apps.fetchGitStatus".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link FetchGitStatus#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the app.
+         * @return the request
+         */
+        public FetchGitStatus fetchGitStatus(java.lang.String name) throws java.io.IOException {
+          FetchGitStatus result = new FetchGitStatus(name);
+          initialize(result);
+          return result;
+        }
+
+        public class FetchGitStatus extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.FetchGitStatusResponse> {
+
+          private static final String REST_PATH = "v1beta/{+name}:fetchGitStatus";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+          /**
+           * Fetches the Git status of the app configuration.
+           *
+           * Create a request for the method "apps.fetchGitStatus".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link FetchGitStatus#execute()} method to invoke the remote operation.
+           * <p> {@link FetchGitStatus#initialize(com.google.api.client.googleapis.services.AbstractGoogleCl
+           * ientRequest)} must be called to initialize this instance immediately after invoking the
+           * constructor. </p>
+           *
+           * @param name Required. The resource name of the app.
+           * @since 1.13
+           */
+          protected FetchGitStatus(java.lang.String name) {
+            super(CustomerEngagementSuite.this, "GET", REST_PATH, null, com.google.api.services.ces.v1beta.model.FetchGitStatusResponse.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public FetchGitStatus set$Xgafv(java.lang.String $Xgafv) {
+            return (FetchGitStatus) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public FetchGitStatus setAccessToken(java.lang.String accessToken) {
+            return (FetchGitStatus) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public FetchGitStatus setAlt(java.lang.String alt) {
+            return (FetchGitStatus) super.setAlt(alt);
+          }
+
+          @Override
+          public FetchGitStatus setCallback(java.lang.String callback) {
+            return (FetchGitStatus) super.setCallback(callback);
+          }
+
+          @Override
+          public FetchGitStatus setFields(java.lang.String fields) {
+            return (FetchGitStatus) super.setFields(fields);
+          }
+
+          @Override
+          public FetchGitStatus setKey(java.lang.String key) {
+            return (FetchGitStatus) super.setKey(key);
+          }
+
+          @Override
+          public FetchGitStatus setOauthToken(java.lang.String oauthToken) {
+            return (FetchGitStatus) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public FetchGitStatus setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (FetchGitStatus) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public FetchGitStatus setQuotaUser(java.lang.String quotaUser) {
+            return (FetchGitStatus) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public FetchGitStatus setUploadType(java.lang.String uploadType) {
+            return (FetchGitStatus) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public FetchGitStatus setUploadProtocol(java.lang.String uploadProtocol) {
+            return (FetchGitStatus) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /** Required. The resource name of the app. */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the app.
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /** Required. The resource name of the app. */
+          public FetchGitStatus setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public FetchGitStatus set(String parameterName, Object value) {
+            return (FetchGitStatus) super.set(parameterName, value);
           }
         }
         /**
@@ -2828,6 +3248,149 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
           }
         }
         /**
+         * Resolves SCM conflicts by transactionally applying merged configurations to Spanner and re-
+         * anchoring baseline commit pointers.
+         *
+         * Create a request for the method "apps.resolveGitOpsConflicts".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link ResolveGitOpsConflicts#execute()} method to invoke the remote
+         * operation.
+         *
+         * @param name Required. The resource name of the app to resolve conflicts for. Format:
+         *        projects/{project}/locations/{location}/apps/{app}
+         * @param content the {@link com.google.api.services.ces.v1beta.model.ResolveGitOpsConflictsRequest}
+         * @return the request
+         */
+        public ResolveGitOpsConflicts resolveGitOpsConflicts(java.lang.String name, com.google.api.services.ces.v1beta.model.ResolveGitOpsConflictsRequest content) throws java.io.IOException {
+          ResolveGitOpsConflicts result = new ResolveGitOpsConflicts(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class ResolveGitOpsConflicts extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.ResolveGitOpsConflictsResponse> {
+
+          private static final String REST_PATH = "v1beta/{+name}:resolveGitOpsConflicts";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+          /**
+           * Resolves SCM conflicts by transactionally applying merged configurations to Spanner and re-
+           * anchoring baseline commit pointers.
+           *
+           * Create a request for the method "apps.resolveGitOpsConflicts".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link ResolveGitOpsConflicts#execute()} method to invoke the remote
+           * operation. <p> {@link ResolveGitOpsConflicts#initialize(com.google.api.client.googleapis.servic
+           * es.AbstractGoogleClientRequest)} must be called to initialize this instance immediately after
+           * invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the app to resolve conflicts for. Format:
+         *        projects/{project}/locations/{location}/apps/{app}
+           * @param content the {@link com.google.api.services.ces.v1beta.model.ResolveGitOpsConflictsRequest}
+           * @since 1.13
+           */
+          protected ResolveGitOpsConflicts(java.lang.String name, com.google.api.services.ces.v1beta.model.ResolveGitOpsConflictsRequest content) {
+            super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.ResolveGitOpsConflictsResponse.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+          }
+
+          @Override
+          public ResolveGitOpsConflicts set$Xgafv(java.lang.String $Xgafv) {
+            return (ResolveGitOpsConflicts) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setAccessToken(java.lang.String accessToken) {
+            return (ResolveGitOpsConflicts) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setAlt(java.lang.String alt) {
+            return (ResolveGitOpsConflicts) super.setAlt(alt);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setCallback(java.lang.String callback) {
+            return (ResolveGitOpsConflicts) super.setCallback(callback);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setFields(java.lang.String fields) {
+            return (ResolveGitOpsConflicts) super.setFields(fields);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setKey(java.lang.String key) {
+            return (ResolveGitOpsConflicts) super.setKey(key);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setOauthToken(java.lang.String oauthToken) {
+            return (ResolveGitOpsConflicts) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (ResolveGitOpsConflicts) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setQuotaUser(java.lang.String quotaUser) {
+            return (ResolveGitOpsConflicts) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setUploadType(java.lang.String uploadType) {
+            return (ResolveGitOpsConflicts) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public ResolveGitOpsConflicts setUploadProtocol(java.lang.String uploadProtocol) {
+            return (ResolveGitOpsConflicts) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the app to resolve conflicts for. Format:
+           * projects/{project}/locations/{location}/apps/{app}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the app to resolve conflicts for. Format:
+         projects/{project}/locations/{location}/apps/{app}
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the app to resolve conflicts for. Format:
+           * projects/{project}/locations/{location}/apps/{app}
+           */
+          public ResolveGitOpsConflicts setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public ResolveGitOpsConflicts set(String parameterName, Object value) {
+            return (ResolveGitOpsConflicts) super.set(parameterName, value);
+          }
+        }
+        /**
          * Retrieve the schema of the given tool. The schema is computed on the fly for the given instance
          * of the tool.
          *
@@ -3242,6 +3805,137 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
           @Override
           public RunEvaluation set(String parameterName, Object value) {
             return (RunEvaluation) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Pulls the latest changes from the remote Git repository and applies them to the console.
+         *
+         * Create a request for the method "apps.syncAppConfig".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link SyncAppConfig#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the app to sync.
+         * @param content the {@link com.google.api.services.ces.v1beta.model.SyncAppConfigRequest}
+         * @return the request
+         */
+        public SyncAppConfig syncAppConfig(java.lang.String name, com.google.api.services.ces.v1beta.model.SyncAppConfigRequest content) throws java.io.IOException {
+          SyncAppConfig result = new SyncAppConfig(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class SyncAppConfig extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.Operation> {
+
+          private static final String REST_PATH = "v1beta/{+name}:syncAppConfig";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+          /**
+           * Pulls the latest changes from the remote Git repository and applies them to the console.
+           *
+           * Create a request for the method "apps.syncAppConfig".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link SyncAppConfig#execute()} method to invoke the remote operation. <p>
+           * {@link SyncAppConfig#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientR
+           * equest)} must be called to initialize this instance immediately after invoking the constructor.
+           * </p>
+           *
+           * @param name Required. The resource name of the app to sync.
+           * @param content the {@link com.google.api.services.ces.v1beta.model.SyncAppConfigRequest}
+           * @since 1.13
+           */
+          protected SyncAppConfig(java.lang.String name, com.google.api.services.ces.v1beta.model.SyncAppConfigRequest content) {
+            super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.Operation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+          }
+
+          @Override
+          public SyncAppConfig set$Xgafv(java.lang.String $Xgafv) {
+            return (SyncAppConfig) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public SyncAppConfig setAccessToken(java.lang.String accessToken) {
+            return (SyncAppConfig) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public SyncAppConfig setAlt(java.lang.String alt) {
+            return (SyncAppConfig) super.setAlt(alt);
+          }
+
+          @Override
+          public SyncAppConfig setCallback(java.lang.String callback) {
+            return (SyncAppConfig) super.setCallback(callback);
+          }
+
+          @Override
+          public SyncAppConfig setFields(java.lang.String fields) {
+            return (SyncAppConfig) super.setFields(fields);
+          }
+
+          @Override
+          public SyncAppConfig setKey(java.lang.String key) {
+            return (SyncAppConfig) super.setKey(key);
+          }
+
+          @Override
+          public SyncAppConfig setOauthToken(java.lang.String oauthToken) {
+            return (SyncAppConfig) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public SyncAppConfig setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (SyncAppConfig) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public SyncAppConfig setQuotaUser(java.lang.String quotaUser) {
+            return (SyncAppConfig) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public SyncAppConfig setUploadType(java.lang.String uploadType) {
+            return (SyncAppConfig) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public SyncAppConfig setUploadProtocol(java.lang.String uploadProtocol) {
+            return (SyncAppConfig) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /** Required. The resource name of the app to sync. */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the app to sync.
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /** Required. The resource name of the app to sync. */
+          public SyncAppConfig setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public SyncAppConfig set(String parameterName, Object value) {
+            return (SyncAppConfig) super.set(parameterName, value);
           }
         }
         /**
@@ -5070,6 +5764,168 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
             }
           }
           /**
+           * Updates the specified assistant session.
+           *
+           * Create a request for the method "assistantSessions.patch".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. Identifier. The unique identifier of the session. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`
+           * @param content the {@link com.google.api.services.ces.v1beta.model.AssistantSession}
+           * @return the request
+           */
+          public Patch patch(java.lang.String name, com.google.api.services.ces.v1beta.model.AssistantSession content) throws java.io.IOException {
+            Patch result = new Patch(name, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Patch extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.AssistantSession> {
+
+            private static final String REST_PATH = "v1beta/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+/assistantSessions/[^/]+$");
+
+            /**
+             * Updates the specified assistant session.
+             *
+             * Create a request for the method "assistantSessions.patch".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link Patch#execute()} method to invoke the remote operation. <p> {@link
+             * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. Identifier. The unique identifier of the session. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`
+             * @param content the {@link com.google.api.services.ces.v1beta.model.AssistantSession}
+             * @since 1.13
+             */
+            protected Patch(java.lang.String name, com.google.api.services.ces.v1beta.model.AssistantSession content) {
+              super(CustomerEngagementSuite.this, "PATCH", REST_PATH, content, com.google.api.services.ces.v1beta.model.AssistantSession.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/assistantSessions/[^/]+$");
+              }
+            }
+
+            @Override
+            public Patch set$Xgafv(java.lang.String $Xgafv) {
+              return (Patch) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Patch setAccessToken(java.lang.String accessToken) {
+              return (Patch) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Patch setAlt(java.lang.String alt) {
+              return (Patch) super.setAlt(alt);
+            }
+
+            @Override
+            public Patch setCallback(java.lang.String callback) {
+              return (Patch) super.setCallback(callback);
+            }
+
+            @Override
+            public Patch setFields(java.lang.String fields) {
+              return (Patch) super.setFields(fields);
+            }
+
+            @Override
+            public Patch setKey(java.lang.String key) {
+              return (Patch) super.setKey(key);
+            }
+
+            @Override
+            public Patch setOauthToken(java.lang.String oauthToken) {
+              return (Patch) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Patch setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Patch) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Patch setQuotaUser(java.lang.String quotaUser) {
+              return (Patch) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Patch setUploadType(java.lang.String uploadType) {
+              return (Patch) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Patch setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Patch) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. Identifier. The unique identifier of the session. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. Identifier. The unique identifier of the session. Format:
+           `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. Identifier. The unique identifier of the session. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`
+             */
+            public Patch setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/assistantSessions/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /**
+             * Optional. Field mask is used to control which fields get updated. If the mask is not
+             * present, all mutable fields (`display_name`, `pinned`) will be updated.
+             */
+            @com.google.api.client.util.Key
+            private String updateMask;
+
+            /** Optional. Field mask is used to control which fields get updated. If the mask is not present, all
+           mutable fields (`display_name`, `pinned`) will be updated.
+             */
+            public String getUpdateMask() {
+              return updateMask;
+            }
+
+            /**
+             * Optional. Field mask is used to control which fields get updated. If the mask is not
+             * present, all mutable fields (`display_name`, `pinned`) will be updated.
+             */
+            public Patch setUpdateMask(String updateMask) {
+              this.updateMask = updateMask;
+              return this;
+            }
+
+            @Override
+            public Patch set(String parameterName, Object value) {
+              return (Patch) super.set(parameterName, value);
+            }
+          }
+          /**
            * Runs Arc, the AI assistant, for the specified assistant session in a streaming fashion.
            *
            * Create a request for the method "assistantSessions.streamChatAiAssistant".
@@ -5208,6 +6064,647 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
             @Override
             public StreamChatAiAssistant set(String parameterName, Object value) {
               return (StreamChatAiAssistant) super.set(parameterName, value);
+            }
+          }
+
+        }
+        /**
+         * An accessor for creating requests from the Branches collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code CustomerEngagementSuite ces = new CustomerEngagementSuite(...);}
+         *   {@code CustomerEngagementSuite.Branches.List request = ces.branches().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public Branches branches() {
+          return new Branches();
+        }
+
+        /**
+         * The "branches" collection of methods.
+         */
+        public class Branches {
+
+          /**
+           * Creates a Branch for SCM integration.
+           *
+           * Create a request for the method "branches.create".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The parent resource where this branch will be created. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}`
+           * @param content the {@link com.google.api.services.ces.v1beta.model.CreateBranchRequest}
+           * @return the request
+           */
+          public Create create(java.lang.String parent, com.google.api.services.ces.v1beta.model.CreateBranchRequest content) throws java.io.IOException {
+            Create result = new Create(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Create extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.Branch> {
+
+            private static final String REST_PATH = "v1beta/{+parent}/branches";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+            /**
+             * Creates a Branch for SCM integration.
+             *
+             * Create a request for the method "branches.create".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link Create#execute()} method to invoke the remote operation. <p> {@link
+             * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent resource where this branch will be created. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}`
+             * @param content the {@link com.google.api.services.ces.v1beta.model.CreateBranchRequest}
+             * @since 1.13
+             */
+            protected Create(java.lang.String parent, com.google.api.services.ces.v1beta.model.CreateBranchRequest content) {
+              super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.Branch.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+              }
+            }
+
+            @Override
+            public Create set$Xgafv(java.lang.String $Xgafv) {
+              return (Create) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Create setAccessToken(java.lang.String accessToken) {
+              return (Create) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Create setAlt(java.lang.String alt) {
+              return (Create) super.setAlt(alt);
+            }
+
+            @Override
+            public Create setCallback(java.lang.String callback) {
+              return (Create) super.setCallback(callback);
+            }
+
+            @Override
+            public Create setFields(java.lang.String fields) {
+              return (Create) super.setFields(fields);
+            }
+
+            @Override
+            public Create setKey(java.lang.String key) {
+              return (Create) super.setKey(key);
+            }
+
+            @Override
+            public Create setOauthToken(java.lang.String oauthToken) {
+              return (Create) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Create) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Create setQuotaUser(java.lang.String quotaUser) {
+              return (Create) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Create setUploadType(java.lang.String uploadType) {
+              return (Create) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Create setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Create) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent resource where this branch will be created. Format:
+             * `projects/{project}/locations/{location}/apps/{app}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent resource where this branch will be created. Format:
+           `projects/{project}/locations/{location}/apps/{app}`
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent resource where this branch will be created. Format:
+             * `projects/{project}/locations/{location}/apps/{app}`
+             */
+            public Create setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public Create set(String parameterName, Object value) {
+              return (Create) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Deletes a Branch for SCM integration.
+           *
+           * Create a request for the method "branches.delete".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the branch to delete. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+           * @return the request
+           */
+          public Delete delete(java.lang.String name) throws java.io.IOException {
+            Delete result = new Delete(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Delete extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.Empty> {
+
+            private static final String REST_PATH = "v1beta/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$");
+
+            /**
+             * Deletes a Branch for SCM integration.
+             *
+             * Create a request for the method "branches.delete".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link Delete#execute()} method to invoke the remote operation. <p> {@link
+             * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the branch to delete. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+             * @since 1.13
+             */
+            protected Delete(java.lang.String name) {
+              super(CustomerEngagementSuite.this, "DELETE", REST_PATH, null, com.google.api.services.ces.v1beta.model.Empty.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$");
+              }
+            }
+
+            @Override
+            public Delete set$Xgafv(java.lang.String $Xgafv) {
+              return (Delete) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Delete setAccessToken(java.lang.String accessToken) {
+              return (Delete) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Delete setAlt(java.lang.String alt) {
+              return (Delete) super.setAlt(alt);
+            }
+
+            @Override
+            public Delete setCallback(java.lang.String callback) {
+              return (Delete) super.setCallback(callback);
+            }
+
+            @Override
+            public Delete setFields(java.lang.String fields) {
+              return (Delete) super.setFields(fields);
+            }
+
+            @Override
+            public Delete setKey(java.lang.String key) {
+              return (Delete) super.setKey(key);
+            }
+
+            @Override
+            public Delete setOauthToken(java.lang.String oauthToken) {
+              return (Delete) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Delete) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Delete setQuotaUser(java.lang.String quotaUser) {
+              return (Delete) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Delete setUploadType(java.lang.String uploadType) {
+              return (Delete) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Delete) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the branch to delete. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the branch to delete. Format:
+           `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the branch to delete. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+             */
+            public Delete setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Delete set(String parameterName, Object value) {
+              return (Delete) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Gets a Branch for SCM integration.
+           *
+           * Create a request for the method "branches.get".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the branch resource to retrieve. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+           * @return the request
+           */
+          public Get get(java.lang.String name) throws java.io.IOException {
+            Get result = new Get(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Get extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.Branch> {
+
+            private static final String REST_PATH = "v1beta/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$");
+
+            /**
+             * Gets a Branch for SCM integration.
+             *
+             * Create a request for the method "branches.get".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link Get#execute()} method to invoke the remote operation. <p> {@link
+             * Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
+             * called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the branch resource to retrieve. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+             * @since 1.13
+             */
+            protected Get(java.lang.String name) {
+              super(CustomerEngagementSuite.this, "GET", REST_PATH, null, com.google.api.services.ces.v1beta.model.Branch.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public Get set$Xgafv(java.lang.String $Xgafv) {
+              return (Get) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Get setAccessToken(java.lang.String accessToken) {
+              return (Get) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Get setAlt(java.lang.String alt) {
+              return (Get) super.setAlt(alt);
+            }
+
+            @Override
+            public Get setCallback(java.lang.String callback) {
+              return (Get) super.setCallback(callback);
+            }
+
+            @Override
+            public Get setFields(java.lang.String fields) {
+              return (Get) super.setFields(fields);
+            }
+
+            @Override
+            public Get setKey(java.lang.String key) {
+              return (Get) super.setKey(key);
+            }
+
+            @Override
+            public Get setOauthToken(java.lang.String oauthToken) {
+              return (Get) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Get) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Get setQuotaUser(java.lang.String quotaUser) {
+              return (Get) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Get setUploadType(java.lang.String uploadType) {
+              return (Get) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Get setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Get) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the branch resource to retrieve. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the branch resource to retrieve. Format:
+           `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the branch resource to retrieve. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`
+             */
+            public Get setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Get set(String parameterName, Object value) {
+              return (Get) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Lists Branches for SCM integration.
+           *
+           * Create a request for the method "branches.list".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link List#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The parent resource, which owns this collection of branches. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}`
+           * @return the request
+           */
+          public List list(java.lang.String parent) throws java.io.IOException {
+            List result = new List(parent);
+            initialize(result);
+            return result;
+          }
+
+          public class List extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.ListBranchesResponse> {
+
+            private static final String REST_PATH = "v1beta/{+parent}/branches";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+            /**
+             * Lists Branches for SCM integration.
+             *
+             * Create a request for the method "branches.list".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link List#execute()} method to invoke the remote operation. <p> {@link
+             * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
+             * called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent resource, which owns this collection of branches. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}`
+             * @since 1.13
+             */
+            protected List(java.lang.String parent) {
+              super(CustomerEngagementSuite.this, "GET", REST_PATH, null, com.google.api.services.ces.v1beta.model.ListBranchesResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public List set$Xgafv(java.lang.String $Xgafv) {
+              return (List) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public List setAccessToken(java.lang.String accessToken) {
+              return (List) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public List setAlt(java.lang.String alt) {
+              return (List) super.setAlt(alt);
+            }
+
+            @Override
+            public List setCallback(java.lang.String callback) {
+              return (List) super.setCallback(callback);
+            }
+
+            @Override
+            public List setFields(java.lang.String fields) {
+              return (List) super.setFields(fields);
+            }
+
+            @Override
+            public List setKey(java.lang.String key) {
+              return (List) super.setKey(key);
+            }
+
+            @Override
+            public List setOauthToken(java.lang.String oauthToken) {
+              return (List) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (List) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public List setQuotaUser(java.lang.String quotaUser) {
+              return (List) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public List setUploadType(java.lang.String uploadType) {
+              return (List) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public List setUploadProtocol(java.lang.String uploadProtocol) {
+              return (List) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent resource, which owns this collection of branches. Format:
+             * `projects/{project}/locations/{location}/apps/{app}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent resource, which owns this collection of branches. Format:
+           `projects/{project}/locations/{location}/apps/{app}`
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent resource, which owns this collection of branches. Format:
+             * `projects/{project}/locations/{location}/apps/{app}`
+             */
+            public List setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            /**
+             * Optional. Requested page size. The server may return fewer results than requested. If
+             * unspecified, the server will pick an appropriate default.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Integer pageSize;
+
+            /** Optional. Requested page size. The server may return fewer results than requested. If unspecified,
+           the server will pick an appropriate default.
+             */
+            public java.lang.Integer getPageSize() {
+              return pageSize;
+            }
+
+            /**
+             * Optional. Requested page size. The server may return fewer results than requested. If
+             * unspecified, the server will pick an appropriate default.
+             */
+            public List setPageSize(java.lang.Integer pageSize) {
+              this.pageSize = pageSize;
+              return this;
+            }
+
+            /**
+             * Optional. A token identifying a page of results the server should return. Typically,
+             * this is the value of ListBranchesResponse.next_page_token returned from the previous
+             * call to `ListBranches` method.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String pageToken;
+
+            /** Optional. A token identifying a page of results the server should return. Typically, this is the
+           value of ListBranchesResponse.next_page_token returned from the previous call to `ListBranches`
+           method.
+             */
+            public java.lang.String getPageToken() {
+              return pageToken;
+            }
+
+            /**
+             * Optional. A token identifying a page of results the server should return. Typically,
+             * this is the value of ListBranchesResponse.next_page_token returned from the previous
+             * call to `ListBranches` method.
+             */
+            public List setPageToken(java.lang.String pageToken) {
+              this.pageToken = pageToken;
+              return this;
+            }
+
+            @Override
+            public List set(String parameterName, Object value) {
+              return (List) super.set(parameterName, value);
             }
           }
 
@@ -5610,6 +7107,26 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
              */
             public List setPageToken(java.lang.String pageToken) {
               this.pageToken = pageToken;
+              return this;
+            }
+
+            /**
+             * Optional. Specifies whether response should include all fields or just the metadata.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String view;
+
+            /** Optional. Specifies whether response should include all fields or just the metadata.
+             */
+            public java.lang.String getView() {
+              return view;
+            }
+
+            /**
+             * Optional. Specifies whether response should include all fields or just the metadata.
+             */
+            public List setView(java.lang.String view) {
+              this.view = view;
               return this;
             }
 
@@ -14363,6 +15880,681 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
             @Override
             public Stream set(String parameterName, Object value) {
               return (Stream) super.set(parameterName, value);
+            }
+          }
+
+        }
+        /**
+         * An accessor for creating requests from the PullRequests collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code CustomerEngagementSuite ces = new CustomerEngagementSuite(...);}
+         *   {@code CustomerEngagementSuite.PullRequests.List request = ces.pullRequests().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public PullRequests pullRequests() {
+          return new PullRequests();
+        }
+
+        /**
+         * The "pullRequests" collection of methods.
+         */
+        public class PullRequests {
+
+          /**
+           * Creates a Pull Request (PR) for SCM integration.
+           *
+           * Create a request for the method "pullRequests.create".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The parent resource where this pull request will be created. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}`
+           * @param content the {@link com.google.api.services.ces.v1beta.model.PullRequest}
+           * @return the request
+           */
+          public Create create(java.lang.String parent, com.google.api.services.ces.v1beta.model.PullRequest content) throws java.io.IOException {
+            Create result = new Create(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Create extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.PullRequest> {
+
+            private static final String REST_PATH = "v1beta/{+parent}/pullRequests";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+            /**
+             * Creates a Pull Request (PR) for SCM integration.
+             *
+             * Create a request for the method "pullRequests.create".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link Create#execute()} method to invoke the remote operation. <p> {@link
+             * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent resource where this pull request will be created. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}`
+             * @param content the {@link com.google.api.services.ces.v1beta.model.PullRequest}
+             * @since 1.13
+             */
+            protected Create(java.lang.String parent, com.google.api.services.ces.v1beta.model.PullRequest content) {
+              super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.PullRequest.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+              }
+            }
+
+            @Override
+            public Create set$Xgafv(java.lang.String $Xgafv) {
+              return (Create) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Create setAccessToken(java.lang.String accessToken) {
+              return (Create) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Create setAlt(java.lang.String alt) {
+              return (Create) super.setAlt(alt);
+            }
+
+            @Override
+            public Create setCallback(java.lang.String callback) {
+              return (Create) super.setCallback(callback);
+            }
+
+            @Override
+            public Create setFields(java.lang.String fields) {
+              return (Create) super.setFields(fields);
+            }
+
+            @Override
+            public Create setKey(java.lang.String key) {
+              return (Create) super.setKey(key);
+            }
+
+            @Override
+            public Create setOauthToken(java.lang.String oauthToken) {
+              return (Create) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Create) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Create setQuotaUser(java.lang.String quotaUser) {
+              return (Create) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Create setUploadType(java.lang.String uploadType) {
+              return (Create) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Create setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Create) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent resource where this pull request will be created. Format:
+             * `projects/{project}/locations/{location}/apps/{app}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent resource where this pull request will be created. Format:
+           `projects/{project}/locations/{location}/apps/{app}`
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent resource where this pull request will be created. Format:
+             * `projects/{project}/locations/{location}/apps/{app}`
+             */
+            public Create setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public Create set(String parameterName, Object value) {
+              return (Create) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Gets a Pull Request (PR) for SCM integration.
+           *
+           * Create a request for the method "pullRequests.get".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the pull request resource to retrieve. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+           * @return the request
+           */
+          public Get get(java.lang.String name) throws java.io.IOException {
+            Get result = new Get(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Get extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.PullRequest> {
+
+            private static final String REST_PATH = "v1beta/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$");
+
+            /**
+             * Gets a Pull Request (PR) for SCM integration.
+             *
+             * Create a request for the method "pullRequests.get".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link Get#execute()} method to invoke the remote operation. <p> {@link
+             * Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
+             * called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the pull request resource to retrieve. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+             * @since 1.13
+             */
+            protected Get(java.lang.String name) {
+              super(CustomerEngagementSuite.this, "GET", REST_PATH, null, com.google.api.services.ces.v1beta.model.PullRequest.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public Get set$Xgafv(java.lang.String $Xgafv) {
+              return (Get) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Get setAccessToken(java.lang.String accessToken) {
+              return (Get) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Get setAlt(java.lang.String alt) {
+              return (Get) super.setAlt(alt);
+            }
+
+            @Override
+            public Get setCallback(java.lang.String callback) {
+              return (Get) super.setCallback(callback);
+            }
+
+            @Override
+            public Get setFields(java.lang.String fields) {
+              return (Get) super.setFields(fields);
+            }
+
+            @Override
+            public Get setKey(java.lang.String key) {
+              return (Get) super.setKey(key);
+            }
+
+            @Override
+            public Get setOauthToken(java.lang.String oauthToken) {
+              return (Get) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Get) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Get setQuotaUser(java.lang.String quotaUser) {
+              return (Get) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Get setUploadType(java.lang.String uploadType) {
+              return (Get) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Get setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Get) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the pull request resource to retrieve. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the pull request resource to retrieve. Format:
+           `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the pull request resource to retrieve. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+             */
+            public Get setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Get set(String parameterName, Object value) {
+              return (Get) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Lists Pull Requests (PRs) for SCM integration.
+           *
+           * Create a request for the method "pullRequests.list".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link List#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The parent resource, which owns this collection of pull requests. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}`
+           * @return the request
+           */
+          public List list(java.lang.String parent) throws java.io.IOException {
+            List result = new List(parent);
+            initialize(result);
+            return result;
+          }
+
+          public class List extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.ListPullRequestsResponse> {
+
+            private static final String REST_PATH = "v1beta/{+parent}/pullRequests";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+            /**
+             * Lists Pull Requests (PRs) for SCM integration.
+             *
+             * Create a request for the method "pullRequests.list".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link List#execute()} method to invoke the remote operation. <p> {@link
+             * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
+             * called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent resource, which owns this collection of pull requests. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}`
+             * @since 1.13
+             */
+            protected List(java.lang.String parent) {
+              super(CustomerEngagementSuite.this, "GET", REST_PATH, null, com.google.api.services.ces.v1beta.model.ListPullRequestsResponse.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+              }
+            }
+
+            @Override
+            public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+              return super.executeUsingHead();
+            }
+
+            @Override
+            public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+              return super.buildHttpRequestUsingHead();
+            }
+
+            @Override
+            public List set$Xgafv(java.lang.String $Xgafv) {
+              return (List) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public List setAccessToken(java.lang.String accessToken) {
+              return (List) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public List setAlt(java.lang.String alt) {
+              return (List) super.setAlt(alt);
+            }
+
+            @Override
+            public List setCallback(java.lang.String callback) {
+              return (List) super.setCallback(callback);
+            }
+
+            @Override
+            public List setFields(java.lang.String fields) {
+              return (List) super.setFields(fields);
+            }
+
+            @Override
+            public List setKey(java.lang.String key) {
+              return (List) super.setKey(key);
+            }
+
+            @Override
+            public List setOauthToken(java.lang.String oauthToken) {
+              return (List) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (List) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public List setQuotaUser(java.lang.String quotaUser) {
+              return (List) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public List setUploadType(java.lang.String uploadType) {
+              return (List) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public List setUploadProtocol(java.lang.String uploadProtocol) {
+              return (List) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent resource, which owns this collection of pull requests. Format:
+             * `projects/{project}/locations/{location}/apps/{app}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent resource, which owns this collection of pull requests. Format:
+           `projects/{project}/locations/{location}/apps/{app}`
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent resource, which owns this collection of pull requests. Format:
+             * `projects/{project}/locations/{location}/apps/{app}`
+             */
+            public List setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            /** Optional. A filter to apply to the list. E.g. state=OPEN or state=CLOSED. */
+            @com.google.api.client.util.Key
+            private java.lang.String filter;
+
+            /** Optional. A filter to apply to the list. E.g. state=OPEN or state=CLOSED.
+             */
+            public java.lang.String getFilter() {
+              return filter;
+            }
+
+            /** Optional. A filter to apply to the list. E.g. state=OPEN or state=CLOSED. */
+            public List setFilter(java.lang.String filter) {
+              this.filter = filter;
+              return this;
+            }
+
+            /**
+             * Optional. Requested page size. The server may return fewer results than requested. If
+             * unspecified, the server will pick an appropriate default.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Integer pageSize;
+
+            /** Optional. Requested page size. The server may return fewer results than requested. If unspecified,
+           the server will pick an appropriate default.
+             */
+            public java.lang.Integer getPageSize() {
+              return pageSize;
+            }
+
+            /**
+             * Optional. Requested page size. The server may return fewer results than requested. If
+             * unspecified, the server will pick an appropriate default.
+             */
+            public List setPageSize(java.lang.Integer pageSize) {
+              this.pageSize = pageSize;
+              return this;
+            }
+
+            /**
+             * Optional. A token identifying a page of results the server should return. Typically,
+             * this is the value of ListPullRequestsResponse.next_page_token returned from the
+             * previous call to `ListPullRequests` method.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String pageToken;
+
+            /** Optional. A token identifying a page of results the server should return. Typically, this is the
+           value of ListPullRequestsResponse.next_page_token returned from the previous call to
+           `ListPullRequests` method.
+             */
+            public java.lang.String getPageToken() {
+              return pageToken;
+            }
+
+            /**
+             * Optional. A token identifying a page of results the server should return. Typically,
+             * this is the value of ListPullRequestsResponse.next_page_token returned from the
+             * previous call to `ListPullRequests` method.
+             */
+            public List setPageToken(java.lang.String pageToken) {
+              this.pageToken = pageToken;
+              return this;
+            }
+
+            @Override
+            public List set(String parameterName, Object value) {
+              return (List) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Updates a Pull Request (PR) for SCM integration.
+           *
+           * Create a request for the method "pullRequests.patch".
+           *
+           * This request holds the parameters needed by the ces server.  After setting any optional
+           * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+           *
+           * @param name Identifier. The unique identifier of the pull request. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+           * @param content the {@link com.google.api.services.ces.v1beta.model.PullRequest}
+           * @return the request
+           */
+          public Patch patch(java.lang.String name, com.google.api.services.ces.v1beta.model.PullRequest content) throws java.io.IOException {
+            Patch result = new Patch(name, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Patch extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.PullRequest> {
+
+            private static final String REST_PATH = "v1beta/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$");
+
+            /**
+             * Updates a Pull Request (PR) for SCM integration.
+             *
+             * Create a request for the method "pullRequests.patch".
+             *
+             * This request holds the parameters needed by the the ces server.  After setting any optional
+             * parameters, call the {@link Patch#execute()} method to invoke the remote operation. <p> {@link
+             * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Identifier. The unique identifier of the pull request. Format:
+           *        `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+             * @param content the {@link com.google.api.services.ces.v1beta.model.PullRequest}
+             * @since 1.13
+             */
+            protected Patch(java.lang.String name, com.google.api.services.ces.v1beta.model.PullRequest content) {
+              super(CustomerEngagementSuite.this, "PATCH", REST_PATH, content, com.google.api.services.ces.v1beta.model.PullRequest.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$");
+              }
+            }
+
+            @Override
+            public Patch set$Xgafv(java.lang.String $Xgafv) {
+              return (Patch) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Patch setAccessToken(java.lang.String accessToken) {
+              return (Patch) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Patch setAlt(java.lang.String alt) {
+              return (Patch) super.setAlt(alt);
+            }
+
+            @Override
+            public Patch setCallback(java.lang.String callback) {
+              return (Patch) super.setCallback(callback);
+            }
+
+            @Override
+            public Patch setFields(java.lang.String fields) {
+              return (Patch) super.setFields(fields);
+            }
+
+            @Override
+            public Patch setKey(java.lang.String key) {
+              return (Patch) super.setKey(key);
+            }
+
+            @Override
+            public Patch setOauthToken(java.lang.String oauthToken) {
+              return (Patch) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Patch setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Patch) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Patch setQuotaUser(java.lang.String quotaUser) {
+              return (Patch) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Patch setUploadType(java.lang.String uploadType) {
+              return (Patch) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Patch setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Patch) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Identifier. The unique identifier of the pull request. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Identifier. The unique identifier of the pull request. Format:
+           `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Identifier. The unique identifier of the pull request. Format:
+             * `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`
+             */
+            public Patch setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            /** Optional. The list of fields to update. */
+            @com.google.api.client.util.Key
+            private String updateMask;
+
+            /** Optional. The list of fields to update.
+             */
+            public String getUpdateMask() {
+              return updateMask;
+            }
+
+            /** Optional. The list of fields to update. */
+            public Patch setUpdateMask(String updateMask) {
+              this.updateMask = updateMask;
+              return this;
+            }
+
+            @Override
+            public Patch set(String parameterName, Object value) {
+              return (Patch) super.set(parameterName, value);
             }
           }
 

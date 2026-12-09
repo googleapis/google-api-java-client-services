@@ -98,6 +98,14 @@ public final class Agent extends com.google.api.client.json.GenericJson {
   private java.util.List<java.lang.String> childAgents;
 
   /**
+   * Optional. The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-
+   * cx/commerce-agents).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private AgentCommerceAgent commerceAgent;
+
+  /**
    * Output only. Timestamp when the agent was created.
    * The value may be {@code null}.
    */
@@ -377,6 +385,25 @@ public final class Agent extends com.google.api.client.json.GenericJson {
    */
   public Agent setChildAgents(java.util.List<java.lang.String> childAgents) {
     this.childAgents = childAgents;
+    return this;
+  }
+
+  /**
+   * Optional. The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-
+   * cx/commerce-agents).
+   * @return value or {@code null} for none
+   */
+  public AgentCommerceAgent getCommerceAgent() {
+    return commerceAgent;
+  }
+
+  /**
+   * Optional. The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-
+   * cx/commerce-agents).
+   * @param commerceAgent commerceAgent or {@code null} for none
+   */
+  public Agent setCommerceAgent(AgentCommerceAgent commerceAgent) {
+    this.commerceAgent = commerceAgent;
     return this;
   }
 

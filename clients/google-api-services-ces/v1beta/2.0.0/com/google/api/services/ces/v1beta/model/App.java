@@ -218,6 +218,13 @@ public final class App extends com.google.api.client.json.GenericJson {
   private java.lang.String rootAgent;
 
   /**
+   * Optional. Multi-lateral GitOps settings for the app.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ScmSettings scmSettings;
+
+  /**
    * Optional. TimeZone settings of the app.
    * The value may be {@code null}.
    */
@@ -701,6 +708,23 @@ public final class App extends com.google.api.client.json.GenericJson {
    */
   public App setRootAgent(java.lang.String rootAgent) {
     this.rootAgent = rootAgent;
+    return this;
+  }
+
+  /**
+   * Optional. Multi-lateral GitOps settings for the app.
+   * @return value or {@code null} for none
+   */
+  public ScmSettings getScmSettings() {
+    return scmSettings;
+  }
+
+  /**
+   * Optional. Multi-lateral GitOps settings for the app.
+   * @param scmSettings scmSettings or {@code null} for none
+   */
+  public App setScmSettings(ScmSettings scmSettings) {
+    this.scmSettings = scmSettings;
     return this;
   }
 

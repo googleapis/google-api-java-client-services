@@ -38,6 +38,15 @@ public final class EvaluationScenarioExpectation extends com.google.api.client.j
   private Message agentResponse;
 
   /**
+   * Optional. The comparison type to use for the agent response expectation check. Only CONTAINS
+   * and CONTAINS_ANY are supported for scenario expectations; defaults to CONTAINS when
+   * unspecified.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String comparisonType;
+
+  /**
    * Optional. The tool call and response pair to be evaluated.
    * The value may be {@code null}.
    */
@@ -58,6 +67,27 @@ public final class EvaluationScenarioExpectation extends com.google.api.client.j
    */
   public EvaluationScenarioExpectation setAgentResponse(Message agentResponse) {
     this.agentResponse = agentResponse;
+    return this;
+  }
+
+  /**
+   * Optional. The comparison type to use for the agent response expectation check. Only CONTAINS
+   * and CONTAINS_ANY are supported for scenario expectations; defaults to CONTAINS when
+   * unspecified.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getComparisonType() {
+    return comparisonType;
+  }
+
+  /**
+   * Optional. The comparison type to use for the agent response expectation check. Only CONTAINS
+   * and CONTAINS_ANY are supported for scenario expectations; defaults to CONTAINS when
+   * unspecified.
+   * @param comparisonType comparisonType or {@code null} for none
+   */
+  public EvaluationScenarioExpectation setComparisonType(java.lang.String comparisonType) {
+    this.comparisonType = comparisonType;
     return this;
   }
 

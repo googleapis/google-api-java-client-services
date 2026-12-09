@@ -125,6 +125,13 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   private String updateTime;
 
   /**
+   * Output only. Email of the user who last created or updated the deployment.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String updater;
+
+  /**
    * Optional. Input only. Ephemeral WhatsApp credentials required when configuring a WhatsApp
    * channel profile.
    * The value may be {@code null}.
@@ -351,6 +358,23 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
    */
   public Deployment setUpdateTime(String updateTime) {
     this.updateTime = updateTime;
+    return this;
+  }
+
+  /**
+   * Output only. Email of the user who last created or updated the deployment.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getUpdater() {
+    return updater;
+  }
+
+  /**
+   * Output only. Email of the user who last created or updated the deployment.
+   * @param updater updater or {@code null} for none
+   */
+  public Deployment setUpdater(java.lang.String updater) {
+    this.updater = updater;
     return this;
   }
 

@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-discoveryengine</artifactId>
-  <version>v1alpha-rev20261202-2.9.3</version>
-  <name>Discovery Engine API v1alpha-rev20261202-2.9.3</name>
+  <version>v1alpha-rev20261206-2.9.3</version>
+  <name>Discovery Engine API v1alpha-rev20261206-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

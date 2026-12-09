@@ -64,6 +64,16 @@ public final class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfig
   private java.util.List<GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModel> resolvedModels;
 
   /**
+   * Output only. Virtual models available in the selector, in display order. Kept separate from
+   * `resolved_models` for backward compatibility with clients that only send concrete model ids.
+   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to a
+   * concrete `model_id` present in `resolved_models`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel> virtualModels;
+
+  /**
    * Output only. The `model_id` a client must send when the end-user picks the "Auto" entry (the
    * empty `model_id`). Populated only for surfaces known to have no true "Auto" mode, where leaving
    * the model unset would fall back to a platform default rather than a backend-chosen model. Empty
@@ -127,6 +137,29 @@ public final class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfig
    */
   public GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfo setResolvedModels(java.util.List<GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModel> resolvedModels) {
     this.resolvedModels = resolvedModels;
+    return this;
+  }
+
+  /**
+   * Output only. Virtual models available in the selector, in display order. Kept separate from
+   * `resolved_models` for backward compatibility with clients that only send concrete model ids.
+   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to a
+   * concrete `model_id` present in `resolved_models`.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel> getVirtualModels() {
+    return virtualModels;
+  }
+
+  /**
+   * Output only. Virtual models available in the selector, in display order. Kept separate from
+   * `resolved_models` for backward compatibility with clients that only send concrete model ids.
+   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to a
+   * concrete `model_id` present in `resolved_models`.
+   * @param virtualModels virtualModels or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfo setVirtualModels(java.util.List<GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoVirtualModel> virtualModels) {
+    this.virtualModels = virtualModels;
     return this;
   }
 

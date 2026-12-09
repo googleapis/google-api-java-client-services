@@ -75,6 +75,14 @@ public final class GoogleCloudNotebooklmV1alphaAudioOverview extends com.google.
   private java.lang.String status;
 
   /**
+   * The title of the audio overview. At this time it's copied from the title of the notebook. This
+   * is only present when the status is AUDIO_OVERVIEW_STATUS_COMPLETE.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String title;
+
+  /**
    * Output only. Unique ID of the audio overview.
    * @return value or {@code null} for none
    */
@@ -179,6 +187,25 @@ public final class GoogleCloudNotebooklmV1alphaAudioOverview extends com.google.
    */
   public GoogleCloudNotebooklmV1alphaAudioOverview setStatus(java.lang.String status) {
     this.status = status;
+    return this;
+  }
+
+  /**
+   * The title of the audio overview. At this time it's copied from the title of the notebook. This
+   * is only present when the status is AUDIO_OVERVIEW_STATUS_COMPLETE.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getTitle() {
+    return title;
+  }
+
+  /**
+   * The title of the audio overview. At this time it's copied from the title of the notebook. This
+   * is only present when the status is AUDIO_OVERVIEW_STATUS_COMPLETE.
+   * @param title title or {@code null} for none
+   */
+  public GoogleCloudNotebooklmV1alphaAudioOverview setTitle(java.lang.String title) {
+    this.title = title;
     return this;
   }
 

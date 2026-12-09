@@ -33,7 +33,8 @@ public final class DeploymentSource extends com.google.api.client.json.GenericJs
   /**
    * Required. The resource name of the source Deployment to import the output from. Format:
    * projects/{project}/locations/{location}/deployments/{deployment} The source deployment must be
-   * in the same project and location.
+   * in the same project and location. A request that sets or applies this reference requires the
+   * `config.deployments.get` and `config.revisions.get` IAM permissions on the source deployment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -50,7 +51,8 @@ public final class DeploymentSource extends com.google.api.client.json.GenericJs
   /**
    * Required. The resource name of the source Deployment to import the output from. Format:
    * projects/{project}/locations/{location}/deployments/{deployment} The source deployment must be
-   * in the same project and location.
+   * in the same project and location. A request that sets or applies this reference requires the
+   * `config.deployments.get` and `config.revisions.get` IAM permissions on the source deployment.
    * @return value or {@code null} for none
    */
   public java.lang.String getDeployment() {
@@ -60,7 +62,8 @@ public final class DeploymentSource extends com.google.api.client.json.GenericJs
   /**
    * Required. The resource name of the source Deployment to import the output from. Format:
    * projects/{project}/locations/{location}/deployments/{deployment} The source deployment must be
-   * in the same project and location.
+   * in the same project and location. A request that sets or applies this reference requires the
+   * `config.deployments.get` and `config.revisions.get` IAM permissions on the source deployment.
    * @param deployment deployment or {@code null} for none
    */
   public DeploymentSource setDeployment(java.lang.String deployment) {

@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-run</artifactId>
-  <version>v2-rev20261113-2.9.3</version>
-  <name>Cloud Run Admin API v2-rev20261113-2.9.3</name>
+  <version>v2-rev20261204-2.9.3</version>
+  <name>Cloud Run Admin API v2-rev20261204-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

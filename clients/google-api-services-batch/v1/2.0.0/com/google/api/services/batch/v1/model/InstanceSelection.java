@@ -30,6 +30,29 @@ package com.google.api.services.batch.v1.model;
 public final class InstanceSelection extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Boot disk to be created and attached to instances created from this selection. It
+   * overrides the boot disk specified in the instance properties. (e.g., overriding `boot` disk
+   * type to Hyperdisk for 4th-gen machine types)
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private Disk bootDisk;
+
+  /**
+   * Optional. List of disks to be attached to instances created from this selection. They override
+   * the disks specified in the instance properties.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<AttachedDisk> disks;
+
+  static {
+    // hack to force ProGuard to consider AttachedDisk used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(AttachedDisk.class);
+  }
+
+  /**
    * Required. The Compute Engine machine type IDs. Only the machine type ID is supported, such as
    * `n1-standard-16`. Full or partial URLs are not accepted. The total maximum number of machine
    * types across all instance selections is 200. Exceeding this limit results in a validation error
@@ -48,6 +71,46 @@ public final class InstanceSelection extends com.google.api.client.json.GenericJ
    */
   @com.google.api.client.util.Key
   private java.lang.Integer rank;
+
+  /**
+   * Optional. Boot disk to be created and attached to instances created from this selection. It
+   * overrides the boot disk specified in the instance properties. (e.g., overriding `boot` disk
+   * type to Hyperdisk for 4th-gen machine types)
+   * @return value or {@code null} for none
+   */
+  public Disk getBootDisk() {
+    return bootDisk;
+  }
+
+  /**
+   * Optional. Boot disk to be created and attached to instances created from this selection. It
+   * overrides the boot disk specified in the instance properties. (e.g., overriding `boot` disk
+   * type to Hyperdisk for 4th-gen machine types)
+   * @param bootDisk bootDisk or {@code null} for none
+   */
+  public InstanceSelection setBootDisk(Disk bootDisk) {
+    this.bootDisk = bootDisk;
+    return this;
+  }
+
+  /**
+   * Optional. List of disks to be attached to instances created from this selection. They override
+   * the disks specified in the instance properties.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<AttachedDisk> getDisks() {
+    return disks;
+  }
+
+  /**
+   * Optional. List of disks to be attached to instances created from this selection. They override
+   * the disks specified in the instance properties.
+   * @param disks disks or {@code null} for none
+   */
+  public InstanceSelection setDisks(java.util.List<AttachedDisk> disks) {
+    this.disks = disks;
+    return this;
+  }
 
   /**
    * Required. The Compute Engine machine type IDs. Only the machine type ID is supported, such as

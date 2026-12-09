@@ -36,6 +36,15 @@ package com.google.api.services.firebaseappcheck.v1.model;
 public final class GoogleFirebaseAppcheckV1AppAttestConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * This checksum is computed by the server based on the value of other fields, and may be sent on
+   * update and delete requests to ensure the client has an up-to-date value before proceeding. This
+   * etag is strongly validated as defined by RFC 7232.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String etag;
+
+  /**
    * Required. The relative resource name of the App Attest configuration object, in the format: ```
    * projects/{project_number}/apps/{app_id}/appAttestConfig ```
    * The value may be {@code null}.
@@ -51,6 +60,27 @@ public final class GoogleFirebaseAppcheckV1AppAttestConfig extends com.google.ap
    */
   @com.google.api.client.util.Key
   private String tokenTtl;
+
+  /**
+   * This checksum is computed by the server based on the value of other fields, and may be sent on
+   * update and delete requests to ensure the client has an up-to-date value before proceeding. This
+   * etag is strongly validated as defined by RFC 7232.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getEtag() {
+    return etag;
+  }
+
+  /**
+   * This checksum is computed by the server based on the value of other fields, and may be sent on
+   * update and delete requests to ensure the client has an up-to-date value before proceeding. This
+   * etag is strongly validated as defined by RFC 7232.
+   * @param etag etag or {@code null} for none
+   */
+  public GoogleFirebaseAppcheckV1AppAttestConfig setEtag(java.lang.String etag) {
+    this.etag = etag;
+    return this;
+  }
 
   /**
    * Required. The relative resource name of the App Attest configuration object, in the format: ```

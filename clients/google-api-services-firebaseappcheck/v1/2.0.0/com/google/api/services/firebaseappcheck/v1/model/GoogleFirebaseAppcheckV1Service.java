@@ -38,9 +38,9 @@ public final class GoogleFirebaseAppcheckV1Service extends com.google.api.client
   private java.lang.String enforcementMode;
 
   /**
-   * Optional. This checksum is computed by the server based on the value of other fields, and may
-   * be sent on update and delete requests to ensure the client has an up-to-date value before
-   * proceeding. This etag is strongly validated as defined by RFC 7232.
+   * This checksum is computed by the server based on the value of other fields, and may be sent on
+   * update and delete requests to ensure the client has an up-to-date value before proceeding. This
+   * etag is strongly validated as defined by RFC 7232.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -106,9 +106,9 @@ public final class GoogleFirebaseAppcheckV1Service extends com.google.api.client
   }
 
   /**
-   * Optional. This checksum is computed by the server based on the value of other fields, and may
-   * be sent on update and delete requests to ensure the client has an up-to-date value before
-   * proceeding. This etag is strongly validated as defined by RFC 7232.
+   * This checksum is computed by the server based on the value of other fields, and may be sent on
+   * update and delete requests to ensure the client has an up-to-date value before proceeding. This
+   * etag is strongly validated as defined by RFC 7232.
    * @return value or {@code null} for none
    */
   public java.lang.String getEtag() {
@@ -116,9 +116,9 @@ public final class GoogleFirebaseAppcheckV1Service extends com.google.api.client
   }
 
   /**
-   * Optional. This checksum is computed by the server based on the value of other fields, and may
-   * be sent on update and delete requests to ensure the client has an up-to-date value before
-   * proceeding. This etag is strongly validated as defined by RFC 7232.
+   * This checksum is computed by the server based on the value of other fields, and may be sent on
+   * update and delete requests to ensure the client has an up-to-date value before proceeding. This
+   * etag is strongly validated as defined by RFC 7232.
    * @param etag etag or {@code null} for none
    */
   public GoogleFirebaseAppcheckV1Service setEtag(java.lang.String etag) {

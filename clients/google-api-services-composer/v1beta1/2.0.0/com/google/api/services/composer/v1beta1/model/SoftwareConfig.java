@@ -46,6 +46,13 @@ public final class SoftwareConfig extends com.google.api.client.json.GenericJson
   private java.util.Map<String, java.lang.String> airflowConfigOverrides;
 
   /**
+   * Optional. The Airflow Role-Based Access Control (RBAC) configuration.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private AirflowRbacConfig airflowRbacConfig;
+
+  /**
    * Optional. The selected mode of audit logs replication. This field is supported for Cloud
    * Composer environments in versions composer-3-airflow-*.*.*-build.* and newer.
    * The value may be {@code null}.
@@ -178,6 +185,23 @@ public final class SoftwareConfig extends com.google.api.client.json.GenericJson
    */
   public SoftwareConfig setAirflowConfigOverrides(java.util.Map<String, java.lang.String> airflowConfigOverrides) {
     this.airflowConfigOverrides = airflowConfigOverrides;
+    return this;
+  }
+
+  /**
+   * Optional. The Airflow Role-Based Access Control (RBAC) configuration.
+   * @return value or {@code null} for none
+   */
+  public AirflowRbacConfig getAirflowRbacConfig() {
+    return airflowRbacConfig;
+  }
+
+  /**
+   * Optional. The Airflow Role-Based Access Control (RBAC) configuration.
+   * @param airflowRbacConfig airflowRbacConfig or {@code null} for none
+   */
+  public SoftwareConfig setAirflowRbacConfig(AirflowRbacConfig airflowRbacConfig) {
+    this.airflowRbacConfig = airflowRbacConfig;
     return this;
   }
 

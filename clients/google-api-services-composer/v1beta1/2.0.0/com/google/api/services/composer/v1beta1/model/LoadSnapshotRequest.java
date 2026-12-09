@@ -37,6 +37,14 @@ public final class LoadSnapshotRequest extends com.google.api.client.json.Generi
   private java.lang.Boolean skipAirflowOverridesSetting;
 
   /**
+   * Optional. Whether or not to skip setting Airflow RBAC configuration when loading the
+   * environment's state.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean skipAirflowRbacConfigSetting;
+
+  /**
    * Whether or not to skip setting environment variables when loading the environment's state.
    * The value may be {@code null}.
    */
@@ -79,6 +87,25 @@ public final class LoadSnapshotRequest extends com.google.api.client.json.Generi
    */
   public LoadSnapshotRequest setSkipAirflowOverridesSetting(java.lang.Boolean skipAirflowOverridesSetting) {
     this.skipAirflowOverridesSetting = skipAirflowOverridesSetting;
+    return this;
+  }
+
+  /**
+   * Optional. Whether or not to skip setting Airflow RBAC configuration when loading the
+   * environment's state.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getSkipAirflowRbacConfigSetting() {
+    return skipAirflowRbacConfigSetting;
+  }
+
+  /**
+   * Optional. Whether or not to skip setting Airflow RBAC configuration when loading the
+   * environment's state.
+   * @param skipAirflowRbacConfigSetting skipAirflowRbacConfigSetting or {@code null} for none
+   */
+  public LoadSnapshotRequest setSkipAirflowRbacConfigSetting(java.lang.Boolean skipAirflowRbacConfigSetting) {
+    this.skipAirflowRbacConfigSetting = skipAirflowRbacConfigSetting;
     return this;
   }
 

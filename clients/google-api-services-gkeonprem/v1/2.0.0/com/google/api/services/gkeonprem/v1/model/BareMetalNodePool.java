@@ -128,6 +128,13 @@ public final class BareMetalNodePool extends com.google.api.client.json.GenericJ
   private BareMetalNodePoolUpgradePolicy upgradePolicy;
 
   /**
+   * Output only. The validation check for the node pool.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ValidationCheck validationCheck;
+
+  /**
    * Annotations on the bare metal node pool. This field has the same restrictions as Kubernetes
    * annotations. The total size of all keys and values combined is limited to 256k. Key can have 2
    * segments: prefix (optional) and name (required), separated by a slash (/). Prefix must be a DNS
@@ -359,6 +366,23 @@ public final class BareMetalNodePool extends com.google.api.client.json.GenericJ
    */
   public BareMetalNodePool setUpgradePolicy(BareMetalNodePoolUpgradePolicy upgradePolicy) {
     this.upgradePolicy = upgradePolicy;
+    return this;
+  }
+
+  /**
+   * Output only. The validation check for the node pool.
+   * @return value or {@code null} for none
+   */
+  public ValidationCheck getValidationCheck() {
+    return validationCheck;
+  }
+
+  /**
+   * Output only. The validation check for the node pool.
+   * @param validationCheck validationCheck or {@code null} for none
+   */
+  public BareMetalNodePool setValidationCheck(ValidationCheck validationCheck) {
+    this.validationCheck = validationCheck;
     return this;
   }
 

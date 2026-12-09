@@ -78,8 +78,8 @@ public final class CloudFunction extends com.google.api.client.json.GenericJson 
    * `{project}` and `{region}` are the project id and region respectively where the worker pool is
    * defined and `{workerPool}` is the short name of the worker pool. If the project id is not the
    * same as the function, then the Cloud Functions Service Agent (`service-@gcf-admin-
-   * robot.iam.gserviceaccount.com`) must be granted the role Cloud Build Custom Workers Builder
-   * (`roles/cloudbuild.customworkers.builder`) in the project.
+   * robot.iam.gserviceaccount.com`) must be granted the role Cloud Build WorkerPool User
+   * (`roles/cloudbuild.workerPoolUser`) in the project.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -456,8 +456,8 @@ public final class CloudFunction extends com.google.api.client.json.GenericJson 
    * `{project}` and `{region}` are the project id and region respectively where the worker pool is
    * defined and `{workerPool}` is the short name of the worker pool. If the project id is not the
    * same as the function, then the Cloud Functions Service Agent (`service-@gcf-admin-
-   * robot.iam.gserviceaccount.com`) must be granted the role Cloud Build Custom Workers Builder
-   * (`roles/cloudbuild.customworkers.builder`) in the project.
+   * robot.iam.gserviceaccount.com`) must be granted the role Cloud Build WorkerPool User
+   * (`roles/cloudbuild.workerPoolUser`) in the project.
    * @return value or {@code null} for none
    */
   public java.lang.String getBuildWorkerPool() {
@@ -470,8 +470,8 @@ public final class CloudFunction extends com.google.api.client.json.GenericJson 
    * `{project}` and `{region}` are the project id and region respectively where the worker pool is
    * defined and `{workerPool}` is the short name of the worker pool. If the project id is not the
    * same as the function, then the Cloud Functions Service Agent (`service-@gcf-admin-
-   * robot.iam.gserviceaccount.com`) must be granted the role Cloud Build Custom Workers Builder
-   * (`roles/cloudbuild.customworkers.builder`) in the project.
+   * robot.iam.gserviceaccount.com`) must be granted the role Cloud Build WorkerPool User
+   * (`roles/cloudbuild.workerPoolUser`) in the project.
    * @param buildWorkerPool buildWorkerPool or {@code null} for none
    */
   public CloudFunction setBuildWorkerPool(java.lang.String buildWorkerPool) {

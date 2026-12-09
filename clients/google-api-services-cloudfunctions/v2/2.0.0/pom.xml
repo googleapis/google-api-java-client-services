@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-cloudfunctions</artifactId>
-  <version>v2-rev20261029-2.9.3</version>
-  <name>Cloud Functions API v2-rev20261029-2.9.3</name>
+  <version>v2-rev20261202-2.9.3</version>
+  <name>Cloud Functions API v2-rev20261202-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

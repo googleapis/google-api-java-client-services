@@ -41,7 +41,8 @@ public final class AutomatedBackupPolicy extends com.google.api.client.json.Gene
   private String backupWindow;
 
   /**
-   * Whether automated automated backups are enabled. If not set, defaults to true.
+   * Whether automated backups are enabled. Automated backups are disabled by default; if not set,
+   * defaults to false. Must be explicitly set to true to enable automated backups.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -116,7 +117,8 @@ public final class AutomatedBackupPolicy extends com.google.api.client.json.Gene
   }
 
   /**
-   * Whether automated automated backups are enabled. If not set, defaults to true.
+   * Whether automated backups are enabled. Automated backups are disabled by default; if not set,
+   * defaults to false. Must be explicitly set to true to enable automated backups.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getEnabled() {
@@ -124,7 +126,8 @@ public final class AutomatedBackupPolicy extends com.google.api.client.json.Gene
   }
 
   /**
-   * Whether automated automated backups are enabled. If not set, defaults to true.
+   * Whether automated backups are enabled. Automated backups are disabled by default; if not set,
+   * defaults to false. Must be explicitly set to true to enable automated backups.
    * @param enabled enabled or {@code null} for none
    */
   public AutomatedBackupPolicy setEnabled(java.lang.Boolean enabled) {

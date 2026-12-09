@@ -40,10 +40,12 @@ public final class Cluster extends com.google.api.client.json.GenericJson {
   private java.util.Map<String, java.lang.String> annotations;
 
   /**
-   * The automated backup policy for this cluster. If no policy is provided then the default policy
-   * will be used. If backups are supported for the cluster, the default policy takes one backup a
-   * day, has a backup window of 1 hour, and retains backups for 14 days. For more information on
-   * the defaults, consult the documentation for the message type.
+   * The automated backup policy for this cluster. Automated backups are disabled by default and
+   * must be explicitly enabled by setting `enabled` to true. If no policy is provided then the
+   * default policy (with `enabled` set to false) will be used. When enabled with default settings
+   * on a supported cluster, the policy takes one backup a day, has a backup window of 1 hour, and
+   * retains backups for 14 days. For more information on the defaults, consult the documentation
+   * for the message type.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -387,10 +389,12 @@ public final class Cluster extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The automated backup policy for this cluster. If no policy is provided then the default policy
-   * will be used. If backups are supported for the cluster, the default policy takes one backup a
-   * day, has a backup window of 1 hour, and retains backups for 14 days. For more information on
-   * the defaults, consult the documentation for the message type.
+   * The automated backup policy for this cluster. Automated backups are disabled by default and
+   * must be explicitly enabled by setting `enabled` to true. If no policy is provided then the
+   * default policy (with `enabled` set to false) will be used. When enabled with default settings
+   * on a supported cluster, the policy takes one backup a day, has a backup window of 1 hour, and
+   * retains backups for 14 days. For more information on the defaults, consult the documentation
+   * for the message type.
    * @return value or {@code null} for none
    */
   public AutomatedBackupPolicy getAutomatedBackupPolicy() {
@@ -398,10 +402,12 @@ public final class Cluster extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The automated backup policy for this cluster. If no policy is provided then the default policy
-   * will be used. If backups are supported for the cluster, the default policy takes one backup a
-   * day, has a backup window of 1 hour, and retains backups for 14 days. For more information on
-   * the defaults, consult the documentation for the message type.
+   * The automated backup policy for this cluster. Automated backups are disabled by default and
+   * must be explicitly enabled by setting `enabled` to true. If no policy is provided then the
+   * default policy (with `enabled` set to false) will be used. When enabled with default settings
+   * on a supported cluster, the policy takes one backup a day, has a backup window of 1 hour, and
+   * retains backups for 14 days. For more information on the defaults, consult the documentation
+   * for the message type.
    * @param automatedBackupPolicy automatedBackupPolicy or {@code null} for none
    */
   public Cluster setAutomatedBackupPolicy(AutomatedBackupPolicy automatedBackupPolicy) {

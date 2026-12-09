@@ -30,8 +30,8 @@ package com.google.api.services.alloydb.v1alpha.model;
 public final class Endpoint extends com.google.api.client.json.GenericJson {
 
   /**
-   * Annotations to allow client tools to store small amount of arbitrary data. This is distinct
-   * from labels. https://google.aip.dev/128
+   * Optional. Annotations to allow client tools to store small amount of arbitrary data. This is
+   * distinct from labels. https://google.aip.dev/128
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -52,7 +52,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   private String deleteTime;
 
   /**
-   * User-settable and human-readable display name for the Endpoint.
+   * Optional. User-settable and human-readable display name for the Endpoint.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -83,7 +83,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   private java.util.List<java.lang.String> effectiveTargetInstances;
 
   /**
-   * The type of the endpoint, either write or read.
+   * Required. Immutable. The type of the endpoint, either write or read.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -125,7 +125,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   private java.lang.String state;
 
   /**
-   * The names of the target instances for the endpoint, should be of format
+   * Required. The names of the target instances for the endpoint, should be of format
    * projects/{project}/locations/{region}/clusters/{cluster}/instances/{instance}. For write
    * endpoint, there is only one target instance which has to be a primary instance. For read
    * endpoint, there can be multiple target instances which can be read or secondary instances.
@@ -153,8 +153,8 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   private String updateTime;
 
   /**
-   * Annotations to allow client tools to store small amount of arbitrary data. This is distinct
-   * from labels. https://google.aip.dev/128
+   * Optional. Annotations to allow client tools to store small amount of arbitrary data. This is
+   * distinct from labels. https://google.aip.dev/128
    * @return value or {@code null} for none
    */
   public java.util.Map<String, java.lang.String> getAnnotations() {
@@ -162,8 +162,8 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Annotations to allow client tools to store small amount of arbitrary data. This is distinct
-   * from labels. https://google.aip.dev/128
+   * Optional. Annotations to allow client tools to store small amount of arbitrary data. This is
+   * distinct from labels. https://google.aip.dev/128
    * @param annotations annotations or {@code null} for none
    */
   public Endpoint setAnnotations(java.util.Map<String, java.lang.String> annotations) {
@@ -206,7 +206,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * User-settable and human-readable display name for the Endpoint.
+   * Optional. User-settable and human-readable display name for the Endpoint.
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayName() {
@@ -214,7 +214,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * User-settable and human-readable display name for the Endpoint.
+   * Optional. User-settable and human-readable display name for the Endpoint.
    * @param displayName displayName or {@code null} for none
    */
   public Endpoint setDisplayName(java.lang.String displayName) {
@@ -277,7 +277,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The type of the endpoint, either write or read.
+   * Required. Immutable. The type of the endpoint, either write or read.
    * @return value or {@code null} for none
    */
   public java.lang.String getEndpointType() {
@@ -285,7 +285,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The type of the endpoint, either write or read.
+   * Required. Immutable. The type of the endpoint, either write or read.
    * @param endpointType endpointType or {@code null} for none
    */
   public Endpoint setEndpointType(java.lang.String endpointType) {
@@ -376,7 +376,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The names of the target instances for the endpoint, should be of format
+   * Required. The names of the target instances for the endpoint, should be of format
    * projects/{project}/locations/{region}/clusters/{cluster}/instances/{instance}. For write
    * endpoint, there is only one target instance which has to be a primary instance. For read
    * endpoint, there can be multiple target instances which can be read or secondary instances.
@@ -390,7 +390,7 @@ public final class Endpoint extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The names of the target instances for the endpoint, should be of format
+   * Required. The names of the target instances for the endpoint, should be of format
    * projects/{project}/locations/{region}/clusters/{cluster}/instances/{instance}. For write
    * endpoint, there is only one target instance which has to be a primary instance. For read
    * endpoint, there can be multiple target instances which can be read or secondary instances.

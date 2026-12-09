@@ -34,8 +34,9 @@ package com.google.api.services.alloydb.v1.model;
 public final class WeeklySchedule extends com.google.api.client.json.GenericJson {
 
   /**
-   * The days of the week to perform a backup. If this field is left empty, the default of every day
-   * of the week is used.
+   * The days of the week to perform a backup. At least one day of the week is required when
+   * automated backups are enabled and `weekly_schedule` is set. Every day of the week is used by
+   * default only when `weekly_schedule` is omitted.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -43,8 +44,9 @@ public final class WeeklySchedule extends com.google.api.client.json.GenericJson
 
   /**
    * The times during the day to start a backup. The start times are assumed to be in UTC and to be
-   * an exact hour (e.g., 04:00:00). If no start times are provided, a single fixed start time is
-   * chosen arbitrarily.
+   * an exact hour (e.g., 04:00:00). At least one start time is required when automated backups are
+   * enabled and `weekly_schedule` is set. An arbitrary start time is chosen only when
+   * `weekly_schedule` is omitted.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -57,8 +59,9 @@ public final class WeeklySchedule extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The days of the week to perform a backup. If this field is left empty, the default of every day
-   * of the week is used.
+   * The days of the week to perform a backup. At least one day of the week is required when
+   * automated backups are enabled and `weekly_schedule` is set. Every day of the week is used by
+   * default only when `weekly_schedule` is omitted.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getDaysOfWeek() {
@@ -66,8 +69,9 @@ public final class WeeklySchedule extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * The days of the week to perform a backup. If this field is left empty, the default of every day
-   * of the week is used.
+   * The days of the week to perform a backup. At least one day of the week is required when
+   * automated backups are enabled and `weekly_schedule` is set. Every day of the week is used by
+   * default only when `weekly_schedule` is omitted.
    * @param daysOfWeek daysOfWeek or {@code null} for none
    */
   public WeeklySchedule setDaysOfWeek(java.util.List<java.lang.String> daysOfWeek) {
@@ -77,8 +81,9 @@ public final class WeeklySchedule extends com.google.api.client.json.GenericJson
 
   /**
    * The times during the day to start a backup. The start times are assumed to be in UTC and to be
-   * an exact hour (e.g., 04:00:00). If no start times are provided, a single fixed start time is
-   * chosen arbitrarily.
+   * an exact hour (e.g., 04:00:00). At least one start time is required when automated backups are
+   * enabled and `weekly_schedule` is set. An arbitrary start time is chosen only when
+   * `weekly_schedule` is omitted.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleTypeTimeOfDay> getStartTimes() {
@@ -87,8 +92,9 @@ public final class WeeklySchedule extends com.google.api.client.json.GenericJson
 
   /**
    * The times during the day to start a backup. The start times are assumed to be in UTC and to be
-   * an exact hour (e.g., 04:00:00). If no start times are provided, a single fixed start time is
-   * chosen arbitrarily.
+   * an exact hour (e.g., 04:00:00). At least one start time is required when automated backups are
+   * enabled and `weekly_schedule` is set. An arbitrary start time is chosen only when
+   * `weekly_schedule` is omitted.
    * @param startTimes startTimes or {@code null} for none
    */
   public WeeklySchedule setStartTimes(java.util.List<GoogleTypeTimeOfDay> startTimes) {

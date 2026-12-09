@@ -1165,7 +1165,9 @@ public class CloudAlloyDBAdmin extends com.google.api.client.googleapis.services
          * This request holds the parameters needed by the alloydb server.  After setting any optional
          * parameters, call the {@link List#execute()} method to invoke the remote operation.
          *
-         * @param parent Required. Parent value for ListBackupsRequest
+         * @param parent Required. The name of the parent resource. For the required format, see the comment on the
+         *        `Backup.name` field. Additionally, you can perform an aggregated list operation by
+         *        specifying a value with the following format: * `projects/{project}/locations/-`
          * @return the request
          */
         public List list(java.lang.String parent) throws java.io.IOException {
@@ -1191,7 +1193,9 @@ public class CloudAlloyDBAdmin extends com.google.api.client.googleapis.services
            * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
            * called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param parent Required. Parent value for ListBackupsRequest
+           * @param parent Required. The name of the parent resource. For the required format, see the comment on the
+         *        `Backup.name` field. Additionally, you can perform an aggregated list operation by
+         *        specifying a value with the following format: * `projects/{project}/locations/-`
            * @since 1.13
            */
           protected List(java.lang.String parent) {
@@ -1269,17 +1273,27 @@ public class CloudAlloyDBAdmin extends com.google.api.client.googleapis.services
             return (List) super.setUploadProtocol(uploadProtocol);
           }
 
-          /** Required. Parent value for ListBackupsRequest */
+          /**
+           * Required. The name of the parent resource. For the required format, see the comment on
+           * the `Backup.name` field. Additionally, you can perform an aggregated list operation by
+           * specifying a value with the following format: * `projects/{project}/locations/-`
+           */
           @com.google.api.client.util.Key
           private java.lang.String parent;
 
-          /** Required. Parent value for ListBackupsRequest
+          /** Required. The name of the parent resource. For the required format, see the comment on the
+         `Backup.name` field. Additionally, you can perform an aggregated list operation by specifying a
+         value with the following format: * `projects/{project}/locations/-`
            */
           public java.lang.String getParent() {
             return parent;
           }
 
-          /** Required. Parent value for ListBackupsRequest */
+          /**
+           * Required. The name of the parent resource. For the required format, see the comment on
+           * the `Backup.name` field. Additionally, you can perform an aggregated list operation by
+           * specifying a value with the following format: * `projects/{project}/locations/-`
+           */
           public List setParent(java.lang.String parent) {
             if (!getSuppressPatternChecks()) {
               com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),

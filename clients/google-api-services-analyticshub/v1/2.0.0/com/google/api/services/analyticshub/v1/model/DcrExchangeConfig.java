@@ -30,6 +30,17 @@ package com.google.api.services.analyticshub.v1.model;
 public final class DcrExchangeConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. If true, this DCR is a secure DCR: every listing in this DCR is hidden in the
+   * subscriber's linked dataset (`Listing.allow_only_metadata_sharing` is set to true and cannot be
+   * changed), so the shared tables and views can only be queried through approved query templates.
+   * If false, listings follow the regular DCR behavior. If not specified when the DCR is created,
+   * defaults to true. This field cannot be updated.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean secureDcrEnabled;
+
+  /**
    * Output only. If True, when subscribing to this DCR, it will create only one linked dataset
    * containing all resources shared within the cleanroom. If False, when subscribing to this DCR,
    * it will create 1 linked dataset per listing. This is not configurable, and by default, all new
@@ -49,6 +60,31 @@ public final class DcrExchangeConfig extends com.google.api.client.json.GenericJ
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean singleSelectedResourceSharingRestriction;
+
+  /**
+   * Optional. If true, this DCR is a secure DCR: every listing in this DCR is hidden in the
+   * subscriber's linked dataset (`Listing.allow_only_metadata_sharing` is set to true and cannot be
+   * changed), so the shared tables and views can only be queried through approved query templates.
+   * If false, listings follow the regular DCR behavior. If not specified when the DCR is created,
+   * defaults to true. This field cannot be updated.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getSecureDcrEnabled() {
+    return secureDcrEnabled;
+  }
+
+  /**
+   * Optional. If true, this DCR is a secure DCR: every listing in this DCR is hidden in the
+   * subscriber's linked dataset (`Listing.allow_only_metadata_sharing` is set to true and cannot be
+   * changed), so the shared tables and views can only be queried through approved query templates.
+   * If false, listings follow the regular DCR behavior. If not specified when the DCR is created,
+   * defaults to true. This field cannot be updated.
+   * @param secureDcrEnabled secureDcrEnabled or {@code null} for none
+   */
+  public DcrExchangeConfig setSecureDcrEnabled(java.lang.Boolean secureDcrEnabled) {
+    this.secureDcrEnabled = secureDcrEnabled;
+    return this;
+  }
 
   /**
    * Output only. If True, when subscribing to this DCR, it will create only one linked dataset

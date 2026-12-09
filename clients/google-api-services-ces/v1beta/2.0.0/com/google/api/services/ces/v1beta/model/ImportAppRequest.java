@@ -48,6 +48,20 @@ public final class ImportAppRequest extends com.google.api.client.json.GenericJs
   private java.lang.String appId;
 
   /**
+   * Optional. The directory path within the repository where the app configuration is stored.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String basePath;
+
+  /**
+   * Optional. The Git branch name to import from when using a Git repository.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String branch;
+
+  /**
    * Optional. The display name of the app to import. * If the app is created on import, and the
    * display name is specified, the imported app will use this display name. If a conflict is
    * detected with an existing app, a timestamp will be appended to the display name to make it
@@ -59,12 +73,28 @@ public final class ImportAppRequest extends com.google.api.client.json.GenericJs
   private java.lang.String displayName;
 
   /**
+   * Optional. The relative path within the repository to a declarative environment overlay file
+   * (e.g. `environments/dev.json`) to apply on top of the base app configuration during Git import.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String environmentOverlayPath;
+
+  /**
    * The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI from which to import
    * app. The format of this URI must be `gs:`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String gcsUri;
+
+  /**
+   * The Developer Connect Git repository link from which to import the app. The format of this link
+   * must be `projects//locations//connections//gitRepositoryLinks/`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String gitRepositoryLink;
 
   /**
    * Optional. Flag for overriding the app lock during import. If set to true, the import process
@@ -94,6 +124,14 @@ public final class ImportAppRequest extends com.google.api.client.json.GenericJs
    */
   @com.google.api.client.util.Key
   private java.lang.String jsonPatchGcsUri;
+
+  /**
+   * Optional. The resource name of the parent app (main branch app). Format:
+   * projects/{project}/locations/{location}/apps/{app}
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String parentApp;
 
   /**
    * Raw bytes representing the compressed zip file with the app folder structure.
@@ -164,6 +202,40 @@ public final class ImportAppRequest extends com.google.api.client.json.GenericJs
   }
 
   /**
+   * Optional. The directory path within the repository where the app configuration is stored.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getBasePath() {
+    return basePath;
+  }
+
+  /**
+   * Optional. The directory path within the repository where the app configuration is stored.
+   * @param basePath basePath or {@code null} for none
+   */
+  public ImportAppRequest setBasePath(java.lang.String basePath) {
+    this.basePath = basePath;
+    return this;
+  }
+
+  /**
+   * Optional. The Git branch name to import from when using a Git repository.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getBranch() {
+    return branch;
+  }
+
+  /**
+   * Optional. The Git branch name to import from when using a Git repository.
+   * @param branch branch or {@code null} for none
+   */
+  public ImportAppRequest setBranch(java.lang.String branch) {
+    this.branch = branch;
+    return this;
+  }
+
+  /**
    * Optional. The display name of the app to import. * If the app is created on import, and the
    * display name is specified, the imported app will use this display name. If a conflict is
    * detected with an existing app, a timestamp will be appended to the display name to make it
@@ -189,6 +261,25 @@ public final class ImportAppRequest extends com.google.api.client.json.GenericJs
   }
 
   /**
+   * Optional. The relative path within the repository to a declarative environment overlay file
+   * (e.g. `environments/dev.json`) to apply on top of the base app configuration during Git import.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getEnvironmentOverlayPath() {
+    return environmentOverlayPath;
+  }
+
+  /**
+   * Optional. The relative path within the repository to a declarative environment overlay file
+   * (e.g. `environments/dev.json`) to apply on top of the base app configuration during Git import.
+   * @param environmentOverlayPath environmentOverlayPath or {@code null} for none
+   */
+  public ImportAppRequest setEnvironmentOverlayPath(java.lang.String environmentOverlayPath) {
+    this.environmentOverlayPath = environmentOverlayPath;
+    return this;
+  }
+
+  /**
    * The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI from which to import
    * app. The format of this URI must be `gs:`.
    * @return value or {@code null} for none
@@ -204,6 +295,25 @@ public final class ImportAppRequest extends com.google.api.client.json.GenericJs
    */
   public ImportAppRequest setGcsUri(java.lang.String gcsUri) {
     this.gcsUri = gcsUri;
+    return this;
+  }
+
+  /**
+   * The Developer Connect Git repository link from which to import the app. The format of this link
+   * must be `projects//locations//connections//gitRepositoryLinks/`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGitRepositoryLink() {
+    return gitRepositoryLink;
+  }
+
+  /**
+   * The Developer Connect Git repository link from which to import the app. The format of this link
+   * must be `projects//locations//connections//gitRepositoryLinks/`.
+   * @param gitRepositoryLink gitRepositoryLink or {@code null} for none
+   */
+  public ImportAppRequest setGitRepositoryLink(java.lang.String gitRepositoryLink) {
+    this.gitRepositoryLink = gitRepositoryLink;
     return this;
   }
 
@@ -274,6 +384,25 @@ public final class ImportAppRequest extends com.google.api.client.json.GenericJs
    */
   public ImportAppRequest setJsonPatchGcsUri(java.lang.String jsonPatchGcsUri) {
     this.jsonPatchGcsUri = jsonPatchGcsUri;
+    return this;
+  }
+
+  /**
+   * Optional. The resource name of the parent app (main branch app). Format:
+   * projects/{project}/locations/{location}/apps/{app}
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getParentApp() {
+    return parentApp;
+  }
+
+  /**
+   * Optional. The resource name of the parent app (main branch app). Format:
+   * projects/{project}/locations/{location}/apps/{app}
+   * @param parentApp parentApp or {@code null} for none
+   */
+  public ImportAppRequest setParentApp(java.lang.String parentApp) {
+    this.parentApp = parentApp;
     return this;
   }
 

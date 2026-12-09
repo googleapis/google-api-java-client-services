@@ -75,6 +75,13 @@ public final class Changelog extends com.google.api.client.json.GenericJson {
   private java.lang.String displayName;
 
   /**
+   * Output only. Git metadata associated with this changelog.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ChangelogGitMetadata gitMetadata;
+
+  /**
    * Identifier. The unique identifier of the changelog. Format:
    * `projects/{project}/locations/{location}/apps/{app}/changelogs/{changelog}`
    * The value may be {@code null}.
@@ -220,6 +227,23 @@ public final class Changelog extends com.google.api.client.json.GenericJson {
    */
   public Changelog setDisplayName(java.lang.String displayName) {
     this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * Output only. Git metadata associated with this changelog.
+   * @return value or {@code null} for none
+   */
+  public ChangelogGitMetadata getGitMetadata() {
+    return gitMetadata;
+  }
+
+  /**
+   * Output only. Git metadata associated with this changelog.
+   * @param gitMetadata gitMetadata or {@code null} for none
+   */
+  public Changelog setGitMetadata(ChangelogGitMetadata gitMetadata) {
+    this.gitMetadata = gitMetadata;
     return this;
   }
 

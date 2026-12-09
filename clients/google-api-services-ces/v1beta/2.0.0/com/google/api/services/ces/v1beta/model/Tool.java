@@ -137,6 +137,13 @@ public final class Tool extends com.google.api.client.json.GenericJson {
   private OpenApiTool openApiTool;
 
   /**
+   * Optional. The prebuilt tool.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private PrebuiltTool prebuiltTool;
+
+  /**
    * Optional. The python function tool.
    * The value may be {@code null}.
    */
@@ -445,6 +452,23 @@ public final class Tool extends com.google.api.client.json.GenericJson {
    */
   public Tool setOpenApiTool(OpenApiTool openApiTool) {
     this.openApiTool = openApiTool;
+    return this;
+  }
+
+  /**
+   * Optional. The prebuilt tool.
+   * @return value or {@code null} for none
+   */
+  public PrebuiltTool getPrebuiltTool() {
+    return prebuiltTool;
+  }
+
+  /**
+   * Optional. The prebuilt tool.
+   * @param prebuiltTool prebuiltTool or {@code null} for none
+   */
+  public Tool setPrebuiltTool(PrebuiltTool prebuiltTool) {
+    this.prebuiltTool = prebuiltTool;
     return this;
   }
 

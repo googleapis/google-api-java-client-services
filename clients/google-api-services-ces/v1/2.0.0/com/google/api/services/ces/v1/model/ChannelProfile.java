@@ -55,6 +55,13 @@ public final class ChannelProfile extends com.google.api.client.json.GenericJson
   private java.lang.Boolean disableDtmf;
 
   /**
+   * Optional. Configuration specific to Google Telephony Platform deployments.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ChannelProfileGoogleTelephonyConfig googleTelephonyConfig;
+
+  /**
    * Optional. Configuration specific to Instagram deployments.
    * The value may be {@code null}.
    */
@@ -149,6 +156,23 @@ public final class ChannelProfile extends com.google.api.client.json.GenericJson
    */
   public ChannelProfile setDisableDtmf(java.lang.Boolean disableDtmf) {
     this.disableDtmf = disableDtmf;
+    return this;
+  }
+
+  /**
+   * Optional. Configuration specific to Google Telephony Platform deployments.
+   * @return value or {@code null} for none
+   */
+  public ChannelProfileGoogleTelephonyConfig getGoogleTelephonyConfig() {
+    return googleTelephonyConfig;
+  }
+
+  /**
+   * Optional. Configuration specific to Google Telephony Platform deployments.
+   * @param googleTelephonyConfig googleTelephonyConfig or {@code null} for none
+   */
+  public ChannelProfile setGoogleTelephonyConfig(ChannelProfileGoogleTelephonyConfig googleTelephonyConfig) {
+    this.googleTelephonyConfig = googleTelephonyConfig;
     return this;
   }
 

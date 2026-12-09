@@ -60,6 +60,13 @@ public final class SecuritySettings extends com.google.api.client.json.GenericJs
   private java.lang.String name;
 
   /**
+   * Optional. Controls which email domains scheduled action reports can be sent to.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ScheduledActionPolicy scheduledActionPolicy;
+
+  /**
    * Output only. Last update time of the security settings.
    * The value may be {@code null}.
    */
@@ -133,6 +140,23 @@ public final class SecuritySettings extends com.google.api.client.json.GenericJs
    */
   public SecuritySettings setName(java.lang.String name) {
     this.name = name;
+    return this;
+  }
+
+  /**
+   * Optional. Controls which email domains scheduled action reports can be sent to.
+   * @return value or {@code null} for none
+   */
+  public ScheduledActionPolicy getScheduledActionPolicy() {
+    return scheduledActionPolicy;
+  }
+
+  /**
+   * Optional. Controls which email domains scheduled action reports can be sent to.
+   * @param scheduledActionPolicy scheduledActionPolicy or {@code null} for none
+   */
+  public SecuritySettings setScheduledActionPolicy(ScheduledActionPolicy scheduledActionPolicy) {
+    this.scheduledActionPolicy = scheduledActionPolicy;
     return this;
   }
 

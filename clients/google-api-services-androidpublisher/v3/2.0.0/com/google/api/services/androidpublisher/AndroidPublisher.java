@@ -9774,7 +9774,9 @@ public class AndroidPublisher extends com.google.api.client.googleapis.services.
   public class Externaltransactions {
 
     /**
-     * Creates a new external transaction.
+     * Creates a new external transaction. See [Configure Play Console
+     * permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-
+     * permissions) for required Play Console permissions to use this API.
      *
      * Create a request for the method "externaltransactions.createexternaltransaction".
      *
@@ -9801,7 +9803,9 @@ public class AndroidPublisher extends com.google.api.client.googleapis.services.
           java.util.regex.Pattern.compile("^applications/[^/]+$");
 
       /**
-       * Creates a new external transaction.
+       * Creates a new external transaction. See [Configure Play Console
+       * permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-
+       * permissions) for required Play Console permissions to use this API.
        *
        * Create a request for the method "externaltransactions.createexternaltransaction".
        *
@@ -9944,7 +9948,9 @@ public class AndroidPublisher extends com.google.api.client.googleapis.services.
       }
     }
     /**
-     * Gets an existing external transaction.
+     * Gets an existing external transaction. See [Configure Play Console
+     * permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-
+     * permissions) for required Play Console permissions to use this API.
      *
      * Create a request for the method "externaltransactions.getexternaltransaction".
      *
@@ -9970,7 +9976,9 @@ public class AndroidPublisher extends com.google.api.client.googleapis.services.
           java.util.regex.Pattern.compile("^applications/[^/]+/externalTransactions/[^/]+$");
 
       /**
-       * Gets an existing external transaction.
+       * Gets an existing external transaction. See [Configure Play Console
+       * permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-
+       * permissions) for required Play Console permissions to use this API.
        *
        * Create a request for the method "externaltransactions.getexternaltransaction".
        *
@@ -10093,7 +10101,9 @@ public class AndroidPublisher extends com.google.api.client.googleapis.services.
       }
     }
     /**
-     * Refunds or partially refunds an existing external transaction.
+     * Refunds or partially refunds an existing external transaction. See [Configure Play Console
+     * permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-
+     * permissions) for required Play Console permissions to use this API.
      *
      * Create a request for the method "externaltransactions.refundexternaltransaction".
      *
@@ -10120,7 +10130,9 @@ public class AndroidPublisher extends com.google.api.client.googleapis.services.
           java.util.regex.Pattern.compile("^applications/[^/]+/externalTransactions/[^/]+$");
 
       /**
-       * Refunds or partially refunds an existing external transaction.
+       * Refunds or partially refunds an existing external transaction. See [Configure Play Console
+       * permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-
+       * permissions) for required Play Console permissions to use this API.
        *
        * Create a request for the method "externaltransactions.refundexternaltransaction".
        *

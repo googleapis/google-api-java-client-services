@@ -33,10 +33,8 @@ public final class TypeReference extends com.google.api.client.json.GenericJson 
   /**
    * The name of the type that the annotated, generic field may represent. If the type is in the
    * same protobuf package, the value can be the simple message name e.g., `"MyMessage"`. Otherwise,
-   * the value must be the fully-qualified message name e.g., `"google.library.v1.Book"`. If the
-   * type(s) are unknown to the service (e.g. the field accepts generic user input), use the
-   * wildcard `"*"` to denote this behavior. See [AIP-202](https://google.aip.dev/202#type-
-   * references) for more details.
+   * the value must be the fully-qualified message name e.g., `"google.library.v1.Book"`. See
+   * [AIP-202](https://google.aip.dev/202#type-references) for more details.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -45,10 +43,8 @@ public final class TypeReference extends com.google.api.client.json.GenericJson 
   /**
    * The name of the type that the annotated, generic field may represent. If the type is in the
    * same protobuf package, the value can be the simple message name e.g., `"MyMessage"`. Otherwise,
-   * the value must be the fully-qualified message name e.g., `"google.library.v1.Book"`. If the
-   * type(s) are unknown to the service (e.g. the field accepts generic user input), use the
-   * wildcard `"*"` to denote this behavior. See [AIP-202](https://google.aip.dev/202#type-
-   * references) for more details.
+   * the value must be the fully-qualified message name e.g., `"google.library.v1.Book"`. See
+   * [AIP-202](https://google.aip.dev/202#type-references) for more details.
    * @return value or {@code null} for none
    */
   public java.lang.String getTypeName() {
@@ -58,10 +54,8 @@ public final class TypeReference extends com.google.api.client.json.GenericJson 
   /**
    * The name of the type that the annotated, generic field may represent. If the type is in the
    * same protobuf package, the value can be the simple message name e.g., `"MyMessage"`. Otherwise,
-   * the value must be the fully-qualified message name e.g., `"google.library.v1.Book"`. If the
-   * type(s) are unknown to the service (e.g. the field accepts generic user input), use the
-   * wildcard `"*"` to denote this behavior. See [AIP-202](https://google.aip.dev/202#type-
-   * references) for more details.
+   * the value must be the fully-qualified message name e.g., `"google.library.v1.Book"`. See
+   * [AIP-202](https://google.aip.dev/202#type-references) for more details.
    * @param typeName typeName or {@code null} for none
    */
   public TypeReference setTypeName(java.lang.String typeName) {

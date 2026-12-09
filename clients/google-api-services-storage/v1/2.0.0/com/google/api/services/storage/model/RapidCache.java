@@ -60,7 +60,8 @@ public final class RapidCache extends com.google.api.client.json.GenericJson {
   private com.google.api.client.util.DateTime createTime;
 
   /**
-   * The ID of the resource, including the project number, bucket name and rapid cache ID.
+   * The ID of the resource, including the bucket name and Rapid Cache ID, in the format
+   * {bucket}/{rapidCacheId}. For example, example-bucket/us-east1-b.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -200,7 +201,8 @@ public final class RapidCache extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ID of the resource, including the project number, bucket name and rapid cache ID.
+   * The ID of the resource, including the bucket name and Rapid Cache ID, in the format
+   * {bucket}/{rapidCacheId}. For example, example-bucket/us-east1-b.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -208,7 +210,8 @@ public final class RapidCache extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The ID of the resource, including the project number, bucket name and rapid cache ID.
+   * The ID of the resource, including the bucket name and Rapid Cache ID, in the format
+   * {bucket}/{rapidCacheId}. For example, example-bucket/us-east1-b.
    * @param id id or {@code null} for none
    */
   public RapidCache setId(java.lang.String id) {

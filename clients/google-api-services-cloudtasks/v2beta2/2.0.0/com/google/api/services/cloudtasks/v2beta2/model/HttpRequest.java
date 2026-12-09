@@ -47,11 +47,18 @@ public final class HttpRequest extends com.google.api.client.json.GenericJson {
    * properties of the task and are predefined in CloudTask. * Host: This will be computed by Cloud
    * Tasks and derived from HttpRequest.url. * Content-Length: This will be computed by Cloud Tasks.
    * * User-Agent: This will be set to `"Google-Cloud-Tasks"`. * `X-Google-*`: Google use only. *
-   * `X-AppEngine-*`: Google use only. `Content-Type` won't be set by Cloud Tasks. You can
-   * explicitly set `Content-Type` to a media type when the task is created. For example, `Content-
-   * Type` can be set to `"application/octet-stream"` or `"application/json"`. Headers which can
-   * have multiple values (according to RFC2616) can be specified using comma-separated values. The
-   * size of the headers must be less than 80KB.
+   * `X-AppEngine-*`: Google use only. Cloud Tasks sets task metadata headers prefixed with
+   * `X-CloudTasks-` (such as `X-CloudTasks-QueueName` and `X-CloudTasks-TaskName`) on dispatched
+   * requests. These headers are informational only: they aren't authenticated or stripped from
+   * incoming external requests, and any caller can set them. Don't use these headers for
+   * authentication or access control. To authenticate requests, configure oidc_token or oauth_token
+   * and require authentication on your target endpoint (or verify the token in your handler). For
+   * more information, see [Use HTTP target tasks with authentication
+   * tokens](https://docs.cloud.google.com/tasks/docs/creating-http-target-tasks#token). `Content-
+   * Type` won't be set by Cloud Tasks. You can explicitly set `Content-Type` to a media type when
+   * the task is created. For example, `Content-Type` can be set to `"application/octet-stream"` or
+   * `"application/json"`. Headers which can have multiple values (according to RFC2616) can be
+   * specified using comma-separated values. The size of the headers must be less than 80KB.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -154,11 +161,18 @@ public final class HttpRequest extends com.google.api.client.json.GenericJson {
    * properties of the task and are predefined in CloudTask. * Host: This will be computed by Cloud
    * Tasks and derived from HttpRequest.url. * Content-Length: This will be computed by Cloud Tasks.
    * * User-Agent: This will be set to `"Google-Cloud-Tasks"`. * `X-Google-*`: Google use only. *
-   * `X-AppEngine-*`: Google use only. `Content-Type` won't be set by Cloud Tasks. You can
-   * explicitly set `Content-Type` to a media type when the task is created. For example, `Content-
-   * Type` can be set to `"application/octet-stream"` or `"application/json"`. Headers which can
-   * have multiple values (according to RFC2616) can be specified using comma-separated values. The
-   * size of the headers must be less than 80KB.
+   * `X-AppEngine-*`: Google use only. Cloud Tasks sets task metadata headers prefixed with
+   * `X-CloudTasks-` (such as `X-CloudTasks-QueueName` and `X-CloudTasks-TaskName`) on dispatched
+   * requests. These headers are informational only: they aren't authenticated or stripped from
+   * incoming external requests, and any caller can set them. Don't use these headers for
+   * authentication or access control. To authenticate requests, configure oidc_token or oauth_token
+   * and require authentication on your target endpoint (or verify the token in your handler). For
+   * more information, see [Use HTTP target tasks with authentication
+   * tokens](https://docs.cloud.google.com/tasks/docs/creating-http-target-tasks#token). `Content-
+   * Type` won't be set by Cloud Tasks. You can explicitly set `Content-Type` to a media type when
+   * the task is created. For example, `Content-Type` can be set to `"application/octet-stream"` or
+   * `"application/json"`. Headers which can have multiple values (according to RFC2616) can be
+   * specified using comma-separated values. The size of the headers must be less than 80KB.
    * @return value or {@code null} for none
    */
   public java.util.Map<String, java.lang.String> getHeaders() {
@@ -174,11 +188,18 @@ public final class HttpRequest extends com.google.api.client.json.GenericJson {
    * properties of the task and are predefined in CloudTask. * Host: This will be computed by Cloud
    * Tasks and derived from HttpRequest.url. * Content-Length: This will be computed by Cloud Tasks.
    * * User-Agent: This will be set to `"Google-Cloud-Tasks"`. * `X-Google-*`: Google use only. *
-   * `X-AppEngine-*`: Google use only. `Content-Type` won't be set by Cloud Tasks. You can
-   * explicitly set `Content-Type` to a media type when the task is created. For example, `Content-
-   * Type` can be set to `"application/octet-stream"` or `"application/json"`. Headers which can
-   * have multiple values (according to RFC2616) can be specified using comma-separated values. The
-   * size of the headers must be less than 80KB.
+   * `X-AppEngine-*`: Google use only. Cloud Tasks sets task metadata headers prefixed with
+   * `X-CloudTasks-` (such as `X-CloudTasks-QueueName` and `X-CloudTasks-TaskName`) on dispatched
+   * requests. These headers are informational only: they aren't authenticated or stripped from
+   * incoming external requests, and any caller can set them. Don't use these headers for
+   * authentication or access control. To authenticate requests, configure oidc_token or oauth_token
+   * and require authentication on your target endpoint (or verify the token in your handler). For
+   * more information, see [Use HTTP target tasks with authentication
+   * tokens](https://docs.cloud.google.com/tasks/docs/creating-http-target-tasks#token). `Content-
+   * Type` won't be set by Cloud Tasks. You can explicitly set `Content-Type` to a media type when
+   * the task is created. For example, `Content-Type` can be set to `"application/octet-stream"` or
+   * `"application/json"`. Headers which can have multiple values (according to RFC2616) can be
+   * specified using comma-separated values. The size of the headers must be less than 80KB.
    * @param headers headers or {@code null} for none
    */
   public HttpRequest setHeaders(java.util.Map<String, java.lang.String> headers) {

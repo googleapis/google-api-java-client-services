@@ -37,15 +37,22 @@ public final class HttpTarget extends com.google.api.client.json.GenericJson {
    * or replaced. A partial list of headers that will be ignored or replaced is: * Several
    * predefined headers, prefixed with "X-CloudTasks-", can be used to define properties of the
    * task. * Host: This will be computed by Cloud Tasks and derived from HttpRequest.url. * Content-
-   * Length: This will be computed by Cloud Tasks. `Content-Type` won't be set by Cloud Tasks. You
-   * can explicitly set `Content-Type` to a media type when the task is created. For
-   * example,`Content-Type` can be set to `"application/octet-stream"` or `"application/json"`. The
-   * default value is set to `"application/json"`. * User-Agent: This will be set to `"Google-Cloud-
-   * Tasks"`. Headers which can have multiple values (according to RFC2616) can be specified using
-   * comma-separated values. The size of the headers must be less than 80KB. Queue-level headers to
-   * override headers of all the tasks in the queue. Do not put business sensitive or personally
-   * identifying data in the HTTP Header Override Configuration or other similar fields in
-   * accordance with Section 12 (Resource Fields) of the [Service Specific
+   * Length: This will be computed by Cloud Tasks. Cloud Tasks sets task metadata headers prefixed
+   * with `X-CloudTasks-` (such as `X-CloudTasks-QueueName` and `X-CloudTasks-TaskName`) on
+   * dispatched requests. These headers are informational only: they aren't authenticated or
+   * stripped from incoming external requests, and any caller can set them. Don't use these headers
+   * for authentication or access control. To authenticate requests, configure oidc_token or
+   * oauth_token and require authentication on your target endpoint (or verify the token in your
+   * handler). For more information, see [Use HTTP target tasks with authentication
+   * tokens](https://docs.cloud.google.com/tasks/docs/creating-http-target-tasks#token). `Content-
+   * Type` won't be set by Cloud Tasks. You can explicitly set `Content-Type` to a media type when
+   * the task is created. For example,`Content-Type` can be set to `"application/octet-stream"` or
+   * `"application/json"`. The default value is set to `"application/json"`. * User-Agent: This will
+   * be set to `"Google-Cloud-Tasks"`. Headers which can have multiple values (according to RFC2616)
+   * can be specified using comma-separated values. The size of the headers must be less than 80KB.
+   * Queue-level headers to override headers of all the tasks in the queue. Do not put business
+   * sensitive or personally identifying data in the HTTP Header Override Configuration or other
+   * similar fields in accordance with Section 12 (Resource Fields) of the [Service Specific
    * Terms](https://cloud.google.com/terms/service-terms).
    * The value may be {@code null}.
    */
@@ -103,15 +110,22 @@ public final class HttpTarget extends com.google.api.client.json.GenericJson {
    * or replaced. A partial list of headers that will be ignored or replaced is: * Several
    * predefined headers, prefixed with "X-CloudTasks-", can be used to define properties of the
    * task. * Host: This will be computed by Cloud Tasks and derived from HttpRequest.url. * Content-
-   * Length: This will be computed by Cloud Tasks. `Content-Type` won't be set by Cloud Tasks. You
-   * can explicitly set `Content-Type` to a media type when the task is created. For
-   * example,`Content-Type` can be set to `"application/octet-stream"` or `"application/json"`. The
-   * default value is set to `"application/json"`. * User-Agent: This will be set to `"Google-Cloud-
-   * Tasks"`. Headers which can have multiple values (according to RFC2616) can be specified using
-   * comma-separated values. The size of the headers must be less than 80KB. Queue-level headers to
-   * override headers of all the tasks in the queue. Do not put business sensitive or personally
-   * identifying data in the HTTP Header Override Configuration or other similar fields in
-   * accordance with Section 12 (Resource Fields) of the [Service Specific
+   * Length: This will be computed by Cloud Tasks. Cloud Tasks sets task metadata headers prefixed
+   * with `X-CloudTasks-` (such as `X-CloudTasks-QueueName` and `X-CloudTasks-TaskName`) on
+   * dispatched requests. These headers are informational only: they aren't authenticated or
+   * stripped from incoming external requests, and any caller can set them. Don't use these headers
+   * for authentication or access control. To authenticate requests, configure oidc_token or
+   * oauth_token and require authentication on your target endpoint (or verify the token in your
+   * handler). For more information, see [Use HTTP target tasks with authentication
+   * tokens](https://docs.cloud.google.com/tasks/docs/creating-http-target-tasks#token). `Content-
+   * Type` won't be set by Cloud Tasks. You can explicitly set `Content-Type` to a media type when
+   * the task is created. For example,`Content-Type` can be set to `"application/octet-stream"` or
+   * `"application/json"`. The default value is set to `"application/json"`. * User-Agent: This will
+   * be set to `"Google-Cloud-Tasks"`. Headers which can have multiple values (according to RFC2616)
+   * can be specified using comma-separated values. The size of the headers must be less than 80KB.
+   * Queue-level headers to override headers of all the tasks in the queue. Do not put business
+   * sensitive or personally identifying data in the HTTP Header Override Configuration or other
+   * similar fields in accordance with Section 12 (Resource Fields) of the [Service Specific
    * Terms](https://cloud.google.com/terms/service-terms).
    * @return value or {@code null} for none
    */
@@ -126,15 +140,22 @@ public final class HttpTarget extends com.google.api.client.json.GenericJson {
    * or replaced. A partial list of headers that will be ignored or replaced is: * Several
    * predefined headers, prefixed with "X-CloudTasks-", can be used to define properties of the
    * task. * Host: This will be computed by Cloud Tasks and derived from HttpRequest.url. * Content-
-   * Length: This will be computed by Cloud Tasks. `Content-Type` won't be set by Cloud Tasks. You
-   * can explicitly set `Content-Type` to a media type when the task is created. For
-   * example,`Content-Type` can be set to `"application/octet-stream"` or `"application/json"`. The
-   * default value is set to `"application/json"`. * User-Agent: This will be set to `"Google-Cloud-
-   * Tasks"`. Headers which can have multiple values (according to RFC2616) can be specified using
-   * comma-separated values. The size of the headers must be less than 80KB. Queue-level headers to
-   * override headers of all the tasks in the queue. Do not put business sensitive or personally
-   * identifying data in the HTTP Header Override Configuration or other similar fields in
-   * accordance with Section 12 (Resource Fields) of the [Service Specific
+   * Length: This will be computed by Cloud Tasks. Cloud Tasks sets task metadata headers prefixed
+   * with `X-CloudTasks-` (such as `X-CloudTasks-QueueName` and `X-CloudTasks-TaskName`) on
+   * dispatched requests. These headers are informational only: they aren't authenticated or
+   * stripped from incoming external requests, and any caller can set them. Don't use these headers
+   * for authentication or access control. To authenticate requests, configure oidc_token or
+   * oauth_token and require authentication on your target endpoint (or verify the token in your
+   * handler). For more information, see [Use HTTP target tasks with authentication
+   * tokens](https://docs.cloud.google.com/tasks/docs/creating-http-target-tasks#token). `Content-
+   * Type` won't be set by Cloud Tasks. You can explicitly set `Content-Type` to a media type when
+   * the task is created. For example,`Content-Type` can be set to `"application/octet-stream"` or
+   * `"application/json"`. The default value is set to `"application/json"`. * User-Agent: This will
+   * be set to `"Google-Cloud-Tasks"`. Headers which can have multiple values (according to RFC2616)
+   * can be specified using comma-separated values. The size of the headers must be less than 80KB.
+   * Queue-level headers to override headers of all the tasks in the queue. Do not put business
+   * sensitive or personally identifying data in the HTTP Header Override Configuration or other
+   * similar fields in accordance with Section 12 (Resource Fields) of the [Service Specific
    * Terms](https://cloud.google.com/terms/service-terms).
    * @param headerOverrides headerOverrides or {@code null} for none
    */

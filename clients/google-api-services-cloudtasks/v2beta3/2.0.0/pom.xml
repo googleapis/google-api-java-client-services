@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-cloudtasks</artifactId>
-  <version>v2beta3-rev20260831-2.9.3</version>
-  <name>Cloud Tasks API v2beta3-rev20260831-2.9.3</name>
+  <version>v2beta3-rev20261201-2.9.3</version>
+  <name>Cloud Tasks API v2beta3-rev20261201-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

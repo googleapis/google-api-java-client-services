@@ -30,6 +30,12 @@ package com.google.api.services.domains.v1alpha2.model;
 public final class ResourceRecordSet extends com.google.api.client.json.GenericJson {
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String kind;
+
+  /**
    * For example, www.example.com.
    * The value may be {@code null}.
    */
@@ -50,14 +56,13 @@ public final class ResourceRecordSet extends com.google.api.client.json.GenericJ
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private java.util.List<java.lang.String> rrdata;
+  private java.util.List<java.lang.String> rrdatas;
 
   /**
-   * As defined in RFC 4034 (section 3.2).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private java.util.List<java.lang.String> signatureRrdata;
+  private java.util.List<java.lang.String> signatureRrdatas;
 
   /**
    * Number of seconds that this `ResourceRecordSet` can be cached by resolvers.
@@ -72,6 +77,21 @@ public final class ResourceRecordSet extends com.google.api.client.json.GenericJ
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getKind() {
+    return kind;
+  }
+
+  /**
+   * @param kind kind or {@code null} for none
+   */
+  public ResourceRecordSet setKind(java.lang.String kind) {
+    this.kind = kind;
+    return this;
+  }
 
   /**
    * For example, www.example.com.
@@ -115,33 +135,31 @@ public final class ResourceRecordSet extends com.google.api.client.json.GenericJ
    * As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.
    * @return value or {@code null} for none
    */
-  public java.util.List<java.lang.String> getRrdata() {
-    return rrdata;
+  public java.util.List<java.lang.String> getRrdatas() {
+    return rrdatas;
   }
 
   /**
    * As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.
-   * @param rrdata rrdata or {@code null} for none
+   * @param rrdatas rrdatas or {@code null} for none
    */
-  public ResourceRecordSet setRrdata(java.util.List<java.lang.String> rrdata) {
-    this.rrdata = rrdata;
+  public ResourceRecordSet setRrdatas(java.util.List<java.lang.String> rrdatas) {
+    this.rrdatas = rrdatas;
     return this;
   }
 
   /**
-   * As defined in RFC 4034 (section 3.2).
    * @return value or {@code null} for none
    */
-  public java.util.List<java.lang.String> getSignatureRrdata() {
-    return signatureRrdata;
+  public java.util.List<java.lang.String> getSignatureRrdatas() {
+    return signatureRrdatas;
   }
 
   /**
-   * As defined in RFC 4034 (section 3.2).
-   * @param signatureRrdata signatureRrdata or {@code null} for none
+   * @param signatureRrdatas signatureRrdatas or {@code null} for none
    */
-  public ResourceRecordSet setSignatureRrdata(java.util.List<java.lang.String> signatureRrdata) {
-    this.signatureRrdata = signatureRrdata;
+  public ResourceRecordSet setSignatureRrdatas(java.util.List<java.lang.String> signatureRrdatas) {
+    this.signatureRrdatas = signatureRrdatas;
     return this;
   }
 

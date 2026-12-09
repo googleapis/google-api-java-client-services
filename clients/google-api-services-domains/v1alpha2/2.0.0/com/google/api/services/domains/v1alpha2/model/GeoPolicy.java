@@ -46,7 +46,13 @@ public final class GeoPolicy extends com.google.api.client.json.GenericJson {
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private java.util.List<GeoPolicyItem> item;
+  private java.util.List<GeoPolicyItem> items;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String kind;
 
   /**
    * Without fencing, if health check fails for all configured items in the current geo bucket, we
@@ -78,17 +84,32 @@ public final class GeoPolicy extends com.google.api.client.json.GenericJson {
    * error is returned instead.
    * @return value or {@code null} for none
    */
-  public java.util.List<GeoPolicyItem> getItem() {
-    return item;
+  public java.util.List<GeoPolicyItem> getItems() {
+    return items;
   }
 
   /**
    * The primary geo routing configuration. If there are multiple items with the same location, an
    * error is returned instead.
-   * @param item item or {@code null} for none
+   * @param items items or {@code null} for none
    */
-  public GeoPolicy setItem(java.util.List<GeoPolicyItem> item) {
-    this.item = item;
+  public GeoPolicy setItems(java.util.List<GeoPolicyItem> items) {
+    this.items = items;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getKind() {
+    return kind;
+  }
+
+  /**
+   * @param kind kind or {@code null} for none
+   */
+  public GeoPolicy setKind(java.lang.String kind) {
+    this.kind = kind;
     return this;
   }
 

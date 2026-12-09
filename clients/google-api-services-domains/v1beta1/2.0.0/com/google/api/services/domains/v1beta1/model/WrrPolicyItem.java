@@ -43,7 +43,13 @@ public final class WrrPolicyItem extends com.google.api.client.json.GenericJson 
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private java.util.List<java.lang.String> rrdata;
+  private java.lang.String kind;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> rrdatas;
 
   /**
    * DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked
@@ -52,7 +58,7 @@ public final class WrrPolicyItem extends com.google.api.client.json.GenericJson 
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private java.util.List<java.lang.String> signatureRrdata;
+  private java.util.List<java.lang.String> signatureRrdatas;
 
   /**
    * The weight corresponding to this `WrrPolicyItem` object. When multiple `WrrPolicyItem` objects
@@ -90,15 +96,30 @@ public final class WrrPolicyItem extends com.google.api.client.json.GenericJson 
   /**
    * @return value or {@code null} for none
    */
-  public java.util.List<java.lang.String> getRrdata() {
-    return rrdata;
+  public java.lang.String getKind() {
+    return kind;
   }
 
   /**
-   * @param rrdata rrdata or {@code null} for none
+   * @param kind kind or {@code null} for none
    */
-  public WrrPolicyItem setRrdata(java.util.List<java.lang.String> rrdata) {
-    this.rrdata = rrdata;
+  public WrrPolicyItem setKind(java.lang.String kind) {
+    this.kind = kind;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getRrdatas() {
+    return rrdatas;
+  }
+
+  /**
+   * @param rrdatas rrdatas or {@code null} for none
+   */
+  public WrrPolicyItem setRrdatas(java.util.List<java.lang.String> rrdatas) {
+    this.rrdatas = rrdatas;
     return this;
   }
 
@@ -108,18 +129,18 @@ public final class WrrPolicyItem extends com.google.api.client.json.GenericJson 
    * item.
    * @return value or {@code null} for none
    */
-  public java.util.List<java.lang.String> getSignatureRrdata() {
-    return signatureRrdata;
+  public java.util.List<java.lang.String> getSignatureRrdatas() {
+    return signatureRrdatas;
   }
 
   /**
    * DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked
    * targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per
    * item.
-   * @param signatureRrdata signatureRrdata or {@code null} for none
+   * @param signatureRrdatas signatureRrdatas or {@code null} for none
    */
-  public WrrPolicyItem setSignatureRrdata(java.util.List<java.lang.String> signatureRrdata) {
-    this.signatureRrdata = signatureRrdata;
+  public WrrPolicyItem setSignatureRrdatas(java.util.List<java.lang.String> signatureRrdatas) {
+    this.signatureRrdatas = signatureRrdatas;
     return this;
   }
 

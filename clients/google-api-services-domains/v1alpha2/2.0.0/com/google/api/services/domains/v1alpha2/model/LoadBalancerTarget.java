@@ -44,6 +44,12 @@ public final class LoadBalancerTarget extends com.google.api.client.json.Generic
   private java.lang.String ipProtocol;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String kind;
+
+  /**
    * The type of load balancer specified by this target. This value must match the configuration of
    * the load balancer located at the LoadBalancerTarget's IP address, port, and region. Use the
    * following: - *regionalL4ilb*: for a regional internal passthrough Network Load Balancer. -
@@ -115,6 +121,21 @@ public final class LoadBalancerTarget extends com.google.api.client.json.Generic
    */
   public LoadBalancerTarget setIpProtocol(java.lang.String ipProtocol) {
     this.ipProtocol = ipProtocol;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getKind() {
+    return kind;
+  }
+
+  /**
+   * @param kind kind or {@code null} for none
+   */
+  public LoadBalancerTarget setKind(java.lang.String kind) {
+    this.kind = kind;
     return this;
   }
 

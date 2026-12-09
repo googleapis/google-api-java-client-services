@@ -57,6 +57,12 @@ public final class RRSetRoutingPolicy extends com.google.api.client.json.Generic
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private java.lang.String kind;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private PrimaryBackupPolicy primaryBackup;
 
   /**
@@ -121,6 +127,21 @@ public final class RRSetRoutingPolicy extends com.google.api.client.json.Generic
    */
   public RRSetRoutingPolicy setHealthCheck(java.lang.String healthCheck) {
     this.healthCheck = healthCheck;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getKind() {
+    return kind;
+  }
+
+  /**
+   * @param kind kind or {@code null} for none
+   */
+  public RRSetRoutingPolicy setKind(java.lang.String kind) {
+    this.kind = kind;
     return this;
   }
 

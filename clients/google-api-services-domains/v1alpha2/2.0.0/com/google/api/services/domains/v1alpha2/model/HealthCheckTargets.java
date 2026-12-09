@@ -44,7 +44,7 @@ public final class HealthCheckTargets extends com.google.api.client.json.Generic
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private java.util.List<LoadBalancerTarget> internalLoadBalancer;
+  private java.util.List<LoadBalancerTarget> internalLoadBalancers;
 
   /**
    * The Internet IP addresses to be health checked. The format matches the format of
@@ -69,16 +69,16 @@ public final class HealthCheckTargets extends com.google.api.client.json.Generic
    * Configuration for internal load balancers to be health checked.
    * @return value or {@code null} for none
    */
-  public java.util.List<LoadBalancerTarget> getInternalLoadBalancer() {
-    return internalLoadBalancer;
+  public java.util.List<LoadBalancerTarget> getInternalLoadBalancers() {
+    return internalLoadBalancers;
   }
 
   /**
    * Configuration for internal load balancers to be health checked.
-   * @param internalLoadBalancer internalLoadBalancer or {@code null} for none
+   * @param internalLoadBalancers internalLoadBalancers or {@code null} for none
    */
-  public HealthCheckTargets setInternalLoadBalancer(java.util.List<LoadBalancerTarget> internalLoadBalancer) {
-    this.internalLoadBalancer = internalLoadBalancer;
+  public HealthCheckTargets setInternalLoadBalancers(java.util.List<LoadBalancerTarget> internalLoadBalancers) {
+    this.internalLoadBalancers = internalLoadBalancers;
     return this;
   }
 

@@ -33,20 +33,41 @@ public final class WrrPolicy extends com.google.api.client.json.GenericJson {
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
-  private java.util.List<WrrPolicyItem> item;
+  private java.util.List<WrrPolicyItem> items;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String kind;
 
   /**
    * @return value or {@code null} for none
    */
-  public java.util.List<WrrPolicyItem> getItem() {
-    return item;
+  public java.util.List<WrrPolicyItem> getItems() {
+    return items;
   }
 
   /**
-   * @param item item or {@code null} for none
+   * @param items items or {@code null} for none
    */
-  public WrrPolicy setItem(java.util.List<WrrPolicyItem> item) {
-    this.item = item;
+  public WrrPolicy setItems(java.util.List<WrrPolicyItem> items) {
+    this.items = items;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getKind() {
+    return kind;
+  }
+
+  /**
+   * @param kind kind or {@code null} for none
+   */
+  public WrrPolicy setKind(java.lang.String kind) {
+    this.kind = kind;
     return this;
   }
 

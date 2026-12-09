@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-agentregistry</artifactId>
-  <version>v1alpha-rev20261114-2.9.3</version>
-  <name>Agent Registry API v1alpha-rev20261114-2.9.3</name>
+  <version>v1alpha-rev20261204-2.9.3</version>
+  <name>Agent Registry API v1alpha-rev20261204-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

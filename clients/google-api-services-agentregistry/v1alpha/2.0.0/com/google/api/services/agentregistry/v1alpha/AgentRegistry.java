@@ -312,9 +312,8 @@ public class AgentRegistry extends com.google.api.client.googleapis.services.jso
         }
       }
       /**
-       * ========================================================================= # Skill Encryption Spec
-       * Service Methods Gets the customer-managed encryption key (CMEK) configuration for Skills in a
-       * specific project and location.
+       * Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project
+       * and location.
        *
        * Create a request for the method "locations.getSkillEncryptionSpec".
        *
@@ -340,9 +339,8 @@ public class AgentRegistry extends com.google.api.client.googleapis.services.jso
             java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/skillEncryptionSpec$");
 
         /**
-         * ========================================================================= # Skill Encryption
-         * Spec Service Methods Gets the customer-managed encryption key (CMEK) configuration for Skills
-         * in a specific project and location.
+         * Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project
+         * and location.
          *
          * Create a request for the method "locations.getSkillEncryptionSpec".
          *
@@ -7867,9 +7865,8 @@ public class AgentRegistry extends com.google.api.client.googleapis.services.jso
       public class Skills {
 
         /**
-         * ========================================================================= # Skills Collection
-         * APIs Creates a Skill resource container, optionally publishing the initial SkillRevision inline
-         * in a single, atomic CRUD roundtrip.
+         * Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a
+         * single, atomic CRUD roundtrip.
          *
          * Create a request for the method "skills.create".
          *
@@ -7894,9 +7891,8 @@ public class AgentRegistry extends com.google.api.client.googleapis.services.jso
               java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
 
           /**
-           * ========================================================================= # Skills Collection
-           * APIs Creates a Skill resource container, optionally publishing the initial SkillRevision inline
-           * in a single, atomic CRUD roundtrip.
+           * Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a
+           * single, atomic CRUD roundtrip.
            *
            * Create a request for the method "skills.create".
            *

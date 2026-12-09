@@ -37,6 +37,13 @@ public final class InstanceReplicaSelection extends com.google.api.client.json.G
   private java.lang.String location;
 
   /**
+   * Optional. The type of replica.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String replicaType;
+
+  /**
    * Required. Name of the location of the replicas (for example, "us-central1").
    * @return value or {@code null} for none
    */
@@ -50,6 +57,23 @@ public final class InstanceReplicaSelection extends com.google.api.client.json.G
    */
   public InstanceReplicaSelection setLocation(java.lang.String location) {
     this.location = location;
+    return this;
+  }
+
+  /**
+   * Optional. The type of replica.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getReplicaType() {
+    return replicaType;
+  }
+
+  /**
+   * Optional. The type of replica.
+   * @param replicaType replicaType or {@code null} for none
+   */
+  public InstanceReplicaSelection setReplicaType(java.lang.String replicaType) {
+    this.replicaType = replicaType;
     return this;
   }
 

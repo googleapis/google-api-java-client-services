@@ -31,6 +31,13 @@ package com.google.api.services.displayvideo.v4.model;
 public final class GenerateReachForecastRequest extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Information on the identity of the application/tool sending the request.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private AdditionalApplicationInfo additionalApplicationInfo;
+
+  /**
    * Required. The duration of the planned campaign.
    * The value may be {@code null}.
    */
@@ -67,6 +74,23 @@ public final class GenerateReachForecastRequest extends com.google.api.client.js
    */
   @com.google.api.client.util.Key
   private Targeting targeting;
+
+  /**
+   * Optional. Information on the identity of the application/tool sending the request.
+   * @return value or {@code null} for none
+   */
+  public AdditionalApplicationInfo getAdditionalApplicationInfo() {
+    return additionalApplicationInfo;
+  }
+
+  /**
+   * Optional. Information on the identity of the application/tool sending the request.
+   * @param additionalApplicationInfo additionalApplicationInfo or {@code null} for none
+   */
+  public GenerateReachForecastRequest setAdditionalApplicationInfo(AdditionalApplicationInfo additionalApplicationInfo) {
+    this.additionalApplicationInfo = additionalApplicationInfo;
+    return this;
+  }
 
   /**
    * Required. The duration of the planned campaign.

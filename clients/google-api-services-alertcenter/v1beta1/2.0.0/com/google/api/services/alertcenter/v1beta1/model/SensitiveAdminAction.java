@@ -38,6 +38,13 @@ public final class SensitiveAdminAction extends com.google.api.client.json.Gener
   private java.lang.String actorEmail;
 
   /**
+   * Event occurred when password was reset for admin in customer's account
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private AdminPasswordResetEvent adminPasswordResetEvent;
+
+  /**
    * The time at which event occurred
    * The value may be {@code null}.
    */
@@ -93,6 +100,23 @@ public final class SensitiveAdminAction extends com.google.api.client.json.Gener
    */
   public SensitiveAdminAction setActorEmail(java.lang.String actorEmail) {
     this.actorEmail = actorEmail;
+    return this;
+  }
+
+  /**
+   * Event occurred when password was reset for admin in customer's account
+   * @return value or {@code null} for none
+   */
+  public AdminPasswordResetEvent getAdminPasswordResetEvent() {
+    return adminPasswordResetEvent;
+  }
+
+  /**
+   * Event occurred when password was reset for admin in customer's account
+   * @param adminPasswordResetEvent adminPasswordResetEvent or {@code null} for none
+   */
+  public SensitiveAdminAction setAdminPasswordResetEvent(AdminPasswordResetEvent adminPasswordResetEvent) {
+    this.adminPasswordResetEvent = adminPasswordResetEvent;
     return this;
   }
 

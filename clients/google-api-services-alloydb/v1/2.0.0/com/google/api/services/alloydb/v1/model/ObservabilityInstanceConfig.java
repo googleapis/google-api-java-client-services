@@ -52,7 +52,7 @@ public final class ObservabilityInstanceConfig extends com.google.api.client.jso
 
   /**
    * Number of query execution plans captured by Insights per minute for all queries combined. The
-   * default value is 200. Any integer between 0 to 200 is considered valid.
+   * default value is 20. Any integer between 0 to 200 is considered valid.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -142,7 +142,7 @@ public final class ObservabilityInstanceConfig extends com.google.api.client.jso
 
   /**
    * Number of query execution plans captured by Insights per minute for all queries combined. The
-   * default value is 200. Any integer between 0 to 200 is considered valid.
+   * default value is 20. Any integer between 0 to 200 is considered valid.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getQueryPlansPerMinute() {
@@ -151,7 +151,7 @@ public final class ObservabilityInstanceConfig extends com.google.api.client.jso
 
   /**
    * Number of query execution plans captured by Insights per minute for all queries combined. The
-   * default value is 200. Any integer between 0 to 200 is considered valid.
+   * default value is 20. Any integer between 0 to 200 is considered valid.
    * @param queryPlansPerMinute queryPlansPerMinute or {@code null} for none
    */
   public ObservabilityInstanceConfig setQueryPlansPerMinute(java.lang.Integer queryPlansPerMinute) {

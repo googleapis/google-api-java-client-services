@@ -30,21 +30,23 @@ package com.google.api.services.alloydb.v1beta.model;
 public final class DNSConfig extends com.google.api.client.json.GenericJson {
 
   /**
-   * The fully qualified domain name (FQDN) of the DNS record, e.g., ".location.alloydb-psa.goog".
+   * Output only. The fully qualified domain name (FQDN) of the DNS record, e.g.,
+   * ".location.alloydb-psa.goog".
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String dnsName;
 
   /**
-   * The type of the DNS record, e.g., "A", "AAAA", "CNAME".
+   * Output only. The type of the DNS record, e.g., "A", "AAAA", "CNAME".
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String dnsRecordType;
 
   /**
-   * The fully qualified domain name (FQDN) of the DNS record, e.g., ".location.alloydb-psa.goog".
+   * Output only. The fully qualified domain name (FQDN) of the DNS record, e.g.,
+   * ".location.alloydb-psa.goog".
    * @return value or {@code null} for none
    */
   public java.lang.String getDnsName() {
@@ -52,7 +54,8 @@ public final class DNSConfig extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The fully qualified domain name (FQDN) of the DNS record, e.g., ".location.alloydb-psa.goog".
+   * Output only. The fully qualified domain name (FQDN) of the DNS record, e.g.,
+   * ".location.alloydb-psa.goog".
    * @param dnsName dnsName or {@code null} for none
    */
   public DNSConfig setDnsName(java.lang.String dnsName) {
@@ -61,7 +64,7 @@ public final class DNSConfig extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The type of the DNS record, e.g., "A", "AAAA", "CNAME".
+   * Output only. The type of the DNS record, e.g., "A", "AAAA", "CNAME".
    * @return value or {@code null} for none
    */
   public java.lang.String getDnsRecordType() {
@@ -69,7 +72,7 @@ public final class DNSConfig extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The type of the DNS record, e.g., "A", "AAAA", "CNAME".
+   * Output only. The type of the DNS record, e.g., "A", "AAAA", "CNAME".
    * @param dnsRecordType dnsRecordType or {@code null} for none
    */
   public DNSConfig setDnsRecordType(java.lang.String dnsRecordType) {

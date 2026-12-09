@@ -46,6 +46,14 @@ public final class SqlServerDagConfig extends com.google.api.client.json.Generic
   private java.lang.String sourceAg;
 
   /**
+   * Optional. Whether to use manual seeding via backups in Cloud Storage before joining the
+   * Distributed Availability Group. Only used by DAG migrations.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean useManualSeeding;
+
+  /**
    * Required. The name of the linked server that points to the source SQL Server instance. Only
    * used by DAG migrations.
    * @return value or {@code null} for none
@@ -78,6 +86,25 @@ public final class SqlServerDagConfig extends com.google.api.client.json.Generic
    */
   public SqlServerDagConfig setSourceAg(java.lang.String sourceAg) {
     this.sourceAg = sourceAg;
+    return this;
+  }
+
+  /**
+   * Optional. Whether to use manual seeding via backups in Cloud Storage before joining the
+   * Distributed Availability Group. Only used by DAG migrations.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getUseManualSeeding() {
+    return useManualSeeding;
+  }
+
+  /**
+   * Optional. Whether to use manual seeding via backups in Cloud Storage before joining the
+   * Distributed Availability Group. Only used by DAG migrations.
+   * @param useManualSeeding useManualSeeding or {@code null} for none
+   */
+  public SqlServerDagConfig setUseManualSeeding(java.lang.Boolean useManualSeeding) {
+    this.useManualSeeding = useManualSeeding;
     return this;
   }
 

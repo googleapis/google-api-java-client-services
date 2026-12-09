@@ -48,7 +48,7 @@ public final class EntityStatusView extends com.google.api.client.json.GenericJs
   /**
    * The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted yet. For SUMMARY
    * view, this rolls up from descendants with the logic of UNSPECIFIED < DETERMINISTIC < AI.
-   * USER_EDIT is not propagated.
+   * USER_EDIT and AI_EDIT are not propagated.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -62,8 +62,8 @@ public final class EntityStatusView extends com.google.api.client.json.GenericJs
   private EntityId draftEntity;
 
   /**
-   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or
-   * AI. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
+   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI,
+   * or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -128,7 +128,7 @@ public final class EntityStatusView extends com.google.api.client.json.GenericJs
   /**
    * The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted yet. For SUMMARY
    * view, this rolls up from descendants with the logic of UNSPECIFIED < DETERMINISTIC < AI.
-   * USER_EDIT is not propagated.
+   * USER_EDIT and AI_EDIT are not propagated.
    * @return value or {@code null} for none
    */
   public java.lang.String getDraftDdlKind() {
@@ -138,7 +138,7 @@ public final class EntityStatusView extends com.google.api.client.json.GenericJs
   /**
    * The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted yet. For SUMMARY
    * view, this rolls up from descendants with the logic of UNSPECIFIED < DETERMINISTIC < AI.
-   * USER_EDIT is not propagated.
+   * USER_EDIT and AI_EDIT are not propagated.
    * @param draftDdlKind draftDdlKind or {@code null} for none
    */
   public EntityStatusView setDraftDdlKind(java.lang.String draftDdlKind) {
@@ -164,8 +164,8 @@ public final class EntityStatusView extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or
-   * AI. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
+   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI,
+   * or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
    * @return value or {@code null} for none
    */
   public java.lang.String getEditedDdlKind() {
@@ -173,8 +173,8 @@ public final class EntityStatusView extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or
-   * AI. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
+   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI,
+   * or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
    * @param editedDdlKind editedDdlKind or {@code null} for none
    */
   public EntityStatusView setEditedDdlKind(java.lang.String editedDdlKind) {

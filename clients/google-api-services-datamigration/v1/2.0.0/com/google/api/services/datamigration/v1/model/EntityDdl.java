@@ -52,8 +52,8 @@ public final class EntityDdl extends com.google.api.client.json.GenericJson {
   private java.lang.String ddlType;
 
   /**
-   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or
-   * AI. Otherwise, this is DDL_KIND_UNSPECIFIED.
+   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI,
+   * or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -132,8 +132,8 @@ public final class EntityDdl extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or
-   * AI. Otherwise, this is DDL_KIND_UNSPECIFIED.
+   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI,
+   * or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
    * @return value or {@code null} for none
    */
   public java.lang.String getEditedDdlKind() {
@@ -141,8 +141,8 @@ public final class EntityDdl extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or
-   * AI. Otherwise, this is DDL_KIND_UNSPECIFIED.
+   * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI,
+   * or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
    * @param editedDdlKind editedDdlKind or {@code null} for none
    */
   public EntityDdl setEditedDdlKind(java.lang.String editedDdlKind) {

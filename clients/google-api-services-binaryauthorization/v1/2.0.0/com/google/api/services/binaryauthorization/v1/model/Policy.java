@@ -139,8 +139,8 @@ public final class Policy extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name, in the format `projects/policy`. There is at most one policy
-   * per project.
+   * Identifier. The resource name, in the format `projects/policy`. There is at most one policy per
+   * project.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -337,8 +337,8 @@ public final class Policy extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name, in the format `projects/policy`. There is at most one policy
-   * per project.
+   * Identifier. The resource name, in the format `projects/policy`. There is at most one policy per
+   * project.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -346,8 +346,8 @@ public final class Policy extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name, in the format `projects/policy`. There is at most one policy
-   * per project.
+   * Identifier. The resource name, in the format `projects/policy`. There is at most one policy per
+   * project.
    * @param name name or {@code null} for none
    */
   public Policy setName(java.lang.String name) {

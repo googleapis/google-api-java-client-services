@@ -314,7 +314,7 @@ public class BinaryAuthorization extends com.google.api.client.googleapis.servic
      * optional parameters, call the {@link UpdatePolicy#execute()} method to invoke the remote
      * operation.
      *
-     * @param name Output only. The resource name, in the format `projects/policy`. There is at most one policy per
+     * @param name Identifier. The resource name, in the format `projects/policy`. There is at most one policy per
      *        project.
      * @param content the {@link com.google.api.services.binaryauthorization.v1.model.Policy}
      * @return the request
@@ -346,7 +346,7 @@ public class BinaryAuthorization extends com.google.api.client.googleapis.servic
        * UpdatePolicy#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
        * must be called to initialize this instance immediately after invoking the constructor. </p>
        *
-       * @param name Output only. The resource name, in the format `projects/policy`. There is at most one policy per
+       * @param name Identifier. The resource name, in the format `projects/policy`. There is at most one policy per
      *        project.
        * @param content the {@link com.google.api.services.binaryauthorization.v1.model.Policy}
        * @since 1.13
@@ -417,13 +417,13 @@ public class BinaryAuthorization extends com.google.api.client.googleapis.servic
       }
 
       /**
-       * Output only. The resource name, in the format `projects/policy`. There is at most one
-       * policy per project.
+       * Identifier. The resource name, in the format `projects/policy`. There is at most one policy
+       * per project.
        */
       @com.google.api.client.util.Key
       private java.lang.String name;
 
-      /** Output only. The resource name, in the format `projects/policy`. There is at most one policy per
+      /** Identifier. The resource name, in the format `projects/policy`. There is at most one policy per
      project.
        */
       public java.lang.String getName() {
@@ -431,8 +431,8 @@ public class BinaryAuthorization extends com.google.api.client.googleapis.servic
       }
 
       /**
-       * Output only. The resource name, in the format `projects/policy`. There is at most one
-       * policy per project.
+       * Identifier. The resource name, in the format `projects/policy`. There is at most one policy
+       * per project.
        */
       public UpdatePolicy setName(java.lang.String name) {
         if (!getSuppressPatternChecks()) {

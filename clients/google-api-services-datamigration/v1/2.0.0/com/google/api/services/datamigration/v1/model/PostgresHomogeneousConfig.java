@@ -45,6 +45,14 @@ public final class PostgresHomogeneousConfig extends com.google.api.client.json.
   private java.lang.Integer maxAdditionalSubscriptions;
 
   /**
+   * Optional. Indicates whether binary format for initial data copy and logical replication (CDC)
+   * should be skipped (falling back to text format).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean skipBinaryReplication;
+
+  /**
    * Required. Whether the migration is native logical.
    * @return value or {@code null} for none
    */
@@ -75,6 +83,25 @@ public final class PostgresHomogeneousConfig extends com.google.api.client.json.
    */
   public PostgresHomogeneousConfig setMaxAdditionalSubscriptions(java.lang.Integer maxAdditionalSubscriptions) {
     this.maxAdditionalSubscriptions = maxAdditionalSubscriptions;
+    return this;
+  }
+
+  /**
+   * Optional. Indicates whether binary format for initial data copy and logical replication (CDC)
+   * should be skipped (falling back to text format).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getSkipBinaryReplication() {
+    return skipBinaryReplication;
+  }
+
+  /**
+   * Optional. Indicates whether binary format for initial data copy and logical replication (CDC)
+   * should be skipped (falling back to text format).
+   * @param skipBinaryReplication skipBinaryReplication or {@code null} for none
+   */
+  public PostgresHomogeneousConfig setSkipBinaryReplication(java.lang.Boolean skipBinaryReplication) {
+    this.skipBinaryReplication = skipBinaryReplication;
     return this;
   }
 

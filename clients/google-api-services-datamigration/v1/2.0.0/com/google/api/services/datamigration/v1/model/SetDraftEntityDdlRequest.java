@@ -31,8 +31,8 @@ package com.google.api.services.datamigration.v1.model;
 public final class SetDraftEntityDdlRequest extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. Which DDL (Deterministic/AI) the updated DDL is based on. Defaults to DETERMINISTIC
-   * if not specified.
+   * Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated DDL is based on when
+   * ddl_kind is USER_EDIT. Defaults to DETERMINISTIC if not specified.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -46,7 +46,7 @@ public final class SetDraftEntityDdlRequest extends com.google.api.client.json.G
   private java.lang.String ddl;
 
   /**
-   * Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.
+   * Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -67,15 +67,15 @@ public final class SetDraftEntityDdlRequest extends com.google.api.client.json.G
   private java.lang.String entityType;
 
   /**
-   * Optional. An optional explanation of the generated DDL if ddl_kind is AI.
+   * Optional. An optional explanation of the generated DDL if ddl_kind is AI or AI_EDIT.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String explanation;
 
   /**
-   * Optional. Which DDL (Deterministic/AI) the updated DDL is based on. Defaults to DETERMINISTIC
-   * if not specified.
+   * Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated DDL is based on when
+   * ddl_kind is USER_EDIT. Defaults to DETERMINISTIC if not specified.
    * @return value or {@code null} for none
    */
   public java.lang.String getBasedOnDdlKind() {
@@ -83,8 +83,8 @@ public final class SetDraftEntityDdlRequest extends com.google.api.client.json.G
   }
 
   /**
-   * Optional. Which DDL (Deterministic/AI) the updated DDL is based on. Defaults to DETERMINISTIC
-   * if not specified.
+   * Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated DDL is based on when
+   * ddl_kind is USER_EDIT. Defaults to DETERMINISTIC if not specified.
    * @param basedOnDdlKind basedOnDdlKind or {@code null} for none
    */
   public SetDraftEntityDdlRequest setBasedOnDdlKind(java.lang.String basedOnDdlKind) {
@@ -110,7 +110,7 @@ public final class SetDraftEntityDdlRequest extends com.google.api.client.json.G
   }
 
   /**
-   * Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.
+   * Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.
    * @return value or {@code null} for none
    */
   public java.lang.String getDdlKind() {
@@ -118,7 +118,7 @@ public final class SetDraftEntityDdlRequest extends com.google.api.client.json.G
   }
 
   /**
-   * Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.
+   * Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.
    * @param ddlKind ddlKind or {@code null} for none
    */
   public SetDraftEntityDdlRequest setDdlKind(java.lang.String ddlKind) {
@@ -161,7 +161,7 @@ public final class SetDraftEntityDdlRequest extends com.google.api.client.json.G
   }
 
   /**
-   * Optional. An optional explanation of the generated DDL if ddl_kind is AI.
+   * Optional. An optional explanation of the generated DDL if ddl_kind is AI or AI_EDIT.
    * @return value or {@code null} for none
    */
   public java.lang.String getExplanation() {
@@ -169,7 +169,7 @@ public final class SetDraftEntityDdlRequest extends com.google.api.client.json.G
   }
 
   /**
-   * Optional. An optional explanation of the generated DDL if ddl_kind is AI.
+   * Optional. An optional explanation of the generated DDL if ddl_kind is AI or AI_EDIT.
    * @param explanation explanation or {@code null} for none
    */
   public SetDraftEntityDdlRequest setExplanation(java.lang.String explanation) {

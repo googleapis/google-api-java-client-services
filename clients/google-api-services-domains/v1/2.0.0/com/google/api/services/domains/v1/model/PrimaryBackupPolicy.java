@@ -39,6 +39,12 @@ public final class PrimaryBackupPolicy extends com.google.api.client.json.Generi
   private GeoPolicy backupGeoTargets;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String kind;
+
+  /**
    * Endpoints that are health checked before making the routing decision. Unhealthy endpoints are
    * omitted from the results. If all endpoints are unhealthy, we serve a response based on the
    * `backup_geo_targets`.
@@ -71,6 +77,21 @@ public final class PrimaryBackupPolicy extends com.google.api.client.json.Generi
    */
   public PrimaryBackupPolicy setBackupGeoTargets(GeoPolicy backupGeoTargets) {
     this.backupGeoTargets = backupGeoTargets;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getKind() {
+    return kind;
+  }
+
+  /**
+   * @param kind kind or {@code null} for none
+   */
+  public PrimaryBackupPolicy setKind(java.lang.String kind) {
+    this.kind = kind;
     return this;
   }
 

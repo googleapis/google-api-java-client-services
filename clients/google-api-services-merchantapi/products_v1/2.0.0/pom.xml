@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-merchantapi</artifactId>
-  <version>products_v1-rev20261201-2.9.3</version>
-  <name>Merchant API products_v1-rev20261201-2.9.3</name>
+  <version>products_v1-rev20261205-2.9.3</version>
+  <name>Merchant API products_v1-rev20261205-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

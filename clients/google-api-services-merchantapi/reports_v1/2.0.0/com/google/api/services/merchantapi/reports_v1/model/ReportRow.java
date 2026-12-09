@@ -104,6 +104,62 @@ public final class ReportRow extends com.google.api.client.json.GenericJson {
   private ProductView productView;
 
   /**
+   * Fields available for query in `youtube_campaign_products_stats_view` table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private YoutubeCampaignProductsStatsView youtubeCampaignProductsStatsView;
+
+  /**
+   * Fields available for query in `youtube_campaign_videos_stats_view` table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private YoutubeCampaignVideosStatsView youtubeCampaignVideosStatsView;
+
+  /**
+   * Fields available for query in `youtube_campaigns_stats_view` table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private YoutubeCampaignsStatsView youtubeCampaignsStatsView;
+
+  /**
+   * Fields available for query in `youtube_content_performance_view` table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private YoutubeContentPerformanceView youtubeContentPerformanceView;
+
+  /**
+   * Fields available for query in `youtube_creator_performance_view` table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private YoutubeCreatorPerformanceView youtubeCreatorPerformanceView;
+
+  /**
+   * Fields available for query in `youtube_individual_campaign_stats_view` table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private YoutubeIndividualCampaignStatsView youtubeIndividualCampaignStatsView;
+
+  /**
+   * Fields available for query in `youtube_product_sold_stats_view` table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private YoutubeProductSoldStatsView youtubeProductSoldStatsView;
+
+  /**
+   * Fields available for query in `youtube_product_tagged_stats_view` table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private YoutubeProductTaggedStatsView youtubeProductTaggedStatsView;
+
+  /**
    * Fields available for query in `best_sellers_brand_view` table.
    * @return value or {@code null} for none
    */
@@ -270,6 +326,142 @@ public final class ReportRow extends com.google.api.client.json.GenericJson {
    */
   public ReportRow setProductView(ProductView productView) {
     this.productView = productView;
+    return this;
+  }
+
+  /**
+   * Fields available for query in `youtube_campaign_products_stats_view` table.
+   * @return value or {@code null} for none
+   */
+  public YoutubeCampaignProductsStatsView getYoutubeCampaignProductsStatsView() {
+    return youtubeCampaignProductsStatsView;
+  }
+
+  /**
+   * Fields available for query in `youtube_campaign_products_stats_view` table.
+   * @param youtubeCampaignProductsStatsView youtubeCampaignProductsStatsView or {@code null} for none
+   */
+  public ReportRow setYoutubeCampaignProductsStatsView(YoutubeCampaignProductsStatsView youtubeCampaignProductsStatsView) {
+    this.youtubeCampaignProductsStatsView = youtubeCampaignProductsStatsView;
+    return this;
+  }
+
+  /**
+   * Fields available for query in `youtube_campaign_videos_stats_view` table.
+   * @return value or {@code null} for none
+   */
+  public YoutubeCampaignVideosStatsView getYoutubeCampaignVideosStatsView() {
+    return youtubeCampaignVideosStatsView;
+  }
+
+  /**
+   * Fields available for query in `youtube_campaign_videos_stats_view` table.
+   * @param youtubeCampaignVideosStatsView youtubeCampaignVideosStatsView or {@code null} for none
+   */
+  public ReportRow setYoutubeCampaignVideosStatsView(YoutubeCampaignVideosStatsView youtubeCampaignVideosStatsView) {
+    this.youtubeCampaignVideosStatsView = youtubeCampaignVideosStatsView;
+    return this;
+  }
+
+  /**
+   * Fields available for query in `youtube_campaigns_stats_view` table.
+   * @return value or {@code null} for none
+   */
+  public YoutubeCampaignsStatsView getYoutubeCampaignsStatsView() {
+    return youtubeCampaignsStatsView;
+  }
+
+  /**
+   * Fields available for query in `youtube_campaigns_stats_view` table.
+   * @param youtubeCampaignsStatsView youtubeCampaignsStatsView or {@code null} for none
+   */
+  public ReportRow setYoutubeCampaignsStatsView(YoutubeCampaignsStatsView youtubeCampaignsStatsView) {
+    this.youtubeCampaignsStatsView = youtubeCampaignsStatsView;
+    return this;
+  }
+
+  /**
+   * Fields available for query in `youtube_content_performance_view` table.
+   * @return value or {@code null} for none
+   */
+  public YoutubeContentPerformanceView getYoutubeContentPerformanceView() {
+    return youtubeContentPerformanceView;
+  }
+
+  /**
+   * Fields available for query in `youtube_content_performance_view` table.
+   * @param youtubeContentPerformanceView youtubeContentPerformanceView or {@code null} for none
+   */
+  public ReportRow setYoutubeContentPerformanceView(YoutubeContentPerformanceView youtubeContentPerformanceView) {
+    this.youtubeContentPerformanceView = youtubeContentPerformanceView;
+    return this;
+  }
+
+  /**
+   * Fields available for query in `youtube_creator_performance_view` table.
+   * @return value or {@code null} for none
+   */
+  public YoutubeCreatorPerformanceView getYoutubeCreatorPerformanceView() {
+    return youtubeCreatorPerformanceView;
+  }
+
+  /**
+   * Fields available for query in `youtube_creator_performance_view` table.
+   * @param youtubeCreatorPerformanceView youtubeCreatorPerformanceView or {@code null} for none
+   */
+  public ReportRow setYoutubeCreatorPerformanceView(YoutubeCreatorPerformanceView youtubeCreatorPerformanceView) {
+    this.youtubeCreatorPerformanceView = youtubeCreatorPerformanceView;
+    return this;
+  }
+
+  /**
+   * Fields available for query in `youtube_individual_campaign_stats_view` table.
+   * @return value or {@code null} for none
+   */
+  public YoutubeIndividualCampaignStatsView getYoutubeIndividualCampaignStatsView() {
+    return youtubeIndividualCampaignStatsView;
+  }
+
+  /**
+   * Fields available for query in `youtube_individual_campaign_stats_view` table.
+   * @param youtubeIndividualCampaignStatsView youtubeIndividualCampaignStatsView or {@code null} for none
+   */
+  public ReportRow setYoutubeIndividualCampaignStatsView(YoutubeIndividualCampaignStatsView youtubeIndividualCampaignStatsView) {
+    this.youtubeIndividualCampaignStatsView = youtubeIndividualCampaignStatsView;
+    return this;
+  }
+
+  /**
+   * Fields available for query in `youtube_product_sold_stats_view` table.
+   * @return value or {@code null} for none
+   */
+  public YoutubeProductSoldStatsView getYoutubeProductSoldStatsView() {
+    return youtubeProductSoldStatsView;
+  }
+
+  /**
+   * Fields available for query in `youtube_product_sold_stats_view` table.
+   * @param youtubeProductSoldStatsView youtubeProductSoldStatsView or {@code null} for none
+   */
+  public ReportRow setYoutubeProductSoldStatsView(YoutubeProductSoldStatsView youtubeProductSoldStatsView) {
+    this.youtubeProductSoldStatsView = youtubeProductSoldStatsView;
+    return this;
+  }
+
+  /**
+   * Fields available for query in `youtube_product_tagged_stats_view` table.
+   * @return value or {@code null} for none
+   */
+  public YoutubeProductTaggedStatsView getYoutubeProductTaggedStatsView() {
+    return youtubeProductTaggedStatsView;
+  }
+
+  /**
+   * Fields available for query in `youtube_product_tagged_stats_view` table.
+   * @param youtubeProductTaggedStatsView youtubeProductTaggedStatsView or {@code null} for none
+   */
+  public ReportRow setYoutubeProductTaggedStatsView(YoutubeProductTaggedStatsView youtubeProductTaggedStatsView) {
+    this.youtubeProductTaggedStatsView = youtubeProductTaggedStatsView;
     return this;
   }
 

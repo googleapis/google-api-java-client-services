@@ -985,9 +985,7 @@ public class Merchant extends com.google.api.client.googleapis.services.json.Abs
        *        problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format**
        *        for all product IDs to ensure correct parsing, especially those containing special
        *        characters. The presence of tilde (`~`) characters in the `{product}` segment is used to
-       *        differentiate between the two formats. Note: For calls to the v1beta version, the plain
-       *        format is `channel~content_language~feed_label~offer_id`, for example:
-       *        `accounts/123/products/online~en~US~sku123`.
+       *        differentiate between the two formats.
        * @return the request
        */
       public Get get(java.lang.String name) throws java.io.IOException {
@@ -1034,9 +1032,7 @@ public class Merchant extends com.google.api.client.googleapis.services.json.Abs
        *        problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format**
        *        for all product IDs to ensure correct parsing, especially those containing special
        *        characters. The presence of tilde (`~`) characters in the `{product}` segment is used to
-       *        differentiate between the two formats. Note: For calls to the v1beta version, the plain
-       *        format is `channel~content_language~feed_label~offer_id`, for example:
-       *        `accounts/123/products/online~en~US~sku123`.
+       *        differentiate between the two formats.
          * @since 1.13
          */
         protected Get(java.lang.String name) {
@@ -1134,9 +1130,7 @@ public class Merchant extends com.google.api.client.googleapis.services.json.Abs
          * problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format**
          * for all product IDs to ensure correct parsing, especially those containing special
          * characters. The presence of tilde (`~`) characters in the `{product}` segment is used to
-         * differentiate between the two formats. Note: For calls to the v1beta version, the plain
-         * format is `channel~content_language~feed_label~offer_id`, for example:
-         * `accounts/123/products/online~en~US~sku123`.
+         * differentiate between the two formats.
          */
         @com.google.api.client.util.Key
         private java.lang.String name;
@@ -1158,9 +1152,7 @@ public class Merchant extends com.google.api.client.googleapis.services.json.Abs
        `content_language`, `feed_label`, and `offer_id` do not contain URL-problematic characters like
        `/`, `%`, or `~`. We recommend using the **Encoded Format** for all product IDs to ensure correct
        parsing, especially those containing special characters. The presence of tilde (`~`) characters in
-       the `{product}` segment is used to differentiate between the two formats. Note: For calls to the
-       v1beta version, the plain format is `channel~content_language~feed_label~offer_id`, for example:
-       `accounts/123/products/online~en~US~sku123`.
+       the `{product}` segment is used to differentiate between the two formats.
          */
         public java.lang.String getName() {
           return name;
@@ -1186,9 +1178,7 @@ public class Merchant extends com.google.api.client.googleapis.services.json.Abs
          * problematic characters like `/`, `%`, or `~`. We recommend using the **Encoded Format**
          * for all product IDs to ensure correct parsing, especially those containing special
          * characters. The presence of tilde (`~`) characters in the `{product}` segment is used to
-         * differentiate between the two formats. Note: For calls to the v1beta version, the plain
-         * format is `channel~content_language~feed_label~offer_id`, for example:
-         * `accounts/123/products/online~en~US~sku123`.
+         * differentiate between the two formats.
          */
         public Get setName(java.lang.String name) {
           if (!getSuppressPatternChecks()) {

@@ -187,6 +187,13 @@ public final class PackageData extends com.google.api.client.json.GenericJson {
   private java.lang.String unused;
 
   /**
+   * The vendor of the package, used to disambiguate CPE matches.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String vendor;
+
+  /**
    * The version of the package being analysed
    * The value may be {@code null}.
    */
@@ -508,6 +515,23 @@ public final class PackageData extends com.google.api.client.json.GenericJson {
    */
   public PackageData setUnused(java.lang.String unused) {
     this.unused = unused;
+    return this;
+  }
+
+  /**
+   * The vendor of the package, used to disambiguate CPE matches.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getVendor() {
+    return vendor;
+  }
+
+  /**
+   * The vendor of the package, used to disambiguate CPE matches.
+   * @param vendor vendor or {@code null} for none
+   */
+  public PackageData setVendor(java.lang.String vendor) {
+    this.vendor = vendor;
     return this;
   }
 

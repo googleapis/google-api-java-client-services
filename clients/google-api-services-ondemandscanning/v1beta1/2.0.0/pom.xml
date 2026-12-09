@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-ondemandscanning</artifactId>
-  <version>v1beta1-rev20261030-2.9.3</version>
-  <name>On-Demand Scanning API v1beta1-rev20261030-2.9.3</name>
+  <version>v1beta1-rev20261204-2.9.3</version>
+  <name>On-Demand Scanning API v1beta1-rev20261204-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

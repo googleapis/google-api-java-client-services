@@ -262,6 +262,12 @@ public final class GoogleCloudSecuritycenterV2Finding extends com.google.api.cli
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GoogleCloudSecuritycenterV2Dataproc dataproc;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private java.lang.String description;
 
   /**
@@ -972,6 +978,21 @@ public final class GoogleCloudSecuritycenterV2Finding extends com.google.api.cli
    */
   public GoogleCloudSecuritycenterV2Finding setDatabase(GoogleCloudSecuritycenterV2Database database) {
     this.database = database;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudSecuritycenterV2Dataproc getDataproc() {
+    return dataproc;
+  }
+
+  /**
+   * @param dataproc dataproc or {@code null} for none
+   */
+  public GoogleCloudSecuritycenterV2Finding setDataproc(GoogleCloudSecuritycenterV2Dataproc dataproc) {
+    this.dataproc = dataproc;
     return this;
   }
 

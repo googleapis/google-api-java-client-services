@@ -30,30 +30,6 @@ package com.google.api.services.bigtableadmin.v2.model;
 @SuppressWarnings("javadoc")
 public final class GoogleBigtableAdminV2MemoryLayerMemoryConfig extends com.google.api.client.json.GenericJson {
 
-  /**
-   * Output only. Reporting the current size of the memory layer in GiB.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private java.lang.Integer storageSizeGib;
-
-  /**
-   * Output only. Reporting the current size of the memory layer in GiB.
-   * @return value or {@code null} for none
-   */
-  public java.lang.Integer getStorageSizeGib() {
-    return storageSizeGib;
-  }
-
-  /**
-   * Output only. Reporting the current size of the memory layer in GiB.
-   * @param storageSizeGib storageSizeGib or {@code null} for none
-   */
-  public GoogleBigtableAdminV2MemoryLayerMemoryConfig setStorageSizeGib(java.lang.Integer storageSizeGib) {
-    this.storageSizeGib = storageSizeGib;
-    return this;
-  }
-
   @Override
   public GoogleBigtableAdminV2MemoryLayerMemoryConfig set(String fieldName, Object value) {
     return (GoogleBigtableAdminV2MemoryLayerMemoryConfig) super.set(fieldName, value);

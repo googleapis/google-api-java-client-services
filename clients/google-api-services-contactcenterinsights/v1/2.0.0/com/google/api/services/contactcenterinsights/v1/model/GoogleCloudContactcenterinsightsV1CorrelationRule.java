@@ -38,20 +38,20 @@ public final class GoogleCloudContactcenterinsightsV1CorrelationRule extends com
   private java.lang.Boolean active;
 
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a boolean value. Two variables
-   * conversation_a and conversation_b will be available for evaluation. This expression should
-   * evaluate to true if conversation_a and conversation_b should be joined. This is used as an
-   * extra constraint on top of the join_key_expression to further refine the group of conversations
-   * that are joined together and will be evaluated in both directions. for two conversations c1 and
-   * c2 and the result will be OR'd. We will evaluate: f(c1, c2) OR f(c2, c1)
+   * Optional. A cel expression to be evaluated as a boolean value. Two variables conversation_a and
+   * conversation_b will be available for evaluation. This expression should evaluate to true if
+   * conversation_a and conversation_b should be joined. This is used as an extra constraint on top
+   * of the join_key_expression to further refine the group of conversations that are joined
+   * together and will be evaluated in both directions. for two conversations c1 and c2 and the
+   * result will be OR'd. We will evaluate: f(c1, c2) OR f(c2, c1)
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String constraintExpression;
 
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a string value. This string value will
-   * be used as the join key for the correlation.
+   * Optional. A cel expression to be evaluated as a string value. This string value will be used as
+   * the join key for the correlation.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -82,12 +82,12 @@ public final class GoogleCloudContactcenterinsightsV1CorrelationRule extends com
   }
 
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a boolean value. Two variables
-   * conversation_a and conversation_b will be available for evaluation. This expression should
-   * evaluate to true if conversation_a and conversation_b should be joined. This is used as an
-   * extra constraint on top of the join_key_expression to further refine the group of conversations
-   * that are joined together and will be evaluated in both directions. for two conversations c1 and
-   * c2 and the result will be OR'd. We will evaluate: f(c1, c2) OR f(c2, c1)
+   * Optional. A cel expression to be evaluated as a boolean value. Two variables conversation_a and
+   * conversation_b will be available for evaluation. This expression should evaluate to true if
+   * conversation_a and conversation_b should be joined. This is used as an extra constraint on top
+   * of the join_key_expression to further refine the group of conversations that are joined
+   * together and will be evaluated in both directions. for two conversations c1 and c2 and the
+   * result will be OR'd. We will evaluate: f(c1, c2) OR f(c2, c1)
    * @return value or {@code null} for none
    */
   public java.lang.String getConstraintExpression() {
@@ -95,12 +95,12 @@ public final class GoogleCloudContactcenterinsightsV1CorrelationRule extends com
   }
 
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a boolean value. Two variables
-   * conversation_a and conversation_b will be available for evaluation. This expression should
-   * evaluate to true if conversation_a and conversation_b should be joined. This is used as an
-   * extra constraint on top of the join_key_expression to further refine the group of conversations
-   * that are joined together and will be evaluated in both directions. for two conversations c1 and
-   * c2 and the result will be OR'd. We will evaluate: f(c1, c2) OR f(c2, c1)
+   * Optional. A cel expression to be evaluated as a boolean value. Two variables conversation_a and
+   * conversation_b will be available for evaluation. This expression should evaluate to true if
+   * conversation_a and conversation_b should be joined. This is used as an extra constraint on top
+   * of the join_key_expression to further refine the group of conversations that are joined
+   * together and will be evaluated in both directions. for two conversations c1 and c2 and the
+   * result will be OR'd. We will evaluate: f(c1, c2) OR f(c2, c1)
    * @param constraintExpression constraintExpression or {@code null} for none
    */
   public GoogleCloudContactcenterinsightsV1CorrelationRule setConstraintExpression(java.lang.String constraintExpression) {
@@ -109,8 +109,8 @@ public final class GoogleCloudContactcenterinsightsV1CorrelationRule extends com
   }
 
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a string value. This string value will
-   * be used as the join key for the correlation.
+   * Optional. A cel expression to be evaluated as a string value. This string value will be used as
+   * the join key for the correlation.
    * @return value or {@code null} for none
    */
   public java.lang.String getJoinKeyExpression() {
@@ -118,8 +118,8 @@ public final class GoogleCloudContactcenterinsightsV1CorrelationRule extends com
   }
 
   /**
-   * Optional. A cel expression (go/cel) to be evaluated as a string value. This string value will
-   * be used as the join key for the correlation.
+   * Optional. A cel expression to be evaluated as a string value. This string value will be used as
+   * the join key for the correlation.
    * @param joinKeyExpression joinKeyExpression or {@code null} for none
    */
   public GoogleCloudContactcenterinsightsV1CorrelationRule setJoinKeyExpression(java.lang.String joinKeyExpression) {

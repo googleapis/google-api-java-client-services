@@ -31,8 +31,8 @@ package com.google.api.services.contactcenterinsights.v1.model;
 public final class GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionRequest extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. Filter for selecting the feedback labels that needs to be used for training. This
-   * filter can be used to limit the feedback labels used for tuning to a feedback labels created or
+   * Optional. Filter for selecting the feedback labels that need to be used for training. This
+   * filter can be used to limit the feedback labels used for tuning to feedback labels created or
    * updated for a specific time-window etc.
    * The value may be {@code null}.
    */
@@ -50,8 +50,8 @@ public final class GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionRequ
   private java.lang.Boolean validateOnly;
 
   /**
-   * Required. Filter for selecting the feedback labels that needs to be used for training. This
-   * filter can be used to limit the feedback labels used for tuning to a feedback labels created or
+   * Optional. Filter for selecting the feedback labels that need to be used for training. This
+   * filter can be used to limit the feedback labels used for tuning to feedback labels created or
    * updated for a specific time-window etc.
    * @return value or {@code null} for none
    */
@@ -60,8 +60,8 @@ public final class GoogleCloudContactcenterinsightsV1TuneQaScorecardRevisionRequ
   }
 
   /**
-   * Required. Filter for selecting the feedback labels that needs to be used for training. This
-   * filter can be used to limit the feedback labels used for tuning to a feedback labels created or
+   * Optional. Filter for selecting the feedback labels that need to be used for training. This
+   * filter can be used to limit the feedback labels used for tuning to feedback labels created or
    * updated for a specific time-window etc.
    * @param filter filter or {@code null} for none
    */

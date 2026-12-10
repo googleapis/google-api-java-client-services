@@ -32,25 +32,27 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
 
   /**
    * Output only. Display metadata and virtual identifier of the model (e.g. `gemini-flash-next`,
-   * `gemini-pro-next`).
+   * `gemini-pro-next`, or empty string for "Auto"). `effort_level` is the one this virtual entry
+   * names for `target_model_id`, independent of that model's own entry in `resolved_models`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoResolvedModel model;
 
   /**
-   * Output only. The `ModelSelectionMode` enum value name to pass on Sobi Task API requests when
-   * this virtual entry is selected (e.g. `GEMINI_FLASH_NEXT`, `GEMINI_PRO_NEXT`). Valid values are
-   * the enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API .
-   * Clients should ignore virtual models whose `sobi_model_selection_mode` is unrecognized.
+   * Output only. The `ModelSelectionMode` enum value name to pass through on Sobi TaskService
+   * requests when this virtual entry is selected (e.g. `AUTO`, `GEMINI_FLASH_NEXT`,
+   * `GEMINI_PRO_NEXT`). May be empty when no specific selection mode applies. Valid values are the
+   * enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API .
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String sobiModelSelectionMode;
 
   /**
-   * Output only. The concrete `model_id` from `resolved_models` that the client sends as the task's
-   * model when this virtual entry is selected.
+   * Output only. The concrete `model_id` that the client sends as the task's model when this
+   * virtual entry is selected. Always matches one of the non-empty `model_id`s present in
+   * `resolved_models`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -58,7 +60,8 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
 
   /**
    * Output only. Display metadata and virtual identifier of the model (e.g. `gemini-flash-next`,
-   * `gemini-pro-next`).
+   * `gemini-pro-next`, or empty string for "Auto"). `effort_level` is the one this virtual entry
+   * names for `target_model_id`, independent of that model's own entry in `resolved_models`.
    * @return value or {@code null} for none
    */
   public GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoResolvedModel getModel() {
@@ -67,7 +70,8 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
 
   /**
    * Output only. Display metadata and virtual identifier of the model (e.g. `gemini-flash-next`,
-   * `gemini-pro-next`).
+   * `gemini-pro-next`, or empty string for "Auto"). `effort_level` is the one this virtual entry
+   * names for `target_model_id`, independent of that model's own entry in `resolved_models`.
    * @param model model or {@code null} for none
    */
   public GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoVirtualModel setModel(GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoResolvedModel model) {
@@ -76,10 +80,10 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
   }
 
   /**
-   * Output only. The `ModelSelectionMode` enum value name to pass on Sobi Task API requests when
-   * this virtual entry is selected (e.g. `GEMINI_FLASH_NEXT`, `GEMINI_PRO_NEXT`). Valid values are
-   * the enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API .
-   * Clients should ignore virtual models whose `sobi_model_selection_mode` is unrecognized.
+   * Output only. The `ModelSelectionMode` enum value name to pass through on Sobi TaskService
+   * requests when this virtual entry is selected (e.g. `AUTO`, `GEMINI_FLASH_NEXT`,
+   * `GEMINI_PRO_NEXT`). May be empty when no specific selection mode applies. Valid values are the
+   * enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API .
    * @return value or {@code null} for none
    */
   public java.lang.String getSobiModelSelectionMode() {
@@ -87,10 +91,10 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
   }
 
   /**
-   * Output only. The `ModelSelectionMode` enum value name to pass on Sobi Task API requests when
-   * this virtual entry is selected (e.g. `GEMINI_FLASH_NEXT`, `GEMINI_PRO_NEXT`). Valid values are
-   * the enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API .
-   * Clients should ignore virtual models whose `sobi_model_selection_mode` is unrecognized.
+   * Output only. The `ModelSelectionMode` enum value name to pass through on Sobi TaskService
+   * requests when this virtual entry is selected (e.g. `AUTO`, `GEMINI_FLASH_NEXT`,
+   * `GEMINI_PRO_NEXT`). May be empty when no specific selection mode applies. Valid values are the
+   * enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API .
    * @param sobiModelSelectionMode sobiModelSelectionMode or {@code null} for none
    */
   public GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoVirtualModel setSobiModelSelectionMode(java.lang.String sobiModelSelectionMode) {
@@ -99,8 +103,9 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
   }
 
   /**
-   * Output only. The concrete `model_id` from `resolved_models` that the client sends as the task's
-   * model when this virtual entry is selected.
+   * Output only. The concrete `model_id` that the client sends as the task's model when this
+   * virtual entry is selected. Always matches one of the non-empty `model_id`s present in
+   * `resolved_models`.
    * @return value or {@code null} for none
    */
   public java.lang.String getTargetModelId() {
@@ -108,8 +113,9 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
   }
 
   /**
-   * Output only. The concrete `model_id` from `resolved_models` that the client sends as the task's
-   * model when this virtual entry is selected.
+   * Output only. The concrete `model_id` that the client sends as the task's model when this
+   * virtual entry is selected. Always matches one of the non-empty `model_id`s present in
+   * `resolved_models`.
    * @param targetModelId targetModelId or {@code null} for none
    */
   public GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoVirtualModel setTargetModelId(java.lang.String targetModelId) {

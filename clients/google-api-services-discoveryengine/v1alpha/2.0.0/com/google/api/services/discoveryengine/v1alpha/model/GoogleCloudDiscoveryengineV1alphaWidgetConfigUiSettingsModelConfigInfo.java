@@ -39,7 +39,7 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
    * empty `model_id`). Populated only for surfaces known to have no true "Auto" mode, where leaving
    * the model unset would fall back to a platform default rather than a backend-chosen model. Empty
    * on every other surface, where "Auto" is resolved server-side, and when none of the surface's
-   * ranked models is available. When set, it is always one of the non-empty `model_id`s present in
+   * ranked models is eligible. When set, it is always one of the non-empty `model_id`s present in
    * `resolved_models`.
    * The value may be {@code null}.
    */
@@ -66,8 +66,8 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
   /**
    * Output only. Virtual models available in the selector, in display order. Kept separate from
    * `resolved_models` for backward compatibility with clients that only send concrete model ids.
-   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to a
-   * concrete `model_id` present in `resolved_models`.
+   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to an
+   * eligible concrete `model_id`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -78,7 +78,7 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
    * empty `model_id`). Populated only for surfaces known to have no true "Auto" mode, where leaving
    * the model unset would fall back to a platform default rather than a backend-chosen model. Empty
    * on every other surface, where "Auto" is resolved server-side, and when none of the surface's
-   * ranked models is available. When set, it is always one of the non-empty `model_id`s present in
+   * ranked models is eligible. When set, it is always one of the non-empty `model_id`s present in
    * `resolved_models`.
    * @return value or {@code null} for none
    */
@@ -91,7 +91,7 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
    * empty `model_id`). Populated only for surfaces known to have no true "Auto" mode, where leaving
    * the model unset would fall back to a platform default rather than a backend-chosen model. Empty
    * on every other surface, where "Auto" is resolved server-side, and when none of the surface's
-   * ranked models is available. When set, it is always one of the non-empty `model_id`s present in
+   * ranked models is eligible. When set, it is always one of the non-empty `model_id`s present in
    * `resolved_models`.
    * @param autoModelId autoModelId or {@code null} for none
    */
@@ -143,8 +143,8 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
   /**
    * Output only. Virtual models available in the selector, in display order. Kept separate from
    * `resolved_models` for backward compatibility with clients that only send concrete model ids.
-   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to a
-   * concrete `model_id` present in `resolved_models`.
+   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to an
+   * eligible concrete `model_id`.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoVirtualModel> getVirtualModels() {
@@ -154,8 +154,8 @@ public final class GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelC
   /**
    * Output only. Virtual models available in the selector, in display order. Kept separate from
    * `resolved_models` for backward compatibility with clients that only send concrete model ids.
-   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to a
-   * concrete `model_id` present in `resolved_models`.
+   * Populated only on Sobi surfaces when a virtual model entry is offered and resolves to an
+   * eligible concrete `model_id`.
    * @param virtualModels virtualModels or {@code null} for none
    */
   public GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfo setVirtualModels(java.util.List<GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoVirtualModel> virtualModels) {

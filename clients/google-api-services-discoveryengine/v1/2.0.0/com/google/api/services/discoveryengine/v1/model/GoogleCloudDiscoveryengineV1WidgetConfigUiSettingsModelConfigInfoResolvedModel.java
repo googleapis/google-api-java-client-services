@@ -56,6 +56,15 @@ public final class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfig
   private java.lang.String displayName;
 
   /**
+   * Output only. The effort level to run Sobi tasks on this model at (e.g. `high`). Empty means the
+   * backend names none. Valid values are those of `TaskSpec.ModelConfig.effort_level` in the Sobi
+   * TaskService API .
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String effortLevel;
+
+  /**
    * Output only. Groups models that render together in the selector. Models sharing a value form
    * one group; empty means the model belongs to no group. Compared for equality only -- never
    * parsed, and never shown to a user, so it is not localized.
@@ -171,6 +180,27 @@ public final class GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfig
    */
   public GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModel setDisplayName(java.lang.String displayName) {
     this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * Output only. The effort level to run Sobi tasks on this model at (e.g. `high`). Empty means the
+   * backend names none. Valid values are those of `TaskSpec.ModelConfig.effort_level` in the Sobi
+   * TaskService API .
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getEffortLevel() {
+    return effortLevel;
+  }
+
+  /**
+   * Output only. The effort level to run Sobi tasks on this model at (e.g. `high`). Empty means the
+   * backend names none. Valid values are those of `TaskSpec.ModelConfig.effort_level` in the Sobi
+   * TaskService API .
+   * @param effortLevel effortLevel or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1WidgetConfigUiSettingsModelConfigInfoResolvedModel setEffortLevel(java.lang.String effortLevel) {
+    this.effortLevel = effortLevel;
     return this;
   }
 

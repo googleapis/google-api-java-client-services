@@ -4427,6 +4427,247 @@ public class CloudIdentity extends com.google.api.client.googleapis.services.jso
           }
         }
         /**
+         * Lists the client states for the given search query.
+         *
+         * Create a request for the method "clientStates.list".
+         *
+         * This request holds the parameters needed by the cloudidentity server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all ClientStates
+         *        owned by a DeviceUser, set this to the resource name of the DeviceUser. Format:
+         *        devices/{device}/deviceUsers/{deviceUser}
+         * @return the request
+         */
+        public List list(java.lang.String parent) throws java.io.IOException {
+          List result = new List(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class List extends CloudIdentityRequest<com.google.api.services.cloudidentity.v1beta1.model.ListClientStatesResponse> {
+
+          private static final String REST_PATH = "v1beta1/{+parent}/clientStates";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^devices/[^/]+/deviceUsers/[^/]+$");
+
+          /**
+           * Lists the client states for the given search query.
+           *
+           * Create a request for the method "clientStates.list".
+           *
+           * This request holds the parameters needed by the the cloudidentity server.  After setting any
+           * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+           * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all ClientStates
+         *        owned by a DeviceUser, set this to the resource name of the DeviceUser. Format:
+         *        devices/{device}/deviceUsers/{deviceUser}
+           * @since 1.13
+           */
+          protected List(java.lang.String parent) {
+            super(CloudIdentity.this, "GET", REST_PATH, null, com.google.api.services.cloudidentity.v1beta1.model.ListClientStatesResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^devices/[^/]+/deviceUsers/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public List set$Xgafv(java.lang.String $Xgafv) {
+            return (List) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public List setAccessToken(java.lang.String accessToken) {
+            return (List) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public List setAlt(java.lang.String alt) {
+            return (List) super.setAlt(alt);
+          }
+
+          @Override
+          public List setCallback(java.lang.String callback) {
+            return (List) super.setCallback(callback);
+          }
+
+          @Override
+          public List setFields(java.lang.String fields) {
+            return (List) super.setFields(fields);
+          }
+
+          @Override
+          public List setKey(java.lang.String key) {
+            return (List) super.setKey(key);
+          }
+
+          @Override
+          public List setOauthToken(java.lang.String oauthToken) {
+            return (List) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (List) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public List setQuotaUser(java.lang.String quotaUser) {
+            return (List) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public List setUploadType(java.lang.String uploadType) {
+            return (List) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public List setUploadProtocol(java.lang.String uploadProtocol) {
+            return (List) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all
+           * ClientStates owned by a DeviceUser, set this to the resource name of the DeviceUser.
+           * Format: devices/{device}/deviceUsers/{deviceUser}
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all ClientStates
+         owned by a DeviceUser, set this to the resource name of the DeviceUser. Format:
+         devices/{device}/deviceUsers/{deviceUser}
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all
+           * ClientStates owned by a DeviceUser, set this to the resource name of the DeviceUser.
+           * Format: devices/{device}/deviceUsers/{deviceUser}
+           */
+          public List setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^devices/[^/]+/deviceUsers/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. [Resource name](https://cloud.google.com/apis/design/resource_names) of the
+           * customer. If you're using this API for your own organization, use
+           * `customers/my_customer` If you're using this API to manage another organization, use
+           * `customers/{customer_id}`, where customer_id is the customer to whom the device
+           * belongs.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String customer;
+
+          /** Optional. [Resource name](https://cloud.google.com/apis/design/resource_names) of the customer. If
+         you're using this API for your own organization, use `customers/my_customer` If you're using this
+         API to manage another organization, use `customers/{customer_id}`, where customer_id is the
+         customer to whom the device belongs.
+           */
+          public java.lang.String getCustomer() {
+            return customer;
+          }
+
+          /**
+           * Optional. [Resource name](https://cloud.google.com/apis/design/resource_names) of the
+           * customer. If you're using this API for your own organization, use
+           * `customers/my_customer` If you're using this API to manage another organization, use
+           * `customers/{customer_id}`, where customer_id is the customer to whom the device
+           * belongs.
+           */
+          public List setCustomer(java.lang.String customer) {
+            this.customer = customer;
+            return this;
+          }
+
+          /** Optional. Additional restrictions when fetching list of client states. */
+          @com.google.api.client.util.Key
+          private java.lang.String filter;
+
+          /** Optional. Additional restrictions when fetching list of client states.
+           */
+          public java.lang.String getFilter() {
+            return filter;
+          }
+
+          /** Optional. Additional restrictions when fetching list of client states. */
+          public List setFilter(java.lang.String filter) {
+            this.filter = filter;
+            return this;
+          }
+
+          /** Optional. Order specification for client states in the response. */
+          @com.google.api.client.util.Key
+          private java.lang.String orderBy;
+
+          /** Optional. Order specification for client states in the response.
+           */
+          public java.lang.String getOrderBy() {
+            return orderBy;
+          }
+
+          /** Optional. Order specification for client states in the response. */
+          public List setOrderBy(java.lang.String orderBy) {
+            this.orderBy = orderBy;
+            return this;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListClientStates` call. Provide this
+           * to retrieve the subsequent page. When paginating, all other parameters provided to
+           * `ListClientStates` must match the call that provided the page token.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. A page token, received from a previous `ListClientStates` call. Provide this to retrieve
+         the subsequent page. When paginating, all other parameters provided to `ListClientStates` must
+         match the call that provided the page token.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListClientStates` call. Provide this
+           * to retrieve the subsequent page. When paginating, all other parameters provided to
+           * `ListClientStates` must match the call that provided the page token.
+           */
+          public List setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          @Override
+          public List set(String parameterName, Object value) {
+            return (List) super.set(parameterName, value);
+          }
+        }
+        /**
          * Updates the client state for the device user **Note**: This method is available only to customers
          * who have one of the following SKUs: Enterprise Standard, Enterprise Plus, Enterprise for
          * Education, and Cloud Identity Premium

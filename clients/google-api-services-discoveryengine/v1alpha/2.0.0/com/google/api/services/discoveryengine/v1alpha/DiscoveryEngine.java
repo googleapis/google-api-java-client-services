@@ -38047,7 +38047,10 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                 }
               }
               /**
-               * Creates a new AlphaEvolveExperiment.
+               * Creates a new AlphaEvolveExperiment. Pass `-` as the session ID in
+               * CreateAlphaEvolveExperimentRequest.parent to have the server create a new session carrying the
+               * `alpha-evolve` label for the experiment; the returned AlphaEvolveExperiment.name carries the
+               * concrete session ID for all subsequent calls.
                *
                * Create a request for the method "alphaEvolveExperiments.create".
                *
@@ -38055,7 +38058,9 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
                *
                * @param parent Required. The parent resource name (Session) of the experiment. Format: `projects/{project}/location
-               *        s/{location}/collections/{collection}/engines/{engine}/sessions/{session}`
+               *        s/{location}/collections/{collection}/engines/{engine}/sessions/{session}` Use `-` as
+               *        `{session}` to have the server create a new session carrying the `alpha-evolve` label
+               *        automatically.
                * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaAlphaEvolveExperiment}
                * @return the request
                */
@@ -38073,7 +38078,10 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                     java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/sessions/[^/]+$");
 
                 /**
-                 * Creates a new AlphaEvolveExperiment.
+                 * Creates a new AlphaEvolveExperiment. Pass `-` as the session ID in
+                 * CreateAlphaEvolveExperimentRequest.parent to have the server create a new session carrying the
+                 * `alpha-evolve` label for the experiment; the returned AlphaEvolveExperiment.name carries the
+                 * concrete session ID for all subsequent calls.
                  *
                  * Create a request for the method "alphaEvolveExperiments.create".
                  *
@@ -38084,7 +38092,9 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                  * be called to initialize this instance immediately after invoking the constructor. </p>
                  *
                  * @param parent Required. The parent resource name (Session) of the experiment. Format: `projects/{project}/location
-               *        s/{location}/collections/{collection}/engines/{engine}/sessions/{session}`
+               *        s/{location}/collections/{collection}/engines/{engine}/sessions/{session}` Use `-` as
+               *        `{session}` to have the server create a new session carrying the `alpha-evolve` label
+               *        automatically.
                  * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudDiscoveryengineV1alphaAlphaEvolveExperiment}
                  * @since 1.13
                  */
@@ -38156,13 +38166,15 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                 /**
                  * Required. The parent resource name (Session) of the experiment. Format: `projects
                  * /{project}/locations/{location}/collections/{collection}/engines/{engine}/session
-                 * s/{session}`
+                 * s/{session}` Use `-` as `{session}` to have the server create a new session
+                 * carrying the `alpha-evolve` label automatically.
                  */
                 @com.google.api.client.util.Key
                 private java.lang.String parent;
 
                 /** Required. The parent resource name (Session) of the experiment. Format: `projects/{project}/locatio
-               ns/{location}/collections/{collection}/engines/{engine}/sessions/{session}`
+               ns/{location}/collections/{collection}/engines/{engine}/sessions/{session}` Use `-` as `{session}`
+               to have the server create a new session carrying the `alpha-evolve` label automatically.
                  */
                 public java.lang.String getParent() {
                   return parent;
@@ -38171,7 +38183,8 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                 /**
                  * Required. The parent resource name (Session) of the experiment. Format: `projects
                  * /{project}/locations/{location}/collections/{collection}/engines/{engine}/session
-                 * s/{session}`
+                 * s/{session}` Use `-` as `{session}` to have the server create a new session
+                 * carrying the `alpha-evolve` label automatically.
                  */
                 public Create setParent(java.lang.String parent) {
                   if (!getSuppressPatternChecks()) {
@@ -38486,15 +38499,24 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                 }
               }
               /**
-               * List all AlphaEvolveExperiments in a given session.
+               * Lists AlphaEvolveExperiments in a given session, or across the caller's sessions carrying the
+               * `alpha-evolve` label in the engine when the session ID is `-`. When listing across an engine
+               * (`sessions/-`), ListAlphaEvolveExperimentsRequest.page_size paginates over matching sessions
+               * rather than individual experiments: a page may come back with fewer experiments (including empty)
+               * while ListAlphaEvolveExperimentsResponse.next_page_token is still set, or with more than
+               * `page_size` experiments when a session holds multiple experiments. Only an empty
+               * `next_page_token` indicates the end. Sessions without the `alpha-evolve` label are not enumerated
+               * under `-` and must be listed by concrete session ID.
                *
                * Create a request for the method "alphaEvolveExperiments.list".
                *
                * This request holds the parameters needed by the discoveryengine server.  After setting any
                * optional parameters, call the {@link List#execute()} method to invoke the remote operation.
                *
-               * @param parent Required. The parent resource name (Session) of the Session. Format: `projects/{project}/locations/{
-               *        location}/collections/{collection}/engines/{engine}/sessions/{session}`
+               * @param parent Required. The parent resource name (Session) of the experiments to list. Format: `projects/{project}
+               *        /locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}` Use
+               *        `-` as `{session}` to list across the caller's sessions carrying the `alpha-evolve` label
+               *        in the engine.
                * @return the request
                */
               public List list(java.lang.String parent) throws java.io.IOException {
@@ -38511,7 +38533,14 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                     java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/sessions/[^/]+$");
 
                 /**
-                 * List all AlphaEvolveExperiments in a given session.
+                 * Lists AlphaEvolveExperiments in a given session, or across the caller's sessions carrying the
+                 * `alpha-evolve` label in the engine when the session ID is `-`. When listing across an engine
+                 * (`sessions/-`), ListAlphaEvolveExperimentsRequest.page_size paginates over matching sessions
+                 * rather than individual experiments: a page may come back with fewer experiments (including
+                 * empty) while ListAlphaEvolveExperimentsResponse.next_page_token is still set, or with more than
+                 * `page_size` experiments when a session holds multiple experiments. Only an empty
+                 * `next_page_token` indicates the end. Sessions without the `alpha-evolve` label are not
+                 * enumerated under `-` and must be listed by concrete session ID.
                  *
                  * Create a request for the method "alphaEvolveExperiments.list".
                  *
@@ -38520,8 +38549,10 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                  * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
                  * must be called to initialize this instance immediately after invoking the constructor. </p>
                  *
-                 * @param parent Required. The parent resource name (Session) of the Session. Format: `projects/{project}/locations/{
-               *        location}/collections/{collection}/engines/{engine}/sessions/{session}`
+                 * @param parent Required. The parent resource name (Session) of the experiments to list. Format: `projects/{project}
+               *        /locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}` Use
+               *        `-` as `{session}` to list across the caller's sessions carrying the `alpha-evolve` label
+               *        in the engine.
                  * @since 1.13
                  */
                 protected List(java.lang.String parent) {
@@ -38600,24 +38631,27 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                 }
 
                 /**
-                 * Required. The parent resource name (Session) of the Session. Format: `projects/{p
-                 * roject}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{
-                 * session}`
+                 * Required. The parent resource name (Session) of the experiments to list. Format:
+                 * `projects/{project}/locations/{location}/collections/{collection}/engines/{engine
+                 * }/sessions/{session}` Use `-` as `{session}` to list across the caller's sessions
+                 * carrying the `alpha-evolve` label in the engine.
                  */
                 @com.google.api.client.util.Key
                 private java.lang.String parent;
 
-                /** Required. The parent resource name (Session) of the Session. Format: `projects/{project}/locations/
-               {location}/collections/{collection}/engines/{engine}/sessions/{session}`
+                /** Required. The parent resource name (Session) of the experiments to list. Format: `projects/{project
+               }/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}` Use `-` as
+               `{session}` to list across the caller's sessions carrying the `alpha-evolve` label in the engine.
                  */
                 public java.lang.String getParent() {
                   return parent;
                 }
 
                 /**
-                 * Required. The parent resource name (Session) of the Session. Format: `projects/{p
-                 * roject}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{
-                 * session}`
+                 * Required. The parent resource name (Session) of the experiments to list. Format:
+                 * `projects/{project}/locations/{location}/collections/{collection}/engines/{engine
+                 * }/sessions/{session}` Use `-` as `{session}` to list across the caller's sessions
+                 * carrying the `alpha-evolve` label in the engine.
                  */
                 public List setParent(java.lang.String parent) {
                   if (!getSuppressPatternChecks()) {
@@ -38630,22 +38664,33 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                 }
 
                 /**
-                 * Optional. The maximum number of experiments to return. The service may return
-                 * fewer than this value.
+                 * Optional. Defaults to 100; values above 1000 are coerced to 1000. For a concrete
+                 * session, the maximum number of experiments to return. When `parent` uses wildcard
+                 * session `-`, `page_size` bounds the number of matching sessions queried per page;
+                 * a page may return fewer experiments (including zero) while `next_page_token` is
+                 * non-empty, or more than `page_size` experiments when a session contains multiple
+                 * experiments.
                  */
                 @com.google.api.client.util.Key
                 private java.lang.Integer pageSize;
 
-                /** Optional. The maximum number of experiments to return. The service may return fewer than this
-               value.
+                /** Optional. Defaults to 100; values above 1000 are coerced to 1000. For a concrete session, the
+               maximum number of experiments to return. When `parent` uses wildcard session `-`, `page_size`
+               bounds the number of matching sessions queried per page; a page may return fewer experiments
+               (including zero) while `next_page_token` is non-empty, or more than `page_size` experiments when a
+               session contains multiple experiments.
                  */
                 public java.lang.Integer getPageSize() {
                   return pageSize;
                 }
 
                 /**
-                 * Optional. The maximum number of experiments to return. The service may return
-                 * fewer than this value.
+                 * Optional. Defaults to 100; values above 1000 are coerced to 1000. For a concrete
+                 * session, the maximum number of experiments to return. When `parent` uses wildcard
+                 * session `-`, `page_size` bounds the number of matching sessions queried per page;
+                 * a page may return fewer experiments (including zero) while `next_page_token` is
+                 * non-empty, or more than `page_size` experiments when a session contains multiple
+                 * experiments.
                  */
                 public List setPageSize(java.lang.Integer pageSize) {
                   this.pageSize = pageSize;
@@ -38653,22 +38698,27 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
                 }
 
                 /**
-                 * Optional. A page token, received from a previous `ListAlphaEvolveExperiments`
-                 * call. Provide this to retrieve the subsequent page.
+                 * Optional. A page token received from a previous `ListAlphaEvolveExperiments`
+                 * call. Provide this to retrieve the subsequent page. Page tokens are valid only
+                 * for the listing mode (concrete session or `-`) that returned them; a token
+                 * returned for `-` is also bound to its engine.
                  */
                 @com.google.api.client.util.Key
                 private java.lang.String pageToken;
 
-                /** Optional. A page token, received from a previous `ListAlphaEvolveExperiments` call. Provide this to
-               retrieve the subsequent page.
+                /** Optional. A page token received from a previous `ListAlphaEvolveExperiments` call. Provide this to
+               retrieve the subsequent page. Page tokens are valid only for the listing mode (concrete session or
+               `-`) that returned them; a token returned for `-` is also bound to its engine.
                  */
                 public java.lang.String getPageToken() {
                   return pageToken;
                 }
 
                 /**
-                 * Optional. A page token, received from a previous `ListAlphaEvolveExperiments`
-                 * call. Provide this to retrieve the subsequent page.
+                 * Optional. A page token received from a previous `ListAlphaEvolveExperiments`
+                 * call. Provide this to retrieve the subsequent page. Page tokens are valid only
+                 * for the listing mode (concrete session or `-`) that returned them; a token
+                 * returned for `-` is also bound to its engine.
                  */
                 public List setPageToken(java.lang.String pageToken) {
                   this.pageToken = pageToken;
@@ -61670,6 +61720,147 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
           @Override
           public Get set(String parameterName, Object value) {
             return (Get) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Interacts with the sources of a notebook. Needs a side channel with the user's EUC.
+         *
+         * Create a request for the method "notebooks.interactSources".
+         *
+         * This request holds the parameters needed by the discoveryengine server.  After setting any
+         * optional parameters, call the {@link InteractSources#execute()} method to invoke the remote
+         * operation.
+         *
+         * @param name Required. Full resource name of Notebook, such as
+         *        `projects/{project}/locations/{location}/notebooks/{notebook_id}`.
+         * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudNotebooklmV1alphaInteractSourcesRequest}
+         * @return the request
+         */
+        public InteractSources interactSources(java.lang.String name, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudNotebooklmV1alphaInteractSourcesRequest content) throws java.io.IOException {
+          InteractSources result = new InteractSources(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class InteractSources extends DiscoveryEngineRequest<com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudNotebooklmV1alphaInteractSourcesResponse> {
+
+          private static final String REST_PATH = "v1alpha/{+name}:interactSources";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/notebooks/[^/]+$");
+
+          /**
+           * Interacts with the sources of a notebook. Needs a side channel with the user's EUC.
+           *
+           * Create a request for the method "notebooks.interactSources".
+           *
+           * This request holds the parameters needed by the the discoveryengine server.  After setting any
+           * optional parameters, call the {@link InteractSources#execute()} method to invoke the remote
+           * operation. <p> {@link InteractSources#initialize(com.google.api.client.googleapis.services.Abst
+           * ractGoogleClientRequest)} must be called to initialize this instance immediately after invoking
+           * the constructor. </p>
+           *
+           * @param name Required. Full resource name of Notebook, such as
+         *        `projects/{project}/locations/{location}/notebooks/{notebook_id}`.
+           * @param content the {@link com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudNotebooklmV1alphaInteractSourcesRequest}
+           * @since 1.13
+           */
+          protected InteractSources(java.lang.String name, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudNotebooklmV1alphaInteractSourcesRequest content) {
+            super(DiscoveryEngine.this, "POST", REST_PATH, content, com.google.api.services.discoveryengine.v1alpha.model.GoogleCloudNotebooklmV1alphaInteractSourcesResponse.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/notebooks/[^/]+$");
+            }
+          }
+
+          @Override
+          public InteractSources set$Xgafv(java.lang.String $Xgafv) {
+            return (InteractSources) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public InteractSources setAccessToken(java.lang.String accessToken) {
+            return (InteractSources) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public InteractSources setAlt(java.lang.String alt) {
+            return (InteractSources) super.setAlt(alt);
+          }
+
+          @Override
+          public InteractSources setCallback(java.lang.String callback) {
+            return (InteractSources) super.setCallback(callback);
+          }
+
+          @Override
+          public InteractSources setFields(java.lang.String fields) {
+            return (InteractSources) super.setFields(fields);
+          }
+
+          @Override
+          public InteractSources setKey(java.lang.String key) {
+            return (InteractSources) super.setKey(key);
+          }
+
+          @Override
+          public InteractSources setOauthToken(java.lang.String oauthToken) {
+            return (InteractSources) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public InteractSources setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (InteractSources) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public InteractSources setQuotaUser(java.lang.String quotaUser) {
+            return (InteractSources) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public InteractSources setUploadType(java.lang.String uploadType) {
+            return (InteractSources) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public InteractSources setUploadProtocol(java.lang.String uploadProtocol) {
+            return (InteractSources) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. Full resource name of Notebook, such as
+           * `projects/{project}/locations/{location}/notebooks/{notebook_id}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. Full resource name of Notebook, such as
+         `projects/{project}/locations/{location}/notebooks/{notebook_id}`.
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. Full resource name of Notebook, such as
+           * `projects/{project}/locations/{location}/notebooks/{notebook_id}`.
+           */
+          public InteractSources setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/notebooks/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public InteractSources set(String parameterName, Object value) {
+            return (InteractSources) super.set(parameterName, value);
           }
         }
         /**

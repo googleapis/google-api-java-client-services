@@ -93,6 +93,14 @@ public final class SearchAnalyticsQueryRequest extends com.google.api.client.jso
   private java.lang.Integer rowLimit;
 
   /**
+   * Optional. [Optional] The performance scope within the requested `type`: overall performance
+   * (default), or performance in generative AI features only.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String scope;
+
+  /**
    * [Optional; Default is \"web\"] The search type to filter for.
    * The value may be {@code null}.
    */
@@ -250,6 +258,25 @@ public final class SearchAnalyticsQueryRequest extends com.google.api.client.jso
    */
   public SearchAnalyticsQueryRequest setRowLimit(java.lang.Integer rowLimit) {
     this.rowLimit = rowLimit;
+    return this;
+  }
+
+  /**
+   * Optional. [Optional] The performance scope within the requested `type`: overall performance
+   * (default), or performance in generative AI features only.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getScope() {
+    return scope;
+  }
+
+  /**
+   * Optional. [Optional] The performance scope within the requested `type`: overall performance
+   * (default), or performance in generative AI features only.
+   * @param scope scope or {@code null} for none
+   */
+  public SearchAnalyticsQueryRequest setScope(java.lang.String scope) {
+    this.scope = scope;
     return this;
   }
 

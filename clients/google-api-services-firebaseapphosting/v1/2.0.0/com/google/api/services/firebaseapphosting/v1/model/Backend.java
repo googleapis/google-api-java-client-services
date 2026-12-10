@@ -130,7 +130,8 @@ public final class Backend extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. A field that, if true, indicates that incoming request logs are disabled for this
-   * backend. Incoming request logs are enabled by default.
+   * backend. Incoming request logs are enabled by default. See [Firebase
+   * documentation](https://firebase.google.com/docs/app-hosting/logging) for more details.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -411,7 +412,8 @@ public final class Backend extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. A field that, if true, indicates that incoming request logs are disabled for this
-   * backend. Incoming request logs are enabled by default.
+   * backend. Incoming request logs are enabled by default. See [Firebase
+   * documentation](https://firebase.google.com/docs/app-hosting/logging) for more details.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getRequestLogsDisabled() {
@@ -420,7 +422,8 @@ public final class Backend extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. A field that, if true, indicates that incoming request logs are disabled for this
-   * backend. Incoming request logs are enabled by default.
+   * backend. Incoming request logs are enabled by default. See [Firebase
+   * documentation](https://firebase.google.com/docs/app-hosting/logging) for more details.
    * @param requestLogsDisabled requestLogsDisabled or {@code null} for none
    */
   public Backend setRequestLogsDisabled(java.lang.Boolean requestLogsDisabled) {

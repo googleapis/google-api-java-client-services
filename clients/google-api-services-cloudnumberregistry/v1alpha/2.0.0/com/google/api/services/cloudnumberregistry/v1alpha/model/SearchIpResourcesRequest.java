@@ -33,9 +33,11 @@ public final class SearchIpResourcesRequest extends com.google.api.client.json.G
   /**
    * Optional. Hint for how to order the results. Supported sort fields are: - `name`: Sort
    * alphabetically by the resource name. - `create_time`: Sort by the creation timestamp of the
-   * resource. - `update_time`: Sort by the last update timestamp of the resource. Supported
-   * directions are `asc` (ascending) and `desc` (descending). If unspecified, direction defaults to
-   * `asc`. Only sorting by a single field is supported.
+   * resource. - `update_time`: Sort by the last update timestamp of the resource. - `ip`: Sort
+   * Ranges numerically by network address, then by prefix length. IPv4 Ranges sort before IPv6
+   * Ranges. Only supported for Ranges. Supported directions are `asc` (ascending) and `desc`
+   * (descending). If unspecified, direction defaults to `asc`. Only sorting by a single field is
+   * supported.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -96,9 +98,11 @@ public final class SearchIpResourcesRequest extends com.google.api.client.json.G
   /**
    * Optional. Hint for how to order the results. Supported sort fields are: - `name`: Sort
    * alphabetically by the resource name. - `create_time`: Sort by the creation timestamp of the
-   * resource. - `update_time`: Sort by the last update timestamp of the resource. Supported
-   * directions are `asc` (ascending) and `desc` (descending). If unspecified, direction defaults to
-   * `asc`. Only sorting by a single field is supported.
+   * resource. - `update_time`: Sort by the last update timestamp of the resource. - `ip`: Sort
+   * Ranges numerically by network address, then by prefix length. IPv4 Ranges sort before IPv6
+   * Ranges. Only supported for Ranges. Supported directions are `asc` (ascending) and `desc`
+   * (descending). If unspecified, direction defaults to `asc`. Only sorting by a single field is
+   * supported.
    * @return value or {@code null} for none
    */
   public java.lang.String getOrderBy() {
@@ -108,9 +112,11 @@ public final class SearchIpResourcesRequest extends com.google.api.client.json.G
   /**
    * Optional. Hint for how to order the results. Supported sort fields are: - `name`: Sort
    * alphabetically by the resource name. - `create_time`: Sort by the creation timestamp of the
-   * resource. - `update_time`: Sort by the last update timestamp of the resource. Supported
-   * directions are `asc` (ascending) and `desc` (descending). If unspecified, direction defaults to
-   * `asc`. Only sorting by a single field is supported.
+   * resource. - `update_time`: Sort by the last update timestamp of the resource. - `ip`: Sort
+   * Ranges numerically by network address, then by prefix length. IPv4 Ranges sort before IPv6
+   * Ranges. Only supported for Ranges. Supported directions are `asc` (ascending) and `desc`
+   * (descending). If unspecified, direction defaults to `asc`. Only sorting by a single field is
+   * supported.
    * @param orderBy orderBy or {@code null} for none
    */
   public SearchIpResourcesRequest setOrderBy(java.lang.String orderBy) {

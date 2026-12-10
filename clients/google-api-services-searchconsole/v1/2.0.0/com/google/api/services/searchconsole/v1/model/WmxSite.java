@@ -39,6 +39,13 @@ public final class WmxSite extends com.google.api.client.json.GenericJson {
   private java.lang.String permissionLevel;
 
   /**
+   * Set for platform properties (site URLs starting with `sc-creator-profile:`).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ScPlatformProperty platformProperty;
+
+  /**
    * The URL of the site.
    * The value may be {@code null}.
    */
@@ -59,6 +66,23 @@ public final class WmxSite extends com.google.api.client.json.GenericJson {
    */
   public WmxSite setPermissionLevel(java.lang.String permissionLevel) {
     this.permissionLevel = permissionLevel;
+    return this;
+  }
+
+  /**
+   * Set for platform properties (site URLs starting with `sc-creator-profile:`).
+   * @return value or {@code null} for none
+   */
+  public ScPlatformProperty getPlatformProperty() {
+    return platformProperty;
+  }
+
+  /**
+   * Set for platform properties (site URLs starting with `sc-creator-profile:`).
+   * @param platformProperty platformProperty or {@code null} for none
+   */
+  public WmxSite setPlatformProperty(ScPlatformProperty platformProperty) {
+    this.platformProperty = platformProperty;
     return this;
   }
 

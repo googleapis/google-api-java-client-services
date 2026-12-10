@@ -67,7 +67,8 @@ public final class Container extends com.google.api.client.json.GenericJson {
   private java.lang.String image;
 
   /**
-   * Optional. If set, overrides the USER specified in the image with the given uid.
+   * Optional. Deprecated: Specify USER in your container image instead. This still runs the
+   * container in privileged mode.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -165,7 +166,8 @@ public final class Container extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. If set, overrides the USER specified in the image with the given uid.
+   * Optional. Deprecated: Specify USER in your container image instead. This still runs the
+   * container in privileged mode.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getRunAsUser() {
@@ -173,7 +175,8 @@ public final class Container extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. If set, overrides the USER specified in the image with the given uid.
+   * Optional. Deprecated: Specify USER in your container image instead. This still runs the
+   * container in privileged mode.
    * @param runAsUser runAsUser or {@code null} for none
    */
   public Container setRunAsUser(java.lang.Integer runAsUser) {

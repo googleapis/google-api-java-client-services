@@ -86,6 +86,16 @@ public final class MongodbSslConfig extends com.google.api.client.json.GenericJs
   private java.lang.String secretManagerStoredClientKey;
 
   /**
+   * Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If
+   * not provided, the server certificate is verified against the configured host address. For
+   * multi-host or SRV clusters, this single value applies to all discovered members, which must
+   * present a shared or wildcard SAN.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String serverCertificateHostname;
+
+  /**
    * Optional. Input only. PEM-encoded certificate of the CA that signed the source database
    * server's certificate.
    * @return value or {@code null} for none
@@ -215,6 +225,29 @@ public final class MongodbSslConfig extends com.google.api.client.json.GenericJs
    */
   public MongodbSslConfig setSecretManagerStoredClientKey(java.lang.String secretManagerStoredClientKey) {
     this.secretManagerStoredClientKey = secretManagerStoredClientKey;
+    return this;
+  }
+
+  /**
+   * Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If
+   * not provided, the server certificate is verified against the configured host address. For
+   * multi-host or SRV clusters, this single value applies to all discovered members, which must
+   * present a shared or wildcard SAN.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getServerCertificateHostname() {
+    return serverCertificateHostname;
+  }
+
+  /**
+   * Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If
+   * not provided, the server certificate is verified against the configured host address. For
+   * multi-host or SRV clusters, this single value applies to all discovered members, which must
+   * present a shared or wildcard SAN.
+   * @param serverCertificateHostname serverCertificateHostname or {@code null} for none
+   */
+  public MongodbSslConfig setServerCertificateHostname(java.lang.String serverCertificateHostname) {
+    this.serverCertificateHostname = serverCertificateHostname;
     return this;
   }
 

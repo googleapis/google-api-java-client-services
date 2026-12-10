@@ -109,7 +109,8 @@ public final class VpcFlowLogsConfig extends com.google.api.client.json.GenericJ
 
   /**
    * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be
-   * specified if "metadata" was set to CUSTOM_METADATA.
+   * specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is
+   * CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -359,7 +360,8 @@ public final class VpcFlowLogsConfig extends com.google.api.client.json.GenericJ
 
   /**
    * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be
-   * specified if "metadata" was set to CUSTOM_METADATA.
+   * specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is
+   * CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getMetadataFields() {
@@ -368,7 +370,8 @@ public final class VpcFlowLogsConfig extends com.google.api.client.json.GenericJ
 
   /**
    * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be
-   * specified if "metadata" was set to CUSTOM_METADATA.
+   * specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is
+   * CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
    * @param metadataFields metadataFields or {@code null} for none
    */
   public VpcFlowLogsConfig setMetadataFields(java.util.List<java.lang.String> metadataFields) {

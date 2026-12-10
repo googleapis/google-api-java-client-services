@@ -38,7 +38,7 @@ public final class Approval extends com.google.api.client.json.GenericJson {
 
   /**
    * The revision ID of the file when the approval completed successfully. This is only set when the
-   * approval status is APPROVED.
+   * approval status is `APPROVED`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -133,7 +133,7 @@ public final class Approval extends com.google.api.client.json.GenericJson {
 
   /**
    * The revision ID of the file when the approval completed successfully. This is only set when the
-   * approval status is APPROVED.
+   * approval status is `APPROVED`.
    * @return value or {@code null} for none
    */
   public java.lang.String getApprovedRevisionId() {
@@ -142,7 +142,7 @@ public final class Approval extends com.google.api.client.json.GenericJson {
 
   /**
    * The revision ID of the file when the approval completed successfully. This is only set when the
-   * approval status is APPROVED.
+   * approval status is `APPROVED`.
    * @param approvedRevisionId approvedRevisionId or {@code null} for none
    */
   public Approval setApprovedRevisionId(java.lang.String approvedRevisionId) {

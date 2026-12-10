@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-drive</artifactId>
-  <version>v3-rev20261123-2.9.3</version>
-  <name>Google Drive API v3-rev20261123-2.9.3</name>
+  <version>v3-rev20261206-2.9.3</version>
+  <name>Google Drive API v3-rev20261206-2.9.3</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

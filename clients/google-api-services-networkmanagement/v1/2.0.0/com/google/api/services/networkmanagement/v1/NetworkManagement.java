@@ -6361,7 +6361,9 @@ public class NetworkManagement extends com.google.api.client.googleapis.services
             }
           }
           /**
-           * Downloads an install script for a specific Container MonitoringPoint.
+           * Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints whose
+           * `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with
+           * `FAILED_PRECONDITION`.
            *
            * Create a request for the method "monitoringPoints.downloadRecreateInstallScript".
            *
@@ -6387,7 +6389,9 @@ public class NetworkManagement extends com.google.api.client.googleapis.services
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/networkMonitoringProviders/[^/]+/monitoringPoints/[^/]+$");
 
             /**
-             * Downloads an install script for a specific Container MonitoringPoint.
+             * Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints
+             * whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with
+             * `FAILED_PRECONDITION`.
              *
              * Create a request for the method "monitoringPoints.downloadRecreateInstallScript".
              *

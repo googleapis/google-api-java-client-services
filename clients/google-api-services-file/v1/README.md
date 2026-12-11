@@ -22,7 +22,7 @@ Add the following lines to your `pom.xml` file:
     <dependency>
       <groupId>com.google.apis</groupId>
       <artifactId>google-api-services-file</artifactId>
-      <version>v1-rev20261109-2.9.3</version>
+      <version>v1-rev20261109-2.9.4</version>
     </dependency>
   </dependencies>
 </project>
@@ -35,7 +35,7 @@ repositories {
   mavenCentral()
 }
 dependencies {
-  implementation 'com.google.apis:google-api-services-file:v1-rev20261109-2.9.3'
+  implementation 'com.google.apis:google-api-services-file:v1-rev20261109-2.9.4'
 }
 ```
 

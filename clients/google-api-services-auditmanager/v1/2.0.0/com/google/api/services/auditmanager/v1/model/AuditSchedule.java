@@ -19,7 +19,8 @@ package com.google.api.services.auditmanager.v1.model;
 /**
  * An audit schedule, in one of the following formats: *
  * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}` *
- * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`
+ * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}` *
+ * `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Audit Manager API. For a detailed explanation see:

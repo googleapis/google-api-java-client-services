@@ -96,6 +96,13 @@ public final class CompilationResultAction extends com.google.api.client.json.Ge
   private Operations operations;
 
   /**
+   * The property graph created by this action.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private PropertyGraph propertyGraph;
+
+  /**
    * The database relation created/updated by this action.
    * The value may be {@code null}.
    */
@@ -265,6 +272,23 @@ public final class CompilationResultAction extends com.google.api.client.json.Ge
    */
   public CompilationResultAction setOperations(Operations operations) {
     this.operations = operations;
+    return this;
+  }
+
+  /**
+   * The property graph created by this action.
+   * @return value or {@code null} for none
+   */
+  public PropertyGraph getPropertyGraph() {
+    return propertyGraph;
+  }
+
+  /**
+   * The property graph created by this action.
+   * @param propertyGraph propertyGraph or {@code null} for none
+   */
+  public CompilationResultAction setPropertyGraph(PropertyGraph propertyGraph) {
+    this.propertyGraph = propertyGraph;
     return this;
   }
 

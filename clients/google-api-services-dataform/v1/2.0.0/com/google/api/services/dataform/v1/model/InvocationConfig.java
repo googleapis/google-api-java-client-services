@@ -38,6 +38,15 @@ public final class InvocationConfig extends com.google.api.client.json.GenericJs
   private java.lang.Integer concurrentActionsLimit;
 
   /**
+   * Output only. Indicates whether OpenLineage events are emitted for actions in this workflow
+   * invocation. Reflects the resolved emission state (from `workflow_settings.yaml` and
+   * `lineage_emission_mode`).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String effectiveLineageEmissionMode;
+
+  /**
    * Optional. Configuration for end user authentication. Do not set if `service_account` is used.
    * The value may be {@code null}.
    */
@@ -71,6 +80,13 @@ public final class InvocationConfig extends com.google.api.client.json.GenericJs
    */
   @com.google.api.client.util.Key
   private java.util.List<Target> includedTargets;
+
+  /**
+   * Optional. Override for OpenLineage emission (set on an invocation or a WorkflowConfig).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String lineageEmissionMode;
 
   /**
    * Optional. Specifies the priority for query execution in BigQuery. More information can be found
@@ -115,6 +131,27 @@ public final class InvocationConfig extends com.google.api.client.json.GenericJs
    */
   public InvocationConfig setConcurrentActionsLimit(java.lang.Integer concurrentActionsLimit) {
     this.concurrentActionsLimit = concurrentActionsLimit;
+    return this;
+  }
+
+  /**
+   * Output only. Indicates whether OpenLineage events are emitted for actions in this workflow
+   * invocation. Reflects the resolved emission state (from `workflow_settings.yaml` and
+   * `lineage_emission_mode`).
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getEffectiveLineageEmissionMode() {
+    return effectiveLineageEmissionMode;
+  }
+
+  /**
+   * Output only. Indicates whether OpenLineage events are emitted for actions in this workflow
+   * invocation. Reflects the resolved emission state (from `workflow_settings.yaml` and
+   * `lineage_emission_mode`).
+   * @param effectiveLineageEmissionMode effectiveLineageEmissionMode or {@code null} for none
+   */
+  public InvocationConfig setEffectiveLineageEmissionMode(java.lang.String effectiveLineageEmissionMode) {
+    this.effectiveLineageEmissionMode = effectiveLineageEmissionMode;
     return this;
   }
 
@@ -200,6 +237,23 @@ public final class InvocationConfig extends com.google.api.client.json.GenericJs
    */
   public InvocationConfig setIncludedTargets(java.util.List<Target> includedTargets) {
     this.includedTargets = includedTargets;
+    return this;
+  }
+
+  /**
+   * Optional. Override for OpenLineage emission (set on an invocation or a WorkflowConfig).
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getLineageEmissionMode() {
+    return lineageEmissionMode;
+  }
+
+  /**
+   * Optional. Override for OpenLineage emission (set on an invocation or a WorkflowConfig).
+   * @param lineageEmissionMode lineageEmissionMode or {@code null} for none
+   */
+  public InvocationConfig setLineageEmissionMode(java.lang.String lineageEmissionMode) {
+    this.lineageEmissionMode = lineageEmissionMode;
     return this;
   }
 

@@ -49,7 +49,7 @@ public class YouTubeAnalytics extends com.google.api.client.googleapis.services.
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the YouTube Analytics API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the YouTube Analytics API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -1456,19 +1456,23 @@ public class YouTubeAnalytics extends com.google.api.client.googleapis.services.
 
       /**
        * A comma-separated list of YouTube Analytics dimensions, such as `views` or
-       * `ageGroup,gender`. See the [Available Reports](/youtube/analytics/v2/available_reports)
-       * document for a list of the reports that you can retrieve and the dimensions used for those
-       * reports. Also see the [Dimensions](/youtube/analytics/v2/dimsmets/dims) document for
-       * definitions of those dimensions." pattern: [0-9a-zA-Z,]+
+       * `ageGroup,gender`. See the [channel
+       * reports](https://developers.google.com/youtube/analytics/channel_reports) and [content
+       * owner reports](https://developers.google.com/youtube/analytics/content_owner_reports)
+       * documentation for a list of the reports that you can retrieve and the dimensions used for
+       * those reports. Also see the
+       * [Dimensions](https://developers.google.com/youtube/analytics/dimensions) document for
+       * definitions of those dimensions. pattern: [0-9a-zA-Z,]+
        */
       @com.google.api.client.util.Key
       private java.lang.String dimensions;
 
       /** A comma-separated list of YouTube Analytics dimensions, such as `views` or `ageGroup,gender`. See
-     the [Available Reports](/youtube/analytics/v2/available_reports) document for a list of the reports
-     that you can retrieve and the dimensions used for those reports. Also see the
-     [Dimensions](/youtube/analytics/v2/dimsmets/dims) document for definitions of those dimensions."
-     pattern: [0-9a-zA-Z,]+
+     the [channel reports](https://developers.google.com/youtube/analytics/channel_reports) and [content
+     owner reports](https://developers.google.com/youtube/analytics/content_owner_reports) documentation
+     for a list of the reports that you can retrieve and the dimensions used for those reports. Also see
+     the [Dimensions](https://developers.google.com/youtube/analytics/dimensions) document for
+     definitions of those dimensions. pattern: [0-9a-zA-Z,]+
        */
       public java.lang.String getDimensions() {
         return dimensions;
@@ -1476,10 +1480,13 @@ public class YouTubeAnalytics extends com.google.api.client.googleapis.services.
 
       /**
        * A comma-separated list of YouTube Analytics dimensions, such as `views` or
-       * `ageGroup,gender`. See the [Available Reports](/youtube/analytics/v2/available_reports)
-       * document for a list of the reports that you can retrieve and the dimensions used for those
-       * reports. Also see the [Dimensions](/youtube/analytics/v2/dimsmets/dims) document for
-       * definitions of those dimensions." pattern: [0-9a-zA-Z,]+
+       * `ageGroup,gender`. See the [channel
+       * reports](https://developers.google.com/youtube/analytics/channel_reports) and [content
+       * owner reports](https://developers.google.com/youtube/analytics/content_owner_reports)
+       * documentation for a list of the reports that you can retrieve and the dimensions used for
+       * those reports. Also see the
+       * [Dimensions](https://developers.google.com/youtube/analytics/dimensions) document for
+       * definitions of those dimensions. pattern: [0-9a-zA-Z,]+
        */
       public Query setDimensions(java.lang.String dimensions) {
         this.dimensions = dimensions;
@@ -1511,24 +1518,28 @@ public class YouTubeAnalytics extends com.google.api.client.googleapis.services.
 
       /**
        * A list of filters that should be applied when retrieving YouTube Analytics data. The
-       * [Available Reports](/youtube/analytics/v2/available_reports) document identifies the
-       * dimensions that can be used to filter each report, and the
-       * [Dimensions](/youtube/analytics/v2/dimsmets/dims) document defines those dimensions. If a
-       * request uses multiple filters, join them together with a semicolon (`;`), and the returned
-       * result table will satisfy both filters. For example, a filters parameter value of
-       * `video==dMH0bHeiRNg;country==IT` restricts the result set to include data for the given
-       * video in Italy.",
+       * [channel reports](https://developers.google.com/youtube/analytics/channel_reports) and
+       * [content owner
+       * reports](https://developers.google.com/youtube/analytics/content_owner_reports)
+       * documentation identifies the dimensions that can be used to filter each report, and the
+       * [Dimensions](https://developers.google.com/youtube/analytics/dimensions) document defines
+       * those dimensions. If a request uses multiple filters, join them together with a semicolon
+       * (`;`), and the returned result table will satisfy both filters. For example, a filters
+       * parameter value of `video==dMH0bHeiRNg;country==IT` restricts the result set to include
+       * data for the given video in Italy.",
        */
       @com.google.api.client.util.Key
       private java.lang.String filters;
 
-      /** A list of filters that should be applied when retrieving YouTube Analytics data. The [Available
-     Reports](/youtube/analytics/v2/available_reports) document identifies the dimensions that can be
-     used to filter each report, and the [Dimensions](/youtube/analytics/v2/dimsmets/dims) document
-     defines those dimensions. If a request uses multiple filters, join them together with a semicolon
-     (`;`), and the returned result table will satisfy both filters. For example, a filters parameter
-     value of `video==dMH0bHeiRNg;country==IT` restricts the result set to include data for the given
-     video in Italy.",
+      /** A list of filters that should be applied when retrieving YouTube Analytics data. The [channel
+     reports](https://developers.google.com/youtube/analytics/channel_reports) and [content owner
+     reports](https://developers.google.com/youtube/analytics/content_owner_reports) documentation
+     identifies the dimensions that can be used to filter each report, and the
+     [Dimensions](https://developers.google.com/youtube/analytics/dimensions) document defines those
+     dimensions. If a request uses multiple filters, join them together with a semicolon (`;`), and the
+     returned result table will satisfy both filters. For example, a filters parameter value of
+     `video==dMH0bHeiRNg;country==IT` restricts the result set to include data for the given video in
+     Italy.",
        */
       public java.lang.String getFilters() {
         return filters;
@@ -1536,13 +1547,15 @@ public class YouTubeAnalytics extends com.google.api.client.googleapis.services.
 
       /**
        * A list of filters that should be applied when retrieving YouTube Analytics data. The
-       * [Available Reports](/youtube/analytics/v2/available_reports) document identifies the
-       * dimensions that can be used to filter each report, and the
-       * [Dimensions](/youtube/analytics/v2/dimsmets/dims) document defines those dimensions. If a
-       * request uses multiple filters, join them together with a semicolon (`;`), and the returned
-       * result table will satisfy both filters. For example, a filters parameter value of
-       * `video==dMH0bHeiRNg;country==IT` restricts the result set to include data for the given
-       * video in Italy.",
+       * [channel reports](https://developers.google.com/youtube/analytics/channel_reports) and
+       * [content owner
+       * reports](https://developers.google.com/youtube/analytics/content_owner_reports)
+       * documentation identifies the dimensions that can be used to filter each report, and the
+       * [Dimensions](https://developers.google.com/youtube/analytics/dimensions) document defines
+       * those dimensions. If a request uses multiple filters, join them together with a semicolon
+       * (`;`), and the returned result table will satisfy both filters. For example, a filters
+       * parameter value of `video==dMH0bHeiRNg;country==IT` restricts the result set to include
+       * data for the given video in Italy.",
        */
       public Query setFilters(java.lang.String filters) {
         this.filters = filters;
@@ -1624,19 +1637,22 @@ public class YouTubeAnalytics extends com.google.api.client.googleapis.services.
 
       /**
        * A comma-separated list of YouTube Analytics metrics, such as `views` or `likes,dislikes`.
-       * See the [Available Reports](/youtube/analytics/v2/available_reports) document for a list of
-       * the reports that you can retrieve and the metrics available in each report, and see the
-       * [Metrics](/youtube/analytics/v2/dimsmets/mets) document for definitions of those metrics.
-       * required: true, pattern: [0-9a-zA-Z,]+
+       * See the [channel reports](https://developers.google.com/youtube/analytics/channel_reports)
+       * and [content owner
+       * reports](https://developers.google.com/youtube/analytics/content_owner_reports)
+       * documentation for a list of the reports that you can retrieve and the metrics available in
+       * each report, and see the [Metrics](https://developers.google.com/youtube/analytics/metrics)
+       * document for definitions of those metrics. required: true, pattern: [0-9a-zA-Z,]+
        */
       @com.google.api.client.util.Key
       private java.lang.String metrics;
 
       /** A comma-separated list of YouTube Analytics metrics, such as `views` or `likes,dislikes`. See the
-     [Available Reports](/youtube/analytics/v2/available_reports) document for a list of the reports
-     that you can retrieve and the metrics available in each report, and see the
-     [Metrics](/youtube/analytics/v2/dimsmets/mets) document for definitions of those metrics. required:
-     true, pattern: [0-9a-zA-Z,]+
+     [channel reports](https://developers.google.com/youtube/analytics/channel_reports) and [content
+     owner reports](https://developers.google.com/youtube/analytics/content_owner_reports) documentation
+     for a list of the reports that you can retrieve and the metrics available in each report, and see
+     the [Metrics](https://developers.google.com/youtube/analytics/metrics) document for definitions of
+     those metrics. required: true, pattern: [0-9a-zA-Z,]+
        */
       public java.lang.String getMetrics() {
         return metrics;
@@ -1644,10 +1660,12 @@ public class YouTubeAnalytics extends com.google.api.client.googleapis.services.
 
       /**
        * A comma-separated list of YouTube Analytics metrics, such as `views` or `likes,dislikes`.
-       * See the [Available Reports](/youtube/analytics/v2/available_reports) document for a list of
-       * the reports that you can retrieve and the metrics available in each report, and see the
-       * [Metrics](/youtube/analytics/v2/dimsmets/mets) document for definitions of those metrics.
-       * required: true, pattern: [0-9a-zA-Z,]+
+       * See the [channel reports](https://developers.google.com/youtube/analytics/channel_reports)
+       * and [content owner
+       * reports](https://developers.google.com/youtube/analytics/content_owner_reports)
+       * documentation for a list of the reports that you can retrieve and the metrics available in
+       * each report, and see the [Metrics](https://developers.google.com/youtube/analytics/metrics)
+       * document for definitions of those metrics. required: true, pattern: [0-9a-zA-Z,]+
        */
       public Query setMetrics(java.lang.String metrics) {
         this.metrics = metrics;

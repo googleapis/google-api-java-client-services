@@ -48,6 +48,13 @@ public final class KeyVersionSpec extends com.google.api.client.json.GenericJson
   private java.lang.String cloudKmsKeyVersion;
 
   /**
+   * Output only. The protection level of the CA's KMS key.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String protectionLevel;
+
+  /**
    * The algorithm to use for creating a managed Cloud KMS key for a for a simplified experience.
    * All managed keys will be have their ProtectionLevel as `HSM`.
    * @return value or {@code null} for none
@@ -84,6 +91,23 @@ public final class KeyVersionSpec extends com.google.api.client.json.GenericJson
    */
   public KeyVersionSpec setCloudKmsKeyVersion(java.lang.String cloudKmsKeyVersion) {
     this.cloudKmsKeyVersion = cloudKmsKeyVersion;
+    return this;
+  }
+
+  /**
+   * Output only. The protection level of the CA's KMS key.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getProtectionLevel() {
+    return protectionLevel;
+  }
+
+  /**
+   * Output only. The protection level of the CA's KMS key.
+   * @param protectionLevel protectionLevel or {@code null} for none
+   */
+  public KeyVersionSpec setProtectionLevel(java.lang.String protectionLevel) {
+    this.protectionLevel = protectionLevel;
     return this;
   }
 

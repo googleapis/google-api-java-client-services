@@ -111,6 +111,17 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
   private java.lang.String mergeability;
 
   /**
+   * Optional. Policy for deleting the source branch when the Pull Request is merged. Currently
+   * supported only for GitLab and GitLab Enterprise; ignored when opening a Pull Request on other
+   * providers, and left `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated
+   * by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when opening a Pull Request,
+   * the upstream repository's default setting is used.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String sourceBranchDeletionPolicy;
+
+  /**
    * Output only. The current state of the PR.
    * The value may be {@code null}.
    */
@@ -321,6 +332,31 @@ public final class PullRequest extends com.google.api.client.json.GenericJson {
    */
   public PullRequest setMergeability(java.lang.String mergeability) {
     this.mergeability = mergeability;
+    return this;
+  }
+
+  /**
+   * Optional. Policy for deleting the source branch when the Pull Request is merged. Currently
+   * supported only for GitLab and GitLab Enterprise; ignored when opening a Pull Request on other
+   * providers, and left `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated
+   * by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when opening a Pull Request,
+   * the upstream repository's default setting is used.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getSourceBranchDeletionPolicy() {
+    return sourceBranchDeletionPolicy;
+  }
+
+  /**
+   * Optional. Policy for deleting the source branch when the Pull Request is merged. Currently
+   * supported only for GitLab and GitLab Enterprise; ignored when opening a Pull Request on other
+   * providers, and left `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated
+   * by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when opening a Pull Request,
+   * the upstream repository's default setting is used.
+   * @param sourceBranchDeletionPolicy sourceBranchDeletionPolicy or {@code null} for none
+   */
+  public PullRequest setSourceBranchDeletionPolicy(java.lang.String sourceBranchDeletionPolicy) {
+    this.sourceBranchDeletionPolicy = sourceBranchDeletionPolicy;
     return this;
   }
 

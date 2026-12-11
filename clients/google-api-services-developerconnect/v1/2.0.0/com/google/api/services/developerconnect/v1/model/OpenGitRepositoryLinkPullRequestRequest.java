@@ -31,14 +31,16 @@ package com.google.api.services.developerconnect.v1.model;
 public final class OpenGitRepositoryLinkPullRequestRequest extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref.
+   * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref,
+   * source_branch_deletion_policy.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private PullRequest pullRequest;
 
   /**
-   * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref.
+   * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref,
+   * source_branch_deletion_policy.
    * @return value or {@code null} for none
    */
   public PullRequest getPullRequest() {
@@ -46,7 +48,8 @@ public final class OpenGitRepositoryLinkPullRequestRequest extends com.google.ap
   }
 
   /**
-   * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref.
+   * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref,
+   * source_branch_deletion_policy.
    * @param pullRequest pullRequest or {@code null} for none
    */
   public OpenGitRepositoryLinkPullRequestRequest setPullRequest(PullRequest pullRequest) {

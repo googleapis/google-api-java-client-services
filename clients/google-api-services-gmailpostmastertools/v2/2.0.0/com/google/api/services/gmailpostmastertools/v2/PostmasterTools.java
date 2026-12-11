@@ -49,7 +49,7 @@ public class PostmasterTools extends com.google.api.client.googleapis.services.j
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Gmail Postmaster Tools API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Gmail Postmaster Tools API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**

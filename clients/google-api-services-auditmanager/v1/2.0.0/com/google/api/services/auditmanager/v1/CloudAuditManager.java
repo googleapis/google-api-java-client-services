@@ -49,7 +49,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Audit Manager API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Audit Manager API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -886,15 +886,17 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
       public class AuditSchedules {
 
         /**
-         * Creates a new audit schedule in a given project and location.
+         * Creates a new audit schedule in a given location for an organization, folder, or project.
          *
          * Create a request for the method "auditSchedules.create".
          *
          * This request holds the parameters needed by the auditmanager server.  After setting any optional
          * parameters, call the {@link Create#execute()} method to invoke the remote operation.
          *
-         * @param parent Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         *        `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+         * @param parent Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         *        formats: * `projects/{project}/locations/{location}` *
+         *        `folders/{folder}/locations/{location}` *
+         *        `organizations/{organization}/locations/{location}`
          * @param content the {@link com.google.api.services.auditmanager.v1.model.AuditSchedule}
          * @return the request
          */
@@ -912,7 +914,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
               java.util.regex.Pattern.compile("^folders/[^/]+/locations/[^/]+$");
 
           /**
-           * Creates a new audit schedule in a given project and location.
+           * Creates a new audit schedule in a given location for an organization, folder, or project.
            *
            * Create a request for the method "auditSchedules.create".
            *
@@ -922,8 +924,10 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
            * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
            * be called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param parent Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         *        `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+           * @param parent Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         *        formats: * `projects/{project}/locations/{location}` *
+         *        `folders/{folder}/locations/{location}` *
+         *        `organizations/{organization}/locations/{location}`
            * @param content the {@link com.google.api.services.auditmanager.v1.model.AuditSchedule}
            * @since 1.13
            */
@@ -993,24 +997,27 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
           }
 
           /**
-           * Required. Project or folder that this audit schedule is for, in one of the following
-           * formats: * `projects/{project}/locations/{location}` *
-           * `folders/{folder}/locations/{location}`
+           * Required. Project, folder, or organization that this audit schedule is for, in one of
+           * the following formats: * `projects/{project}/locations/{location}` *
+           * `folders/{folder}/locations/{location}` *
+           * `organizations/{organization}/locations/{location}`
            */
           @com.google.api.client.util.Key
           private java.lang.String parent;
 
-          /** Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+          /** Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
+         `organizations/{organization}/locations/{location}`
            */
           public java.lang.String getParent() {
             return parent;
           }
 
           /**
-           * Required. Project or folder that this audit schedule is for, in one of the following
-           * formats: * `projects/{project}/locations/{location}` *
-           * `folders/{folder}/locations/{location}`
+           * Required. Project, folder, or organization that this audit schedule is for, in one of
+           * the following formats: * `projects/{project}/locations/{location}` *
+           * `folders/{folder}/locations/{location}` *
+           * `organizations/{organization}/locations/{location}`
            */
           public Create setParent(java.lang.String parent) {
             if (!getSuppressPatternChecks()) {
@@ -1248,7 +1255,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
           }
         }
         /**
-         * Lists audit schedules in a given project and location.
+         * Lists audit schedules in a given location for an organization, folder, or project.
          *
          * Create a request for the method "auditSchedules.list".
          *
@@ -1274,7 +1281,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
               java.util.regex.Pattern.compile("^folders/[^/]+/locations/[^/]+$");
 
           /**
-           * Lists audit schedules in a given project and location.
+           * Lists audit schedules in a given location for an organization, folder, or project.
            *
            * Create a request for the method "auditSchedules.list".
            *
@@ -3540,15 +3547,17 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
       public class AuditSchedules {
 
         /**
-         * Creates a new audit schedule in a given project and location.
+         * Creates a new audit schedule in a given location for an organization, folder, or project.
          *
          * Create a request for the method "auditSchedules.create".
          *
          * This request holds the parameters needed by the auditmanager server.  After setting any optional
          * parameters, call the {@link Create#execute()} method to invoke the remote operation.
          *
-         * @param parent Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         *        `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+         * @param parent Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         *        formats: * `projects/{project}/locations/{location}` *
+         *        `folders/{folder}/locations/{location}` *
+         *        `organizations/{organization}/locations/{location}`
          * @param content the {@link com.google.api.services.auditmanager.v1.model.AuditSchedule}
          * @return the request
          */
@@ -3566,7 +3575,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
               java.util.regex.Pattern.compile("^organizations/[^/]+/locations/[^/]+$");
 
           /**
-           * Creates a new audit schedule in a given project and location.
+           * Creates a new audit schedule in a given location for an organization, folder, or project.
            *
            * Create a request for the method "auditSchedules.create".
            *
@@ -3576,8 +3585,10 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
            * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
            * be called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param parent Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         *        `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+           * @param parent Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         *        formats: * `projects/{project}/locations/{location}` *
+         *        `folders/{folder}/locations/{location}` *
+         *        `organizations/{organization}/locations/{location}`
            * @param content the {@link com.google.api.services.auditmanager.v1.model.AuditSchedule}
            * @since 1.13
            */
@@ -3647,24 +3658,27 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
           }
 
           /**
-           * Required. Project or folder that this audit schedule is for, in one of the following
-           * formats: * `projects/{project}/locations/{location}` *
-           * `folders/{folder}/locations/{location}`
+           * Required. Project, folder, or organization that this audit schedule is for, in one of
+           * the following formats: * `projects/{project}/locations/{location}` *
+           * `folders/{folder}/locations/{location}` *
+           * `organizations/{organization}/locations/{location}`
            */
           @com.google.api.client.util.Key
           private java.lang.String parent;
 
-          /** Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+          /** Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
+         `organizations/{organization}/locations/{location}`
            */
           public java.lang.String getParent() {
             return parent;
           }
 
           /**
-           * Required. Project or folder that this audit schedule is for, in one of the following
-           * formats: * `projects/{project}/locations/{location}` *
-           * `folders/{folder}/locations/{location}`
+           * Required. Project, folder, or organization that this audit schedule is for, in one of
+           * the following formats: * `projects/{project}/locations/{location}` *
+           * `folders/{folder}/locations/{location}` *
+           * `organizations/{organization}/locations/{location}`
            */
           public Create setParent(java.lang.String parent) {
             if (!getSuppressPatternChecks()) {
@@ -3902,7 +3916,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
           }
         }
         /**
-         * Lists audit schedules in a given project and location.
+         * Lists audit schedules in a given location for an organization, folder, or project.
          *
          * Create a request for the method "auditSchedules.list".
          *
@@ -3928,7 +3942,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
               java.util.regex.Pattern.compile("^organizations/[^/]+/locations/[^/]+$");
 
           /**
-           * Lists audit schedules in a given project and location.
+           * Lists audit schedules in a given location for an organization, folder, or project.
            *
            * Create a request for the method "auditSchedules.list".
            *
@@ -7233,15 +7247,17 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
       public class AuditSchedules {
 
         /**
-         * Creates a new audit schedule in a given project and location.
+         * Creates a new audit schedule in a given location for an organization, folder, or project.
          *
          * Create a request for the method "auditSchedules.create".
          *
          * This request holds the parameters needed by the auditmanager server.  After setting any optional
          * parameters, call the {@link Create#execute()} method to invoke the remote operation.
          *
-         * @param parent Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         *        `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+         * @param parent Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         *        formats: * `projects/{project}/locations/{location}` *
+         *        `folders/{folder}/locations/{location}` *
+         *        `organizations/{organization}/locations/{location}`
          * @param content the {@link com.google.api.services.auditmanager.v1.model.AuditSchedule}
          * @return the request
          */
@@ -7259,7 +7275,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
               java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
 
           /**
-           * Creates a new audit schedule in a given project and location.
+           * Creates a new audit schedule in a given location for an organization, folder, or project.
            *
            * Create a request for the method "auditSchedules.create".
            *
@@ -7269,8 +7285,10 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
            * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
            * be called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param parent Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         *        `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+           * @param parent Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         *        formats: * `projects/{project}/locations/{location}` *
+         *        `folders/{folder}/locations/{location}` *
+         *        `organizations/{organization}/locations/{location}`
            * @param content the {@link com.google.api.services.auditmanager.v1.model.AuditSchedule}
            * @since 1.13
            */
@@ -7340,24 +7358,27 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
           }
 
           /**
-           * Required. Project or folder that this audit schedule is for, in one of the following
-           * formats: * `projects/{project}/locations/{location}` *
-           * `folders/{folder}/locations/{location}`
+           * Required. Project, folder, or organization that this audit schedule is for, in one of
+           * the following formats: * `projects/{project}/locations/{location}` *
+           * `folders/{folder}/locations/{location}` *
+           * `organizations/{organization}/locations/{location}`
            */
           @com.google.api.client.util.Key
           private java.lang.String parent;
 
-          /** Required. Project or folder that this audit schedule is for, in one of the following formats: *
-         `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`
+          /** Required. Project, folder, or organization that this audit schedule is for, in one of the following
+         formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` *
+         `organizations/{organization}/locations/{location}`
            */
           public java.lang.String getParent() {
             return parent;
           }
 
           /**
-           * Required. Project or folder that this audit schedule is for, in one of the following
-           * formats: * `projects/{project}/locations/{location}` *
-           * `folders/{folder}/locations/{location}`
+           * Required. Project, folder, or organization that this audit schedule is for, in one of
+           * the following formats: * `projects/{project}/locations/{location}` *
+           * `folders/{folder}/locations/{location}` *
+           * `organizations/{organization}/locations/{location}`
            */
           public Create setParent(java.lang.String parent) {
             if (!getSuppressPatternChecks()) {
@@ -7595,7 +7616,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
           }
         }
         /**
-         * Lists audit schedules in a given project and location.
+         * Lists audit schedules in a given location for an organization, folder, or project.
          *
          * Create a request for the method "auditSchedules.list".
          *
@@ -7621,7 +7642,7 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
               java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
 
           /**
-           * Lists audit schedules in a given project and location.
+           * Lists audit schedules in a given location for an organization, folder, or project.
            *
            * Create a request for the method "auditSchedules.list".
            *

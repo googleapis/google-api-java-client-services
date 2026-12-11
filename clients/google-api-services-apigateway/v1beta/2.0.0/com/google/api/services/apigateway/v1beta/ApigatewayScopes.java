@@ -23,6 +23,12 @@ package com.google.api.services.apigateway.v1beta;
  */
 public class ApigatewayScopes {
 
+  /** See, edit, configure, and delete your Google Cloud API Gateway data and see the email address for your Google Account. */
+  public static final String APIGATEWAY = "https://www.googleapis.com/auth/apigateway";
+
+  /** See your Google Cloud API Gateway data and the email address of your Google Account. */
+  public static final String APIGATEWAY_READONLY = "https://www.googleapis.com/auth/apigateway.readonly";
+
   /** See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.. */
   public static final String CLOUD_PLATFORM = "https://www.googleapis.com/auth/cloud-platform";
 
@@ -33,6 +39,8 @@ public class ApigatewayScopes {
    */
   public static java.util.Set<String> all() {
     java.util.Set<String> set = new java.util.HashSet<String>();
+    set.add(APIGATEWAY);
+    set.add(APIGATEWAY_READONLY);
     set.add(CLOUD_PLATFORM);
     return java.util.Collections.unmodifiableSet(set);
   }

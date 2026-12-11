@@ -49,7 +49,7 @@ public class Monitoring extends com.google.api.client.googleapis.services.json.A
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Cloud Monitoring API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Cloud Monitoring API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -3250,6 +3250,174 @@ public class Monitoring extends com.google.api.client.googleapis.services.json.A
             }
           }
         }
+      }
+    }
+  }
+
+  /**
+   * An accessor for creating requests from the Prometheus collection.
+   *
+   * <p>The typical use is:</p>
+   * <pre>
+   *   {@code Monitoring monitoring = new Monitoring(...);}
+   *   {@code Monitoring.Prometheus.List request = monitoring.prometheus().list(parameters ...)}
+   * </pre>
+   *
+   * @return the resource collection
+   */
+  public Prometheus prometheus() {
+    return new Prometheus();
+  }
+
+  /**
+   * The "prometheus" collection of methods.
+   */
+  public class Prometheus {
+
+    /**
+     * An accessor for creating requests from the Api collection.
+     *
+     * <p>The typical use is:</p>
+     * <pre>
+     *   {@code Monitoring monitoring = new Monitoring(...);}
+     *   {@code Monitoring.Api.List request = monitoring.api().list(parameters ...)}
+     * </pre>
+     *
+     * @return the resource collection
+     */
+    public Api api() {
+      return new Api();
+    }
+
+    /**
+     * The "api" collection of methods.
+     */
+    public class Api {
+
+      /**
+       * An accessor for creating requests from the V2 collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code Monitoring monitoring = new Monitoring(...);}
+       *   {@code Monitoring.V2.List request = monitoring.v2().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public V2 v2() {
+        return new V2();
+      }
+
+      /**
+       * The "v2" collection of methods.
+       */
+      public class V2 {
+
+        /**
+         * Writes Prometheus time series to Cloud Monitoring using the Prometheus Remote Write protocol.This
+         * method is compatible with Prometheus's remote write 2.0 spec:
+         * https://prometheus.io/docs/specs/prw/remote_write_spec_2_0
+         *
+         * Create a request for the method "v2.write".
+         *
+         * This request holds the parameters needed by the monitoring server.  After setting any optional
+         * parameters, call the {@link Write#execute()} method to invoke the remote operation.
+         *
+         * @param content the {@link com.google.api.services.monitoring.v1.model.Request}
+         * @return the request
+         */
+        public Write write(com.google.api.services.monitoring.v1.model.Request content) throws java.io.IOException {
+          Write result = new Write(content);
+          initialize(result);
+          return result;
+        }
+
+        public class Write extends MonitoringRequest<com.google.api.services.monitoring.v1.model.HttpBody> {
+
+          private static final String REST_PATH = "v1/prometheus/api/v2/write";
+
+          /**
+           * Writes Prometheus time series to Cloud Monitoring using the Prometheus Remote Write
+           * protocol.This method is compatible with Prometheus's remote write 2.0 spec:
+           * https://prometheus.io/docs/specs/prw/remote_write_spec_2_0
+           *
+           * Create a request for the method "v2.write".
+           *
+           * This request holds the parameters needed by the the monitoring server.  After setting any
+           * optional parameters, call the {@link Write#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Write#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param content the {@link com.google.api.services.monitoring.v1.model.Request}
+           * @since 1.13
+           */
+          protected Write(com.google.api.services.monitoring.v1.model.Request content) {
+            super(Monitoring.this, "POST", REST_PATH, content, com.google.api.services.monitoring.v1.model.HttpBody.class);
+          }
+
+          @Override
+          public Write set$Xgafv(java.lang.String $Xgafv) {
+            return (Write) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Write setAccessToken(java.lang.String accessToken) {
+            return (Write) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Write setAlt(java.lang.String alt) {
+            return (Write) super.setAlt(alt);
+          }
+
+          @Override
+          public Write setCallback(java.lang.String callback) {
+            return (Write) super.setCallback(callback);
+          }
+
+          @Override
+          public Write setFields(java.lang.String fields) {
+            return (Write) super.setFields(fields);
+          }
+
+          @Override
+          public Write setKey(java.lang.String key) {
+            return (Write) super.setKey(key);
+          }
+
+          @Override
+          public Write setOauthToken(java.lang.String oauthToken) {
+            return (Write) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Write setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Write) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Write setQuotaUser(java.lang.String quotaUser) {
+            return (Write) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Write setUploadType(java.lang.String uploadType) {
+            return (Write) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Write setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Write) super.setUploadProtocol(uploadProtocol);
+          }
+
+          @Override
+          public Write set(String parameterName, Object value) {
+            return (Write) super.set(parameterName, value);
+          }
+        }
+
       }
     }
   }

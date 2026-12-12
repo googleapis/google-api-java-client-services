@@ -84,7 +84,7 @@ public final class LogBucket extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be
-   * changed. Locked buckets may only be deleted if they are empty.
+   * changed. Locked buckets cannot be deleted.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -241,7 +241,7 @@ public final class LogBucket extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be
-   * changed. Locked buckets may only be deleted if they are empty.
+   * changed. Locked buckets cannot be deleted.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getLocked() {
@@ -250,7 +250,7 @@ public final class LogBucket extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be
-   * changed. Locked buckets may only be deleted if they are empty.
+   * changed. Locked buckets cannot be deleted.
    * @param locked locked or {@code null} for none
    */
   public LogBucket setLocked(java.lang.Boolean locked) {

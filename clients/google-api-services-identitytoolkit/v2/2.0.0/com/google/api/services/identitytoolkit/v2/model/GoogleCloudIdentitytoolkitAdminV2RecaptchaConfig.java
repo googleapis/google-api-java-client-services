@@ -31,7 +31,8 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The reCAPTCHA config for email/password provider, containing the enforcement status. The
-   * email/password provider contains all email related user flows protected by reCAPTCHA.
+   * email/password provider contains all email related user flows protected by reCAPTCHA. Supports
+   * `OFF`, `AUDIT`, and `ENFORCE`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -47,7 +48,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The reCAPTCHA config for phone provider, containing the enforcement status. The phone provider
-   * contains all SMS related user flows protected by reCAPTCHA.
+   * contains all SMS related user flows protected by reCAPTCHA. Supports `OFF` and `ENFORCE`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -62,8 +63,8 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The managed rules for the authentication action based on reCAPTCHA toll fraud risk scores. Toll
-   * fraud managed rules will only take effect when the phone_enforcement_state is AUDIT or ENFORCE
-   * and use_sms_toll_fraud_protection is true.
+   * fraud managed rules will only take effect when the phone_enforcement_state is ENFORCE and
+   * use_sms_toll_fraud_protection is true.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -78,7 +79,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * Whether to use the rCE bot score for reCAPTCHA phone provider. Can only be true when the
-   * phone_enforcement_state is AUDIT or ENFORCE.
+   * phone_enforcement_state is ENFORCE.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -86,7 +87,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * Whether to use the rCE sms toll fraud protection risk score for reCAPTCHA phone provider. Can
-   * only be true when the phone_enforcement_state is AUDIT or ENFORCE.
+   * only be true when the phone_enforcement_state is ENFORCE.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -94,7 +95,8 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The reCAPTCHA config for email/password provider, containing the enforcement status. The
-   * email/password provider contains all email related user flows protected by reCAPTCHA.
+   * email/password provider contains all email related user flows protected by reCAPTCHA. Supports
+   * `OFF`, `AUDIT`, and `ENFORCE`.
    * @return value or {@code null} for none
    */
   public java.lang.String getEmailPasswordEnforcementState() {
@@ -103,7 +105,8 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The reCAPTCHA config for email/password provider, containing the enforcement status. The
-   * email/password provider contains all email related user flows protected by reCAPTCHA.
+   * email/password provider contains all email related user flows protected by reCAPTCHA. Supports
+   * `OFF`, `AUDIT`, and `ENFORCE`.
    * @param emailPasswordEnforcementState emailPasswordEnforcementState or {@code null} for none
    */
   public GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig setEmailPasswordEnforcementState(java.lang.String emailPasswordEnforcementState) {
@@ -132,7 +135,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The reCAPTCHA config for phone provider, containing the enforcement status. The phone provider
-   * contains all SMS related user flows protected by reCAPTCHA.
+   * contains all SMS related user flows protected by reCAPTCHA. Supports `OFF` and `ENFORCE`.
    * @return value or {@code null} for none
    */
   public java.lang.String getPhoneEnforcementState() {
@@ -141,7 +144,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The reCAPTCHA config for phone provider, containing the enforcement status. The phone provider
-   * contains all SMS related user flows protected by reCAPTCHA.
+   * contains all SMS related user flows protected by reCAPTCHA. Supports `OFF` and `ENFORCE`.
    * @param phoneEnforcementState phoneEnforcementState or {@code null} for none
    */
   public GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig setPhoneEnforcementState(java.lang.String phoneEnforcementState) {
@@ -168,8 +171,8 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The managed rules for the authentication action based on reCAPTCHA toll fraud risk scores. Toll
-   * fraud managed rules will only take effect when the phone_enforcement_state is AUDIT or ENFORCE
-   * and use_sms_toll_fraud_protection is true.
+   * fraud managed rules will only take effect when the phone_enforcement_state is ENFORCE and
+   * use_sms_toll_fraud_protection is true.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleCloudIdentitytoolkitAdminV2RecaptchaTollFraudManagedRule> getTollFraudManagedRules() {
@@ -178,8 +181,8 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * The managed rules for the authentication action based on reCAPTCHA toll fraud risk scores. Toll
-   * fraud managed rules will only take effect when the phone_enforcement_state is AUDIT or ENFORCE
-   * and use_sms_toll_fraud_protection is true.
+   * fraud managed rules will only take effect when the phone_enforcement_state is ENFORCE and
+   * use_sms_toll_fraud_protection is true.
    * @param tollFraudManagedRules tollFraudManagedRules or {@code null} for none
    */
   public GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig setTollFraudManagedRules(java.util.List<GoogleCloudIdentitytoolkitAdminV2RecaptchaTollFraudManagedRule> tollFraudManagedRules) {
@@ -206,7 +209,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * Whether to use the rCE bot score for reCAPTCHA phone provider. Can only be true when the
-   * phone_enforcement_state is AUDIT or ENFORCE.
+   * phone_enforcement_state is ENFORCE.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getUseSmsBotScore() {
@@ -215,7 +218,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * Whether to use the rCE bot score for reCAPTCHA phone provider. Can only be true when the
-   * phone_enforcement_state is AUDIT or ENFORCE.
+   * phone_enforcement_state is ENFORCE.
    * @param useSmsBotScore useSmsBotScore or {@code null} for none
    */
   public GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig setUseSmsBotScore(java.lang.Boolean useSmsBotScore) {
@@ -225,7 +228,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * Whether to use the rCE sms toll fraud protection risk score for reCAPTCHA phone provider. Can
-   * only be true when the phone_enforcement_state is AUDIT or ENFORCE.
+   * only be true when the phone_enforcement_state is ENFORCE.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getUseSmsTollFraudProtection() {
@@ -234,7 +237,7 @@ public final class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig extends com.
 
   /**
    * Whether to use the rCE sms toll fraud protection risk score for reCAPTCHA phone provider. Can
-   * only be true when the phone_enforcement_state is AUDIT or ENFORCE.
+   * only be true when the phone_enforcement_state is ENFORCE.
    * @param useSmsTollFraudProtection useSmsTollFraudProtection or {@code null} for none
    */
   public GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig setUseSmsTollFraudProtection(java.lang.Boolean useSmsTollFraudProtection) {

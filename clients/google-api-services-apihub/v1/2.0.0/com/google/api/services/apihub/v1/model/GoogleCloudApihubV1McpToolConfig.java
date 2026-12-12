@@ -31,6 +31,16 @@ package com.google.api.services.apihub.v1.model;
 public final class GoogleCloudApihubV1McpToolConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. The reverse-proxy base path to serve this tool from. For Apigee X, must be a base
+   * path of an Apigee deployment of the tool's spec in `target_project`, in the same environment
+   * group as the target environment. If unset, the first base path of the oldest such deployment is
+   * used.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String basePath;
+
+  /**
    * Required. Description of what the tool does and how it is used. Description serves as key
    * reference for the agent to know about the tool capabilities.
    * The value may be {@code null}.
@@ -54,6 +64,29 @@ public final class GoogleCloudApihubV1McpToolConfig extends com.google.api.clien
    */
   @com.google.api.client.util.Key
   private java.lang.String toolId;
+
+  /**
+   * Optional. The reverse-proxy base path to serve this tool from. For Apigee X, must be a base
+   * path of an Apigee deployment of the tool's spec in `target_project`, in the same environment
+   * group as the target environment. If unset, the first base path of the oldest such deployment is
+   * used.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getBasePath() {
+    return basePath;
+  }
+
+  /**
+   * Optional. The reverse-proxy base path to serve this tool from. For Apigee X, must be a base
+   * path of an Apigee deployment of the tool's spec in `target_project`, in the same environment
+   * group as the target environment. If unset, the first base path of the oldest such deployment is
+   * used.
+   * @param basePath basePath or {@code null} for none
+   */
+  public GoogleCloudApihubV1McpToolConfig setBasePath(java.lang.String basePath) {
+    this.basePath = basePath;
+    return this;
+  }
 
   /**
    * Required. Description of what the tool does and how it is used. Description serves as key

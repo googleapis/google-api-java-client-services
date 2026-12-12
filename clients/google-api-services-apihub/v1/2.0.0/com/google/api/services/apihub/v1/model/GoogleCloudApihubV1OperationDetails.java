@@ -30,6 +30,15 @@ package com.google.api.services.apihub.v1.model;
 public final class GoogleCloudApihubV1OperationDetails extends com.google.api.client.json.GenericJson {
 
   /**
+   * The A2A Agent Skill Operation, representing a distinct capability or function declared in an
+   * A2A Agent Card. Skill Operations can only be created by uploading an A2A Agent Card spec
+   * (spec_type=a2a-agent-card); direct creation via CreateApiOperation is rejected.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudApihubV1A2AAgentSkill a2aAgentSkill;
+
+  /**
    * Optional. For OpenAPI spec, this will be set if `operation.deprecated`is marked as `true` in
    * the spec.
    * The value may be {@code null}.
@@ -67,6 +76,27 @@ public final class GoogleCloudApihubV1OperationDetails extends com.google.api.cl
    */
   @com.google.api.client.util.Key
   private GoogleCloudApihubV1McpTool mcpTool;
+
+  /**
+   * The A2A Agent Skill Operation, representing a distinct capability or function declared in an
+   * A2A Agent Card. Skill Operations can only be created by uploading an A2A Agent Card spec
+   * (spec_type=a2a-agent-card); direct creation via CreateApiOperation is rejected.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudApihubV1A2AAgentSkill getA2aAgentSkill() {
+    return a2aAgentSkill;
+  }
+
+  /**
+   * The A2A Agent Skill Operation, representing a distinct capability or function declared in an
+   * A2A Agent Card. Skill Operations can only be created by uploading an A2A Agent Card spec
+   * (spec_type=a2a-agent-card); direct creation via CreateApiOperation is rejected.
+   * @param a2aAgentSkill a2aAgentSkill or {@code null} for none
+   */
+  public GoogleCloudApihubV1OperationDetails setA2aAgentSkill(GoogleCloudApihubV1A2AAgentSkill a2aAgentSkill) {
+    this.a2aAgentSkill = a2aAgentSkill;
+    return this;
+  }
 
   /**
    * Optional. For OpenAPI spec, this will be set if `operation.deprecated`is marked as `true` in

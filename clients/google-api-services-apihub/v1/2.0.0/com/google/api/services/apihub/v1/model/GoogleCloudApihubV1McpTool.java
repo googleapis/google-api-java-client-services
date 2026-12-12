@@ -44,11 +44,32 @@ public final class GoogleCloudApihubV1McpTool extends com.google.api.client.json
   private java.lang.String description;
 
   /**
+   * Optional. Icons for the tool. Order is preserved.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudApihubV1McpIcon> icons;
+
+  static {
+    // hack to force ProGuard to consider GoogleCloudApihubV1McpIcon used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(GoogleCloudApihubV1McpIcon.class);
+  }
+
+  /**
    * Optional. Input schema for the operation. This can be parsed only from MCP schema type.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private GoogleCloudApihubV1OperationSchema inputSchema;
+
+  /**
+   * Optional. Free-form `_meta` object from the MCP tool definition. An empty object is returned as
+   * absent.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.Map<String, java.lang.Object> meta;
 
   /**
    * Required. The name of the tool, unique within its parent scope (version).
@@ -106,6 +127,23 @@ public final class GoogleCloudApihubV1McpTool extends com.google.api.client.json
   }
 
   /**
+   * Optional. Icons for the tool. Order is preserved.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudApihubV1McpIcon> getIcons() {
+    return icons;
+  }
+
+  /**
+   * Optional. Icons for the tool. Order is preserved.
+   * @param icons icons or {@code null} for none
+   */
+  public GoogleCloudApihubV1McpTool setIcons(java.util.List<GoogleCloudApihubV1McpIcon> icons) {
+    this.icons = icons;
+    return this;
+  }
+
+  /**
    * Optional. Input schema for the operation. This can be parsed only from MCP schema type.
    * @return value or {@code null} for none
    */
@@ -119,6 +157,25 @@ public final class GoogleCloudApihubV1McpTool extends com.google.api.client.json
    */
   public GoogleCloudApihubV1McpTool setInputSchema(GoogleCloudApihubV1OperationSchema inputSchema) {
     this.inputSchema = inputSchema;
+    return this;
+  }
+
+  /**
+   * Optional. Free-form `_meta` object from the MCP tool definition. An empty object is returned as
+   * absent.
+   * @return value or {@code null} for none
+   */
+  public java.util.Map<String, java.lang.Object> getMeta() {
+    return meta;
+  }
+
+  /**
+   * Optional. Free-form `_meta` object from the MCP tool definition. An empty object is returned as
+   * absent.
+   * @param meta meta or {@code null} for none
+   */
+  public GoogleCloudApihubV1McpTool setMeta(java.util.Map<String, java.lang.Object> meta) {
+    this.meta = meta;
     return this;
   }
 

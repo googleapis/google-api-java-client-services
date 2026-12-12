@@ -30,7 +30,9 @@ package com.google.api.services.apihub.v1.model;
 public final class GoogleCloudApihubV1Config extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. The configuration for syncing MCP data in the API Hub instance to the Agent Registry.
+   * Optional. The configuration for syncing agents and MCP servers in the API Hub instance to the
+   * Agent Registry. The update mask path `config.agent_registry_sync_config` changes `disabled`
+   * only.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -70,7 +72,9 @@ public final class GoogleCloudApihubV1Config extends com.google.api.client.json.
   private java.lang.String vertexLocation;
 
   /**
-   * Optional. The configuration for syncing MCP data in the API Hub instance to the Agent Registry.
+   * Optional. The configuration for syncing agents and MCP servers in the API Hub instance to the
+   * Agent Registry. The update mask path `config.agent_registry_sync_config` changes `disabled`
+   * only.
    * @return value or {@code null} for none
    */
   public GoogleCloudApihubV1AgentRegistrySyncConfig getAgentRegistrySyncConfig() {
@@ -78,7 +82,9 @@ public final class GoogleCloudApihubV1Config extends com.google.api.client.json.
   }
 
   /**
-   * Optional. The configuration for syncing MCP data in the API Hub instance to the Agent Registry.
+   * Optional. The configuration for syncing agents and MCP servers in the API Hub instance to the
+   * Agent Registry. The update mask path `config.agent_registry_sync_config` changes `disabled`
+   * only.
    * @param agentRegistrySyncConfig agentRegistrySyncConfig or {@code null} for none
    */
   public GoogleCloudApihubV1Config setAgentRegistrySyncConfig(GoogleCloudApihubV1AgentRegistrySyncConfig agentRegistrySyncConfig) {

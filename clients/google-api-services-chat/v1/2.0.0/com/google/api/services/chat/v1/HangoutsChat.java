@@ -49,7 +49,7 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Google Chat API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Google Chat API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -7661,14 +7661,22 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
 
         /**
          * Creates a reaction and adds it to a message. For an example, see [Add a reaction to a
-         * message](https://developers.google.com/workspace/chat/create-reactions). Requires [user
+         * message](https://developers.google.com/workspace/chat/create-reactions). Supports the following
+         * types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): -
+         * [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-
+         * app) in [Developer Preview](https://developers.google.com/workspace/preview) with the
+         * authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope,
+         * the Chat app can react to messages that it has access to, such as direct messages with the Chat
+         * app, messages that @mention the Chat app, and messages sent by the Chat app. To react to any
+         * public message in a space that the Chat app is a member of, also include the
+         * `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires
+         * [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User
          * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-         * with one of the following [authorization
-         * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+         * with one of the following authorization scopes: -
          * `https://www.googleapis.com/auth/chat.messages.reactions.create` -
          * `https://www.googleapis.com/auth/chat.messages.reactions` -
          * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-         * (import mode spaces only)
+         * (import mode spaces only) When using app authentication, reactions support only Unicode emoji.
          *
          * Create a request for the method "reactions.create".
          *
@@ -7694,14 +7702,22 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
 
           /**
            * Creates a reaction and adds it to a message. For an example, see [Add a reaction to a
-           * message](https://developers.google.com/workspace/chat/create-reactions). Requires [user
+           * message](https://developers.google.com/workspace/chat/create-reactions). Supports the following
+           * types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+           * - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-
+           * chat-app) in [Developer Preview](https://developers.google.com/workspace/preview) with the
+           * authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization
+           * scope, the Chat app can react to messages that it has access to, such as direct messages with
+           * the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. To react
+           * to any public message in a space that the Chat app is a member of, also include the
+           * `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which
+           * requires [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User
            * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-           * with one of the following [authorization
-           * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+           * with one of the following authorization scopes: -
            * `https://www.googleapis.com/auth/chat.messages.reactions.create` -
            * `https://www.googleapis.com/auth/chat.messages.reactions` -
            * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-           * (import mode spaces only)
+           * (import mode spaces only) When using app authentication, reactions support only Unicode emoji.
            *
            * Create a request for the method "reactions.create".
            *
@@ -7813,13 +7829,22 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
         }
         /**
          * Deletes a reaction to a message. For an example, see [Delete a
-         * reaction](https://developers.google.com/workspace/chat/delete-reactions). Requires [user
+         * reaction](https://developers.google.com/workspace/chat/delete-reactions). Supports the following
+         * types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): -
+         * [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-
+         * app) in [Developer Preview](https://developers.google.com/workspace/preview) with the
+         * authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope,
+         * the Chat app can delete reactions from messages that it has access to, such as direct messages
+         * with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. To
+         * delete a reaction from any public message in a space that the Chat app is a member of, also
+         * include the `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope,
+         * which requires [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User
          * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-         * with one of the following [authorization
-         * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+         * with one of the following authorization scopes: -
          * `https://www.googleapis.com/auth/chat.messages.reactions` -
          * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-         * (import mode spaces only)
+         * (import mode spaces only) When using app authentication, requests can only delete reactions
+         * created by the calling Chat app.
          *
          * Create a request for the method "reactions.delete".
          *
@@ -7845,13 +7870,23 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
 
           /**
            * Deletes a reaction to a message. For an example, see [Delete a
-           * reaction](https://developers.google.com/workspace/chat/delete-reactions). Requires [user
+           * reaction](https://developers.google.com/workspace/chat/delete-reactions). Supports the
+           * following types of [authentication](https://developers.google.com/workspace/chat/authenticate-
+           * authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-
+           * authorize-chat-app) in [Developer Preview](https://developers.google.com/workspace/preview)
+           * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this
+           * authorization scope, the Chat app can delete reactions from messages that it has access to,
+           * such as direct messages with the Chat app, messages that @mention the Chat app, and messages
+           * sent by the Chat app. To delete a reaction from any public message in a space that the Chat app
+           * is a member of, also include the `https://www.googleapis.com/auth/chat.app.messages.readonly`
+           * authorization scope, which requires [administrator
+           * approval](https://support.google.com/a?p=chat-app-auth). - [User
            * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-           * with one of the following [authorization
-           * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+           * with one of the following authorization scopes: -
            * `https://www.googleapis.com/auth/chat.messages.reactions` -
            * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-           * (import mode spaces only)
+           * (import mode spaces only) When using app authentication, requests can only delete reactions
+           * created by the calling Chat app.
            *
            * Create a request for the method "reactions.delete".
            *
@@ -7964,10 +7999,18 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
         }
         /**
          * Lists reactions to a message. For an example, see [List reactions for a
-         * message](https://developers.google.com/workspace/chat/list-reactions). Requires [user
-         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-         * with one of the following [authorization
-         * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+         * message](https://developers.google.com/workspace/chat/list-reactions). Supports the following
+         * types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): -
+         * [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-
+         * app) in [Developer Preview](https://developers.google.com/workspace/preview) with one of the
+         * following authorization scopes: - `https://www.googleapis.com/auth/chat.bot`. With this
+         * authorization scope, this method lists reactions to messages that the Chat app has access to,
+         * such as direct messages with the Chat app, messages that @mention the Chat app, and messages sent
+         * by the Chat app. - `https://www.googleapis.com/auth/chat.app.messages.readonly` with
+         * [administrator approval](https://support.google.com/a?p=chat-app-auth). With this authorization
+         * scope, this method lists reactions to any public message in a space that the Chat app is a member
+         * of. - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-
+         * chat-user) with one of the following authorization scopes: -
          * `https://www.googleapis.com/auth/chat.messages.reactions.readonly` -
          * `https://www.googleapis.com/auth/chat.messages.reactions` -
          * `https://www.googleapis.com/auth/chat.messages.readonly` -
@@ -7978,7 +8021,7 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
          * This request holds the parameters needed by the chat server.  After setting any optional
          * parameters, call the {@link List#execute()} method to invoke the remote operation.
          *
-         * @param parent Required. The message users reacted to. Format: `spaces/{space}/messages/{message}`
+         * @param parent Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}`
          * @return the request
          */
         public List list(java.lang.String parent) throws java.io.IOException {
@@ -7996,10 +8039,18 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
 
           /**
            * Lists reactions to a message. For an example, see [List reactions for a
-           * message](https://developers.google.com/workspace/chat/list-reactions). Requires [user
-           * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-           * with one of the following [authorization
-           * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+           * message](https://developers.google.com/workspace/chat/list-reactions). Supports the following
+           * types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+           * - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-
+           * chat-app) in [Developer Preview](https://developers.google.com/workspace/preview) with one of
+           * the following authorization scopes: - `https://www.googleapis.com/auth/chat.bot`. With this
+           * authorization scope, this method lists reactions to messages that the Chat app has access to,
+           * such as direct messages with the Chat app, messages that @mention the Chat app, and messages
+           * sent by the Chat app. - `https://www.googleapis.com/auth/chat.app.messages.readonly` with
+           * [administrator approval](https://support.google.com/a?p=chat-app-auth). With this authorization
+           * scope, this method lists reactions to any public message in a space that the Chat app is a
+           * member of. - [User authentication](https://developers.google.com/workspace/chat/authenticate-
+           * authorize-chat-user) with one of the following authorization scopes: -
            * `https://www.googleapis.com/auth/chat.messages.reactions.readonly` -
            * `https://www.googleapis.com/auth/chat.messages.reactions` -
            * `https://www.googleapis.com/auth/chat.messages.readonly` -
@@ -8012,7 +8063,7 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
            * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
            * called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param parent Required. The message users reacted to. Format: `spaces/{space}/messages/{message}`
+           * @param parent Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}`
            * @since 1.13
            */
           protected List(java.lang.String parent) {
@@ -8091,19 +8142,21 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
           }
 
           /**
-           * Required. The message users reacted to. Format: `spaces/{space}/messages/{message}`
+           * Required. The message to list reactions for. Format:
+           * `spaces/{space}/messages/{message}`
            */
           @com.google.api.client.util.Key
           private java.lang.String parent;
 
-          /** Required. The message users reacted to. Format: `spaces/{space}/messages/{message}`
+          /** Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}`
            */
           public java.lang.String getParent() {
             return parent;
           }
 
           /**
-           * Required. The message users reacted to. Format: `spaces/{space}/messages/{message}`
+           * Required. The message to list reactions for. Format:
+           * `spaces/{space}/messages/{message}`
            */
           public List setParent(java.lang.String parent) {
             if (!getSuppressPatternChecks()) {
@@ -8811,6 +8864,766 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
         @Override
         public List set(String parameterName, Object value) {
           return (List) super.set(parameterName, value);
+        }
+      }
+
+    }
+    /**
+     * An accessor for creating requests from the StreamMessages collection.
+     *
+     * <p>The typical use is:</p>
+     * <pre>
+     *   {@code HangoutsChat chat = new HangoutsChat(...);}
+     *   {@code HangoutsChat.StreamMessages.List request = chat.streamMessages().list(parameters ...)}
+     * </pre>
+     *
+     * @return the resource collection
+     */
+    public StreamMessages streamMessages() {
+      return new StreamMessages();
+    }
+
+    /**
+     * The "streamMessages" collection of methods.
+     */
+    public class StreamMessages {
+
+      /**
+       * Appends content chunks to an existing stream message in a Google Chat space. Requires [app
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+       *
+       * Create a request for the method "streamMessages.appendStreamMessageContent".
+       *
+       * This request holds the parameters needed by the chat server.  After setting any optional
+       * parameters, call the {@link AppendStreamMessageContent#execute()} method to invoke the remote
+       * operation.
+       *
+       * @param name Required. The resource name of the stream message to append content to. Format:
+       *        `spaces/{space}/streamMessages/{stream_message}`
+       * @param content the {@link com.google.api.services.chat.v1.model.AppendStreamMessageContentRequest}
+       * @return the request
+       */
+      public AppendStreamMessageContent appendStreamMessageContent(java.lang.String name, com.google.api.services.chat.v1.model.AppendStreamMessageContentRequest content) throws java.io.IOException {
+        AppendStreamMessageContent result = new AppendStreamMessageContent(name, content);
+        initialize(result);
+        return result;
+      }
+
+      public class AppendStreamMessageContent extends HangoutsChatRequest<com.google.api.services.chat.v1.model.StreamMessage> {
+
+        private static final String REST_PATH = "v1/{+name}:appendStreamMessageContent";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^spaces/[^/]+/streamMessages/[^/]+$");
+
+        /**
+         * Appends content chunks to an existing stream message in a Google Chat space. Requires [app
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+         * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+         *
+         * Create a request for the method "streamMessages.appendStreamMessageContent".
+         *
+         * This request holds the parameters needed by the the chat server.  After setting any optional
+         * parameters, call the {@link AppendStreamMessageContent#execute()} method to invoke the remote
+         * operation. <p> {@link AppendStreamMessageContent#initialize(com.google.api.client.googleapis.se
+         * rvices.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+         * after invoking the constructor. </p>
+         *
+         * @param name Required. The resource name of the stream message to append content to. Format:
+       *        `spaces/{space}/streamMessages/{stream_message}`
+         * @param content the {@link com.google.api.services.chat.v1.model.AppendStreamMessageContentRequest}
+         * @since 1.13
+         */
+        protected AppendStreamMessageContent(java.lang.String name, com.google.api.services.chat.v1.model.AppendStreamMessageContentRequest content) {
+          super(HangoutsChat.this, "POST", REST_PATH, content, com.google.api.services.chat.v1.model.StreamMessage.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/streamMessages/[^/]+$");
+          }
+        }
+
+        @Override
+        public AppendStreamMessageContent set$Xgafv(java.lang.String $Xgafv) {
+          return (AppendStreamMessageContent) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public AppendStreamMessageContent setAccessToken(java.lang.String accessToken) {
+          return (AppendStreamMessageContent) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public AppendStreamMessageContent setAlt(java.lang.String alt) {
+          return (AppendStreamMessageContent) super.setAlt(alt);
+        }
+
+        @Override
+        public AppendStreamMessageContent setCallback(java.lang.String callback) {
+          return (AppendStreamMessageContent) super.setCallback(callback);
+        }
+
+        @Override
+        public AppendStreamMessageContent setFields(java.lang.String fields) {
+          return (AppendStreamMessageContent) super.setFields(fields);
+        }
+
+        @Override
+        public AppendStreamMessageContent setKey(java.lang.String key) {
+          return (AppendStreamMessageContent) super.setKey(key);
+        }
+
+        @Override
+        public AppendStreamMessageContent setOauthToken(java.lang.String oauthToken) {
+          return (AppendStreamMessageContent) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public AppendStreamMessageContent setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (AppendStreamMessageContent) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public AppendStreamMessageContent setQuotaUser(java.lang.String quotaUser) {
+          return (AppendStreamMessageContent) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public AppendStreamMessageContent setUploadType(java.lang.String uploadType) {
+          return (AppendStreamMessageContent) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public AppendStreamMessageContent setUploadProtocol(java.lang.String uploadProtocol) {
+          return (AppendStreamMessageContent) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The resource name of the stream message to append content to. Format:
+         * `spaces/{space}/streamMessages/{stream_message}`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Required. The resource name of the stream message to append content to. Format:
+       `spaces/{space}/streamMessages/{stream_message}`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Required. The resource name of the stream message to append content to. Format:
+         * `spaces/{space}/streamMessages/{stream_message}`
+         */
+        public AppendStreamMessageContent setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/streamMessages/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public AppendStreamMessageContent set(String parameterName, Object value) {
+          return (AppendStreamMessageContent) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Commits an active stream message into a finalized message in a Google Chat space. Requires [app
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+       *
+       * Create a request for the method "streamMessages.commit".
+       *
+       * This request holds the parameters needed by the chat server.  After setting any optional
+       * parameters, call the {@link Commit#execute()} method to invoke the remote operation.
+       *
+       * @param name Required. The resource name of the stream message to commit. Format:
+       *        `spaces/{space}/streamMessages/{stream_message}`
+       * @param content the {@link com.google.api.services.chat.v1.model.CommitStreamMessageRequest}
+       * @return the request
+       */
+      public Commit commit(java.lang.String name, com.google.api.services.chat.v1.model.CommitStreamMessageRequest content) throws java.io.IOException {
+        Commit result = new Commit(name, content);
+        initialize(result);
+        return result;
+      }
+
+      public class Commit extends HangoutsChatRequest<com.google.api.services.chat.v1.model.CommitStreamMessageResponse> {
+
+        private static final String REST_PATH = "v1/{+name}:commit";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^spaces/[^/]+/streamMessages/[^/]+$");
+
+        /**
+         * Commits an active stream message into a finalized message in a Google Chat space. Requires [app
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+         * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+         *
+         * Create a request for the method "streamMessages.commit".
+         *
+         * This request holds the parameters needed by the the chat server.  After setting any optional
+         * parameters, call the {@link Commit#execute()} method to invoke the remote operation. <p> {@link
+         * Commit#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name Required. The resource name of the stream message to commit. Format:
+       *        `spaces/{space}/streamMessages/{stream_message}`
+         * @param content the {@link com.google.api.services.chat.v1.model.CommitStreamMessageRequest}
+         * @since 1.13
+         */
+        protected Commit(java.lang.String name, com.google.api.services.chat.v1.model.CommitStreamMessageRequest content) {
+          super(HangoutsChat.this, "POST", REST_PATH, content, com.google.api.services.chat.v1.model.CommitStreamMessageResponse.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/streamMessages/[^/]+$");
+          }
+        }
+
+        @Override
+        public Commit set$Xgafv(java.lang.String $Xgafv) {
+          return (Commit) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Commit setAccessToken(java.lang.String accessToken) {
+          return (Commit) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Commit setAlt(java.lang.String alt) {
+          return (Commit) super.setAlt(alt);
+        }
+
+        @Override
+        public Commit setCallback(java.lang.String callback) {
+          return (Commit) super.setCallback(callback);
+        }
+
+        @Override
+        public Commit setFields(java.lang.String fields) {
+          return (Commit) super.setFields(fields);
+        }
+
+        @Override
+        public Commit setKey(java.lang.String key) {
+          return (Commit) super.setKey(key);
+        }
+
+        @Override
+        public Commit setOauthToken(java.lang.String oauthToken) {
+          return (Commit) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Commit setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Commit) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Commit setQuotaUser(java.lang.String quotaUser) {
+          return (Commit) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Commit setUploadType(java.lang.String uploadType) {
+          return (Commit) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Commit setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Commit) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The resource name of the stream message to commit. Format:
+         * `spaces/{space}/streamMessages/{stream_message}`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Required. The resource name of the stream message to commit. Format:
+       `spaces/{space}/streamMessages/{stream_message}`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Required. The resource name of the stream message to commit. Format:
+         * `spaces/{space}/streamMessages/{stream_message}`
+         */
+        public Commit setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/streamMessages/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Commit set(String parameterName, Object value) {
+          return (Commit) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Initiates a new stream message in a Google Chat space. Requires [app
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+       *
+       * Create a request for the method "streamMessages.create".
+       *
+       * This request holds the parameters needed by the chat server.  After setting any optional
+       * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+       *
+       * @param parent Required. The resource name of the space where the stream message will be created. Format:
+       *        `spaces/{space}`
+       * @param content the {@link com.google.api.services.chat.v1.model.StreamMessage}
+       * @return the request
+       */
+      public Create create(java.lang.String parent, com.google.api.services.chat.v1.model.StreamMessage content) throws java.io.IOException {
+        Create result = new Create(parent, content);
+        initialize(result);
+        return result;
+      }
+
+      public class Create extends HangoutsChatRequest<com.google.api.services.chat.v1.model.StreamMessage> {
+
+        private static final String REST_PATH = "v1/{+parent}/streamMessages";
+
+        private final java.util.regex.Pattern PARENT_PATTERN =
+            java.util.regex.Pattern.compile("^spaces/[^/]+$");
+
+        /**
+         * Initiates a new stream message in a Google Chat space. Requires [app
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+         * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+         *
+         * Create a request for the method "streamMessages.create".
+         *
+         * This request holds the parameters needed by the the chat server.  After setting any optional
+         * parameters, call the {@link Create#execute()} method to invoke the remote operation. <p> {@link
+         * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param parent Required. The resource name of the space where the stream message will be created. Format:
+       *        `spaces/{space}`
+         * @param content the {@link com.google.api.services.chat.v1.model.StreamMessage}
+         * @since 1.13
+         */
+        protected Create(java.lang.String parent, com.google.api.services.chat.v1.model.StreamMessage content) {
+          super(HangoutsChat.this, "POST", REST_PATH, content, com.google.api.services.chat.v1.model.StreamMessage.class);
+          this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                "Parameter parent must conform to the pattern " +
+                "^spaces/[^/]+$");
+          }
+        }
+
+        @Override
+        public Create set$Xgafv(java.lang.String $Xgafv) {
+          return (Create) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Create setAccessToken(java.lang.String accessToken) {
+          return (Create) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Create setAlt(java.lang.String alt) {
+          return (Create) super.setAlt(alt);
+        }
+
+        @Override
+        public Create setCallback(java.lang.String callback) {
+          return (Create) super.setCallback(callback);
+        }
+
+        @Override
+        public Create setFields(java.lang.String fields) {
+          return (Create) super.setFields(fields);
+        }
+
+        @Override
+        public Create setKey(java.lang.String key) {
+          return (Create) super.setKey(key);
+        }
+
+        @Override
+        public Create setOauthToken(java.lang.String oauthToken) {
+          return (Create) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Create) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Create setQuotaUser(java.lang.String quotaUser) {
+          return (Create) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Create setUploadType(java.lang.String uploadType) {
+          return (Create) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Create setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Create) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The resource name of the space where the stream message will be created.
+         * Format: `spaces/{space}`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String parent;
+
+        /** Required. The resource name of the space where the stream message will be created. Format:
+       `spaces/{space}`
+         */
+        public java.lang.String getParent() {
+          return parent;
+        }
+
+        /**
+         * Required. The resource name of the space where the stream message will be created.
+         * Format: `spaces/{space}`
+         */
+        public Create setParent(java.lang.String parent) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                "Parameter parent must conform to the pattern " +
+                "^spaces/[^/]+$");
+          }
+          this.parent = parent;
+          return this;
+        }
+
+        @Override
+        public Create set(String parameterName, Object value) {
+          return (Create) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Deletes an active stream message in a Google Chat space. Requires [app
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+       *
+       * Create a request for the method "streamMessages.delete".
+       *
+       * This request holds the parameters needed by the chat server.  After setting any optional
+       * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+       *
+       * @param name Required. The resource name of the stream message to delete. Format:
+       *        `spaces/{space}/streamMessages/{stream_message}`
+       * @return the request
+       */
+      public Delete delete(java.lang.String name) throws java.io.IOException {
+        Delete result = new Delete(name);
+        initialize(result);
+        return result;
+      }
+
+      public class Delete extends HangoutsChatRequest<com.google.api.services.chat.v1.model.Empty> {
+
+        private static final String REST_PATH = "v1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^spaces/[^/]+/streamMessages/[^/]+$");
+
+        /**
+         * Deletes an active stream message in a Google Chat space. Requires [app
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+         * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+         *
+         * Create a request for the method "streamMessages.delete".
+         *
+         * This request holds the parameters needed by the the chat server.  After setting any optional
+         * parameters, call the {@link Delete#execute()} method to invoke the remote operation. <p> {@link
+         * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name Required. The resource name of the stream message to delete. Format:
+       *        `spaces/{space}/streamMessages/{stream_message}`
+         * @since 1.13
+         */
+        protected Delete(java.lang.String name) {
+          super(HangoutsChat.this, "DELETE", REST_PATH, null, com.google.api.services.chat.v1.model.Empty.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/streamMessages/[^/]+$");
+          }
+        }
+
+        @Override
+        public Delete set$Xgafv(java.lang.String $Xgafv) {
+          return (Delete) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Delete setAccessToken(java.lang.String accessToken) {
+          return (Delete) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Delete setAlt(java.lang.String alt) {
+          return (Delete) super.setAlt(alt);
+        }
+
+        @Override
+        public Delete setCallback(java.lang.String callback) {
+          return (Delete) super.setCallback(callback);
+        }
+
+        @Override
+        public Delete setFields(java.lang.String fields) {
+          return (Delete) super.setFields(fields);
+        }
+
+        @Override
+        public Delete setKey(java.lang.String key) {
+          return (Delete) super.setKey(key);
+        }
+
+        @Override
+        public Delete setOauthToken(java.lang.String oauthToken) {
+          return (Delete) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Delete) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Delete setQuotaUser(java.lang.String quotaUser) {
+          return (Delete) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Delete setUploadType(java.lang.String uploadType) {
+          return (Delete) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Delete) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The resource name of the stream message to delete. Format:
+         * `spaces/{space}/streamMessages/{stream_message}`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Required. The resource name of the stream message to delete. Format:
+       `spaces/{space}/streamMessages/{stream_message}`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Required. The resource name of the stream message to delete. Format:
+         * `spaces/{space}/streamMessages/{stream_message}`
+         */
+        public Delete setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/streamMessages/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public Delete set(String parameterName, Object value) {
+          return (Delete) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Updates fields in an active stream message in a Google Chat space. Requires [app
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+       *
+       * Create a request for the method "streamMessages.patch".
+       *
+       * This request holds the parameters needed by the chat server.  After setting any optional
+       * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+       *
+       * @param name Identifier. Resource name of the stream message. Format:
+       *        `spaces/{space}/streamMessages/{stream_message}`
+       * @param content the {@link com.google.api.services.chat.v1.model.StreamMessage}
+       * @return the request
+       */
+      public Patch patch(java.lang.String name, com.google.api.services.chat.v1.model.StreamMessage content) throws java.io.IOException {
+        Patch result = new Patch(name, content);
+        initialize(result);
+        return result;
+      }
+
+      public class Patch extends HangoutsChatRequest<com.google.api.services.chat.v1.model.StreamMessage> {
+
+        private static final String REST_PATH = "v1/{+name}";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^spaces/[^/]+/streamMessages/[^/]+$");
+
+        /**
+         * Updates fields in an active stream message in a Google Chat space. Requires [app
+         * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+         * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+         *
+         * Create a request for the method "streamMessages.patch".
+         *
+         * This request holds the parameters needed by the the chat server.  After setting any optional
+         * parameters, call the {@link Patch#execute()} method to invoke the remote operation. <p> {@link
+         * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+         * be called to initialize this instance immediately after invoking the constructor. </p>
+         *
+         * @param name Identifier. Resource name of the stream message. Format:
+       *        `spaces/{space}/streamMessages/{stream_message}`
+         * @param content the {@link com.google.api.services.chat.v1.model.StreamMessage}
+         * @since 1.13
+         */
+        protected Patch(java.lang.String name, com.google.api.services.chat.v1.model.StreamMessage content) {
+          super(HangoutsChat.this, "PATCH", REST_PATH, content, com.google.api.services.chat.v1.model.StreamMessage.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/streamMessages/[^/]+$");
+          }
+        }
+
+        @Override
+        public Patch set$Xgafv(java.lang.String $Xgafv) {
+          return (Patch) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public Patch setAccessToken(java.lang.String accessToken) {
+          return (Patch) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public Patch setAlt(java.lang.String alt) {
+          return (Patch) super.setAlt(alt);
+        }
+
+        @Override
+        public Patch setCallback(java.lang.String callback) {
+          return (Patch) super.setCallback(callback);
+        }
+
+        @Override
+        public Patch setFields(java.lang.String fields) {
+          return (Patch) super.setFields(fields);
+        }
+
+        @Override
+        public Patch setKey(java.lang.String key) {
+          return (Patch) super.setKey(key);
+        }
+
+        @Override
+        public Patch setOauthToken(java.lang.String oauthToken) {
+          return (Patch) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public Patch setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (Patch) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public Patch setQuotaUser(java.lang.String quotaUser) {
+          return (Patch) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public Patch setUploadType(java.lang.String uploadType) {
+          return (Patch) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public Patch setUploadProtocol(java.lang.String uploadProtocol) {
+          return (Patch) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Identifier. Resource name of the stream message. Format:
+         * `spaces/{space}/streamMessages/{stream_message}`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Identifier. Resource name of the stream message. Format:
+       `spaces/{space}/streamMessages/{stream_message}`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Identifier. Resource name of the stream message. Format:
+         * `spaces/{space}/streamMessages/{stream_message}`
+         */
+        public Patch setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^spaces/[^/]+/streamMessages/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        /**
+         * Required. The field paths to update. Separate multiple values with commas. Currently
+         * supported field paths: - `progress_text` - `stream_content_chunks`
+         */
+        @com.google.api.client.util.Key
+        private String updateMask;
+
+        /** Required. The field paths to update. Separate multiple values with commas. Currently supported
+       field paths: - `progress_text` - `stream_content_chunks`
+         */
+        public String getUpdateMask() {
+          return updateMask;
+        }
+
+        /**
+         * Required. The field paths to update. Separate multiple values with commas. Currently
+         * supported field paths: - `progress_text` - `stream_content_chunks`
+         */
+        public Patch setUpdateMask(String updateMask) {
+          this.updateMask = updateMask;
+          return this;
+        }
+
+        @Override
+        public Patch set(String parameterName, Object value) {
+          return (Patch) super.set(parameterName, value);
         }
       }
 

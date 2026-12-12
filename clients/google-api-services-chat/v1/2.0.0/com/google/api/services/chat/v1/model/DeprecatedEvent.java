@@ -118,6 +118,14 @@ public final class DeprecatedEvent extends com.google.api.client.json.GenericJso
   private Space space;
 
   /**
+   * Metadata about a system command triggered by a user, such as cancelling an active stream
+   * message.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private SystemCommandMetadata systemCommandMetadata;
+
+  /**
    * The thread in which the user interacted with the Chat app. This could be in a new thread
    * created by a newly sent message. This field is populated if the interaction event is associated
    * with a specific message or thread.
@@ -335,6 +343,25 @@ public final class DeprecatedEvent extends com.google.api.client.json.GenericJso
    */
   public DeprecatedEvent setSpace(Space space) {
     this.space = space;
+    return this;
+  }
+
+  /**
+   * Metadata about a system command triggered by a user, such as cancelling an active stream
+   * message.
+   * @return value or {@code null} for none
+   */
+  public SystemCommandMetadata getSystemCommandMetadata() {
+    return systemCommandMetadata;
+  }
+
+  /**
+   * Metadata about a system command triggered by a user, such as cancelling an active stream
+   * message.
+   * @param systemCommandMetadata systemCommandMetadata or {@code null} for none
+   */
+  public DeprecatedEvent setSystemCommandMetadata(SystemCommandMetadata systemCommandMetadata) {
+    this.systemCommandMetadata = systemCommandMetadata;
     return this;
   }
 

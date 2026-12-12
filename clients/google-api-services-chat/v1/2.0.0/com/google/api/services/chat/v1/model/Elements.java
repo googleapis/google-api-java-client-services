@@ -62,6 +62,13 @@ public final class Elements extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Optional. A component that displays the steps taken by a Chat app to generate the message.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private Steps steps;
+
+  /**
    * Optional. A list of inline citations referenced within the message text (via `` tags) that
    * render as interactive hover cards.
    * @return value or {@code null} for none
@@ -96,6 +103,23 @@ public final class Elements extends com.google.api.client.json.GenericJson {
    */
   public Elements setCitedSources(java.util.List<CitedSource> citedSources) {
     this.citedSources = citedSources;
+    return this;
+  }
+
+  /**
+   * Optional. A component that displays the steps taken by a Chat app to generate the message.
+   * @return value or {@code null} for none
+   */
+  public Steps getSteps() {
+    return steps;
+  }
+
+  /**
+   * Optional. A component that displays the steps taken by a Chat app to generate the message.
+   * @param steps steps or {@code null} for none
+   */
+  public Elements setSteps(Steps steps) {
+    this.steps = steps;
     return this;
   }
 

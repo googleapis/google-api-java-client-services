@@ -17,7 +17,7 @@
 package com.google.api.services.chat.v1.model;
 
 /**
- * The number of people who reacted to a message with a specific emoji.
+ * The number of users and Chat apps that reacted to a message with a specific emoji.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Google Chat API. For a detailed explanation see:

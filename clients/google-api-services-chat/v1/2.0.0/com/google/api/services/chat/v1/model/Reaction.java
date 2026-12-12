@@ -45,7 +45,9 @@ public final class Reaction extends com.google.api.client.json.GenericJson {
   private java.lang.String name;
 
   /**
-   * Output only. The user who created the reaction.
+   * Output only. The user who created the reaction. When a Chat app creates a reaction with [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app),
+   * the user `type` is `BOT`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -88,7 +90,9 @@ public final class Reaction extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The user who created the reaction.
+   * Output only. The user who created the reaction. When a Chat app creates a reaction with [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app),
+   * the user `type` is `BOT`.
    * @return value or {@code null} for none
    */
   public User getUser() {
@@ -96,7 +100,9 @@ public final class Reaction extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The user who created the reaction.
+   * Output only. The user who created the reaction. When a Chat app creates a reaction with [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app),
+   * the user `type` is `BOT`.
    * @param user user or {@code null} for none
    */
   public Reaction setUser(User user) {

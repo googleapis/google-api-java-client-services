@@ -114,7 +114,7 @@ public final class GooglePrivacyDlpV2DiscoveryConfig extends com.google.api.clie
   private GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation otherCloudStartingLocation;
 
   /**
-   * Optional. Processing location configuration. Vertex AI dataset scanning will set
+   * Optional. Processing location configuration. Scanning managed datasets in Gemini will set
    * processing_location.image_fallback_type to MultiRegionProcessing by default.
    * The value may be {@code null}.
    */
@@ -318,7 +318,7 @@ public final class GooglePrivacyDlpV2DiscoveryConfig extends com.google.api.clie
   }
 
   /**
-   * Optional. Processing location configuration. Vertex AI dataset scanning will set
+   * Optional. Processing location configuration. Scanning managed datasets in Gemini will set
    * processing_location.image_fallback_type to MultiRegionProcessing by default.
    * @return value or {@code null} for none
    */
@@ -327,7 +327,7 @@ public final class GooglePrivacyDlpV2DiscoveryConfig extends com.google.api.clie
   }
 
   /**
-   * Optional. Processing location configuration. Vertex AI dataset scanning will set
+   * Optional. Processing location configuration. Scanning managed datasets in Gemini will set
    * processing_location.image_fallback_type to MultiRegionProcessing by default.
    * @param processingLocation processingLocation or {@code null} for none
    */

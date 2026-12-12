@@ -33,6 +33,13 @@ package com.google.api.services.dlp.v2.model;
 public final class GooglePrivacyDlpV2DatabaseResourceRegex extends com.google.api.client.json.GenericJson {
 
   /**
+   * Regular expression to test the cluster name against. If empty, all clusters match.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String clusterRegex;
+
+  /**
    * Regex to test the database name against. If empty, all databases match.
    * The value may be {@code null}.
    */
@@ -62,6 +69,23 @@ public final class GooglePrivacyDlpV2DatabaseResourceRegex extends com.google.ap
    */
   @com.google.api.client.util.Key
   private java.lang.String projectIdRegex;
+
+  /**
+   * Regular expression to test the cluster name against. If empty, all clusters match.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getClusterRegex() {
+    return clusterRegex;
+  }
+
+  /**
+   * Regular expression to test the cluster name against. If empty, all clusters match.
+   * @param clusterRegex clusterRegex or {@code null} for none
+   */
+  public GooglePrivacyDlpV2DatabaseResourceRegex setClusterRegex(java.lang.String clusterRegex) {
+    this.clusterRegex = clusterRegex;
+    return this;
+  }
 
   /**
    * Regex to test the database name against. If empty, all databases match.

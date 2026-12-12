@@ -119,8 +119,8 @@ public final class GooglePrivacyDlpV2FileStoreDataProfile extends com.google.api
   private java.lang.String fileStoreLocation;
 
   /**
-   * The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Vertex AI
-   * dataset: `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
+   * The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Managed
+   * dataset in Gemini: `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -427,8 +427,8 @@ public final class GooglePrivacyDlpV2FileStoreDataProfile extends com.google.api
   }
 
   /**
-   * The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Vertex AI
-   * dataset: `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
+   * The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Managed
+   * dataset in Gemini: `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
    * @return value or {@code null} for none
    */
   public java.lang.String getFileStorePath() {
@@ -436,8 +436,8 @@ public final class GooglePrivacyDlpV2FileStoreDataProfile extends com.google.api
   }
 
   /**
-   * The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Vertex AI
-   * dataset: `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
+   * The file store path. * Cloud Storage: `gs://{bucket}` * Amazon S3: `s3://{bucket}` * Managed
+   * dataset in Gemini: `projects/{project_number}/locations/{location}/datasets/{dataset_id}`
    * @param fileStorePath fileStorePath or {@code null} for none
    */
   public GooglePrivacyDlpV2FileStoreDataProfile setFileStorePath(java.lang.String fileStorePath) {

@@ -32,6 +32,13 @@ package com.google.api.services.dlp.v2.model;
 public final class GooglePrivacyDlpV2Connection extends com.google.api.client.json.GenericJson {
 
   /**
+   * Connect to an AlloyDB cluster.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GooglePrivacyDlpV2AlloyDBProperties alloydb;
+
+  /**
    * Connect to a Cloud SQL instance.
    * The value may be {@code null}.
    */
@@ -60,6 +67,23 @@ public final class GooglePrivacyDlpV2Connection extends com.google.api.client.js
    */
   @com.google.api.client.util.Key
   private java.lang.String state;
+
+  /**
+   * Connect to an AlloyDB cluster.
+   * @return value or {@code null} for none
+   */
+  public GooglePrivacyDlpV2AlloyDBProperties getAlloydb() {
+    return alloydb;
+  }
+
+  /**
+   * Connect to an AlloyDB cluster.
+   * @param alloydb alloydb or {@code null} for none
+   */
+  public GooglePrivacyDlpV2Connection setAlloydb(GooglePrivacyDlpV2AlloyDBProperties alloydb) {
+    this.alloydb = alloydb;
+    return this;
+  }
 
   /**
    * Connect to a Cloud SQL instance.

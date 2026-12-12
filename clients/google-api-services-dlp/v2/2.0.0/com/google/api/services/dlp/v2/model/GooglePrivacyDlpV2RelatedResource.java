@@ -17,8 +17,8 @@
 package com.google.api.services.dlp.v2.model;
 
 /**
- * A related resource. Examples: * The source BigQuery table for a Vertex AI dataset. * The source
- * Cloud Storage bucket for a Vertex AI dataset.
+ * A related resource. Examples: * The source BigQuery table for a managed dataset. * The source
+ * Cloud Storage bucket for a managed dataset.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Sensitive Data Protection (DLP). For a detailed

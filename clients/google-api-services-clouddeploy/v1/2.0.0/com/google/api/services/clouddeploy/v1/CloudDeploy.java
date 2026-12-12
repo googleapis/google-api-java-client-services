@@ -49,7 +49,7 @@ public class CloudDeploy extends com.google.api.client.googleapis.services.json.
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Cloud Deploy API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Cloud Deploy API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -5406,8 +5406,8 @@ public class CloudDeploy extends com.google.api.client.googleapis.services.json.
            * This request holds the parameters needed by the clouddeploy server.  After setting any optional
            * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
            *
-           * @param name Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPi
-           *        pelines/{delivery_pipeline}/automations/{automation}`.
+           * @param name Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPip
+           *        elines/{delivery_pipeline}/automations/{automation}`.
            * @param content the {@link com.google.api.services.clouddeploy.v1.model.Automation}
            * @return the request
            */
@@ -5435,8 +5435,8 @@ public class CloudDeploy extends com.google.api.client.googleapis.services.json.
              * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
              * be called to initialize this instance immediately after invoking the constructor. </p>
              *
-             * @param name Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPi
-           *        pelines/{delivery_pipeline}/automations/{automation}`.
+             * @param name Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPip
+           *        elines/{delivery_pipeline}/automations/{automation}`.
              * @param content the {@link com.google.api.services.clouddeploy.v1.model.Automation}
              * @since 1.13
              */
@@ -5506,22 +5506,22 @@ public class CloudDeploy extends com.google.api.client.googleapis.services.json.
             }
 
             /**
-             * Output only. Name of the `Automation`. Format is `projects/{project}/locations/{locat
-             * ion}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.
+             * Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{locati
+             * on}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.
              */
             @com.google.api.client.util.Key
             private java.lang.String name;
 
-            /** Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryP
-           ipelines/{delivery_pipeline}/automations/{automation}`.
+            /** Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPi
+           pelines/{delivery_pipeline}/automations/{automation}`.
              */
             public java.lang.String getName() {
               return name;
             }
 
             /**
-             * Output only. Name of the `Automation`. Format is `projects/{project}/locations/{locat
-             * ion}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.
+             * Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{locati
+             * on}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.
              */
             public Patch setName(java.lang.String name) {
               if (!getSuppressPatternChecks()) {

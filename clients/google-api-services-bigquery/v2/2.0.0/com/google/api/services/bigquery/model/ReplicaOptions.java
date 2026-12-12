@@ -32,14 +32,14 @@ package com.google.api.services.bigquery.model;
 public final class ReplicaOptions extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. Default KMS encryption key name.
+   * Optional. The default Cloud KMS encryption key resource name for the replica.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String defaultKmsKeyName;
 
   /**
-   * Optional. Default KMS encryption key name.
+   * Optional. The default Cloud KMS encryption key resource name for the replica.
    * @return value or {@code null} for none
    */
   public java.lang.String getDefaultKmsKeyName() {
@@ -47,7 +47,7 @@ public final class ReplicaOptions extends com.google.api.client.json.GenericJson
   }
 
   /**
-   * Optional. Default KMS encryption key name.
+   * Optional. The default Cloud KMS encryption key resource name for the replica.
    * @param defaultKmsKeyName defaultKmsKeyName or {@code null} for none
    */
   public ReplicaOptions setDefaultKmsKeyName(java.lang.String defaultKmsKeyName) {

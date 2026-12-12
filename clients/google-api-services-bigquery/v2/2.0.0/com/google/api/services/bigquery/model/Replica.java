@@ -18,7 +18,7 @@ package com.google.api.services.bigquery.model;
 
 /**
  * The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a
- * cross region replicated (CRR) dataset.
+ * cross-region replicated (CRR) dataset.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the BigQuery API. For a detailed explanation see:
@@ -31,7 +31,7 @@ package com.google.api.services.bigquery.model;
 public final class Replica extends com.google.api.client.json.GenericJson {
 
   /**
-   * Output only. The time when the backfill was completed and replica is ready to use.
+   * Output only. The time when the backfill was completed and the replica is ready to use.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -39,33 +39,35 @@ public final class Replica extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. The timestamp when the replica was created. For any dataset's first replica, this
-   * should be set to the dataset's creation_time.
+   * matches the dataset's `creation_time`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String creationTime;
 
   /**
-   * Output only. Failover reservation ID for the replica's region if this replica is used for DR.
-   * Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation"
-   * The location portion of the format is upper case if "US" or "EU", otherwise a lower case cloud
-   * region like "asia-northeast1".
+   * Output only. The failover reservation resource name for the replica's region if this replica is
+   * used for disaster recovery (DR). Fully-qualified format, for example:
+   * "projects/{project}/locations/{location}/reservations/{reservation}". The location portion of
+   * the format is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-
+   * northeast1".
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String failoverReservationUri;
 
   /**
-   * Required. The user-visible string identifier for this dataset replica. This is generally named
-   * after the region.
+   * Required. The user-visible string identifier for this dataset replica. For example, `us-
+   * east4-replica`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String id;
 
   /**
-   * Required. The logical bigquery region where this replica is located. This is upper case if "US"
-   * or "EU", otherwise a lower case cloud region like "asia-northeast1".
+   * Required. The logical BigQuery region where this replica is located. This is uppercase if "US"
+   * or "EU", otherwise a lowercase cloud region like "asia-northeast1". For more information, see
+   * [Dataset locations](https://cloud.google.com/bigquery/docs/locations).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -73,37 +75,37 @@ public final class Replica extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. After a new primary assignment is made, this is the time that the dataset's data
-   * has been fully replicated to the replica, and after which the system will use current reads in
-   * the new primary replica.
+   * has been fully replicated to the replica, and after which the system uses current reads in the
+   * new primary replica.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String primaryAssignmentCompletionTime;
 
   /**
-   * Output only. The time at which the replica was assigned primary. Only one replica will have
-   * this field populated at any point.
+   * Output only. The time at which the replica was assigned primary. Only one replica has this
+   * field populated at any point.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String primaryAssignmentTime;
 
   /**
-   * Optional. Contains modify options on the replica such as set a kms key on the replica.
+   * Optional. Contains modification options for the replica, such as setting a Cloud KMS key.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private ReplicaOptions replicaOptions;
 
   /**
-   * Output only. Gives an explicit indicator of the replica primary state.
+   * Output only. The current replication state of the replica.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String replicaState;
 
   /**
-   * Output only. The time when the backfill was completed and replica is ready to use.
+   * Output only. The time when the backfill was completed and the replica is ready to use.
    * @return value or {@code null} for none
    */
   public String getBackfillCompletionTime() {
@@ -111,7 +113,7 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The time when the backfill was completed and replica is ready to use.
+   * Output only. The time when the backfill was completed and the replica is ready to use.
    * @param backfillCompletionTime backfillCompletionTime or {@code null} for none
    */
   public Replica setBackfillCompletionTime(String backfillCompletionTime) {
@@ -121,7 +123,7 @@ public final class Replica extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. The timestamp when the replica was created. For any dataset's first replica, this
-   * should be set to the dataset's creation_time.
+   * matches the dataset's `creation_time`.
    * @return value or {@code null} for none
    */
   public String getCreationTime() {
@@ -130,7 +132,7 @@ public final class Replica extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. The timestamp when the replica was created. For any dataset's first replica, this
-   * should be set to the dataset's creation_time.
+   * matches the dataset's `creation_time`.
    * @param creationTime creationTime or {@code null} for none
    */
   public Replica setCreationTime(String creationTime) {
@@ -139,10 +141,11 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Failover reservation ID for the replica's region if this replica is used for DR.
-   * Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation"
-   * The location portion of the format is upper case if "US" or "EU", otherwise a lower case cloud
-   * region like "asia-northeast1".
+   * Output only. The failover reservation resource name for the replica's region if this replica is
+   * used for disaster recovery (DR). Fully-qualified format, for example:
+   * "projects/{project}/locations/{location}/reservations/{reservation}". The location portion of
+   * the format is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-
+   * northeast1".
    * @return value or {@code null} for none
    */
   public java.lang.String getFailoverReservationUri() {
@@ -150,10 +153,11 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Failover reservation ID for the replica's region if this replica is used for DR.
-   * Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation"
-   * The location portion of the format is upper case if "US" or "EU", otherwise a lower case cloud
-   * region like "asia-northeast1".
+   * Output only. The failover reservation resource name for the replica's region if this replica is
+   * used for disaster recovery (DR). Fully-qualified format, for example:
+   * "projects/{project}/locations/{location}/reservations/{reservation}". The location portion of
+   * the format is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-
+   * northeast1".
    * @param failoverReservationUri failoverReservationUri or {@code null} for none
    */
   public Replica setFailoverReservationUri(java.lang.String failoverReservationUri) {
@@ -162,8 +166,8 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The user-visible string identifier for this dataset replica. This is generally named
-   * after the region.
+   * Required. The user-visible string identifier for this dataset replica. For example, `us-
+   * east4-replica`.
    * @return value or {@code null} for none
    */
   public java.lang.String getId() {
@@ -171,8 +175,8 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The user-visible string identifier for this dataset replica. This is generally named
-   * after the region.
+   * Required. The user-visible string identifier for this dataset replica. For example, `us-
+   * east4-replica`.
    * @param id id or {@code null} for none
    */
   public Replica setId(java.lang.String id) {
@@ -181,8 +185,9 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The logical bigquery region where this replica is located. This is upper case if "US"
-   * or "EU", otherwise a lower case cloud region like "asia-northeast1".
+   * Required. The logical BigQuery region where this replica is located. This is uppercase if "US"
+   * or "EU", otherwise a lowercase cloud region like "asia-northeast1". For more information, see
+   * [Dataset locations](https://cloud.google.com/bigquery/docs/locations).
    * @return value or {@code null} for none
    */
   public java.lang.String getLocation() {
@@ -190,8 +195,9 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The logical bigquery region where this replica is located. This is upper case if "US"
-   * or "EU", otherwise a lower case cloud region like "asia-northeast1".
+   * Required. The logical BigQuery region where this replica is located. This is uppercase if "US"
+   * or "EU", otherwise a lowercase cloud region like "asia-northeast1". For more information, see
+   * [Dataset locations](https://cloud.google.com/bigquery/docs/locations).
    * @param location location or {@code null} for none
    */
   public Replica setLocation(java.lang.String location) {
@@ -201,8 +207,8 @@ public final class Replica extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. After a new primary assignment is made, this is the time that the dataset's data
-   * has been fully replicated to the replica, and after which the system will use current reads in
-   * the new primary replica.
+   * has been fully replicated to the replica, and after which the system uses current reads in the
+   * new primary replica.
    * @return value or {@code null} for none
    */
   public String getPrimaryAssignmentCompletionTime() {
@@ -211,8 +217,8 @@ public final class Replica extends com.google.api.client.json.GenericJson {
 
   /**
    * Output only. After a new primary assignment is made, this is the time that the dataset's data
-   * has been fully replicated to the replica, and after which the system will use current reads in
-   * the new primary replica.
+   * has been fully replicated to the replica, and after which the system uses current reads in the
+   * new primary replica.
    * @param primaryAssignmentCompletionTime primaryAssignmentCompletionTime or {@code null} for none
    */
   public Replica setPrimaryAssignmentCompletionTime(String primaryAssignmentCompletionTime) {
@@ -221,8 +227,8 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The time at which the replica was assigned primary. Only one replica will have
-   * this field populated at any point.
+   * Output only. The time at which the replica was assigned primary. Only one replica has this
+   * field populated at any point.
    * @return value or {@code null} for none
    */
   public String getPrimaryAssignmentTime() {
@@ -230,8 +236,8 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The time at which the replica was assigned primary. Only one replica will have
-   * this field populated at any point.
+   * Output only. The time at which the replica was assigned primary. Only one replica has this
+   * field populated at any point.
    * @param primaryAssignmentTime primaryAssignmentTime or {@code null} for none
    */
   public Replica setPrimaryAssignmentTime(String primaryAssignmentTime) {
@@ -240,7 +246,7 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. Contains modify options on the replica such as set a kms key on the replica.
+   * Optional. Contains modification options for the replica, such as setting a Cloud KMS key.
    * @return value or {@code null} for none
    */
   public ReplicaOptions getReplicaOptions() {
@@ -248,7 +254,7 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. Contains modify options on the replica such as set a kms key on the replica.
+   * Optional. Contains modification options for the replica, such as setting a Cloud KMS key.
    * @param replicaOptions replicaOptions or {@code null} for none
    */
   public Replica setReplicaOptions(ReplicaOptions replicaOptions) {
@@ -257,7 +263,7 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Gives an explicit indicator of the replica primary state.
+   * Output only. The current replication state of the replica.
    * @return value or {@code null} for none
    */
   public java.lang.String getReplicaState() {
@@ -265,7 +271,7 @@ public final class Replica extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Gives an explicit indicator of the replica primary state.
+   * Output only. The current replication state of the replica.
    * @param replicaState replicaState or {@code null} for none
    */
   public Replica setReplicaState(java.lang.String replicaState) {

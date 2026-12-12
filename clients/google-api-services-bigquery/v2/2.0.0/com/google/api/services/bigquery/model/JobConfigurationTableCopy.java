@@ -72,6 +72,15 @@ public final class JobConfigurationTableCopy extends com.google.api.client.json.
   private java.lang.String operationType;
 
   /**
+   * Optional. Optional. Indicates whether to recover a table from fail-safe storage when copying
+   * from a source table with a time-travel decorator (`table@`). Only supported for single-region
+   * `COPY` operations (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean recoverFromFailsafeStorage;
+
+  /**
    * [Pick one] Source table to copy.
    * The value may be {@code null}.
    */
@@ -191,6 +200,27 @@ public final class JobConfigurationTableCopy extends com.google.api.client.json.
    */
   public JobConfigurationTableCopy setOperationType(java.lang.String operationType) {
     this.operationType = operationType;
+    return this;
+  }
+
+  /**
+   * Optional. Optional. Indicates whether to recover a table from fail-safe storage when copying
+   * from a source table with a time-travel decorator (`table@`). Only supported for single-region
+   * `COPY` operations (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getRecoverFromFailsafeStorage() {
+    return recoverFromFailsafeStorage;
+  }
+
+  /**
+   * Optional. Optional. Indicates whether to recover a table from fail-safe storage when copying
+   * from a source table with a time-travel decorator (`table@`). Only supported for single-region
+   * `COPY` operations (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`).
+   * @param recoverFromFailsafeStorage recoverFromFailsafeStorage or {@code null} for none
+   */
+  public JobConfigurationTableCopy setRecoverFromFailsafeStorage(java.lang.Boolean recoverFromFailsafeStorage) {
+    this.recoverFromFailsafeStorage = recoverFromFailsafeStorage;
     return this;
   }
 

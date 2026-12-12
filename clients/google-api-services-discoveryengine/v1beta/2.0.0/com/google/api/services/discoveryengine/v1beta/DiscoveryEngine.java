@@ -47925,7 +47925,13 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
              * users who attempted login but no license assigned. * `license_assignment_state !=
              * NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license
              * assigned. * `user_principal = user1@example.com` to list user license for
-             * `user1@example.com`.
+             * `user1@example.com`. * `containsCaseInsensitive(user_principal, "ann")` to list user
+             * licenses whose `user_principal` contains `ann`, ignoring case. The text must be a
+             * double-quoted string of 1 to 256 bytes in UTF-8. In it, a backslash escapes a double
+             * quote or a backslash, and no other character. The function is supported only for
+             * `user_principal`. Combine terms with a comma; every term must match. For example:
+             * `license_assignment_state = ASSIGNED, containsCaseInsensitive(user_principal,
+             * "ann")`.
              */
             @com.google.api.client.util.Key
             private java.lang.String filter;
@@ -47936,7 +47942,12 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
            `license_assignment_state = NO_LICENSE_ATTEMPTED_LOGIN` to list users who attempted login but no
            license assigned. * `license_assignment_state != NO_LICENSE_ATTEMPTED_LOGIN` to filter out users
            who attempted login but no license assigned. * `user_principal = user1@example.com` to list user
-           license for `user1@example.com`.
+           license for `user1@example.com`. * `containsCaseInsensitive(user_principal, "ann")` to list user
+           licenses whose `user_principal` contains `ann`, ignoring case. The text must be a double-quoted
+           string of 1 to 256 bytes in UTF-8. In it, a backslash escapes a double quote or a backslash, and no
+           other character. The function is supported only for `user_principal`. Combine terms with a comma;
+           every term must match. For example: `license_assignment_state = ASSIGNED,
+           containsCaseInsensitive(user_principal, "ann")`.
              */
             public java.lang.String getFilter() {
               return filter;
@@ -47950,7 +47961,13 @@ public class DiscoveryEngine extends com.google.api.client.googleapis.services.j
              * users who attempted login but no license assigned. * `license_assignment_state !=
              * NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license
              * assigned. * `user_principal = user1@example.com` to list user license for
-             * `user1@example.com`.
+             * `user1@example.com`. * `containsCaseInsensitive(user_principal, "ann")` to list user
+             * licenses whose `user_principal` contains `ann`, ignoring case. The text must be a
+             * double-quoted string of 1 to 256 bytes in UTF-8. In it, a backslash escapes a double
+             * quote or a backslash, and no other character. The function is supported only for
+             * `user_principal`. Combine terms with a comma; every term must match. For example:
+             * `license_assignment_state = ASSIGNED, containsCaseInsensitive(user_principal,
+             * "ann")`.
              */
             public List setFilter(java.lang.String filter) {
               this.filter = filter;

@@ -77,6 +77,15 @@ public final class GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram extends c
   private java.util.List<java.lang.String> parentPrograms;
 
   /**
+   * Output only. Position of the program in its experiment's creation order, starting at 1 and
+   * unique within the experiment. Zero for programs created before the service assigned sequence
+   * numbers, and unset on `AcquirePrograms` responses.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long sequenceNumber;
+
+  /**
    * Output only. State of the program.
    * The value may be {@code null}.
    */
@@ -192,6 +201,27 @@ public final class GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram extends c
    */
   public GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram setParentPrograms(java.util.List<java.lang.String> parentPrograms) {
     this.parentPrograms = parentPrograms;
+    return this;
+  }
+
+  /**
+   * Output only. Position of the program in its experiment's creation order, starting at 1 and
+   * unique within the experiment. Zero for programs created before the service assigned sequence
+   * numbers, and unset on `AcquirePrograms` responses.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSequenceNumber() {
+    return sequenceNumber;
+  }
+
+  /**
+   * Output only. Position of the program in its experiment's creation order, starting at 1 and
+   * unique within the experiment. Zero for programs created before the service assigned sequence
+   * numbers, and unset on `AcquirePrograms` responses.
+   * @param sequenceNumber sequenceNumber or {@code null} for none
+   */
+  public GoogleCloudDiscoveryengineV1alphaAlphaEvolveProgram setSequenceNumber(java.lang.Long sequenceNumber) {
+    this.sequenceNumber = sequenceNumber;
     return this;
   }
 

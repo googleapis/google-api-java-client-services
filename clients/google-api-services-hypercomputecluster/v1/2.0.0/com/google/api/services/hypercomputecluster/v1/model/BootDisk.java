@@ -31,7 +31,7 @@ package com.google.api.services.hypercomputecluster.v1.model;
 public final class BootDisk extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.
+   * Optional. The size of the disk in gigabytes (GB).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -46,7 +46,7 @@ public final class BootDisk extends com.google.api.client.json.GenericJson {
   private java.lang.String type;
 
   /**
-   * Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.
+   * Optional. The size of the disk in gigabytes (GB).
    * @return value or {@code null} for none
    */
   public java.lang.Long getSizeGb() {
@@ -54,7 +54,7 @@ public final class BootDisk extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.
+   * Optional. The size of the disk in gigabytes (GB).
    * @param sizeGb sizeGb or {@code null} for none
    */
   public BootDisk setSizeGb(java.lang.Long sizeGb) {

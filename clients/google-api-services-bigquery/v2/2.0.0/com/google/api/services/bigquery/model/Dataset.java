@@ -165,9 +165,10 @@ public final class Dataset extends com.google.api.client.json.GenericJson {
   private ExternalDatasetReference externalDatasetReference;
 
   /**
-   * Optional. The failover reservation associated with the dataset in the regionless format.
-   * Example: .. To learn about about failover reservations see:
-   * https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview
+   * Optional. The failover reservation associated with the dataset, in regionless format. For
+   * example, `{admin_project}.{failover_reservation}`. To learn about failover reservations, see
+   * [Managed disaster recovery overview](https://cloud.google.com/bigquery/docs/managed-disaster-
+   * recovery#overview).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -634,9 +635,10 @@ public final class Dataset extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. The failover reservation associated with the dataset in the regionless format.
-   * Example: .. To learn about about failover reservations see:
-   * https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview
+   * Optional. The failover reservation associated with the dataset, in regionless format. For
+   * example, `{admin_project}.{failover_reservation}`. To learn about failover reservations, see
+   * [Managed disaster recovery overview](https://cloud.google.com/bigquery/docs/managed-disaster-
+   * recovery#overview).
    * @return value or {@code null} for none
    */
   public java.lang.String getFailoverReservationId() {
@@ -644,9 +646,10 @@ public final class Dataset extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. The failover reservation associated with the dataset in the regionless format.
-   * Example: .. To learn about about failover reservations see:
-   * https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview
+   * Optional. The failover reservation associated with the dataset, in regionless format. For
+   * example, `{admin_project}.{failover_reservation}`. To learn about failover reservations, see
+   * [Managed disaster recovery overview](https://cloud.google.com/bigquery/docs/managed-disaster-
+   * recovery#overview).
    * @param failoverReservationId failoverReservationId or {@code null} for none
    */
   public Dataset setFailoverReservationId(java.lang.String failoverReservationId) {

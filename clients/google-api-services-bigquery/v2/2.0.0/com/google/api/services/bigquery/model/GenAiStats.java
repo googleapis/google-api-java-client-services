@@ -30,6 +30,21 @@ package com.google.api.services.bigquery.model;
 public final class GenAiStats extends com.google.api.client.json.GenericJson {
 
   /**
+   * List of GenAiStats for the query job. Each item in the list represents the token consumption
+   * for each model endpoint and traffic type that the query was inferencing against. We only
+   * reports up to 50 items.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<EndpointGenAiStats> endpointStats;
+
+  static {
+    // hack to force ProGuard to consider EndpointGenAiStats used, since otherwise it would be stripped out
+    // see https://github.com/google/google-api-java-client/issues/543
+    com.google.api.client.util.Data.nullOf(EndpointGenAiStats.class);
+  }
+
+  /**
    * Job level error stats across all GenAi functions
    * The value may be {@code null}.
    */
@@ -48,6 +63,27 @@ public final class GenAiStats extends com.google.api.client.json.GenericJson {
     // hack to force ProGuard to consider GenAiFunctionStats used, since otherwise it would be stripped out
     // see https://github.com/google/google-api-java-client/issues/543
     com.google.api.client.util.Data.nullOf(GenAiFunctionStats.class);
+  }
+
+  /**
+   * List of GenAiStats for the query job. Each item in the list represents the token consumption
+   * for each model endpoint and traffic type that the query was inferencing against. We only
+   * reports up to 50 items.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<EndpointGenAiStats> getEndpointStats() {
+    return endpointStats;
+  }
+
+  /**
+   * List of GenAiStats for the query job. Each item in the list represents the token consumption
+   * for each model endpoint and traffic type that the query was inferencing against. We only
+   * reports up to 50 items.
+   * @param endpointStats endpointStats or {@code null} for none
+   */
+  public GenAiStats setEndpointStats(java.util.List<EndpointGenAiStats> endpointStats) {
+    this.endpointStats = endpointStats;
+    return this;
   }
 
   /**

@@ -70,6 +70,14 @@ public final class BigLakeConfiguration extends com.google.api.client.json.Gener
   private java.lang.String tableFormat;
 
   /**
+   * Optional. The format version of the table. ICEBERG supported format versions: "2" (Default),
+   * "3".
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String tableFormatVersion;
+
+  /**
    * Optional. The connection specifying the credentials to be used to read and write to external
    * storage, such as Cloud Storage. The connection_id can have the form
    * `{project}.{location}.{connection_id}` or
@@ -161,6 +169,25 @@ public final class BigLakeConfiguration extends com.google.api.client.json.Gener
    */
   public BigLakeConfiguration setTableFormat(java.lang.String tableFormat) {
     this.tableFormat = tableFormat;
+    return this;
+  }
+
+  /**
+   * Optional. The format version of the table. ICEBERG supported format versions: "2" (Default),
+   * "3".
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getTableFormatVersion() {
+    return tableFormatVersion;
+  }
+
+  /**
+   * Optional. The format version of the table. ICEBERG supported format versions: "2" (Default),
+   * "3".
+   * @param tableFormatVersion tableFormatVersion or {@code null} for none
+   */
+  public BigLakeConfiguration setTableFormatVersion(java.lang.String tableFormatVersion) {
+    this.tableFormatVersion = tableFormatVersion;
     return this;
   }
 

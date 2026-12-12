@@ -32,7 +32,8 @@ public final class GooglePrivacyDlpV2DataSourceType extends com.google.api.clien
 
   /**
    * A string that identifies the type of resource being profiled. Current values: *
-   * google/bigquery/table * google/project * google/sql/table * google/gcs/bucket
+   * google/bigquery/table * google/project * google/sql/table * google/alloydb/table *
+   * google/gcs/bucket
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -40,7 +41,8 @@ public final class GooglePrivacyDlpV2DataSourceType extends com.google.api.clien
 
   /**
    * A string that identifies the type of resource being profiled. Current values: *
-   * google/bigquery/table * google/project * google/sql/table * google/gcs/bucket
+   * google/bigquery/table * google/project * google/sql/table * google/alloydb/table *
+   * google/gcs/bucket
    * @return value or {@code null} for none
    */
   public java.lang.String getDataSource() {
@@ -49,7 +51,8 @@ public final class GooglePrivacyDlpV2DataSourceType extends com.google.api.clien
 
   /**
    * A string that identifies the type of resource being profiled. Current values: *
-   * google/bigquery/table * google/project * google/sql/table * google/gcs/bucket
+   * google/bigquery/table * google/project * google/sql/table * google/alloydb/table *
+   * google/gcs/bucket
    * @param dataSource dataSource or {@code null} for none
    */
   public GooglePrivacyDlpV2DataSourceType setDataSource(java.lang.String dataSource) {

@@ -31,21 +31,21 @@ package com.google.api.services.dlp.v2.model;
 public final class GooglePrivacyDlpV2DiscoveryVertexDatasetConditions extends com.google.api.client.json.GenericJson {
 
   /**
-   * Vertex AI dataset must have been created after this date. Used to avoid backfilling.
+   * The managed dataset must have been created after this date. Used to avoid backfilling.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String createdAfter;
 
   /**
-   * Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour or greater.
+   * Minimum age a managed dataset must have. If set, the value must be 1 hour or greater.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String minAge;
 
   /**
-   * Vertex AI dataset must have been created after this date. Used to avoid backfilling.
+   * The managed dataset must have been created after this date. Used to avoid backfilling.
    * @return value or {@code null} for none
    */
   public String getCreatedAfter() {
@@ -53,7 +53,7 @@ public final class GooglePrivacyDlpV2DiscoveryVertexDatasetConditions extends co
   }
 
   /**
-   * Vertex AI dataset must have been created after this date. Used to avoid backfilling.
+   * The managed dataset must have been created after this date. Used to avoid backfilling.
    * @param createdAfter createdAfter or {@code null} for none
    */
   public GooglePrivacyDlpV2DiscoveryVertexDatasetConditions setCreatedAfter(String createdAfter) {
@@ -62,7 +62,7 @@ public final class GooglePrivacyDlpV2DiscoveryVertexDatasetConditions extends co
   }
 
   /**
-   * Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour or greater.
+   * Minimum age a managed dataset must have. If set, the value must be 1 hour or greater.
    * @return value or {@code null} for none
    */
   public String getMinAge() {
@@ -70,7 +70,7 @@ public final class GooglePrivacyDlpV2DiscoveryVertexDatasetConditions extends co
   }
 
   /**
-   * Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour or greater.
+   * Minimum age a managed dataset must have. If set, the value must be 1 hour or greater.
    * @param minAge minAge or {@code null} for none
    */
   public GooglePrivacyDlpV2DiscoveryVertexDatasetConditions setMinAge(String minAge) {

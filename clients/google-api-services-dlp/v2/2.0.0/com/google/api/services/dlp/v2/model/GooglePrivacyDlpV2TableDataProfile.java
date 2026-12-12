@@ -31,6 +31,16 @@ package com.google.api.services.dlp.v2.model;
 public final class GooglePrivacyDlpV2TableDataProfile extends com.google.api.client.json.GenericJson {
 
   /**
+   * The name of the cluster containing the table, if the resource profiled is contained within a
+   * cluster. For example, if an AlloyDB table was profiled, the value of this field is the name of
+   * the [AlloyDB cluster](https://docs.cloud.google.com/alloydb/docs/overview#clusters) that
+   * contains the table.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String cluster;
+
+  /**
    * The snapshot of the configurations used to generate the profile.
    * The value may be {@code null}.
    */
@@ -57,6 +67,22 @@ public final class GooglePrivacyDlpV2TableDataProfile extends com.google.api.cli
    */
   @com.google.api.client.util.Key
   private GooglePrivacyDlpV2DataSourceType dataSourceType;
+
+  /**
+   * For resources that have multiple storage locations, these are those regions. This will always
+   * include the processing location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> dataStorageLocations;
+
+  /**
+   * The name of the database containing the table, if the resource profiled is contained within a
+   * database.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String databaseId;
 
   /**
    * If the resource is BigQuery, the dataset ID.
@@ -234,6 +260,14 @@ public final class GooglePrivacyDlpV2TableDataProfile extends com.google.api.cli
   private java.lang.Long scannedColumnCount;
 
   /**
+   * The name of the schema containing the table, if the resource profiled is contained within a
+   * schema, as, for example, with Cloud SQL.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String schemaId;
+
+  /**
    * The sensitivity score of this table.
    * The value may be {@code null}.
    */
@@ -264,12 +298,35 @@ public final class GooglePrivacyDlpV2TableDataProfile extends com.google.api.cli
 
   /**
    * The tags attached to the table, including any tags attached during profiling. Because tags are
-   * attached to Cloud SQL instances rather than Cloud SQL tables, this field is empty for Cloud SQL
-   * table profiles.
+   * attached to Cloud SQL instances and AlloyDB clusters rather than individual tables, this field
+   * is empty for Cloud SQL and AlloyDB table profiles.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<GooglePrivacyDlpV2Tag> tags;
+
+  /**
+   * The name of the cluster containing the table, if the resource profiled is contained within a
+   * cluster. For example, if an AlloyDB table was profiled, the value of this field is the name of
+   * the [AlloyDB cluster](https://docs.cloud.google.com/alloydb/docs/overview#clusters) that
+   * contains the table.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getCluster() {
+    return cluster;
+  }
+
+  /**
+   * The name of the cluster containing the table, if the resource profiled is contained within a
+   * cluster. For example, if an AlloyDB table was profiled, the value of this field is the name of
+   * the [AlloyDB cluster](https://docs.cloud.google.com/alloydb/docs/overview#clusters) that
+   * contains the table.
+   * @param cluster cluster or {@code null} for none
+   */
+  public GooglePrivacyDlpV2TableDataProfile setCluster(java.lang.String cluster) {
+    this.cluster = cluster;
+    return this;
+  }
 
   /**
    * The snapshot of the configurations used to generate the profile.
@@ -336,6 +393,44 @@ public final class GooglePrivacyDlpV2TableDataProfile extends com.google.api.cli
    */
   public GooglePrivacyDlpV2TableDataProfile setDataSourceType(GooglePrivacyDlpV2DataSourceType dataSourceType) {
     this.dataSourceType = dataSourceType;
+    return this;
+  }
+
+  /**
+   * For resources that have multiple storage locations, these are those regions. This will always
+   * include the processing location.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getDataStorageLocations() {
+    return dataStorageLocations;
+  }
+
+  /**
+   * For resources that have multiple storage locations, these are those regions. This will always
+   * include the processing location.
+   * @param dataStorageLocations dataStorageLocations or {@code null} for none
+   */
+  public GooglePrivacyDlpV2TableDataProfile setDataStorageLocations(java.util.List<java.lang.String> dataStorageLocations) {
+    this.dataStorageLocations = dataStorageLocations;
+    return this;
+  }
+
+  /**
+   * The name of the database containing the table, if the resource profiled is contained within a
+   * database.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getDatabaseId() {
+    return databaseId;
+  }
+
+  /**
+   * The name of the database containing the table, if the resource profiled is contained within a
+   * database.
+   * @param databaseId databaseId or {@code null} for none
+   */
+  public GooglePrivacyDlpV2TableDataProfile setDatabaseId(java.lang.String databaseId) {
+    this.databaseId = databaseId;
     return this;
   }
 
@@ -705,6 +800,25 @@ public final class GooglePrivacyDlpV2TableDataProfile extends com.google.api.cli
   }
 
   /**
+   * The name of the schema containing the table, if the resource profiled is contained within a
+   * schema, as, for example, with Cloud SQL.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getSchemaId() {
+    return schemaId;
+  }
+
+  /**
+   * The name of the schema containing the table, if the resource profiled is contained within a
+   * schema, as, for example, with Cloud SQL.
+   * @param schemaId schemaId or {@code null} for none
+   */
+  public GooglePrivacyDlpV2TableDataProfile setSchemaId(java.lang.String schemaId) {
+    this.schemaId = schemaId;
+    return this;
+  }
+
+  /**
    * The sensitivity score of this table.
    * @return value or {@code null} for none
    */
@@ -776,8 +890,8 @@ public final class GooglePrivacyDlpV2TableDataProfile extends com.google.api.cli
 
   /**
    * The tags attached to the table, including any tags attached during profiling. Because tags are
-   * attached to Cloud SQL instances rather than Cloud SQL tables, this field is empty for Cloud SQL
-   * table profiles.
+   * attached to Cloud SQL instances and AlloyDB clusters rather than individual tables, this field
+   * is empty for Cloud SQL and AlloyDB table profiles.
    * @return value or {@code null} for none
    */
   public java.util.List<GooglePrivacyDlpV2Tag> getTags() {
@@ -786,8 +900,8 @@ public final class GooglePrivacyDlpV2TableDataProfile extends com.google.api.cli
 
   /**
    * The tags attached to the table, including any tags attached during profiling. Because tags are
-   * attached to Cloud SQL instances rather than Cloud SQL tables, this field is empty for Cloud SQL
-   * table profiles.
+   * attached to Cloud SQL instances and AlloyDB clusters rather than individual tables, this field
+   * is empty for Cloud SQL and AlloyDB table profiles.
    * @param tags tags or {@code null} for none
    */
   public GooglePrivacyDlpV2TableDataProfile setTags(java.util.List<GooglePrivacyDlpV2Tag> tags) {

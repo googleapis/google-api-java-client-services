@@ -32,7 +32,7 @@ package com.google.api.services.dlp.v2.model;
 public final class GooglePrivacyDlpV2DiscoveryVertexDatasetFilter extends com.google.api.client.json.GenericJson {
 
   /**
-   * A specific set of Vertex AI datasets for this filter to apply to.
+   * A specific set of managed datasets for this filter to apply to.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -56,7 +56,7 @@ public final class GooglePrivacyDlpV2DiscoveryVertexDatasetFilter extends com.go
   private GooglePrivacyDlpV2VertexDatasetResourceReference vertexDatasetResourceReference;
 
   /**
-   * A specific set of Vertex AI datasets for this filter to apply to.
+   * A specific set of managed datasets for this filter to apply to.
    * @return value or {@code null} for none
    */
   public GooglePrivacyDlpV2VertexDatasetCollection getCollection() {
@@ -64,7 +64,7 @@ public final class GooglePrivacyDlpV2DiscoveryVertexDatasetFilter extends com.go
   }
 
   /**
-   * A specific set of Vertex AI datasets for this filter to apply to.
+   * A specific set of managed datasets for this filter to apply to.
    * @param collection collection or {@code null} for none
    */
   public GooglePrivacyDlpV2DiscoveryVertexDatasetFilter setCollection(GooglePrivacyDlpV2VertexDatasetCollection collection) {

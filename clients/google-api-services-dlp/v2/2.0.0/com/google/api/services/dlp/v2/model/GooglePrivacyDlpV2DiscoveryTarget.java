@@ -31,6 +31,13 @@ package com.google.api.services.dlp.v2.model;
 public final class GooglePrivacyDlpV2DiscoveryTarget extends com.google.api.client.json.GenericJson {
 
   /**
+   * AlloyDB target for Discovery. The first target to match a table will be the one applied.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GooglePrivacyDlpV2AlloyDBDiscoveryTarget alloydbTarget;
+
+  /**
    * BigQuery target for Discovery. The first target to match a table will be the one applied.
    * The value may be {@code null}.
    */
@@ -69,17 +76,35 @@ public final class GooglePrivacyDlpV2DiscoveryTarget extends com.google.api.clie
   private GooglePrivacyDlpV2SecretsDiscoveryTarget secretsTarget;
 
   /**
-   * Vertex AI dataset target for Discovery. The first target to match a dataset will be the one
-   * applied. Note that discovery for Vertex AI can incur Cloud Storage Class B operation charges
-   * for storage.objects.get operations and retrieval fees. For more information, see [Cloud Storage
-   * pricing](https://cloud.google.com/storage/pricing#price-tables). Note that discovery for Vertex
-   * AI dataset will not be able to scan images unless
-   * DiscoveryConfig.processing_location.image_fallback_location has multi_region_processing or
-   * global_processing configured.
+   * Discovery target for [managed datasets in Gemini](https://docs.cloud.google.com/gemini-
+   * enterprise-agent-platform/machine-learning/datasets/overview) (also called _managed datasets_).
+   * The first target to match a dataset is the one applied. Discovery for managed datasets can
+   * incur Cloud Storage Class B operation charges for storage.objects.get operations and retrieval
+   * fees. For more information, see [Cloud Storage
+   * pricing](https://cloud.google.com/storage/pricing#price-tables). Discovery for managed datasets
+   * can't scan images unless DiscoveryConfig.processing_location.image_fallback_location has
+   * multi_region_processing or global_processing configured.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private GooglePrivacyDlpV2VertexDatasetDiscoveryTarget vertexDatasetTarget;
+
+  /**
+   * AlloyDB target for Discovery. The first target to match a table will be the one applied.
+   * @return value or {@code null} for none
+   */
+  public GooglePrivacyDlpV2AlloyDBDiscoveryTarget getAlloydbTarget() {
+    return alloydbTarget;
+  }
+
+  /**
+   * AlloyDB target for Discovery. The first target to match a table will be the one applied.
+   * @param alloydbTarget alloydbTarget or {@code null} for none
+   */
+  public GooglePrivacyDlpV2DiscoveryTarget setAlloydbTarget(GooglePrivacyDlpV2AlloyDBDiscoveryTarget alloydbTarget) {
+    this.alloydbTarget = alloydbTarget;
+    return this;
+  }
 
   /**
    * BigQuery target for Discovery. The first target to match a table will be the one applied.
@@ -173,13 +198,14 @@ public final class GooglePrivacyDlpV2DiscoveryTarget extends com.google.api.clie
   }
 
   /**
-   * Vertex AI dataset target for Discovery. The first target to match a dataset will be the one
-   * applied. Note that discovery for Vertex AI can incur Cloud Storage Class B operation charges
-   * for storage.objects.get operations and retrieval fees. For more information, see [Cloud Storage
-   * pricing](https://cloud.google.com/storage/pricing#price-tables). Note that discovery for Vertex
-   * AI dataset will not be able to scan images unless
-   * DiscoveryConfig.processing_location.image_fallback_location has multi_region_processing or
-   * global_processing configured.
+   * Discovery target for [managed datasets in Gemini](https://docs.cloud.google.com/gemini-
+   * enterprise-agent-platform/machine-learning/datasets/overview) (also called _managed datasets_).
+   * The first target to match a dataset is the one applied. Discovery for managed datasets can
+   * incur Cloud Storage Class B operation charges for storage.objects.get operations and retrieval
+   * fees. For more information, see [Cloud Storage
+   * pricing](https://cloud.google.com/storage/pricing#price-tables). Discovery for managed datasets
+   * can't scan images unless DiscoveryConfig.processing_location.image_fallback_location has
+   * multi_region_processing or global_processing configured.
    * @return value or {@code null} for none
    */
   public GooglePrivacyDlpV2VertexDatasetDiscoveryTarget getVertexDatasetTarget() {
@@ -187,13 +213,14 @@ public final class GooglePrivacyDlpV2DiscoveryTarget extends com.google.api.clie
   }
 
   /**
-   * Vertex AI dataset target for Discovery. The first target to match a dataset will be the one
-   * applied. Note that discovery for Vertex AI can incur Cloud Storage Class B operation charges
-   * for storage.objects.get operations and retrieval fees. For more information, see [Cloud Storage
-   * pricing](https://cloud.google.com/storage/pricing#price-tables). Note that discovery for Vertex
-   * AI dataset will not be able to scan images unless
-   * DiscoveryConfig.processing_location.image_fallback_location has multi_region_processing or
-   * global_processing configured.
+   * Discovery target for [managed datasets in Gemini](https://docs.cloud.google.com/gemini-
+   * enterprise-agent-platform/machine-learning/datasets/overview) (also called _managed datasets_).
+   * The first target to match a dataset is the one applied. Discovery for managed datasets can
+   * incur Cloud Storage Class B operation charges for storage.objects.get operations and retrieval
+   * fees. For more information, see [Cloud Storage
+   * pricing](https://cloud.google.com/storage/pricing#price-tables). Discovery for managed datasets
+   * can't scan images unless DiscoveryConfig.processing_location.image_fallback_location has
+   * multi_region_processing or global_processing configured.
    * @param vertexDatasetTarget vertexDatasetTarget or {@code null} for none
    */
   public GooglePrivacyDlpV2DiscoveryTarget setVertexDatasetTarget(GooglePrivacyDlpV2VertexDatasetDiscoveryTarget vertexDatasetTarget) {

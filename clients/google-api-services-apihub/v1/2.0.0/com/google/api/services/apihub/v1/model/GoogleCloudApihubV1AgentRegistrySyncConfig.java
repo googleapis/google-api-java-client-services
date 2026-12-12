@@ -30,16 +30,16 @@ package com.google.api.services.apihub.v1.model;
 public final class GoogleCloudApihubV1AgentRegistrySyncConfig extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. If true, the MCP data sync to the Agent Registry will be disabled. The default value
-   * is false.
+   * Optional. If true, agents and MCP servers in the API Hub instance do not sync to the Agent
+   * Registry. The default value is false.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean disabled;
 
   /**
-   * Optional. If true, the MCP data sync to the Agent Registry will be disabled. The default value
-   * is false.
+   * Optional. If true, agents and MCP servers in the API Hub instance do not sync to the Agent
+   * Registry. The default value is false.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getDisabled() {
@@ -47,8 +47,8 @@ public final class GoogleCloudApihubV1AgentRegistrySyncConfig extends com.google
   }
 
   /**
-   * Optional. If true, the MCP data sync to the Agent Registry will be disabled. The default value
-   * is false.
+   * Optional. If true, agents and MCP servers in the API Hub instance do not sync to the Agent
+   * Registry. The default value is false.
    * @param disabled disabled or {@code null} for none
    */
   public GoogleCloudApihubV1AgentRegistrySyncConfig setDisabled(java.lang.Boolean disabled) {

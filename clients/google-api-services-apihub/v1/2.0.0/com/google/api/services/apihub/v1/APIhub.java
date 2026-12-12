@@ -49,7 +49,7 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the API hub API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the API hub API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -994,17 +994,17 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
           return this;
         }
 
-        /** Optional. The maximum number of results to return. Default to 100. */
+        /** Optional. The maximum number of results to return. Default to 50. */
         @com.google.api.client.util.Key
         private java.lang.Integer pageSize;
 
-        /** Optional. The maximum number of results to return. Default to 100.
+        /** Optional. The maximum number of results to return. Default to 50.
          */
         public java.lang.Integer getPageSize() {
           return pageSize;
         }
 
-        /** Optional. The maximum number of results to return. Default to 100. */
+        /** Optional. The maximum number of results to return. Default to 50. */
         public RetrieveApiViews setPageSize(java.lang.Integer pageSize) {
           this.pageSize = pageSize;
           return this;
@@ -2499,17 +2499,17 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
             return this;
           }
 
-          /** Optional. The list of fields to update. */
+          /** Required. The list of fields to update. */
           @com.google.api.client.util.Key
           private String updateMask;
 
-          /** Optional. The list of fields to update.
+          /** Required. The list of fields to update.
            */
           public String getUpdateMask() {
             return updateMask;
           }
 
-          /** Optional. The list of fields to update. */
+          /** Required. The list of fields to update. */
           public Patch setUpdateMask(String updateMask) {
             this.updateMask = updateMask;
             return this;
@@ -5729,10 +5729,10 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
              * details.input_schema * details.output_schema * details.mcp_tool.annotations.title *
              * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.annotations.destructive_hint *
              * details.mcp_tool.annotations.idempotent_hint * details.mcp_tool.annotations.open_world_hint *
-             * details.mcp_tool.annotations.additional_hints The update_mask should be used to specify the
-             * fields being updated. An operation can be updated only if the operation was created via
-             * CreateApiOperation API. If the operation was created by parsing the spec, then it can be edited
-             * by updating the spec.
+             * details.mcp_tool.annotations.additional_hints * details.mcp_tool.icons * details.mcp_tool.meta
+             * The update_mask should be used to specify the fields being updated. An operation can be updated
+             * only if the operation was created via CreateApiOperation API. If the operation was created by
+             * parsing the spec, then it can be edited by updating the spec.
              *
              * Create a request for the method "operations.patch".
              *
@@ -5766,10 +5766,10 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
                * details.input_schema * details.output_schema * details.mcp_tool.annotations.title *
                * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.annotations.destructive_hint *
                * details.mcp_tool.annotations.idempotent_hint * details.mcp_tool.annotations.open_world_hint *
-               * details.mcp_tool.annotations.additional_hints The update_mask should be used to specify the
-               * fields being updated. An operation can be updated only if the operation was created via
-               * CreateApiOperation API. If the operation was created by parsing the spec, then it can be edited
-               * by updating the spec.
+               * details.mcp_tool.annotations.additional_hints * details.mcp_tool.icons * details.mcp_tool.meta
+               * The update_mask should be used to specify the fields being updated. An operation can be updated
+               * only if the operation was created via CreateApiOperation API. If the operation was created by
+               * parsing the spec, then it can be edited by updating the spec.
                *
                * Create a request for the method "operations.patch".
                *

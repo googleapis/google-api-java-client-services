@@ -52,8 +52,7 @@ public final class GoogleCloudApihubV1GatewayPluginConfig extends com.google.api
 
   /**
    * Required. The name of the gateway plugin instance for which the config is to be specified.
-   * Format:
-   * projects/{project}/locations/{location}/plugins/{plugin}/pluginInstances/{plugin_instance}
+   * Format: projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -112,8 +111,7 @@ public final class GoogleCloudApihubV1GatewayPluginConfig extends com.google.api
 
   /**
    * Required. The name of the gateway plugin instance for which the config is to be specified.
-   * Format:
-   * projects/{project}/locations/{location}/plugins/{plugin}/pluginInstances/{plugin_instance}
+   * Format: projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}
    * @return value or {@code null} for none
    */
   public java.lang.String getPluginInstance() {
@@ -122,8 +120,7 @@ public final class GoogleCloudApihubV1GatewayPluginConfig extends com.google.api
 
   /**
    * Required. The name of the gateway plugin instance for which the config is to be specified.
-   * Format:
-   * projects/{project}/locations/{location}/plugins/{plugin}/pluginInstances/{plugin_instance}
+   * Format: projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}
    * @param pluginInstance pluginInstance or {@code null} for none
    */
   public GoogleCloudApihubV1GatewayPluginConfig setPluginInstance(java.lang.String pluginInstance) {

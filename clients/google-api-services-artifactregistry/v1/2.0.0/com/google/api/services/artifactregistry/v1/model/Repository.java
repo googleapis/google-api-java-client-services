@@ -116,6 +116,16 @@ public final class Repository extends com.google.api.client.json.GenericJson {
   private MavenRepositoryConfig mavenConfig;
 
   /**
+   * Optional. The maximum allowed size of the repository in bytes. If set to a positive value,
+   * pushes and uploads to the repository will be rejected once the repository size reaches or
+   * exceeds this limit. If `0`, no size limit is enforced. Only supported for
+   * `STANDARD_REPOSITORY`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long maxSizeBytes;
+
+  /**
    * Optional. The mode of the repository.
    * The value may be {@code null}.
    */
@@ -379,6 +389,29 @@ public final class Repository extends com.google.api.client.json.GenericJson {
    */
   public Repository setMavenConfig(MavenRepositoryConfig mavenConfig) {
     this.mavenConfig = mavenConfig;
+    return this;
+  }
+
+  /**
+   * Optional. The maximum allowed size of the repository in bytes. If set to a positive value,
+   * pushes and uploads to the repository will be rejected once the repository size reaches or
+   * exceeds this limit. If `0`, no size limit is enforced. Only supported for
+   * `STANDARD_REPOSITORY`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getMaxSizeBytes() {
+    return maxSizeBytes;
+  }
+
+  /**
+   * Optional. The maximum allowed size of the repository in bytes. If set to a positive value,
+   * pushes and uploads to the repository will be rejected once the repository size reaches or
+   * exceeds this limit. If `0`, no size limit is enforced. Only supported for
+   * `STANDARD_REPOSITORY`.
+   * @param maxSizeBytes maxSizeBytes or {@code null} for none
+   */
+  public Repository setMaxSizeBytes(java.lang.Long maxSizeBytes) {
+    this.maxSizeBytes = maxSizeBytes;
     return this;
   }
 

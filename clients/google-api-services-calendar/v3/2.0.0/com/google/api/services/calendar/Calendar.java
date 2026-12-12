@@ -49,7 +49,7 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Calendar API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Calendar API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -3639,17 +3639,24 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
         return this;
       }
 
-      /** Guests who should receive notifications about the deletion of the event. */
+      /**
+       * Guests who should receive notifications about the deletion of the event. The default is
+       * externalOnly.
+       */
       @com.google.api.client.util.Key
       private java.lang.String sendUpdates;
 
-      /** Guests who should receive notifications about the deletion of the event.
+      /** Guests who should receive notifications about the deletion of the event. The default is
+     externalOnly.
        */
       public java.lang.String getSendUpdates() {
         return sendUpdates;
       }
 
-      /** Guests who should receive notifications about the deletion of the event. */
+      /**
+       * Guests who should receive notifications about the deletion of the event. The default is
+       * externalOnly.
+       */
       public Delete setSendUpdates(java.lang.String sendUpdates) {
         this.sendUpdates = sendUpdates;
         return this;
@@ -4290,22 +4297,22 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
       }
 
       /**
-       * Whether to send notifications about the creation of the new event. Note that some emails
-       * might still be sent. The default is false.
+       * Guests who should receive notifications about the creation of the new event. The default is
+       * externalOnly.
        */
       @com.google.api.client.util.Key
       private java.lang.String sendUpdates;
 
-      /** Whether to send notifications about the creation of the new event. Note that some emails might
-     still be sent. The default is false.
+      /** Guests who should receive notifications about the creation of the new event. The default is
+     externalOnly.
        */
       public java.lang.String getSendUpdates() {
         return sendUpdates;
       }
 
       /**
-       * Whether to send notifications about the creation of the new event. Note that some emails
-       * might still be sent. The default is false.
+       * Guests who should receive notifications about the creation of the new event. The default is
+       * externalOnly.
        */
       public Insert setSendUpdates(java.lang.String sendUpdates) {
         this.sendUpdates = sendUpdates;
@@ -5444,17 +5451,24 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
         return this;
       }
 
-      /** Guests who should receive notifications about the change of the event's organizer. */
+      /**
+       * Guests who should receive notifications about the change of the event's organizer. The
+       * default is externalOnly.
+       */
       @com.google.api.client.util.Key
       private java.lang.String sendUpdates;
 
-      /** Guests who should receive notifications about the change of the event's organizer.
+      /** Guests who should receive notifications about the change of the event's organizer. The default is
+     externalOnly.
        */
       public java.lang.String getSendUpdates() {
         return sendUpdates;
       }
 
-      /** Guests who should receive notifications about the change of the event's organizer. */
+      /**
+       * Guests who should receive notifications about the change of the event's organizer. The
+       * default is externalOnly.
+       */
       public Move setSendUpdates(java.lang.String sendUpdates) {
         this.sendUpdates = sendUpdates;
         return this;
@@ -5734,12 +5748,13 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
 
       /**
        * Guests who should receive notifications about the event update (for example, title changes,
-       * etc.).
+       * etc.). The default is externalOnly.
        */
       @com.google.api.client.util.Key
       private java.lang.String sendUpdates;
 
       /** Guests who should receive notifications about the event update (for example, title changes, etc.).
+     The default is externalOnly.
        */
       public java.lang.String getSendUpdates() {
         return sendUpdates;
@@ -5747,7 +5762,7 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
 
       /**
        * Guests who should receive notifications about the event update (for example, title changes,
-       * etc.).
+       * etc.). The default is externalOnly.
        */
       public Patch setSendUpdates(java.lang.String sendUpdates) {
         this.sendUpdates = sendUpdates;
@@ -5931,17 +5946,24 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
         return this;
       }
 
-      /** Guests who should receive notifications about the creation of the new event. */
+      /**
+       * Guests who should receive notifications about the creation of the new event. The default is
+       * externalOnly.
+       */
       @com.google.api.client.util.Key
       private java.lang.String sendUpdates;
 
-      /** Guests who should receive notifications about the creation of the new event.
+      /** Guests who should receive notifications about the creation of the new event. The default is
+     externalOnly.
        */
       public java.lang.String getSendUpdates() {
         return sendUpdates;
       }
 
-      /** Guests who should receive notifications about the creation of the new event. */
+      /**
+       * Guests who should receive notifications about the creation of the new event. The default is
+       * externalOnly.
+       */
       public QuickAdd setSendUpdates(java.lang.String sendUpdates) {
         this.sendUpdates = sendUpdates;
         return this;
@@ -6221,12 +6243,13 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
 
       /**
        * Guests who should receive notifications about the event update (for example, title changes,
-       * etc.).
+       * etc.). The default is externalOnly.
        */
       @com.google.api.client.util.Key
       private java.lang.String sendUpdates;
 
       /** Guests who should receive notifications about the event update (for example, title changes, etc.).
+     The default is externalOnly.
        */
       public java.lang.String getSendUpdates() {
         return sendUpdates;
@@ -6234,7 +6257,7 @@ public class Calendar extends com.google.api.client.googleapis.services.json.Abs
 
       /**
        * Guests who should receive notifications about the event update (for example, title changes,
-       * etc.).
+       * etc.). The default is externalOnly.
        */
       public Update setSendUpdates(java.lang.String sendUpdates) {
         this.sendUpdates = sendUpdates;

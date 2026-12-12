@@ -49,7 +49,7 @@ public class VMMigrationService extends com.google.api.client.googleapis.service
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the VM Migration API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the VM Migration API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -7197,6 +7197,482 @@ public class VMMigrationService extends com.google.api.client.googleapis.service
         public class MigratingVms {
 
           /**
+           * Creates a batch of MigratingVms in a given Source, or across Sources in a given project and
+           * location.
+           *
+           * Create a request for the method "migratingVms.batchCreate".
+           *
+           * This request holds the parameters needed by the vmmigration server.  After setting any optional
+           * parameters, call the {@link BatchCreate#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The parent resource shared by all MigratingVms being created. Format:
+           *        `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+           *        wildcard `-` to create MigratingVms across multiple sources in the same project and
+           *        location. If no wildcard is used, the `parent` field in each child request can either be
+           *        empty or match this field. If `-` is used, each child request must specify a concrete
+           *        `parent` matching the project and location in this field.
+           * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchCreateMigratingVmsRequest}
+           * @return the request
+           */
+          public BatchCreate batchCreate(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchCreateMigratingVmsRequest content) throws java.io.IOException {
+            BatchCreate result = new BatchCreate(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class BatchCreate extends VMMigrationServiceRequest<com.google.api.services.vmmigration.v1.model.Operation> {
+
+            private static final String REST_PATH = "v1/{+parent}/migratingVms:batchCreate";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+
+            /**
+             * Creates a batch of MigratingVms in a given Source, or across Sources in a given project and
+             * location.
+             *
+             * Create a request for the method "migratingVms.batchCreate".
+             *
+             * This request holds the parameters needed by the the vmmigration server.  After setting any
+             * optional parameters, call the {@link BatchCreate#execute()} method to invoke the remote
+             * operation. <p> {@link
+             * BatchCreate#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent resource shared by all MigratingVms being created. Format:
+           *        `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+           *        wildcard `-` to create MigratingVms across multiple sources in the same project and
+           *        location. If no wildcard is used, the `parent` field in each child request can either be
+           *        empty or match this field. If `-` is used, each child request must specify a concrete
+           *        `parent` matching the project and location in this field.
+             * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchCreateMigratingVmsRequest}
+             * @since 1.13
+             */
+            protected BatchCreate(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchCreateMigratingVmsRequest content) {
+              super(VMMigrationService.this, "POST", REST_PATH, content, com.google.api.services.vmmigration.v1.model.Operation.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+              }
+            }
+
+            @Override
+            public BatchCreate set$Xgafv(java.lang.String $Xgafv) {
+              return (BatchCreate) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public BatchCreate setAccessToken(java.lang.String accessToken) {
+              return (BatchCreate) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public BatchCreate setAlt(java.lang.String alt) {
+              return (BatchCreate) super.setAlt(alt);
+            }
+
+            @Override
+            public BatchCreate setCallback(java.lang.String callback) {
+              return (BatchCreate) super.setCallback(callback);
+            }
+
+            @Override
+            public BatchCreate setFields(java.lang.String fields) {
+              return (BatchCreate) super.setFields(fields);
+            }
+
+            @Override
+            public BatchCreate setKey(java.lang.String key) {
+              return (BatchCreate) super.setKey(key);
+            }
+
+            @Override
+            public BatchCreate setOauthToken(java.lang.String oauthToken) {
+              return (BatchCreate) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public BatchCreate setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (BatchCreate) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public BatchCreate setQuotaUser(java.lang.String quotaUser) {
+              return (BatchCreate) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public BatchCreate setUploadType(java.lang.String uploadType) {
+              return (BatchCreate) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public BatchCreate setUploadProtocol(java.lang.String uploadProtocol) {
+              return (BatchCreate) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent resource shared by all MigratingVms being created. Format:
+             * `projects/{project}/locations/{location}/sources/{source}` The `source` segment may
+             * be the wildcard `-` to create MigratingVms across multiple sources in the same
+             * project and location. If no wildcard is used, the `parent` field in each child
+             * request can either be empty or match this field. If `-` is used, each child request
+             * must specify a concrete `parent` matching the project and location in this field.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent resource shared by all MigratingVms being created. Format:
+           `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the wildcard
+           `-` to create MigratingVms across multiple sources in the same project and location. If no wildcard
+           is used, the `parent` field in each child request can either be empty or match this field. If `-`
+           is used, each child request must specify a concrete `parent` matching the project and location in
+           this field.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent resource shared by all MigratingVms being created. Format:
+             * `projects/{project}/locations/{location}/sources/{source}` The `source` segment may
+             * be the wildcard `-` to create MigratingVms across multiple sources in the same
+             * project and location. If no wildcard is used, the `parent` field in each child
+             * request can either be empty or match this field. If `-` is used, each child request
+             * must specify a concrete `parent` matching the project and location in this field.
+             */
+            public BatchCreate setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public BatchCreate set(String parameterName, Object value) {
+              return (BatchCreate) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Finalizes migration for a batch of MigratingVms in a given Source, or across Sources in a given
+           * project and location. Only applicable after cutover is done.
+           *
+           * Create a request for the method "migratingVms.batchFinalizeMigrations".
+           *
+           * This request holds the parameters needed by the vmmigration server.  After setting any optional
+           * parameters, call the {@link BatchFinalizeMigrations#execute()} method to invoke the remote
+           * operation.
+           *
+           * @param parent Required. The parent resource shared by all MigratingVms in the batch. Format:
+           *        `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+           *        wildcard `-` to act across multiple sources in the same project and location. Each child
+           *        `migrating_vm` resource must belong to the specified project, location, and non-wildcard
+           *        source.
+           * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchFinalizeMigrationsRequest}
+           * @return the request
+           */
+          public BatchFinalizeMigrations batchFinalizeMigrations(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchFinalizeMigrationsRequest content) throws java.io.IOException {
+            BatchFinalizeMigrations result = new BatchFinalizeMigrations(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class BatchFinalizeMigrations extends VMMigrationServiceRequest<com.google.api.services.vmmigration.v1.model.Operation> {
+
+            private static final String REST_PATH = "v1/{+parent}/migratingVms:batchFinalizeMigrations";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+
+            /**
+             * Finalizes migration for a batch of MigratingVms in a given Source, or across Sources in a given
+             * project and location. Only applicable after cutover is done.
+             *
+             * Create a request for the method "migratingVms.batchFinalizeMigrations".
+             *
+             * This request holds the parameters needed by the the vmmigration server.  After setting any
+             * optional parameters, call the {@link BatchFinalizeMigrations#execute()} method to invoke the
+             * remote operation. <p> {@link BatchFinalizeMigrations#initialize(com.google.api.client.googleapi
+             * s.services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+             * after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent resource shared by all MigratingVms in the batch. Format:
+           *        `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+           *        wildcard `-` to act across multiple sources in the same project and location. Each child
+           *        `migrating_vm` resource must belong to the specified project, location, and non-wildcard
+           *        source.
+             * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchFinalizeMigrationsRequest}
+             * @since 1.13
+             */
+            protected BatchFinalizeMigrations(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchFinalizeMigrationsRequest content) {
+              super(VMMigrationService.this, "POST", REST_PATH, content, com.google.api.services.vmmigration.v1.model.Operation.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+              }
+            }
+
+            @Override
+            public BatchFinalizeMigrations set$Xgafv(java.lang.String $Xgafv) {
+              return (BatchFinalizeMigrations) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setAccessToken(java.lang.String accessToken) {
+              return (BatchFinalizeMigrations) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setAlt(java.lang.String alt) {
+              return (BatchFinalizeMigrations) super.setAlt(alt);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setCallback(java.lang.String callback) {
+              return (BatchFinalizeMigrations) super.setCallback(callback);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setFields(java.lang.String fields) {
+              return (BatchFinalizeMigrations) super.setFields(fields);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setKey(java.lang.String key) {
+              return (BatchFinalizeMigrations) super.setKey(key);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setOauthToken(java.lang.String oauthToken) {
+              return (BatchFinalizeMigrations) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (BatchFinalizeMigrations) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setQuotaUser(java.lang.String quotaUser) {
+              return (BatchFinalizeMigrations) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setUploadType(java.lang.String uploadType) {
+              return (BatchFinalizeMigrations) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public BatchFinalizeMigrations setUploadProtocol(java.lang.String uploadProtocol) {
+              return (BatchFinalizeMigrations) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent resource shared by all MigratingVms in the batch. Format:
+             * `projects/{project}/locations/{location}/sources/{source}` The `source` segment may
+             * be the wildcard `-` to act across multiple sources in the same project and location.
+             * Each child `migrating_vm` resource must belong to the specified project, location,
+             * and non-wildcard source.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent resource shared by all MigratingVms in the batch. Format:
+           `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the wildcard
+           `-` to act across multiple sources in the same project and location. Each child `migrating_vm`
+           resource must belong to the specified project, location, and non-wildcard source.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent resource shared by all MigratingVms in the batch. Format:
+             * `projects/{project}/locations/{location}/sources/{source}` The `source` segment may
+             * be the wildcard `-` to act across multiple sources in the same project and location.
+             * Each child `migrating_vm` resource must belong to the specified project, location,
+             * and non-wildcard source.
+             */
+            public BatchFinalizeMigrations setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public BatchFinalizeMigrations set(String parameterName, Object value) {
+              return (BatchFinalizeMigrations) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Starts migration for a batch of MigratingVms in a given Source, or across Sources in a given
+           * project and location.
+           *
+           * Create a request for the method "migratingVms.batchStartMigrations".
+           *
+           * This request holds the parameters needed by the vmmigration server.  After setting any optional
+           * parameters, call the {@link BatchStartMigrations#execute()} method to invoke the remote
+           * operation.
+           *
+           * @param parent Required. The parent resource shared by all MigratingVms in the batch. Format:
+           *        `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+           *        wildcard `-` to act across multiple sources in the same project and location. Each child
+           *        `migrating_vm` resource must belong to the specified project, location, and non-wildcard
+           *        source.
+           * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchStartMigrationsRequest}
+           * @return the request
+           */
+          public BatchStartMigrations batchStartMigrations(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchStartMigrationsRequest content) throws java.io.IOException {
+            BatchStartMigrations result = new BatchStartMigrations(parent, content);
+            initialize(result);
+            return result;
+          }
+
+          public class BatchStartMigrations extends VMMigrationServiceRequest<com.google.api.services.vmmigration.v1.model.Operation> {
+
+            private static final String REST_PATH = "v1/{+parent}/migratingVms:batchStartMigrations";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+
+            /**
+             * Starts migration for a batch of MigratingVms in a given Source, or across Sources in a given
+             * project and location.
+             *
+             * Create a request for the method "migratingVms.batchStartMigrations".
+             *
+             * This request holds the parameters needed by the the vmmigration server.  After setting any
+             * optional parameters, call the {@link BatchStartMigrations#execute()} method to invoke the
+             * remote operation. <p> {@link BatchStartMigrations#initialize(com.google.api.client.googleapis.s
+             * ervices.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+             * after invoking the constructor. </p>
+             *
+             * @param parent Required. The parent resource shared by all MigratingVms in the batch. Format:
+           *        `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the
+           *        wildcard `-` to act across multiple sources in the same project and location. Each child
+           *        `migrating_vm` resource must belong to the specified project, location, and non-wildcard
+           *        source.
+             * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchStartMigrationsRequest}
+             * @since 1.13
+             */
+            protected BatchStartMigrations(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchStartMigrationsRequest content) {
+              super(VMMigrationService.this, "POST", REST_PATH, content, com.google.api.services.vmmigration.v1.model.Operation.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+              }
+            }
+
+            @Override
+            public BatchStartMigrations set$Xgafv(java.lang.String $Xgafv) {
+              return (BatchStartMigrations) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public BatchStartMigrations setAccessToken(java.lang.String accessToken) {
+              return (BatchStartMigrations) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public BatchStartMigrations setAlt(java.lang.String alt) {
+              return (BatchStartMigrations) super.setAlt(alt);
+            }
+
+            @Override
+            public BatchStartMigrations setCallback(java.lang.String callback) {
+              return (BatchStartMigrations) super.setCallback(callback);
+            }
+
+            @Override
+            public BatchStartMigrations setFields(java.lang.String fields) {
+              return (BatchStartMigrations) super.setFields(fields);
+            }
+
+            @Override
+            public BatchStartMigrations setKey(java.lang.String key) {
+              return (BatchStartMigrations) super.setKey(key);
+            }
+
+            @Override
+            public BatchStartMigrations setOauthToken(java.lang.String oauthToken) {
+              return (BatchStartMigrations) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public BatchStartMigrations setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (BatchStartMigrations) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public BatchStartMigrations setQuotaUser(java.lang.String quotaUser) {
+              return (BatchStartMigrations) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public BatchStartMigrations setUploadType(java.lang.String uploadType) {
+              return (BatchStartMigrations) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public BatchStartMigrations setUploadProtocol(java.lang.String uploadProtocol) {
+              return (BatchStartMigrations) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The parent resource shared by all MigratingVms in the batch. Format:
+             * `projects/{project}/locations/{location}/sources/{source}` The `source` segment may
+             * be the wildcard `-` to act across multiple sources in the same project and location.
+             * Each child `migrating_vm` resource must belong to the specified project, location,
+             * and non-wildcard source.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The parent resource shared by all MigratingVms in the batch. Format:
+           `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the wildcard
+           `-` to act across multiple sources in the same project and location. Each child `migrating_vm`
+           resource must belong to the specified project, location, and non-wildcard source.
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The parent resource shared by all MigratingVms in the batch. Format:
+             * `projects/{project}/locations/{location}/sources/{source}` The `source` segment may
+             * be the wildcard `-` to act across multiple sources in the same project and location.
+             * Each child `migrating_vm` resource must belong to the specified project, location,
+             * and non-wildcard source.
+             */
+            public BatchStartMigrations setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/sources/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @Override
+            public BatchStartMigrations set(String parameterName, Object value) {
+              return (BatchStartMigrations) super.set(parameterName, value);
+            }
+          }
+          /**
            * Creates a new MigratingVm in a given Source.
            *
            * Create a request for the method "migratingVms.create".
@@ -8798,6 +9274,170 @@ public class VMMigrationService extends com.google.api.client.googleapis.service
           public class CloneJobs {
 
             /**
+             * Initiates CloneJobs for a batch of MigratingVms.
+             *
+             * Create a request for the method "cloneJobs.batchCreate".
+             *
+             * This request holds the parameters needed by the vmmigration server.  After setting any optional
+             * parameters, call the {@link BatchCreate#execute()} method to invoke the remote operation.
+             *
+             * @param parent Required. The parent resource shared by all CloneJobs being created. Format:
+             *        `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The
+             *        `source` and `migrating_vm` segments may be the wildcard `-` to create CloneJobs across
+             *        multiple sources or MigratingVms in the same project and location. If no wildcard is used,
+             *        the `parent` field in each child request can either be empty or match this field. If `-`
+             *        is used, each child request must specify a concrete `parent` matching all non-wildcard
+             *        segments of this field.
+             * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchCreateCloneJobsRequest}
+             * @return the request
+             */
+            public BatchCreate batchCreate(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchCreateCloneJobsRequest content) throws java.io.IOException {
+              BatchCreate result = new BatchCreate(parent, content);
+              initialize(result);
+              return result;
+            }
+
+            public class BatchCreate extends VMMigrationServiceRequest<com.google.api.services.vmmigration.v1.model.Operation> {
+
+              private static final String REST_PATH = "v1/{+parent}/cloneJobs:batchCreate";
+
+              private final java.util.regex.Pattern PARENT_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$");
+
+              /**
+               * Initiates CloneJobs for a batch of MigratingVms.
+               *
+               * Create a request for the method "cloneJobs.batchCreate".
+               *
+               * This request holds the parameters needed by the the vmmigration server.  After setting any
+               * optional parameters, call the {@link BatchCreate#execute()} method to invoke the remote
+               * operation. <p> {@link
+               * BatchCreate#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+               * must be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param parent Required. The parent resource shared by all CloneJobs being created. Format:
+             *        `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The
+             *        `source` and `migrating_vm` segments may be the wildcard `-` to create CloneJobs across
+             *        multiple sources or MigratingVms in the same project and location. If no wildcard is used,
+             *        the `parent` field in each child request can either be empty or match this field. If `-`
+             *        is used, each child request must specify a concrete `parent` matching all non-wildcard
+             *        segments of this field.
+               * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchCreateCloneJobsRequest}
+               * @since 1.13
+               */
+              protected BatchCreate(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchCreateCloneJobsRequest content) {
+                super(VMMigrationService.this, "POST", REST_PATH, content, com.google.api.services.vmmigration.v1.model.Operation.class);
+                this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$");
+                }
+              }
+
+              @Override
+              public BatchCreate set$Xgafv(java.lang.String $Xgafv) {
+                return (BatchCreate) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public BatchCreate setAccessToken(java.lang.String accessToken) {
+                return (BatchCreate) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public BatchCreate setAlt(java.lang.String alt) {
+                return (BatchCreate) super.setAlt(alt);
+              }
+
+              @Override
+              public BatchCreate setCallback(java.lang.String callback) {
+                return (BatchCreate) super.setCallback(callback);
+              }
+
+              @Override
+              public BatchCreate setFields(java.lang.String fields) {
+                return (BatchCreate) super.setFields(fields);
+              }
+
+              @Override
+              public BatchCreate setKey(java.lang.String key) {
+                return (BatchCreate) super.setKey(key);
+              }
+
+              @Override
+              public BatchCreate setOauthToken(java.lang.String oauthToken) {
+                return (BatchCreate) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public BatchCreate setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (BatchCreate) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public BatchCreate setQuotaUser(java.lang.String quotaUser) {
+                return (BatchCreate) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public BatchCreate setUploadType(java.lang.String uploadType) {
+                return (BatchCreate) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public BatchCreate setUploadProtocol(java.lang.String uploadProtocol) {
+                return (BatchCreate) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The parent resource shared by all CloneJobs being created. Format: `proje
+               * cts/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}`
+               * The `source` and `migrating_vm` segments may be the wildcard `-` to create
+               * CloneJobs across multiple sources or MigratingVms in the same project and location.
+               * If no wildcard is used, the `parent` field in each child request can either be
+               * empty or match this field. If `-` is used, each child request must specify a
+               * concrete `parent` matching all non-wildcard segments of this field.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String parent;
+
+              /** Required. The parent resource shared by all CloneJobs being created. Format:
+             `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The `source`
+             and `migrating_vm` segments may be the wildcard `-` to create CloneJobs across multiple sources or
+             MigratingVms in the same project and location. If no wildcard is used, the `parent` field in each
+             child request can either be empty or match this field. If `-` is used, each child request must
+             specify a concrete `parent` matching all non-wildcard segments of this field.
+               */
+              public java.lang.String getParent() {
+                return parent;
+              }
+
+              /**
+               * Required. The parent resource shared by all CloneJobs being created. Format: `proje
+               * cts/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}`
+               * The `source` and `migrating_vm` segments may be the wildcard `-` to create
+               * CloneJobs across multiple sources or MigratingVms in the same project and location.
+               * If no wildcard is used, the `parent` field in each child request can either be
+               * empty or match this field. If `-` is used, each child request must specify a
+               * concrete `parent` matching all non-wildcard segments of this field.
+               */
+              public BatchCreate setParent(java.lang.String parent) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$");
+                }
+                this.parent = parent;
+                return this;
+              }
+
+              @Override
+              public BatchCreate set(String parameterName, Object value) {
+                return (BatchCreate) super.set(parameterName, value);
+              }
+            }
+            /**
              * Initiates the cancellation of a running clone job.
              *
              * Create a request for the method "cloneJobs.cancel".
@@ -9500,6 +10140,170 @@ public class VMMigrationService extends com.google.api.client.googleapis.service
            */
           public class CutoverJobs {
 
+            /**
+             * Initiates CutoverJobs for a batch of MigratingVms.
+             *
+             * Create a request for the method "cutoverJobs.batchCreate".
+             *
+             * This request holds the parameters needed by the vmmigration server.  After setting any optional
+             * parameters, call the {@link BatchCreate#execute()} method to invoke the remote operation.
+             *
+             * @param parent Required. The parent resource shared by all CutoverJobs being created. Format:
+             *        `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The
+             *        `source` and `migrating_vm` segments may be the wildcard `-` to create CutoverJobs across
+             *        multiple sources or MigratingVms in the same project and location. If no wildcard is used,
+             *        the `parent` field in each child request can either be empty or match this field. If `-`
+             *        is used, each child request must specify a concrete `parent` matching all non-wildcard
+             *        segments of this field.
+             * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchCreateCutoverJobsRequest}
+             * @return the request
+             */
+            public BatchCreate batchCreate(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchCreateCutoverJobsRequest content) throws java.io.IOException {
+              BatchCreate result = new BatchCreate(parent, content);
+              initialize(result);
+              return result;
+            }
+
+            public class BatchCreate extends VMMigrationServiceRequest<com.google.api.services.vmmigration.v1.model.Operation> {
+
+              private static final String REST_PATH = "v1/{+parent}/cutoverJobs:batchCreate";
+
+              private final java.util.regex.Pattern PARENT_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$");
+
+              /**
+               * Initiates CutoverJobs for a batch of MigratingVms.
+               *
+               * Create a request for the method "cutoverJobs.batchCreate".
+               *
+               * This request holds the parameters needed by the the vmmigration server.  After setting any
+               * optional parameters, call the {@link BatchCreate#execute()} method to invoke the remote
+               * operation. <p> {@link
+               * BatchCreate#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+               * must be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param parent Required. The parent resource shared by all CutoverJobs being created. Format:
+             *        `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The
+             *        `source` and `migrating_vm` segments may be the wildcard `-` to create CutoverJobs across
+             *        multiple sources or MigratingVms in the same project and location. If no wildcard is used,
+             *        the `parent` field in each child request can either be empty or match this field. If `-`
+             *        is used, each child request must specify a concrete `parent` matching all non-wildcard
+             *        segments of this field.
+               * @param content the {@link com.google.api.services.vmmigration.v1.model.BatchCreateCutoverJobsRequest}
+               * @since 1.13
+               */
+              protected BatchCreate(java.lang.String parent, com.google.api.services.vmmigration.v1.model.BatchCreateCutoverJobsRequest content) {
+                super(VMMigrationService.this, "POST", REST_PATH, content, com.google.api.services.vmmigration.v1.model.Operation.class);
+                this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$");
+                }
+              }
+
+              @Override
+              public BatchCreate set$Xgafv(java.lang.String $Xgafv) {
+                return (BatchCreate) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public BatchCreate setAccessToken(java.lang.String accessToken) {
+                return (BatchCreate) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public BatchCreate setAlt(java.lang.String alt) {
+                return (BatchCreate) super.setAlt(alt);
+              }
+
+              @Override
+              public BatchCreate setCallback(java.lang.String callback) {
+                return (BatchCreate) super.setCallback(callback);
+              }
+
+              @Override
+              public BatchCreate setFields(java.lang.String fields) {
+                return (BatchCreate) super.setFields(fields);
+              }
+
+              @Override
+              public BatchCreate setKey(java.lang.String key) {
+                return (BatchCreate) super.setKey(key);
+              }
+
+              @Override
+              public BatchCreate setOauthToken(java.lang.String oauthToken) {
+                return (BatchCreate) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public BatchCreate setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (BatchCreate) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public BatchCreate setQuotaUser(java.lang.String quotaUser) {
+                return (BatchCreate) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public BatchCreate setUploadType(java.lang.String uploadType) {
+                return (BatchCreate) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public BatchCreate setUploadProtocol(java.lang.String uploadProtocol) {
+                return (BatchCreate) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The parent resource shared by all CutoverJobs being created. Format: `pro
+               * jects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}`
+               * The `source` and `migrating_vm` segments may be the wildcard `-` to create
+               * CutoverJobs across multiple sources or MigratingVms in the same project and
+               * location. If no wildcard is used, the `parent` field in each child request can
+               * either be empty or match this field. If `-` is used, each child request must
+               * specify a concrete `parent` matching all non-wildcard segments of this field.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String parent;
+
+              /** Required. The parent resource shared by all CutoverJobs being created. Format:
+             `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The `source`
+             and `migrating_vm` segments may be the wildcard `-` to create CutoverJobs across multiple sources
+             or MigratingVms in the same project and location. If no wildcard is used, the `parent` field in
+             each child request can either be empty or match this field. If `-` is used, each child request must
+             specify a concrete `parent` matching all non-wildcard segments of this field.
+               */
+              public java.lang.String getParent() {
+                return parent;
+              }
+
+              /**
+               * Required. The parent resource shared by all CutoverJobs being created. Format: `pro
+               * jects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}`
+               * The `source` and `migrating_vm` segments may be the wildcard `-` to create
+               * CutoverJobs across multiple sources or MigratingVms in the same project and
+               * location. If no wildcard is used, the `parent` field in each child request can
+               * either be empty or match this field. If `-` is used, each child request must
+               * specify a concrete `parent` matching all non-wildcard segments of this field.
+               */
+              public BatchCreate setParent(java.lang.String parent) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$");
+                }
+                this.parent = parent;
+                return this;
+              }
+
+              @Override
+              public BatchCreate set(String parameterName, Object value) {
+                return (BatchCreate) super.set(parameterName, value);
+              }
+            }
             /**
              * Initiates the cancellation of a running cutover job.
              *

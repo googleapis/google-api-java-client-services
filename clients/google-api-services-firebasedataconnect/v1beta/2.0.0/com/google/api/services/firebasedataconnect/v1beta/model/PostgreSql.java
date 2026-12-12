@@ -31,6 +31,13 @@ package com.google.api.services.firebasedataconnect.v1beta.model;
 public final class PostgreSql extends com.google.api.client.json.GenericJson {
 
   /**
+   * AlloyDB configurations.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private AlloyDbInstance alloydb;
+
+  /**
    * Cloud SQL configurations.
    * The value may be {@code null}.
    */
@@ -88,6 +95,23 @@ public final class PostgreSql extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean unlinked;
+
+  /**
+   * AlloyDB configurations.
+   * @return value or {@code null} for none
+   */
+  public AlloyDbInstance getAlloydb() {
+    return alloydb;
+  }
+
+  /**
+   * AlloyDB configurations.
+   * @param alloydb alloydb or {@code null} for none
+   */
+  public PostgreSql setAlloydb(AlloyDbInstance alloydb) {
+    this.alloydb = alloydb;
+    return this;
+  }
 
   /**
    * Cloud SQL configurations.

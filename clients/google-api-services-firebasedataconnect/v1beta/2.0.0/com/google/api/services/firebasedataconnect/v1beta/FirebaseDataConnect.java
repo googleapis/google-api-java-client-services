@@ -49,7 +49,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Firebase SQL Connect API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Firebase SQL Connect API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -4872,7 +4872,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/services/[^/]+$");
 
             private final java.util.regex.Pattern FIREBASEDATACONNECT_TABLE_PATTERN =
-                java.util.regex.Pattern.compile("^.*$");
+                java.util.regex.Pattern.compile("^[^/]+$");
 
             /**
              * Executes a dynamic DELETE mutation on rows matching the URL filters.
@@ -4902,7 +4902,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
             }
 
@@ -5004,7 +5004,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
               this.firebasedataconnectTable = firebasedataconnectTable;
               return this;
@@ -5044,7 +5044,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/services/[^/]+$");
 
             private final java.util.regex.Pattern FIREBASEDATACONNECT_TABLE_PATTERN =
-                java.util.regex.Pattern.compile("^.*$");
+                java.util.regex.Pattern.compile("^[^/]+$");
 
             /**
              * Executes a dynamic INSERT (create) or UPSERT mutation on a target table.
@@ -5075,7 +5075,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
             }
 
@@ -5177,7 +5177,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
               this.firebasedataconnectTable = firebasedataconnectTable;
               return this;
@@ -5217,7 +5217,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/services/[^/]+$");
 
             private final java.util.regex.Pattern FIREBASEDATACONNECT_TABLE_PATTERN =
-                java.util.regex.Pattern.compile("^.*$");
+                java.util.regex.Pattern.compile("^[^/]+$");
 
             /**
              * Executes a dynamic SELECT (read) query on a target PostgreSQL table. Projections, filters,
@@ -5248,7 +5248,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
             }
 
@@ -5360,7 +5360,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
               this.firebasedataconnectTable = firebasedataconnectTable;
               return this;
@@ -5400,7 +5400,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/services/[^/]+$");
 
             private final java.util.regex.Pattern FIREBASEDATACONNECT_TABLE_PATTERN =
-                java.util.regex.Pattern.compile("^.*$");
+                java.util.regex.Pattern.compile("^[^/]+$");
 
             /**
              * Executes a dynamic UPDATE (modify) mutation on rows matching the URL filters.
@@ -5431,7 +5431,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
             }
 
@@ -5533,7 +5533,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
               this.firebasedataconnectTable = firebasedataconnectTable;
               return this;
@@ -5574,7 +5574,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/services/[^/]+$");
 
             private final java.util.regex.Pattern FIREBASEDATACONNECT_TABLE_PATTERN =
-                java.util.regex.Pattern.compile("^.*$");
+                java.util.regex.Pattern.compile("^[^/]+$");
 
             /**
              * Executes a dynamic UPSERT (replace or create) mutation on a target table identified by primary
@@ -5606,7 +5606,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
             }
 
@@ -5708,7 +5708,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
               if (!getSuppressPatternChecks()) {
                 com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_TABLE_PATTERN.matcher(firebasedataconnectTable).matches(),
                     "Parameter firebasedataconnectTable must conform to the pattern " +
-                    "^.*$");
+                    "^[^/]+$");
               }
               this.firebasedataconnectTable = firebasedataconnectTable;
               return this;
@@ -5769,7 +5769,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                   java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/services/[^/]+$");
 
               private final java.util.regex.Pattern FIREBASEDATACONNECT_FUNCTION_PATTERN =
-                  java.util.regex.Pattern.compile("^.*$");
+                  java.util.regex.Pattern.compile("^[^/]+$");
 
               /**
                * Executes a PostgreSQL database function.
@@ -5800,7 +5800,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 if (!getSuppressPatternChecks()) {
                   com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_FUNCTION_PATTERN.matcher(firebasedataconnectFunction).matches(),
                       "Parameter firebasedataconnectFunction must conform to the pattern " +
-                      "^.*$");
+                      "^[^/]+$");
                 }
               }
 
@@ -5902,7 +5902,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 if (!getSuppressPatternChecks()) {
                   com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_FUNCTION_PATTERN.matcher(firebasedataconnectFunction).matches(),
                       "Parameter firebasedataconnectFunction must conform to the pattern " +
-                      "^.*$");
+                      "^[^/]+$");
                 }
                 this.firebasedataconnectFunction = firebasedataconnectFunction;
                 return this;
@@ -5941,7 +5941,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                   java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/services/[^/]+$");
 
               private final java.util.regex.Pattern FIREBASEDATACONNECT_FUNCTION_PATTERN =
-                  java.util.regex.Pattern.compile("^.*$");
+                  java.util.regex.Pattern.compile("^[^/]+$");
 
               /**
                * Executes a read-only PostgreSQL database function.
@@ -5971,7 +5971,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 if (!getSuppressPatternChecks()) {
                   com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_FUNCTION_PATTERN.matcher(firebasedataconnectFunction).matches(),
                       "Parameter firebasedataconnectFunction must conform to the pattern " +
-                      "^.*$");
+                      "^[^/]+$");
                 }
               }
 
@@ -6083,7 +6083,7 @@ public class FirebaseDataConnect extends com.google.api.client.googleapis.servic
                 if (!getSuppressPatternChecks()) {
                   com.google.api.client.util.Preconditions.checkArgument(FIREBASEDATACONNECT_FUNCTION_PATTERN.matcher(firebasedataconnectFunction).matches(),
                       "Parameter firebasedataconnectFunction must conform to the pattern " +
-                      "^.*$");
+                      "^[^/]+$");
                 }
                 this.firebasedataconnectFunction = firebasedataconnectFunction;
                 return this;

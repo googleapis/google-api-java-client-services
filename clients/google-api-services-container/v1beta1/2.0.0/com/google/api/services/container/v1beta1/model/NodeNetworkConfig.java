@@ -31,9 +31,10 @@ package com.google.api.services.container.v1beta1.model;
 public final class NodeNetworkConfig extends com.google.api.client.json.GenericJson {
 
   /**
-   * Immutable. The accelerator network profile for the node pool. For now the only valid value is
-   * "auto". If specified, the network configuration of the nodes in this node pool will be managed
-   * by this profile for the supported machine types, zone, etc.
+   * Immutable. The accelerator network profile for the node pool. Set to "auto" to have GKE create
+   * and manage a profile for the node pool's machine type, or set to the name of an existing
+   * AcceleratorNetworkProfile that belongs to the same cluster. If specified, the network
+   * configuration of the nodes in this node pool is managed by the profile.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -175,9 +176,10 @@ public final class NodeNetworkConfig extends com.google.api.client.json.GenericJ
   private java.lang.String subnetwork;
 
   /**
-   * Immutable. The accelerator network profile for the node pool. For now the only valid value is
-   * "auto". If specified, the network configuration of the nodes in this node pool will be managed
-   * by this profile for the supported machine types, zone, etc.
+   * Immutable. The accelerator network profile for the node pool. Set to "auto" to have GKE create
+   * and manage a profile for the node pool's machine type, or set to the name of an existing
+   * AcceleratorNetworkProfile that belongs to the same cluster. If specified, the network
+   * configuration of the nodes in this node pool is managed by the profile.
    * @return value or {@code null} for none
    */
   public java.lang.String getAcceleratorNetworkProfile() {
@@ -185,9 +187,10 @@ public final class NodeNetworkConfig extends com.google.api.client.json.GenericJ
   }
 
   /**
-   * Immutable. The accelerator network profile for the node pool. For now the only valid value is
-   * "auto". If specified, the network configuration of the nodes in this node pool will be managed
-   * by this profile for the supported machine types, zone, etc.
+   * Immutable. The accelerator network profile for the node pool. Set to "auto" to have GKE create
+   * and manage a profile for the node pool's machine type, or set to the name of an existing
+   * AcceleratorNetworkProfile that belongs to the same cluster. If specified, the network
+   * configuration of the nodes in this node pool is managed by the profile.
    * @param acceleratorNetworkProfile acceleratorNetworkProfile or {@code null} for none
    */
   public NodeNetworkConfig setAcceleratorNetworkProfile(java.lang.String acceleratorNetworkProfile) {

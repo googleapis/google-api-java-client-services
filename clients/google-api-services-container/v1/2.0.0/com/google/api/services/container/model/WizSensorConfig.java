@@ -40,11 +40,31 @@ public final class WizSensorConfig extends com.google.api.client.json.GenericJso
   private java.lang.String apiKeySecretUri;
 
   /**
+   * Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset,
+   * otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version,
+   * in which case it is that minimum.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String effectiveImageTag;
+
+  /**
    * Optional. Whether the Wiz Sensor add-on is enabled for this cluster.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean enabled;
+
+  /**
+   * Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update
+   * tags, or a sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the
+   * sensor runs the "v1" tag; GKE doesn't fill in this field. If a pinned version is below GKE's
+   * minimum supported sensor version, GKE runs the minimum instead and reports it in
+   * `effective_image_tag`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String imageTag;
 
   /**
    * Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format:
@@ -63,6 +83,15 @@ public final class WizSensorConfig extends com.google.api.client.json.GenericJso
    */
   @com.google.api.client.util.Key
   private java.lang.String registrySecretUri;
+
+  /**
+   * Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority
+   * class, so it can preempt lower-priority pods to get scheduled and is among the last pods
+   * evicted under node pressure. Defaults to false.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean systemCriticalPriorityEnabled;
 
   /**
    * Optional. The GCP Secret Manager URI for the Wiz API key secret. Format:
@@ -86,6 +115,27 @@ public final class WizSensorConfig extends com.google.api.client.json.GenericJso
   }
 
   /**
+   * Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset,
+   * otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version,
+   * in which case it is that minimum.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getEffectiveImageTag() {
+    return effectiveImageTag;
+  }
+
+  /**
+   * Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset,
+   * otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version,
+   * in which case it is that minimum.
+   * @param effectiveImageTag effectiveImageTag or {@code null} for none
+   */
+  public WizSensorConfig setEffectiveImageTag(java.lang.String effectiveImageTag) {
+    this.effectiveImageTag = effectiveImageTag;
+    return this;
+  }
+
+  /**
    * Optional. Whether the Wiz Sensor add-on is enabled for this cluster.
    * @return value or {@code null} for none
    */
@@ -99,6 +149,31 @@ public final class WizSensorConfig extends com.google.api.client.json.GenericJso
    */
   public WizSensorConfig setEnabled(java.lang.Boolean enabled) {
     this.enabled = enabled;
+    return this;
+  }
+
+  /**
+   * Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update
+   * tags, or a sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the
+   * sensor runs the "v1" tag; GKE doesn't fill in this field. If a pinned version is below GKE's
+   * minimum supported sensor version, GKE runs the minimum instead and reports it in
+   * `effective_image_tag`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getImageTag() {
+    return imageTag;
+  }
+
+  /**
+   * Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update
+   * tags, or a sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the
+   * sensor runs the "v1" tag; GKE doesn't fill in this field. If a pinned version is below GKE's
+   * minimum supported sensor version, GKE runs the minimum instead and reports it in
+   * `effective_image_tag`.
+   * @param imageTag imageTag or {@code null} for none
+   */
+  public WizSensorConfig setImageTag(java.lang.String imageTag) {
+    this.imageTag = imageTag;
     return this;
   }
 
@@ -141,6 +216,27 @@ public final class WizSensorConfig extends com.google.api.client.json.GenericJso
    */
   public WizSensorConfig setRegistrySecretUri(java.lang.String registrySecretUri) {
     this.registrySecretUri = registrySecretUri;
+    return this;
+  }
+
+  /**
+   * Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority
+   * class, so it can preempt lower-priority pods to get scheduled and is among the last pods
+   * evicted under node pressure. Defaults to false.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getSystemCriticalPriorityEnabled() {
+    return systemCriticalPriorityEnabled;
+  }
+
+  /**
+   * Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority
+   * class, so it can preempt lower-priority pods to get scheduled and is among the last pods
+   * evicted under node pressure. Defaults to false.
+   * @param systemCriticalPriorityEnabled systemCriticalPriorityEnabled or {@code null} for none
+   */
+  public WizSensorConfig setSystemCriticalPriorityEnabled(java.lang.Boolean systemCriticalPriorityEnabled) {
+    this.systemCriticalPriorityEnabled = systemCriticalPriorityEnabled;
     return this;
   }
 

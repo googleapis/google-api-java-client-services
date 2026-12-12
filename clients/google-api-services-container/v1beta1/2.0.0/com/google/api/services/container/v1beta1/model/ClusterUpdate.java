@@ -264,6 +264,13 @@ public final class ClusterUpdate extends com.google.api.client.json.GenericJson 
   private GcfsConfig desiredGcfsConfig;
 
   /**
+   * Optional. The desired Granular NAT configuration for the cluster.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GranularNATConfig desiredGranularNatConfig;
+
+  /**
    * HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine
    * hosts.
    * The value may be {@code null}.
@@ -432,6 +439,13 @@ public final class ClusterUpdate extends com.google.api.client.json.GenericJson 
    */
   @com.google.api.client.util.Key
   private ClusterNetworkPerformanceConfig desiredNetworkPerformanceConfig;
+
+  /**
+   * Optional. The desired network suite tier for the cluster.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String desiredNetworkSuite;
 
   /**
    * The desired network tier configuration for the cluster.
@@ -1321,6 +1335,23 @@ public final class ClusterUpdate extends com.google.api.client.json.GenericJson 
   }
 
   /**
+   * Optional. The desired Granular NAT configuration for the cluster.
+   * @return value or {@code null} for none
+   */
+  public GranularNATConfig getDesiredGranularNatConfig() {
+    return desiredGranularNatConfig;
+  }
+
+  /**
+   * Optional. The desired Granular NAT configuration for the cluster.
+   * @param desiredGranularNatConfig desiredGranularNatConfig or {@code null} for none
+   */
+  public ClusterUpdate setDesiredGranularNatConfig(GranularNATConfig desiredGranularNatConfig) {
+    this.desiredGranularNatConfig = desiredGranularNatConfig;
+    return this;
+  }
+
+  /**
    * HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine
    * hosts.
    * @return value or {@code null} for none
@@ -1720,6 +1751,23 @@ public final class ClusterUpdate extends com.google.api.client.json.GenericJson 
    */
   public ClusterUpdate setDesiredNetworkPerformanceConfig(ClusterNetworkPerformanceConfig desiredNetworkPerformanceConfig) {
     this.desiredNetworkPerformanceConfig = desiredNetworkPerformanceConfig;
+    return this;
+  }
+
+  /**
+   * Optional. The desired network suite tier for the cluster.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getDesiredNetworkSuite() {
+    return desiredNetworkSuite;
+  }
+
+  /**
+   * Optional. The desired network suite tier for the cluster.
+   * @param desiredNetworkSuite desiredNetworkSuite or {@code null} for none
+   */
+  public ClusterUpdate setDesiredNetworkSuite(java.lang.String desiredNetworkSuite) {
+    this.desiredNetworkSuite = desiredNetworkSuite;
     return this;
   }
 

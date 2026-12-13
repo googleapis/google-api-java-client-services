@@ -39663,6 +39663,161 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           }
         }
 
+        /**
+         * An accessor for creating requests from the Interactions collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+         *   {@code Aiplatform.Interactions.List request = aiplatform.interactions().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public Interactions interactions() {
+          return new Interactions();
+        }
+
+        /**
+         * The "interactions" collection of methods.
+         */
+        public class Interactions {
+
+          /**
+           * Deletes an interaction.
+           *
+           * Create a request for the method "interactions.delete".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the interaction to delete. Format: interactions/{interaction}
+           * @return the request
+           */
+          public Delete delete(java.lang.String name) throws java.io.IOException {
+            Delete result = new Delete(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GenaiVertexV1DeleteInteractionResponse> {
+
+            private static final String REST_PATH = "v1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+
+            /**
+             * Deletes an interaction.
+             *
+             * Create a request for the method "interactions.delete".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the interaction to delete. Format: interactions/{interaction}
+             * @since 1.13
+             */
+            protected Delete(java.lang.String name) {
+              super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GenaiVertexV1DeleteInteractionResponse.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+              }
+            }
+
+            @Override
+            public Delete set$Xgafv(java.lang.String $Xgafv) {
+              return (Delete) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Delete setAccessToken(java.lang.String accessToken) {
+              return (Delete) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Delete setAlt(java.lang.String alt) {
+              return (Delete) super.setAlt(alt);
+            }
+
+            @Override
+            public Delete setCallback(java.lang.String callback) {
+              return (Delete) super.setCallback(callback);
+            }
+
+            @Override
+            public Delete setFields(java.lang.String fields) {
+              return (Delete) super.setFields(fields);
+            }
+
+            @Override
+            public Delete setKey(java.lang.String key) {
+              return (Delete) super.setKey(key);
+            }
+
+            @Override
+            public Delete setOauthToken(java.lang.String oauthToken) {
+              return (Delete) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Delete) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Delete setQuotaUser(java.lang.String quotaUser) {
+              return (Delete) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Delete setUploadType(java.lang.String uploadType) {
+              return (Delete) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Delete) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the interaction to delete. Format: interactions/{interaction}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the interaction to delete. Format: interactions/{interaction}
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the interaction to delete. Format: interactions/{interaction}
+             */
+            public Delete setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Delete set(String parameterName, Object value) {
+              return (Delete) super.set(parameterName, value);
+            }
+          }
+
+        }
       }
       /**
        * An accessor for creating requests from the BatchPredictionJobs collection.
@@ -125115,6 +125270,161 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         public class Files {
 
           /**
+           * Uploads a file that can be referenced by ID from subsequent Claude model requests.
+           *
+           * Create a request for the method "files.create".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
+           * @param publishersId
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest}
+           * @return the request
+           */
+          public Create create(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest content) throws java.io.IOException {
+            Create result = new Create(parent, publishersId, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Create extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClaudeFile> {
+
+            private static final String REST_PATH = "v1/{+parent}/publishers/{publishersId}/files";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+            /**
+             * Uploads a file that can be referenced by ID from subsequent Claude model requests.
+             *
+             * Create a request for the method "files.create".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
+             * @param publishersId
+             * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest}
+             * @since 1.13
+             */
+            protected Create(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClaudeFile.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+$");
+              }
+              this.publishersId = com.google.api.client.util.Preconditions.checkNotNull(publishersId, "Required parameter publishersId must be specified.");
+            }
+
+            @Override
+            public Create set$Xgafv(java.lang.String $Xgafv) {
+              return (Create) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Create setAccessToken(java.lang.String accessToken) {
+              return (Create) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Create setAlt(java.lang.String alt) {
+              return (Create) super.setAlt(alt);
+            }
+
+            @Override
+            public Create setCallback(java.lang.String callback) {
+              return (Create) super.setCallback(callback);
+            }
+
+            @Override
+            public Create setFields(java.lang.String fields) {
+              return (Create) super.setFields(fields);
+            }
+
+            @Override
+            public Create setKey(java.lang.String key) {
+              return (Create) super.setKey(key);
+            }
+
+            @Override
+            public Create setOauthToken(java.lang.String oauthToken) {
+              return (Create) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Create) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Create setQuotaUser(java.lang.String quotaUser) {
+              return (Create) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Create setUploadType(java.lang.String uploadType) {
+              return (Create) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Create setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Create) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The location to create the file under. Format:
+             * `projects/{project}/locations/{location}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The location to create the file under. Format:
+             * `projects/{project}/locations/{location}`
+             */
+            public Create setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @com.google.api.client.util.Key
+            private java.lang.String publishersId;
+
+            /**
+
+             */
+            public java.lang.String getPublishersId() {
+              return publishersId;
+            }
+
+            public Create setPublishersId(java.lang.String publishersId) {
+              this.publishersId = publishersId;
+              return this;
+            }
+
+            @Override
+            public Create set(String parameterName, Object value) {
+              return (Create) super.set(parameterName, value);
+            }
+          }
+          /**
            * Deletes the given file. Returns the deleted file's ID rather than an empty body. See
            * `DeleteFileResponse`.
            *
@@ -125787,213 +126097,6 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
               return (List) super.set(parameterName, value);
             }
           }
-          /**
-           * Uploads a file that can be referenced by ID from subsequent Claude model requests.
-           *
-           * Create a request for the method "files.upload".
-           *
-           * This request holds the parameters needed by the aiplatform server.  After setting any optional
-           * parameters, call the {@link Upload#execute()} method to invoke the remote operation.
-           *
-           * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
-           * @param publishersId
-           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest}
-           * @return the request
-           */
-          public Upload upload(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest content) throws java.io.IOException {
-            Upload result = new Upload(parent, publishersId, content);
-            initialize(result);
-            return result;
-          }
-
-          /**
-           * Uploads a file that can be referenced by ID from subsequent Claude model requests.
-           *
-           * Create a request for the method "files.upload".
-           *
-           * This request holds the parameters needed by the the aiplatform server.  After setting any
-           * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
-           *
-           * <p>
-           * This method should be used for uploading media content.
-           * </p>
-           *
-           * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`@param publishersId
-           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest} media metadata or {@code null} if none
-           * @param mediaContent The media HTTP content.
-           * @return the request
-           * @throws java.io.IOException if the initialization of the request fails
-           */
-          public Upload upload(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest content, com.google.api.client.http.AbstractInputStreamContent mediaContent) throws java.io.IOException {
-            Upload result = new Upload(parent, publishersId, content, mediaContent);
-            initialize(result);
-            return result;
-          }
-
-          public class Upload extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClaudeFile> {
-
-            private static final String REST_PATH = "v1/{+parent}/publishers/{publishersId}/files";
-
-            private final java.util.regex.Pattern PARENT_PATTERN =
-                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
-
-            /**
-             * Uploads a file that can be referenced by ID from subsequent Claude model requests.
-             *
-             * Create a request for the method "files.upload".
-             *
-             * This request holds the parameters needed by the the aiplatform server.  After setting any
-             * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
-             * <p> {@link
-             * Upload#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
-             * be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
-             * @param publishersId
-             * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest}
-             * @since 1.13
-             */
-            protected Upload(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest content) {
-              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClaudeFile.class);
-              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+$");
-              }
-              this.publishersId = com.google.api.client.util.Preconditions.checkNotNull(publishersId, "Required parameter publishersId must be specified.");
-            }
-
-            /**
-             * Uploads a file that can be referenced by ID from subsequent Claude model requests.
-             *
-             * Create a request for the method "files.upload".
-             *
-             * This request holds the parameters needed by the the aiplatform server.  After setting any
-             * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
-             * <p> {@link
-             * Upload#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
-             * be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * <p>
-             * This constructor should be used for uploading media content.
-             * </p>
-             *
-             * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`@param publishersId
-             * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest} media metadata or {@code null} if none
-             * @param mediaContent The media HTTP content.
-             * @since 1.13
-             */
-            protected Upload(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1CreateFileRequest content, com.google.api.client.http.AbstractInputStreamContent mediaContent) {
-              super(Aiplatform.this, "POST", "/upload/" + getServicePath() + REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ClaudeFile.class);
-              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
-              this.publishersId = com.google.api.client.util.Preconditions.checkNotNull(publishersId, "Required parameter publishersId must be specified.");
-              com.google.api.client.util.Preconditions.checkNotNull(mediaContent, "Required parameter mediaContent must be specified.");
-              initializeMediaUpload(mediaContent);
-            }
-
-            @Override
-            public Upload set$Xgafv(java.lang.String $Xgafv) {
-              return (Upload) super.set$Xgafv($Xgafv);
-            }
-
-            @Override
-            public Upload setAccessToken(java.lang.String accessToken) {
-              return (Upload) super.setAccessToken(accessToken);
-            }
-
-            @Override
-            public Upload setAlt(java.lang.String alt) {
-              return (Upload) super.setAlt(alt);
-            }
-
-            @Override
-            public Upload setCallback(java.lang.String callback) {
-              return (Upload) super.setCallback(callback);
-            }
-
-            @Override
-            public Upload setFields(java.lang.String fields) {
-              return (Upload) super.setFields(fields);
-            }
-
-            @Override
-            public Upload setKey(java.lang.String key) {
-              return (Upload) super.setKey(key);
-            }
-
-            @Override
-            public Upload setOauthToken(java.lang.String oauthToken) {
-              return (Upload) super.setOauthToken(oauthToken);
-            }
-
-            @Override
-            public Upload setPrettyPrint(java.lang.Boolean prettyPrint) {
-              return (Upload) super.setPrettyPrint(prettyPrint);
-            }
-
-            @Override
-            public Upload setQuotaUser(java.lang.String quotaUser) {
-              return (Upload) super.setQuotaUser(quotaUser);
-            }
-
-            @Override
-            public Upload setUploadType(java.lang.String uploadType) {
-              return (Upload) super.setUploadType(uploadType);
-            }
-
-            @Override
-            public Upload setUploadProtocol(java.lang.String uploadProtocol) {
-              return (Upload) super.setUploadProtocol(uploadProtocol);
-            }
-
-            /**
-             * Required. The location to create the file under. Format:
-             * `projects/{project}/locations/{location}`
-             */
-            @com.google.api.client.util.Key
-            private java.lang.String parent;
-
-            /** Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
-             */
-            public java.lang.String getParent() {
-              return parent;
-            }
-
-            /**
-             * Required. The location to create the file under. Format:
-             * `projects/{project}/locations/{location}`
-             */
-            public Upload setParent(java.lang.String parent) {
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+$");
-              }
-              this.parent = parent;
-              return this;
-            }
-
-            @com.google.api.client.util.Key
-            private java.lang.String publishersId;
-
-            /**
-
-             */
-            public java.lang.String getPublishersId() {
-              return publishersId;
-            }
-
-            public Upload setPublishersId(java.lang.String publishersId) {
-              this.publishersId = publishersId;
-              return this;
-            }
-
-            @Override
-            public Upload set(String parameterName, Object value) {
-              return (Upload) super.set(parameterName, value);
-            }
-          }
 
         }
         /**
@@ -126429,6 +126532,151 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             @Override
             public CountTokens set(String parameterName, Object value) {
               return (CountTokens) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Detects AI-generated content and C2PA Content Credentials in media inputs.
+           *
+           * Create a request for the method "models.detectContent".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link DetectContent#execute()} method to invoke the remote operation.
+           *
+           * @param model Required. The name of the publisher model requested to serve the prediction. Format:
+           *        `projects/{project}/locations/{location}/publishers/models` or
+           *        `projects/{project}/locations/{location}/publishers/models@{version}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DetectContentRequest}
+           * @return the request
+           */
+          public DetectContent detectContent(java.lang.String model, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DetectContentRequest content) throws java.io.IOException {
+            DetectContent result = new DetectContent(model, content);
+            initialize(result);
+            return result;
+          }
+
+          public class DetectContent extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DetectContentResponse> {
+
+            private static final String REST_PATH = "v1/{+model}:detectContent";
+
+            private final java.util.regex.Pattern MODEL_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$");
+
+            /**
+             * Detects AI-generated content and C2PA Content Credentials in media inputs.
+             *
+             * Create a request for the method "models.detectContent".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link DetectContent#execute()} method to invoke the remote
+             * operation. <p> {@link DetectContent#initialize(com.google.api.client.googleapis.services.Abstra
+             * ctGoogleClientRequest)} must be called to initialize this instance immediately after invoking
+             * the constructor. </p>
+             *
+             * @param model Required. The name of the publisher model requested to serve the prediction. Format:
+           *        `projects/{project}/locations/{location}/publishers/models` or
+           *        `projects/{project}/locations/{location}/publishers/models@{version}`
+             * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DetectContentRequest}
+             * @since 1.13
+             */
+            protected DetectContent(java.lang.String model, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DetectContentRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DetectContentResponse.class);
+              this.model = com.google.api.client.util.Preconditions.checkNotNull(model, "Required parameter model must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(MODEL_PATTERN.matcher(model).matches(),
+                    "Parameter model must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$");
+              }
+            }
+
+            @Override
+            public DetectContent set$Xgafv(java.lang.String $Xgafv) {
+              return (DetectContent) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public DetectContent setAccessToken(java.lang.String accessToken) {
+              return (DetectContent) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public DetectContent setAlt(java.lang.String alt) {
+              return (DetectContent) super.setAlt(alt);
+            }
+
+            @Override
+            public DetectContent setCallback(java.lang.String callback) {
+              return (DetectContent) super.setCallback(callback);
+            }
+
+            @Override
+            public DetectContent setFields(java.lang.String fields) {
+              return (DetectContent) super.setFields(fields);
+            }
+
+            @Override
+            public DetectContent setKey(java.lang.String key) {
+              return (DetectContent) super.setKey(key);
+            }
+
+            @Override
+            public DetectContent setOauthToken(java.lang.String oauthToken) {
+              return (DetectContent) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public DetectContent setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (DetectContent) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public DetectContent setQuotaUser(java.lang.String quotaUser) {
+              return (DetectContent) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public DetectContent setUploadType(java.lang.String uploadType) {
+              return (DetectContent) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public DetectContent setUploadProtocol(java.lang.String uploadProtocol) {
+              return (DetectContent) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the publisher model requested to serve the prediction. Format:
+             * `projects/{project}/locations/{location}/publishers/models` or
+             * `projects/{project}/locations/{location}/publishers/models@{version}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String model;
+
+            /** Required. The name of the publisher model requested to serve the prediction. Format:
+           `projects/{project}/locations/{location}/publishers/models` or
+           `projects/{project}/locations/{location}/publishers/models@{version}`
+             */
+            public java.lang.String getModel() {
+              return model;
+            }
+
+            /**
+             * Required. The name of the publisher model requested to serve the prediction. Format:
+             * `projects/{project}/locations/{location}/publishers/models` or
+             * `projects/{project}/locations/{location}/publishers/models@{version}`
+             */
+            public DetectContent setModel(java.lang.String model) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(MODEL_PATTERN.matcher(model).matches(),
+                    "Parameter model must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$");
+              }
+              this.model = model;
+              return this;
+            }
+
+            @Override
+            public DetectContent set(String parameterName, Object value) {
+              return (DetectContent) super.set(parameterName, value);
             }
           }
           /**
@@ -147336,6 +147584,37 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           }
 
           /**
+           * Optional. Optional. If true, the policy is saved without running the conflict check,
+           * even if it conflicts with other policies on its agent. `policy_analysis.state` is then
+           * SKIPPED, because the check didn't run. If false, the check runs when it's enabled for
+           * the project, and a conflict fails the operation. Set it after an operation failed with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean ignoreConflicts;
+
+          /** Optional. Optional. If true, the policy is saved without running the conflict check, even if it
+         conflicts with other policies on its agent. `policy_analysis.state` is then SKIPPED, because the
+         check didn't run. If false, the check runs when it's enabled for the project, and a conflict fails
+         the operation. Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          public java.lang.Boolean getIgnoreConflicts() {
+            return ignoreConflicts;
+          }
+
+          /**
+           * Optional. Optional. If true, the policy is saved without running the conflict check,
+           * even if it conflicts with other policies on its agent. `policy_analysis.state` is then
+           * SKIPPED, because the check didn't run. If false, the check runs when it's enabled for
+           * the project, and a conflict fails the operation. Set it after an operation failed with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          public Create setIgnoreConflicts(java.lang.Boolean ignoreConflicts) {
+            this.ignoreConflicts = ignoreConflicts;
+            return this;
+          }
+
+          /**
            * Required. The ID to use for the SemanticGovernancePolicy, which will become the final
            * component of the SemanticGovernancePolicy's resource name. This value may be up to 63
            * characters, and valid characters are `[a-z0-9-]`. The first character cannot be a
@@ -147988,6 +148267,40 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                   "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicies/[^/]+$");
             }
             this.name = name;
+            return this;
+          }
+
+          /**
+           * Optional. Optional. If true, the policy is updated without running the conflict check,
+           * even if the result conflicts with other policies on its agent. `policy_analysis.state`
+           * is then SKIPPED, because the check didn't run. If false, the check runs when it's
+           * enabled for the project and the update changes `natural_language_constraint`,
+           * `mcp_tools` or `agent`, and a conflict fails the operation. Set it after an operation
+           * failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean ignoreConflicts;
+
+          /** Optional. Optional. If true, the policy is updated without running the conflict check, even if the
+         result conflicts with other policies on its agent. `policy_analysis.state` is then SKIPPED, because
+         the check didn't run. If false, the check runs when it's enabled for the project and the update
+         changes `natural_language_constraint`, `mcp_tools` or `agent`, and a conflict fails the operation.
+         Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          public java.lang.Boolean getIgnoreConflicts() {
+            return ignoreConflicts;
+          }
+
+          /**
+           * Optional. Optional. If true, the policy is updated without running the conflict check,
+           * even if the result conflicts with other policies on its agent. `policy_analysis.state`
+           * is then SKIPPED, because the check didn't run. If false, the check runs when it's
+           * enabled for the project and the update changes `natural_language_constraint`,
+           * `mcp_tools` or `agent`, and a conflict fails the operation. Set it after an operation
+           * failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          public Patch setIgnoreConflicts(java.lang.Boolean ignoreConflicts) {
+            this.ignoreConflicts = ignoreConflicts;
             return this;
           }
 

@@ -58,6 +58,14 @@ public final class GenaiVertexV1beta1GenerationConfig extends com.google.api.cli
   private java.util.List<java.lang.String> stopSequences;
 
   /**
+   * When true, the arguments of a single function call stream out in multiple `arguments_delta`
+   * pieces. Independent of the tool choice mode.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean streamFunctionCallArguments;
+
+  /**
    * Speech and multi-speaker configuration.
    * The value may be {@code null}.
    */
@@ -185,6 +193,25 @@ public final class GenaiVertexV1beta1GenerationConfig extends com.google.api.cli
    */
   public GenaiVertexV1beta1GenerationConfig setStopSequences(java.util.List<java.lang.String> stopSequences) {
     this.stopSequences = stopSequences;
+    return this;
+  }
+
+  /**
+   * When true, the arguments of a single function call stream out in multiple `arguments_delta`
+   * pieces. Independent of the tool choice mode.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getStreamFunctionCallArguments() {
+    return streamFunctionCallArguments;
+  }
+
+  /**
+   * When true, the arguments of a single function call stream out in multiple `arguments_delta`
+   * pieces. Independent of the tool choice mode.
+   * @param streamFunctionCallArguments streamFunctionCallArguments or {@code null} for none
+   */
+  public GenaiVertexV1beta1GenerationConfig setStreamFunctionCallArguments(java.lang.Boolean streamFunctionCallArguments) {
+    this.streamFunctionCallArguments = streamFunctionCallArguments;
     return this;
   }
 

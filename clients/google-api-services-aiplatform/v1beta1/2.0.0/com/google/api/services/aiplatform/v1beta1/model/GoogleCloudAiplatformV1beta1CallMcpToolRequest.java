@@ -53,6 +53,21 @@ public final class GoogleCloudAiplatformV1beta1CallMcpToolRequest extends com.go
   private java.lang.String callId;
 
   /**
+   * Optional. HITL `ElicitationService` resource name
+   * (`projects/{project}/locations/{location}/elicitations/{elicitation}`) returned by an earlier
+   * `CallMcpToolResponse.approval_needed` challenge. Sending `CallMcpTool` with `elicitation_id`
+   * represents the user's explicit consent and must only be sent after an explicit user click in
+   * the host UI (browser hosts do not call `ElicitationService.ResolveElicitation` directly;
+   * `TaskService` resolves a `PENDING` elicitation on behalf of the verified human caller after
+   * verifying all bindings). Bound to the task, call_id, caller, MCP server, tool name, and exact
+   * `arguments_json` bytes. Clients must echo `arguments_json` verbatim from
+   * `approval_needed.arguments_json` without re-serializing JSON keys or whitespace.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String elicitationId;
+
+  /**
    * Required. The MCP server of the app: an Agent Registry
    * `projects/{project}/locations/{location}/mcpServers/{mcp_server}` resource name, as the app's
    * launch record names it. Treated as an untrusted selector: the server admits it only when it
@@ -119,6 +134,39 @@ public final class GoogleCloudAiplatformV1beta1CallMcpToolRequest extends com.go
    */
   public GoogleCloudAiplatformV1beta1CallMcpToolRequest setCallId(java.lang.String callId) {
     this.callId = callId;
+    return this;
+  }
+
+  /**
+   * Optional. HITL `ElicitationService` resource name
+   * (`projects/{project}/locations/{location}/elicitations/{elicitation}`) returned by an earlier
+   * `CallMcpToolResponse.approval_needed` challenge. Sending `CallMcpTool` with `elicitation_id`
+   * represents the user's explicit consent and must only be sent after an explicit user click in
+   * the host UI (browser hosts do not call `ElicitationService.ResolveElicitation` directly;
+   * `TaskService` resolves a `PENDING` elicitation on behalf of the verified human caller after
+   * verifying all bindings). Bound to the task, call_id, caller, MCP server, tool name, and exact
+   * `arguments_json` bytes. Clients must echo `arguments_json` verbatim from
+   * `approval_needed.arguments_json` without re-serializing JSON keys or whitespace.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getElicitationId() {
+    return elicitationId;
+  }
+
+  /**
+   * Optional. HITL `ElicitationService` resource name
+   * (`projects/{project}/locations/{location}/elicitations/{elicitation}`) returned by an earlier
+   * `CallMcpToolResponse.approval_needed` challenge. Sending `CallMcpTool` with `elicitation_id`
+   * represents the user's explicit consent and must only be sent after an explicit user click in
+   * the host UI (browser hosts do not call `ElicitationService.ResolveElicitation` directly;
+   * `TaskService` resolves a `PENDING` elicitation on behalf of the verified human caller after
+   * verifying all bindings). Bound to the task, call_id, caller, MCP server, tool name, and exact
+   * `arguments_json` bytes. Clients must echo `arguments_json` verbatim from
+   * `approval_needed.arguments_json` without re-serializing JSON keys or whitespace.
+   * @param elicitationId elicitationId or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1CallMcpToolRequest setElicitationId(java.lang.String elicitationId) {
+    this.elicitationId = elicitationId;
     return this;
   }
 

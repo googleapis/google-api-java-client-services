@@ -36,6 +36,13 @@ public final class GenaiStep extends com.google.api.client.json.GenericJson {
   private GenaiModelOutputStep modelOutput;
 
   /**
+   * A step representing mid-conversation developer instructions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiSystemInputStep systemInput;
+
+  /**
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -72,6 +79,23 @@ public final class GenaiStep extends com.google.api.client.json.GenericJson {
    */
   public GenaiStep setModelOutput(GenaiModelOutputStep modelOutput) {
     this.modelOutput = modelOutput;
+    return this;
+  }
+
+  /**
+   * A step representing mid-conversation developer instructions.
+   * @return value or {@code null} for none
+   */
+  public GenaiSystemInputStep getSystemInput() {
+    return systemInput;
+  }
+
+  /**
+   * A step representing mid-conversation developer instructions.
+   * @param systemInput systemInput or {@code null} for none
+   */
+  public GenaiStep setSystemInput(GenaiSystemInputStep systemInput) {
+    this.systemInput = systemInput;
     return this;
   }
 

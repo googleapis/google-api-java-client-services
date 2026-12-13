@@ -29830,7 +29830,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
      * parameters, call the {@link Download#execute()} method to invoke the remote operation.
      *
      * @param name Required. The task or collaborative project to download from. Format:
-     *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+     *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+     *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+     *        task with the same ID) or
      *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
      * @return the request
      */
@@ -29845,7 +29847,7 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
       private static final String REST_PATH = "v1beta1/{+name}:download";
 
       private final java.util.regex.Pattern NAME_PATTERN =
-          java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+          java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
 
       /**
        * Downloads a file. The response body is the file's bytes, with the file's own media type as the
@@ -29864,7 +29866,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
        * must be called to initialize this instance immediately after invoking the constructor. </p>
        *
        * @param name Required. The task or collaborative project to download from. Format:
-     *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+     *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+     *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+     *        task with the same ID) or
      *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
        * @since 1.13
        */
@@ -29874,7 +29878,7 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         if (!getSuppressPatternChecks()) {
           com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
               "Parameter name must conform to the pattern " +
-              "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
         }
         initializeMediaDownload();
       }
@@ -29969,14 +29973,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
       /**
        * Required. The task or collaborative project to download from. Format:
-       * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+       * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+       * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task
+       * with the same ID) or
        * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
        */
       @com.google.api.client.util.Key
       private java.lang.String name;
 
       /** Required. The task or collaborative project to download from. Format:
-     projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+     projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+     projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+     the same ID) or
      projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
        */
       public java.lang.String getName() {
@@ -29985,14 +29993,16 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
       /**
        * Required. The task or collaborative project to download from. Format:
-       * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+       * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+       * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task
+       * with the same ID) or
        * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
        */
       public Download setName(java.lang.String name) {
         if (!getSuppressPatternChecks()) {
           com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
               "Parameter name must conform to the pattern " +
-              "^projects/[^/]+/locations/[^/]+/collaborativeProjects/[^/]+$");
+              "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
         }
         this.name = name;
         return this;
@@ -30059,6 +30069,199 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
       @Override
       public Download set(String parameterName, Object value) {
         return (Download) super.set(parameterName, value);
+      }
+    }
+    /**
+     * Upload a file into a RagCorpus.
+     *
+     * Create a request for the method "media.upload".
+     *
+     * This request holds the parameters needed by the aiplatform server.  After setting any optional
+     * parameters, call the {@link Upload#execute()} method to invoke the remote operation.
+     *
+     * @param parent Required. The name of the RagCorpus resource into which to upload the file. Format:
+     *        `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
+     * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileRequest}
+     * @return the request
+     */
+    public Upload upload(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileRequest content) throws java.io.IOException {
+      Upload result = new Upload(parent, content);
+      initialize(result);
+      return result;
+    }
+
+    /**
+     * Upload a file into a RagCorpus.
+     *
+     * Create a request for the method "media.upload".
+     *
+     * This request holds the parameters needed by the the aiplatform server.  After setting any
+     * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
+     *
+     * <p>
+     * This method should be used for uploading media content.
+     * </p>
+     *
+     * @param parent Required. The name of the RagCorpus resource into which to upload the file. Format:
+     *        `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
+     * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileRequest} media metadata or {@code null} if none
+     * @param mediaContent The media HTTP content.
+     * @return the request
+     * @throws java.io.IOException if the initialization of the request fails
+     */
+    public Upload upload(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileRequest content, com.google.api.client.http.AbstractInputStreamContent mediaContent) throws java.io.IOException {
+      Upload result = new Upload(parent, content, mediaContent);
+      initialize(result);
+      return result;
+    }
+
+    public class Upload extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileResponse> {
+
+      private static final String REST_PATH = "v1beta1/{+parent}/ragFiles:upload";
+
+      private final java.util.regex.Pattern PARENT_PATTERN =
+          java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/ragCorpora/[^/]+$");
+
+      /**
+       * Upload a file into a RagCorpus.
+       *
+       * Create a request for the method "media.upload".
+       *
+       * This request holds the parameters needed by the the aiplatform server.  After setting any
+       * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
+       * <p> {@link
+       * Upload#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+       * be called to initialize this instance immediately after invoking the constructor. </p>
+       *
+       * @param parent Required. The name of the RagCorpus resource into which to upload the file. Format:
+     *        `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
+       * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileRequest}
+       * @since 1.13
+       */
+      protected Upload(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileRequest content) {
+        super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileResponse.class);
+        this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+        if (!getSuppressPatternChecks()) {
+          com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+              "Parameter parent must conform to the pattern " +
+              "^projects/[^/]+/locations/[^/]+/ragCorpora/[^/]+$");
+        }
+      }
+
+      /**
+       * Upload a file into a RagCorpus.
+       *
+       * Create a request for the method "media.upload".
+       *
+       * This request holds the parameters needed by the the aiplatform server.  After setting any
+       * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
+       * <p> {@link
+       * Upload#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+       * be called to initialize this instance immediately after invoking the constructor. </p>
+       *
+       * <p>
+       * This constructor should be used for uploading media content.
+       * </p>
+       *
+       * @param parent Required. The name of the RagCorpus resource into which to upload the file. Format:
+     *        `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
+       * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileRequest} media metadata or {@code null} if none
+       * @param mediaContent The media HTTP content.
+       * @since 1.13
+       */
+      protected Upload(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileRequest content, com.google.api.client.http.AbstractInputStreamContent mediaContent) {
+        super(Aiplatform.this, "POST", "/upload/" + getServicePath() + REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadRagFileResponse.class);
+        this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+        com.google.api.client.util.Preconditions.checkNotNull(mediaContent, "Required parameter mediaContent must be specified.");
+        initializeMediaUpload(mediaContent);
+      }
+
+      @Override
+      public Upload set$Xgafv(java.lang.String $Xgafv) {
+        return (Upload) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public Upload setAccessToken(java.lang.String accessToken) {
+        return (Upload) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public Upload setAlt(java.lang.String alt) {
+        return (Upload) super.setAlt(alt);
+      }
+
+      @Override
+      public Upload setCallback(java.lang.String callback) {
+        return (Upload) super.setCallback(callback);
+      }
+
+      @Override
+      public Upload setFields(java.lang.String fields) {
+        return (Upload) super.setFields(fields);
+      }
+
+      @Override
+      public Upload setKey(java.lang.String key) {
+        return (Upload) super.setKey(key);
+      }
+
+      @Override
+      public Upload setOauthToken(java.lang.String oauthToken) {
+        return (Upload) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public Upload setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (Upload) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public Upload setQuotaUser(java.lang.String quotaUser) {
+        return (Upload) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public Upload setUploadType(java.lang.String uploadType) {
+        return (Upload) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public Upload setUploadProtocol(java.lang.String uploadProtocol) {
+        return (Upload) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /**
+       * Required. The name of the RagCorpus resource into which to upload the file. Format:
+       * `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
+       */
+      @com.google.api.client.util.Key
+      private java.lang.String parent;
+
+      /** Required. The name of the RagCorpus resource into which to upload the file. Format:
+     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
+       */
+      public java.lang.String getParent() {
+        return parent;
+      }
+
+      /**
+       * Required. The name of the RagCorpus resource into which to upload the file. Format:
+       * `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
+       */
+      public Upload setParent(java.lang.String parent) {
+        if (!getSuppressPatternChecks()) {
+          com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+              "Parameter parent must conform to the pattern " +
+              "^projects/[^/]+/locations/[^/]+/ragCorpora/[^/]+$");
+        }
+        this.parent = parent;
+        return this;
+      }
+
+      @Override
+      public Upload set(String parameterName, Object value) {
+        return (Upload) super.set(parameterName, value);
       }
     }
 
@@ -54195,6 +54398,1266 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         }
 
         /**
+         * An accessor for creating requests from the Interactions collection.
+         *
+         * <p>The typical use is:</p>
+         * <pre>
+         *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+         *   {@code Aiplatform.Interactions.List request = aiplatform.interactions().list(parameters ...)}
+         * </pre>
+         *
+         * @return the resource collection
+         */
+        public Interactions interactions() {
+          return new Interactions();
+        }
+
+        /**
+         * The "interactions" collection of methods.
+         */
+        public class Interactions {
+
+          /**
+           * Deletes an interaction.
+           *
+           * Create a request for the method "interactions.delete".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the interaction to delete. Format: interactions/{interaction}
+           * @return the request
+           */
+          public Delete delete(java.lang.String name) throws java.io.IOException {
+            Delete result = new Delete(name);
+            initialize(result);
+            return result;
+          }
+
+          public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GenaiVertexV1beta1DeleteInteractionResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+name}";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+
+            /**
+             * Deletes an interaction.
+             *
+             * Create a request for the method "interactions.delete".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the interaction to delete. Format: interactions/{interaction}
+             * @since 1.13
+             */
+            protected Delete(java.lang.String name) {
+              super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GenaiVertexV1beta1DeleteInteractionResponse.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+              }
+            }
+
+            @Override
+            public Delete set$Xgafv(java.lang.String $Xgafv) {
+              return (Delete) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Delete setAccessToken(java.lang.String accessToken) {
+              return (Delete) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Delete setAlt(java.lang.String alt) {
+              return (Delete) super.setAlt(alt);
+            }
+
+            @Override
+            public Delete setCallback(java.lang.String callback) {
+              return (Delete) super.setCallback(callback);
+            }
+
+            @Override
+            public Delete setFields(java.lang.String fields) {
+              return (Delete) super.setFields(fields);
+            }
+
+            @Override
+            public Delete setKey(java.lang.String key) {
+              return (Delete) super.setKey(key);
+            }
+
+            @Override
+            public Delete setOauthToken(java.lang.String oauthToken) {
+              return (Delete) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Delete) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Delete setQuotaUser(java.lang.String quotaUser) {
+              return (Delete) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Delete setUploadType(java.lang.String uploadType) {
+              return (Delete) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Delete) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the interaction to delete. Format: interactions/{interaction}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the interaction to delete. Format: interactions/{interaction}
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the interaction to delete. Format: interactions/{interaction}
+             */
+            public Delete setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public Delete set(String parameterName, Object value) {
+              return (Delete) super.set(parameterName, value);
+            }
+          }
+
+          /**
+           * An accessor for creating requests from the Artifacts collection.
+           *
+           * <p>The typical use is:</p>
+           * <pre>
+           *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+           *   {@code Aiplatform.Artifacts.List request = aiplatform.artifacts().list(parameters ...)}
+           * </pre>
+           *
+           * @return the resource collection
+           */
+          public Artifacts artifacts() {
+            return new Artifacts();
+          }
+
+          /**
+           * The "artifacts" collection of methods.
+           */
+          public class Artifacts {
+
+            /**
+             * Adds a file, folder or site stored in Google Drive, OneDrive, SharePoint or another third-party
+             * store as an artifact. The service persists `link_json_metadata` to Cloud Storage as a JSON
+             * metadata reference (a `.link.json` file), and links it to a parent resource: a task, named by
+             * `task`, or a collaborative project, named by `collaborative_project`. This method is idempotent
+             * with respect to the linked entity, identified by `link_json_metadata.provider` and
+             * `link_json_metadata.source_artifact_id`, or `link_json_metadata.uri` when `source_artifact_id` is
+             * unset: adding an entity that the parent already has does not add another artifact, and returns
+             * the same `artifact_id`.
+             *
+             * Create a request for the method "artifacts.add".
+             *
+             * This request holds the parameters needed by the aiplatform server.  After setting any optional
+             * parameters, call the {@link Add#execute()} method to invoke the remote operation.
+             *
+             * @param task Optional. The task to link the file to. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) Exactly one of `task` and `collaborative_project` must be set.
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AddArtifactRequest}
+             * @return the request
+             */
+            public Add add(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AddArtifactRequest content) throws java.io.IOException {
+              Add result = new Add(task, content);
+              initialize(result);
+              return result;
+            }
+
+            public class Add extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AddArtifactResponse> {
+
+              private static final String REST_PATH = "v1beta1/{+task}/artifacts:add";
+
+              private final java.util.regex.Pattern TASK_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+
+              /**
+               * Adds a file, folder or site stored in Google Drive, OneDrive, SharePoint or another third-party
+               * store as an artifact. The service persists `link_json_metadata` to Cloud Storage as a JSON
+               * metadata reference (a `.link.json` file), and links it to a parent resource: a task, named by
+               * `task`, or a collaborative project, named by `collaborative_project`. This method is idempotent
+               * with respect to the linked entity, identified by `link_json_metadata.provider` and
+               * `link_json_metadata.source_artifact_id`, or `link_json_metadata.uri` when `source_artifact_id`
+               * is unset: adding an entity that the parent already has does not add another artifact, and
+               * returns the same `artifact_id`.
+               *
+               * Create a request for the method "artifacts.add".
+               *
+               * This request holds the parameters needed by the the aiplatform server.  After setting any
+               * optional parameters, call the {@link Add#execute()} method to invoke the remote operation. <p>
+               * {@link Add#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+               * must be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param task Optional. The task to link the file to. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) Exactly one of `task` and `collaborative_project` must be set.
+               * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AddArtifactRequest}
+               * @since 1.13
+               */
+              protected Add(java.lang.String task, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AddArtifactRequest content) {
+                super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AddArtifactResponse.class);
+                this.task = com.google.api.client.util.Preconditions.checkNotNull(task, "Required parameter task must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                      "Parameter task must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+              }
+
+              @Override
+              public Add set$Xgafv(java.lang.String $Xgafv) {
+                return (Add) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public Add setAccessToken(java.lang.String accessToken) {
+                return (Add) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public Add setAlt(java.lang.String alt) {
+                return (Add) super.setAlt(alt);
+              }
+
+              @Override
+              public Add setCallback(java.lang.String callback) {
+                return (Add) super.setCallback(callback);
+              }
+
+              @Override
+              public Add setFields(java.lang.String fields) {
+                return (Add) super.setFields(fields);
+              }
+
+              @Override
+              public Add setKey(java.lang.String key) {
+                return (Add) super.setKey(key);
+              }
+
+              @Override
+              public Add setOauthToken(java.lang.String oauthToken) {
+                return (Add) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public Add setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (Add) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public Add setQuotaUser(java.lang.String quotaUser) {
+                return (Add) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public Add setUploadType(java.lang.String uploadType) {
+                return (Add) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public Add setUploadProtocol(java.lang.String uploadProtocol) {
+                return (Add) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Optional. The task to link the file to. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) Exactly one of `task` and `collaborative_project` must
+               * be set.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String task;
+
+              /** Optional. The task to link the file to. Format:
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID) Exactly one of `task` and `collaborative_project` must be set.
+               */
+              public java.lang.String getTask() {
+                return task;
+              }
+
+              /**
+               * Optional. The task to link the file to. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) Exactly one of `task` and `collaborative_project` must
+               * be set.
+               */
+              public Add setTask(java.lang.String task) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(TASK_PATTERN.matcher(task).matches(),
+                      "Parameter task must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+                this.task = task;
+                return this;
+              }
+
+              @Override
+              public Add set(String parameterName, Object value) {
+                return (Add) super.set(parameterName, value);
+              }
+            }
+            /**
+             * Lists the files and directories in a task's workspace. By default only the immediate children of
+             * `path` are returned; set `recursive` to descend into subdirectories. Entries that match `filter`
+             * are returned in breadth-first order. While the task's sandbox is running, paths it writes locally
+             * are read from the sandbox so the listing reflects files not yet synced to storage; otherwise they
+             * are read from storage. Which one served a request is not visible to the caller.
+             *
+             * Create a request for the method "artifacts.list".
+             *
+             * This request holds the parameters needed by the aiplatform server.  After setting any optional
+             * parameters, call the {@link List#execute()} method to invoke the remote operation.
+             *
+             * @param parent Required. The task or collaborative project whose workspace to list. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
+             *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+             * @return the request
+             */
+            public List list(java.lang.String parent) throws java.io.IOException {
+              List result = new List(parent);
+              initialize(result);
+              return result;
+            }
+
+            public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ListWorkspaceArtifactsResponse> {
+
+              private static final String REST_PATH = "v1beta1/{+parent}/artifacts";
+
+              private final java.util.regex.Pattern PARENT_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+
+              /**
+               * Lists the files and directories in a task's workspace. By default only the immediate children
+               * of `path` are returned; set `recursive` to descend into subdirectories. Entries that match
+               * `filter` are returned in breadth-first order. While the task's sandbox is running, paths it
+               * writes locally are read from the sandbox so the listing reflects files not yet synced to
+               * storage; otherwise they are read from storage. Which one served a request is not visible to the
+               * caller.
+               *
+               * Create a request for the method "artifacts.list".
+               *
+               * This request holds the parameters needed by the the aiplatform server.  After setting any
+               * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+               * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+               * must be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param parent Required. The task or collaborative project whose workspace to list. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
+             *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * @since 1.13
+               */
+              protected List(java.lang.String parent) {
+                super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ListWorkspaceArtifactsResponse.class);
+                this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+              }
+
+              @Override
+              public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+                return super.executeUsingHead();
+              }
+
+              @Override
+              public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+                return super.buildHttpRequestUsingHead();
+              }
+
+              @Override
+              public List set$Xgafv(java.lang.String $Xgafv) {
+                return (List) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public List setAccessToken(java.lang.String accessToken) {
+                return (List) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public List setAlt(java.lang.String alt) {
+                return (List) super.setAlt(alt);
+              }
+
+              @Override
+              public List setCallback(java.lang.String callback) {
+                return (List) super.setCallback(callback);
+              }
+
+              @Override
+              public List setFields(java.lang.String fields) {
+                return (List) super.setFields(fields);
+              }
+
+              @Override
+              public List setKey(java.lang.String key) {
+                return (List) super.setKey(key);
+              }
+
+              @Override
+              public List setOauthToken(java.lang.String oauthToken) {
+                return (List) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (List) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public List setQuotaUser(java.lang.String quotaUser) {
+                return (List) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public List setUploadType(java.lang.String uploadType) {
+                return (List) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public List setUploadProtocol(java.lang.String uploadProtocol) {
+                return (List) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The task or collaborative project whose workspace to list. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String parent;
+
+              /** Required. The task or collaborative project whose workspace to list. Format:
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID) or
+             projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+               */
+              public java.lang.String getParent() {
+                return parent;
+              }
+
+              /**
+               * Required. The task or collaborative project whose workspace to list. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
+               */
+              public List setParent(java.lang.String parent) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+                this.parent = parent;
+                return this;
+              }
+
+              /**
+               * Optional. An AIP-160 filter expression that entries must match, e.g. `type = FILE
+               * AND mime_type = "image"`. Empty matches every entry. Supported fields: * `type` --
+               * `FILE` or `DIRECTORY` (see `TaskArtifactFile.Type`), case-sensitive. * `mime_type`
+               * -- a media type in double quotes, e.g. `"text/csv"`. `*` is a wildcard, so
+               * `"image"` matches every image type. Directories have an empty `mime_type`.
+               * Comparisons use `=` or `!=` and combine with `AND`, `OR`, `NOT` (or `-`) and
+               * parentheses. A filter that is not valid AIP-160, or that uses another field or
+               * operator, is rejected with `INVALID_ARGUMENT`. The filter selects which entries are
+               * returned, not which directories are walked: with `recursive`, `type = FILE` still
+               * returns the files in subdirectories.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String filter;
+
+              /** Optional. An AIP-160 filter expression that entries must match, e.g. `type = FILE AND mime_type =
+             "image"`. Empty matches every entry. Supported fields: * `type` -- `FILE` or `DIRECTORY` (see
+             `TaskArtifactFile.Type`), case-sensitive. * `mime_type` -- a media type in double quotes, e.g.
+             `"text/csv"`. `*` is a wildcard, so `"image"` matches every image type. Directories have an empty
+             `mime_type`. Comparisons use `=` or `!=` and combine with `AND`, `OR`, `NOT` (or `-`) and
+             parentheses. A filter that is not valid AIP-160, or that uses another field or operator, is
+             rejected with `INVALID_ARGUMENT`. The filter selects which entries are returned, not which
+             directories are walked: with `recursive`, `type = FILE` still returns the files in subdirectories.
+               */
+              public java.lang.String getFilter() {
+                return filter;
+              }
+
+              /**
+               * Optional. An AIP-160 filter expression that entries must match, e.g. `type = FILE
+               * AND mime_type = "image"`. Empty matches every entry. Supported fields: * `type` --
+               * `FILE` or `DIRECTORY` (see `TaskArtifactFile.Type`), case-sensitive. * `mime_type`
+               * -- a media type in double quotes, e.g. `"text/csv"`. `*` is a wildcard, so
+               * `"image"` matches every image type. Directories have an empty `mime_type`.
+               * Comparisons use `=` or `!=` and combine with `AND`, `OR`, `NOT` (or `-`) and
+               * parentheses. A filter that is not valid AIP-160, or that uses another field or
+               * operator, is rejected with `INVALID_ARGUMENT`. The filter selects which entries are
+               * returned, not which directories are walked: with `recursive`, `type = FILE` still
+               * returns the files in subdirectories.
+               */
+              public List setFilter(java.lang.String filter) {
+                this.filter = filter;
+                return this;
+              }
+
+              /**
+               * Optional. If `true`, also lists hidden entries, as `ls -a` does: files and
+               * directories whose own name starts with `.`, such as `/workspace/.mcp_apps`. With
+               * `recursive`, hidden directories are then descended into like any other. If `false`
+               * (the default), hidden entries are omitted and, with `recursive`, hidden directories
+               * are not descended into. A hidden directory named by `path` itself, e.g.
+               * `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted.
+               * Hidden directories hold the agent runtime's own state, e.g. `/workspace/.gemini/`
+               * (tool outputs, generated artifacts), which can be large. Prefer naming the hidden
+               * directory you need in `path` over a `recursive` listing of `/workspace` with
+               * `include_hidden`. `deliverables/manifest.json` is never listed, whatever this field
+               * says: the link files beside it already list what it names.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.Boolean includeHidden;
+
+              /** Optional. If `true`, also lists hidden entries, as `ls -a` does: files and directories whose own
+             name starts with `.`, such as `/workspace/.mcp_apps`. With `recursive`, hidden directories are then
+             descended into like any other. If `false` (the default), hidden entries are omitted and, with
+             `recursive`, hidden directories are not descended into. A hidden directory named by `path` itself,
+             e.g. `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted. Hidden
+             directories hold the agent runtime's own state, e.g. `/workspace/.gemini/` (tool outputs, generated
+             artifacts), which can be large. Prefer naming the hidden directory you need in `path` over a
+             `recursive` listing of `/workspace` with `include_hidden`. `deliverables/manifest.json` is never
+             listed, whatever this field says: the link files beside it already list what it names.
+               */
+              public java.lang.Boolean getIncludeHidden() {
+                return includeHidden;
+              }
+
+              /**
+               * Optional. If `true`, also lists hidden entries, as `ls -a` does: files and
+               * directories whose own name starts with `.`, such as `/workspace/.mcp_apps`. With
+               * `recursive`, hidden directories are then descended into like any other. If `false`
+               * (the default), hidden entries are omitted and, with `recursive`, hidden directories
+               * are not descended into. A hidden directory named by `path` itself, e.g.
+               * `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted.
+               * Hidden directories hold the agent runtime's own state, e.g. `/workspace/.gemini/`
+               * (tool outputs, generated artifacts), which can be large. Prefer naming the hidden
+               * directory you need in `path` over a `recursive` listing of `/workspace` with
+               * `include_hidden`. `deliverables/manifest.json` is never listed, whatever this field
+               * says: the link files beside it already list what it names.
+               */
+              public List setIncludeHidden(java.lang.Boolean includeHidden) {
+                this.includeHidden = includeHidden;
+                return this;
+              }
+
+              /**
+               * Optional. The maximum number of entries to return. The service may return fewer
+               * than this value, including none on a page that is not the last. If unspecified or
+               * 0, at most 100 are returned. The maximum is 1000; values above 1000 are coerced to
+               * 1000. A negative value is rejected with `INVALID_ARGUMENT`.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.Integer pageSize;
+
+              /** Optional. The maximum number of entries to return. The service may return fewer than this value,
+             including none on a page that is not the last. If unspecified or 0, at most 100 are returned. The
+             maximum is 1000; values above 1000 are coerced to 1000. A negative value is rejected with
+             `INVALID_ARGUMENT`.
+               */
+              public java.lang.Integer getPageSize() {
+                return pageSize;
+              }
+
+              /**
+               * Optional. The maximum number of entries to return. The service may return fewer
+               * than this value, including none on a page that is not the last. If unspecified or
+               * 0, at most 100 are returned. The maximum is 1000; values above 1000 are coerced to
+               * 1000. A negative value is rejected with `INVALID_ARGUMENT`.
+               */
+              public List setPageSize(java.lang.Integer pageSize) {
+                this.pageSize = pageSize;
+                return this;
+              }
+
+              /**
+               * Optional. A page token, received from a previous ListWorkspaceArtifacts call.
+               * Provide this to retrieve the subsequent page. When paginating, all other fields of
+               * the request except `page_size` must match the call that provided the page token.
+               * The workspace is live: the agent can write between pages, so a paged listing is not
+               * a snapshot. An entry added during the walk may or may not appear, and one removed
+               * may still be listed and then fail to download.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String pageToken;
+
+              /** Optional. A page token, received from a previous ListWorkspaceArtifacts call. Provide this to
+             retrieve the subsequent page. When paginating, all other fields of the request except `page_size`
+             must match the call that provided the page token. The workspace is live: the agent can write
+             between pages, so a paged listing is not a snapshot. An entry added during the walk may or may not
+             appear, and one removed may still be listed and then fail to download.
+               */
+              public java.lang.String getPageToken() {
+                return pageToken;
+              }
+
+              /**
+               * Optional. A page token, received from a previous ListWorkspaceArtifacts call.
+               * Provide this to retrieve the subsequent page. When paginating, all other fields of
+               * the request except `page_size` must match the call that provided the page token.
+               * The workspace is live: the agent can write between pages, so a paged listing is not
+               * a snapshot. An entry added during the walk may or may not appear, and one removed
+               * may still be listed and then fail to download.
+               */
+              public List setPageToken(java.lang.String pageToken) {
+                this.pageToken = pageToken;
+                return this;
+              }
+
+              /**
+               * Optional. Absolute path of the directory to list, e.g. `/workspace/userdata`. Must
+               * be `/workspace` or under it, at most 1024 characters, and not contain a `..`
+               * segment. Defaults to `/workspace`.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String path;
+
+              /** Optional. Absolute path of the directory to list, e.g. `/workspace/userdata`. Must be `/workspace`
+             or under it, at most 1024 characters, and not contain a `..` segment. Defaults to `/workspace`.
+               */
+              public java.lang.String getPath() {
+                return path;
+              }
+
+              /**
+               * Optional. Absolute path of the directory to list, e.g. `/workspace/userdata`. Must
+               * be `/workspace` or under it, at most 1024 characters, and not contain a `..`
+               * segment. Defaults to `/workspace`.
+               */
+              public List setPath(java.lang.String path) {
+                this.path = path;
+                return this;
+              }
+
+              /** Optional. If `true`, descends into subdirectories. Results are breadth-first. */
+              @com.google.api.client.util.Key
+              private java.lang.Boolean recursive;
+
+              /** Optional. If `true`, descends into subdirectories. Results are breadth-first.
+               */
+              public java.lang.Boolean getRecursive() {
+                return recursive;
+              }
+
+              /** Optional. If `true`, descends into subdirectories. Results are breadth-first. */
+              public List setRecursive(java.lang.Boolean recursive) {
+                this.recursive = recursive;
+                return this;
+              }
+
+              @Override
+              public List set(String parameterName, Object value) {
+                return (List) super.set(parameterName, value);
+              }
+            }
+            /**
+             * Moves a file, including a `.link.json` link, from `path` in a task's workspace to
+             * `destination_path` in `destination_parent`'s workspace.
+             *
+             * Create a request for the method "artifacts.move".
+             *
+             * This request holds the parameters needed by the aiplatform server.  After setting any optional
+             * parameters, call the {@link Move#execute()} method to invoke the remote operation.
+             *
+             * @param parent Required. The task whose workspace holds the file. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID)
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1MoveArtifactRequest}
+             * @return the request
+             */
+            public Move move(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1MoveArtifactRequest content) throws java.io.IOException {
+              Move result = new Move(parent, content);
+              initialize(result);
+              return result;
+            }
+
+            public class Move extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1MoveArtifactResponse> {
+
+              private static final String REST_PATH = "v1beta1/{+parent}/artifacts:move";
+
+              private final java.util.regex.Pattern PARENT_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+
+              /**
+               * Moves a file, including a `.link.json` link, from `path` in a task's workspace to
+               * `destination_path` in `destination_parent`'s workspace.
+               *
+               * Create a request for the method "artifacts.move".
+               *
+               * This request holds the parameters needed by the the aiplatform server.  After setting any
+               * optional parameters, call the {@link Move#execute()} method to invoke the remote operation. <p>
+               * {@link Move#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+               * must be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param parent Required. The task whose workspace holds the file. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID)
+               * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1MoveArtifactRequest}
+               * @since 1.13
+               */
+              protected Move(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1MoveArtifactRequest content) {
+                super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1MoveArtifactResponse.class);
+                this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+              }
+
+              @Override
+              public Move set$Xgafv(java.lang.String $Xgafv) {
+                return (Move) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public Move setAccessToken(java.lang.String accessToken) {
+                return (Move) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public Move setAlt(java.lang.String alt) {
+                return (Move) super.setAlt(alt);
+              }
+
+              @Override
+              public Move setCallback(java.lang.String callback) {
+                return (Move) super.setCallback(callback);
+              }
+
+              @Override
+              public Move setFields(java.lang.String fields) {
+                return (Move) super.setFields(fields);
+              }
+
+              @Override
+              public Move setKey(java.lang.String key) {
+                return (Move) super.setKey(key);
+              }
+
+              @Override
+              public Move setOauthToken(java.lang.String oauthToken) {
+                return (Move) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public Move setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (Move) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public Move setQuotaUser(java.lang.String quotaUser) {
+                return (Move) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public Move setUploadType(java.lang.String uploadType) {
+                return (Move) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public Move setUploadProtocol(java.lang.String uploadProtocol) {
+                return (Move) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The task whose workspace holds the file. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID)
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String parent;
+
+              /** Required. The task whose workspace holds the file. Format:
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID)
+               */
+              public java.lang.String getParent() {
+                return parent;
+              }
+
+              /**
+               * Required. The task whose workspace holds the file. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID)
+               */
+              public Move setParent(java.lang.String parent) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+                this.parent = parent;
+                return this;
+              }
+
+              @Override
+              public Move set(String parameterName, Object value) {
+                return (Move) super.set(parameterName, value);
+              }
+            }
+            /**
+             * Returns a file converted for a preview, such as a PDF of a .pptx. A server-streaming RPC. The
+             * response body is the converted file's bytes, with its media type as the `Content-Type`. The
+             * server converts the file as it is stored now, on every call, and stores nothing. A PDF asked for
+             * as a PDF is returned as stored. Fails with `INVALID_ARGUMENT` or `FAILED_PRECONDITION` when the
+             * file cannot be converted (an unsupported format, too large, or unreadable), with
+             * `DEADLINE_EXCEEDED` when the conversion takes too long, and with `UNAVAILABLE` when conversion is
+             * busy or not available; the last two may succeed on a retry.
+             *
+             * Create a request for the method "artifacts.preview".
+             *
+             * This request holds the parameters needed by the aiplatform server.  After setting any optional
+             * parameters, call the {@link Preview#execute()} method to invoke the remote operation.
+             *
+             * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
+             *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+             * @return the request
+             */
+            public Preview preview(java.lang.String parent) throws java.io.IOException {
+              Preview result = new Preview(parent);
+              initialize(result);
+              return result;
+            }
+
+            public class Preview extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleApiHttpBody> {
+
+              private static final String REST_PATH = "v1beta1/{+parent}/artifacts:preview";
+
+              private final java.util.regex.Pattern PARENT_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+
+              /**
+               * Returns a file converted for a preview, such as a PDF of a .pptx. A server-streaming RPC. The
+               * response body is the converted file's bytes, with its media type as the `Content-Type`. The
+               * server converts the file as it is stored now, on every call, and stores nothing. A PDF asked
+               * for as a PDF is returned as stored. Fails with `INVALID_ARGUMENT` or `FAILED_PRECONDITION` when
+               * the file cannot be converted (an unsupported format, too large, or unreadable), with
+               * `DEADLINE_EXCEEDED` when the conversion takes too long, and with `UNAVAILABLE` when conversion
+               * is busy or not available; the last two may succeed on a retry.
+               *
+               * Create a request for the method "artifacts.preview".
+               *
+               * This request holds the parameters needed by the the aiplatform server.  After setting any
+               * optional parameters, call the {@link Preview#execute()} method to invoke the remote operation.
+               * <p> {@link
+               * Preview#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+               * be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
+             *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * @since 1.13
+               */
+              protected Preview(java.lang.String parent) {
+                super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleApiHttpBody.class);
+                this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+              }
+
+              @Override
+              public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+                return super.executeUsingHead();
+              }
+
+              @Override
+              public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+                return super.buildHttpRequestUsingHead();
+              }
+
+              @Override
+              public Preview set$Xgafv(java.lang.String $Xgafv) {
+                return (Preview) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public Preview setAccessToken(java.lang.String accessToken) {
+                return (Preview) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public Preview setAlt(java.lang.String alt) {
+                return (Preview) super.setAlt(alt);
+              }
+
+              @Override
+              public Preview setCallback(java.lang.String callback) {
+                return (Preview) super.setCallback(callback);
+              }
+
+              @Override
+              public Preview setFields(java.lang.String fields) {
+                return (Preview) super.setFields(fields);
+              }
+
+              @Override
+              public Preview setKey(java.lang.String key) {
+                return (Preview) super.setKey(key);
+              }
+
+              @Override
+              public Preview setOauthToken(java.lang.String oauthToken) {
+                return (Preview) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public Preview setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (Preview) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public Preview setQuotaUser(java.lang.String quotaUser) {
+                return (Preview) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public Preview setUploadType(java.lang.String uploadType) {
+                return (Preview) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public Preview setUploadProtocol(java.lang.String uploadProtocol) {
+                return (Preview) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The task or collaborative project whose workspace holds the file. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String parent;
+
+              /** Required. The task or collaborative project whose workspace holds the file. Format:
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID) or
+             projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+               */
+              public java.lang.String getParent() {
+                return parent;
+              }
+
+              /**
+               * Required. The task or collaborative project whose workspace holds the file. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
+               */
+              public Preview setParent(java.lang.String parent) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+                this.parent = parent;
+                return this;
+              }
+
+              /**
+               * Required. The media type to convert the file to: * `application/pdf`: the file as a
+               * PDF, e.g. of a .docx, .pptx or .xlsx. * `application/json`: a spreadsheet, e.g. a
+               * .xlsx or .csv, as JSON describing its sheets and cells, from which a client draws
+               * the workbook as a grid.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String outputMimeType;
+
+              /** Required. The media type to convert the file to: * `application/pdf`: the file as a PDF, e.g. of a
+             .docx, .pptx or .xlsx. * `application/json`: a spreadsheet, e.g. a .xlsx or .csv, as JSON
+             describing its sheets and cells, from which a client draws the workbook as a grid.
+               */
+              public java.lang.String getOutputMimeType() {
+                return outputMimeType;
+              }
+
+              /**
+               * Required. The media type to convert the file to: * `application/pdf`: the file as a
+               * PDF, e.g. of a .docx, .pptx or .xlsx. * `application/json`: a spreadsheet, e.g. a
+               * .xlsx or .csv, as JSON describing its sheets and cells, from which a client draws
+               * the workbook as a grid.
+               */
+              public Preview setOutputMimeType(java.lang.String outputMimeType) {
+                this.outputMimeType = outputMimeType;
+                return this;
+              }
+
+              /**
+               * Required. Absolute path of a file in the task's workspace, e.g.
+               * `/workspace/report.pptx`, or, for a collaborative project, under
+               * `/workspace/project`, e.g. `/workspace/project/report.pptx`. Must be under
+               * `/workspace`, at most 1024 characters, and not contain a `..` segment. Accepts
+               * `TaskArtifactFile.path` as-is.
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String path;
+
+              /** Required. Absolute path of a file in the task's workspace, e.g. `/workspace/report.pptx`, or, for a
+             collaborative project, under `/workspace/project`, e.g. `/workspace/project/report.pptx`. Must be
+             under `/workspace`, at most 1024 characters, and not contain a `..` segment. Accepts
+             `TaskArtifactFile.path` as-is.
+               */
+              public java.lang.String getPath() {
+                return path;
+              }
+
+              /**
+               * Required. Absolute path of a file in the task's workspace, e.g.
+               * `/workspace/report.pptx`, or, for a collaborative project, under
+               * `/workspace/project`, e.g. `/workspace/project/report.pptx`. Must be under
+               * `/workspace`, at most 1024 characters, and not contain a `..` segment. Accepts
+               * `TaskArtifactFile.path` as-is.
+               */
+              public Preview setPath(java.lang.String path) {
+                this.path = path;
+                return this;
+              }
+
+              @Override
+              public Preview set(String parameterName, Object value) {
+                return (Preview) super.set(parameterName, value);
+              }
+            }
+            /**
+             * Deletes a file from a task's workspace. `path` must be an absolute path to a file in the task's
+             * workspace, under `/workspace/`, e.g. `/workspace/userdata/input.csv`. A path outside
+             * `/workspace/`, including a relative path, or a path with a `..` segment fails with
+             * `INVALID_ARGUMENT`. A directory path, or a task in a terminal state, fails with
+             * `FAILED_PRECONDITION`. A missing file fails with `NOT_FOUND` unless `allow_missing` is `true`, in
+             * which case the call succeeds and changes nothing.
+             *
+             * Create a request for the method "artifacts.remove".
+             *
+             * This request holds the parameters needed by the aiplatform server.  After setting any optional
+             * parameters, call the {@link Remove#execute()} method to invoke the remote operation.
+             *
+             * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
+             *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest}
+             * @return the request
+             */
+            public Remove remove(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest content) throws java.io.IOException {
+              Remove result = new Remove(parent, content);
+              initialize(result);
+              return result;
+            }
+
+            public class Remove extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactResponse> {
+
+              private static final String REST_PATH = "v1beta1/{+parent}/artifacts:remove";
+
+              private final java.util.regex.Pattern PARENT_PATTERN =
+                  java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+
+              /**
+               * Deletes a file from a task's workspace. `path` must be an absolute path to a file in the task's
+               * workspace, under `/workspace/`, e.g. `/workspace/userdata/input.csv`. A path outside
+               * `/workspace/`, including a relative path, or a path with a `..` segment fails with
+               * `INVALID_ARGUMENT`. A directory path, or a task in a terminal state, fails with
+               * `FAILED_PRECONDITION`. A missing file fails with `NOT_FOUND` unless `allow_missing` is `true`,
+               * in which case the call succeeds and changes nothing.
+               *
+               * Create a request for the method "artifacts.remove".
+               *
+               * This request holds the parameters needed by the the aiplatform server.  After setting any
+               * optional parameters, call the {@link Remove#execute()} method to invoke the remote operation.
+               * <p> {@link
+               * Remove#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+               * be called to initialize this instance immediately after invoking the constructor. </p>
+               *
+               * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
+             *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest}
+               * @since 1.13
+               */
+              protected Remove(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest content) {
+                super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactResponse.class);
+                this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+              }
+
+              @Override
+              public Remove set$Xgafv(java.lang.String $Xgafv) {
+                return (Remove) super.set$Xgafv($Xgafv);
+              }
+
+              @Override
+              public Remove setAccessToken(java.lang.String accessToken) {
+                return (Remove) super.setAccessToken(accessToken);
+              }
+
+              @Override
+              public Remove setAlt(java.lang.String alt) {
+                return (Remove) super.setAlt(alt);
+              }
+
+              @Override
+              public Remove setCallback(java.lang.String callback) {
+                return (Remove) super.setCallback(callback);
+              }
+
+              @Override
+              public Remove setFields(java.lang.String fields) {
+                return (Remove) super.setFields(fields);
+              }
+
+              @Override
+              public Remove setKey(java.lang.String key) {
+                return (Remove) super.setKey(key);
+              }
+
+              @Override
+              public Remove setOauthToken(java.lang.String oauthToken) {
+                return (Remove) super.setOauthToken(oauthToken);
+              }
+
+              @Override
+              public Remove setPrettyPrint(java.lang.Boolean prettyPrint) {
+                return (Remove) super.setPrettyPrint(prettyPrint);
+              }
+
+              @Override
+              public Remove setQuotaUser(java.lang.String quotaUser) {
+                return (Remove) super.setQuotaUser(quotaUser);
+              }
+
+              @Override
+              public Remove setUploadType(java.lang.String uploadType) {
+                return (Remove) super.setUploadType(uploadType);
+              }
+
+              @Override
+              public Remove setUploadProtocol(java.lang.String uploadProtocol) {
+                return (Remove) super.setUploadProtocol(uploadProtocol);
+              }
+
+              /**
+               * Required. The task or collaborative project whose workspace holds the file. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
+               */
+              @com.google.api.client.util.Key
+              private java.lang.String parent;
+
+              /** Required. The task or collaborative project whose workspace holds the file. Format:
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID) or
+             projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
+               */
+              public java.lang.String getParent() {
+                return parent;
+              }
+
+              /**
+               * Required. The task or collaborative project whose workspace holds the file. Format:
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
+               */
+              public Remove setParent(java.lang.String parent) {
+                if (!getSuppressPatternChecks()) {
+                  com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                      "Parameter parent must conform to the pattern " +
+                      "^projects/[^/]+/locations/[^/]+/agents/[^/]+/interactions/[^/]+$");
+                }
+                this.parent = parent;
+                return this;
+              }
+
+              @Override
+              public Remove set(String parameterName, Object value) {
+                return (Remove) super.set(parameterName, value);
+              }
+            }
+
+          }
+        }
+        /**
          * An accessor for creating requests from the Operations collection.
          *
          * <p>The typical use is:</p>
@@ -55784,6 +57247,45 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
               return this;
             }
 
+            /** Optional. Role of the user in the task for this input. */
+            @com.google.api.client.util.Key("userContext.role")
+            private java.lang.String userContextRole;
+
+            /** Optional. Role of the user in the task for this input.
+             */
+            public java.lang.String getUserContextRole() {
+              return userContextRole;
+            }
+
+            /** Optional. Role of the user in the task for this input. */
+            public Create setUserContextRole(java.lang.String userContextRole) {
+              this.userContextRole = userContextRole;
+              return this;
+            }
+
+            /**
+             * Optional. Originating application surface where this input was produced (distinct
+             * from `channel`, which controls reply tone).
+             */
+            @com.google.api.client.util.Key("userContext.surface")
+            private java.lang.String userContextSurface;
+
+            /** Optional. Originating application surface where this input was produced (distinct from `channel`,
+           which controls reply tone).
+             */
+            public java.lang.String getUserContextSurface() {
+              return userContextSurface;
+            }
+
+            /**
+             * Optional. Originating application surface where this input was produced (distinct
+             * from `channel`, which controls reply tone).
+             */
+            public Create setUserContextSurface(java.lang.String userContextSurface) {
+              this.userContextSurface = userContextSurface;
+              return this;
+            }
+
             /**
              * Optional. The user's IANA time zone name, e.g. "America/Los_Angeles". The agent uses
              * it to interpret and present dates and times, e.g. to resolve "tomorrow morning".
@@ -55804,6 +57306,22 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              */
             public Create setUserContextTimeZone(java.lang.String userContextTimeZone) {
               this.userContextTimeZone = userContextTimeZone;
+              return this;
+            }
+
+            /** Optional. Obfuscated Gaia ID of the user who produced this input. */
+            @com.google.api.client.util.Key("userContext.userId")
+            private java.lang.String userContextUserId;
+
+            /** Optional. Obfuscated Gaia ID of the user who produced this input.
+             */
+            public java.lang.String getUserContextUserId() {
+              return userContextUserId;
+            }
+
+            /** Optional. Obfuscated Gaia ID of the user who produced this input. */
+            public Create setUserContextUserId(java.lang.String userContextUserId) {
+              this.userContextUserId = userContextUserId;
               return this;
             }
 
@@ -56165,7 +57683,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * parameters, call the {@link Download#execute()} method to invoke the remote operation.
            *
            * @param name Required. The task or collaborative project to download from. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
            * @return the request
            */
@@ -56199,7 +57719,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * must be called to initialize this instance immediately after invoking the constructor. </p>
              *
              * @param name Required. The task or collaborative project to download from. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @since 1.13
              */
@@ -56304,14 +57826,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project to download from. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             @com.google.api.client.util.Key
             private java.lang.String name;
 
             /** Required. The task or collaborative project to download from. Format:
-           projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+           the same ID) or
            projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public java.lang.String getName() {
@@ -56320,7 +57846,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project to download from. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public Download setName(java.lang.String name) {
@@ -59205,7 +60733,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * parameters, call the {@link Upload#execute()} method to invoke the remote operation.
            *
            * @param name Required. The task or collaborative project to upload to. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
            * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadArtifactRequest}
            * @return the request
@@ -59232,7 +60762,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * </p>
            *
            * @param name Required. The task or collaborative project to upload to. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
            * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadArtifactRequest} media metadata or {@code null} if none
            * @param mediaContent The media HTTP content.
@@ -59267,7 +60799,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * be called to initialize this instance immediately after invoking the constructor. </p>
              *
              * @param name Required. The task or collaborative project to upload to. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadArtifactRequest}
              * @since 1.13
@@ -59301,7 +60835,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * </p>
              *
              * @param name Required. The task or collaborative project to upload to. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1UploadArtifactRequest} media metadata or {@code null} if none
              * @param mediaContent The media HTTP content.
@@ -59371,14 +60907,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project to upload to. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             @com.google.api.client.util.Key
             private java.lang.String name;
 
             /** Required. The task or collaborative project to upload to. Format:
-           projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+           the same ID) or
            projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public java.lang.String getName() {
@@ -59387,7 +60927,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project to upload to. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public Upload setName(java.lang.String name) {
@@ -59626,8 +61168,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * parameters, call the {@link Add#execute()} method to invoke the remote operation.
              *
              * @param task Optional. The task to link the file to. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} Exactly one of `task`
-             *        and `collaborative_project` must be set.
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) Exactly one of `task` and `collaborative_project` must be set.
              * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AddArtifactRequest}
              * @return the request
              */
@@ -59662,8 +61205,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                * must be called to initialize this instance immediately after invoking the constructor. </p>
                *
                * @param task Optional. The task to link the file to. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} Exactly one of `task`
-             *        and `collaborative_project` must be set.
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) Exactly one of `task` and `collaborative_project` must be set.
                * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1AddArtifactRequest}
                * @since 1.13
                */
@@ -59734,15 +61278,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Optional. The task to link the file to. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} Exactly one of
-               * `task` and `collaborative_project` must be set.
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) Exactly one of `task` and `collaborative_project` must
+               * be set.
                */
               @com.google.api.client.util.Key
               private java.lang.String task;
 
               /** Optional. The task to link the file to. Format:
-             projects/{project}/locations/{location}/agents/{agent}/tasks/{task} Exactly one of `task` and
-             `collaborative_project` must be set.
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID) Exactly one of `task` and `collaborative_project` must be set.
                */
               public java.lang.String getTask() {
                 return task;
@@ -59750,8 +61297,10 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Optional. The task to link the file to. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} Exactly one of
-               * `task` and `collaborative_project` must be set.
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) Exactly one of `task` and `collaborative_project` must
+               * be set.
                */
               public Add setTask(java.lang.String task) {
                 if (!getSuppressPatternChecks()) {
@@ -59781,7 +61330,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * parameters, call the {@link List#execute()} method to invoke the remote operation.
              *
              * @param parent Required. The task or collaborative project whose workspace to list. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
              *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @return the request
              */
@@ -59814,7 +61365,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                * must be called to initialize this instance immediately after invoking the constructor. </p>
                *
                * @param parent Required. The task or collaborative project whose workspace to list. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
              *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
                * @since 1.13
                */
@@ -59895,14 +61448,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Required. The task or collaborative project whose workspace to list. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{pr
-               * oject}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
                */
               @com.google.api.client.util.Key
               private java.lang.String parent;
 
               /** Required. The task or collaborative project whose workspace to list. Format:
-             projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID) or
              projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
                */
               public java.lang.String getParent() {
@@ -59911,8 +61468,10 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Required. The task or collaborative project whose workspace to list. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{pr
-               * oject}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
                */
               public List setParent(java.lang.String parent) {
                 if (!getSuppressPatternChecks()) {
@@ -60136,7 +61695,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * parameters, call the {@link Move#execute()} method to invoke the remote operation.
              *
              * @param parent Required. The task whose workspace holds the file. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID)
              * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1MoveArtifactRequest}
              * @return the request
              */
@@ -60165,7 +61726,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                * must be called to initialize this instance immediately after invoking the constructor. </p>
                *
                * @param parent Required. The task whose workspace holds the file. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID)
                * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1MoveArtifactRequest}
                * @since 1.13
                */
@@ -60236,13 +61799,17 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Required. The task whose workspace holds the file. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID)
                */
               @com.google.api.client.util.Key
               private java.lang.String parent;
 
               /** Required. The task whose workspace holds the file. Format:
-             projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID)
                */
               public java.lang.String getParent() {
                 return parent;
@@ -60250,7 +61817,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Required. The task whose workspace holds the file. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID)
                */
               public Move setParent(java.lang.String parent) {
                 if (!getSuppressPatternChecks()) {
@@ -60282,7 +61851,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * parameters, call the {@link Preview#execute()} method to invoke the remote operation.
              *
              * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
              *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @return the request
              */
@@ -60317,7 +61888,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                * be called to initialize this instance immediately after invoking the constructor. </p>
                *
                * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
              *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
                * @since 1.13
                */
@@ -60398,14 +61971,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Required. The task or collaborative project whose workspace holds the file. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{pr
-               * oject}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
                */
               @com.google.api.client.util.Key
               private java.lang.String parent;
 
               /** Required. The task or collaborative project whose workspace holds the file. Format:
-             projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID) or
              projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
                */
               public java.lang.String getParent() {
@@ -60414,8 +61991,10 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Required. The task or collaborative project whose workspace holds the file. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{pr
-               * oject}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
                */
               public Preview setParent(java.lang.String parent) {
                 if (!getSuppressPatternChecks()) {
@@ -60505,7 +62084,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * parameters, call the {@link Remove#execute()} method to invoke the remote operation.
              *
              * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
              *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest}
              * @return the request
@@ -60540,7 +62121,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                * be called to initialize this instance immediately after invoking the constructor. </p>
                *
                * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
-             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+             *        task with the same ID) or
              *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
                * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest}
                * @since 1.13
@@ -60612,14 +62195,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Required. The task or collaborative project whose workspace holds the file. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{pr
-               * oject}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
                */
               @com.google.api.client.util.Key
               private java.lang.String parent;
 
               /** Required. The task or collaborative project whose workspace holds the file. Format:
-             projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+             the same ID) or
              projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
                */
               public java.lang.String getParent() {
@@ -60628,8 +62215,10 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
               /**
                * Required. The task or collaborative project whose workspace holds the file. Format:
-               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{pr
-               * oject}/locations/{location}/collaborativeProjects/{collaborative_project}
+               * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+               * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+               * (the task with the same ID) or projects/{project}/locations/{location}/collaborativ
+               * eProjects/{collaborative_project}
                */
               public Remove setParent(java.lang.String parent) {
                 if (!getSuppressPatternChecks()) {
@@ -61495,6 +63084,616 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           }
 
         }
+      }
+      /**
+       * An accessor for creating requests from the Backtests collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+       *   {@code Aiplatform.Backtests.List request = aiplatform.backtests().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public Backtests backtests() {
+        return new Backtests();
+      }
+
+      /**
+       * The "backtests" collection of methods.
+       */
+      public class Backtests {
+
+        /**
+         * Creates a Backtest: evaluates one detector against a chosen set of historical sessions. The
+         * target is a single detector (an inline config, or a saved detector at a chosen or its latest
+         * revision); the session selector is capped at 25.
+         *
+         * Create a request for the method "backtests.create".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the Location to create the Backtest in. Format:
+         *        `projects/{project}/locations/{location}`
+         * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1Backtest}
+         * @return the request
+         */
+        public Create create(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1Backtest content) throws java.io.IOException {
+          Create result = new Create(parent, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Create extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+          private static final String REST_PATH = "v1beta1/{+parent}/backtests";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Creates a Backtest: evaluates one detector against a chosen set of historical sessions. The
+           * target is a single detector (an inline config, or a saved detector at a chosen or its latest
+           * revision); the session selector is capped at 25.
+           *
+           * Create a request for the method "backtests.create".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the Location to create the Backtest in. Format:
+         *        `projects/{project}/locations/{location}`
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1Backtest}
+           * @since 1.13
+           */
+          protected Create(java.lang.String parent, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1Backtest content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Create set$Xgafv(java.lang.String $Xgafv) {
+            return (Create) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Create setAccessToken(java.lang.String accessToken) {
+            return (Create) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Create setAlt(java.lang.String alt) {
+            return (Create) super.setAlt(alt);
+          }
+
+          @Override
+          public Create setCallback(java.lang.String callback) {
+            return (Create) super.setCallback(callback);
+          }
+
+          @Override
+          public Create setFields(java.lang.String fields) {
+            return (Create) super.setFields(fields);
+          }
+
+          @Override
+          public Create setKey(java.lang.String key) {
+            return (Create) super.setKey(key);
+          }
+
+          @Override
+          public Create setOauthToken(java.lang.String oauthToken) {
+            return (Create) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Create) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Create setQuotaUser(java.lang.String quotaUser) {
+            return (Create) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Create setUploadType(java.lang.String uploadType) {
+            return (Create) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Create setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Create) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the Location to create the Backtest in. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the Location to create the Backtest in. Format:
+         `projects/{project}/locations/{location}`
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the Location to create the Backtest in. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          public Create setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. The ID to use for the Backtest, which becomes the final component of its
+           * resource name. Must match `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If omitted, the server
+           * generates one.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String backtestId;
+
+          /** Optional. The ID to use for the Backtest, which becomes the final component of its resource name.
+         Must match `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If omitted, the server generates one.
+           */
+          public java.lang.String getBacktestId() {
+            return backtestId;
+          }
+
+          /**
+           * Optional. The ID to use for the Backtest, which becomes the final component of its
+           * resource name. Must match `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If omitted, the server
+           * generates one.
+           */
+          public Create setBacktestId(java.lang.String backtestId) {
+            this.backtestId = backtestId;
+            return this;
+          }
+
+          @Override
+          public Create set(String parameterName, Object value) {
+            return (Create) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Gets the details of a specific Backtest, including its per-session results.
+         *
+         * Create a request for the method "backtests.get".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the Backtest resource. Format:
+         *        `projects/{project}/locations/{location}/backtests/{backtest}`
+         * @return the request
+         */
+        public Get get(java.lang.String name) throws java.io.IOException {
+          Get result = new Get(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1Backtest> {
+
+          private static final String REST_PATH = "v1beta1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/backtests/[^/]+$");
+
+          /**
+           * Gets the details of a specific Backtest, including its per-session results.
+           *
+           * Create a request for the method "backtests.get".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+           * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the Backtest resource. Format:
+         *        `projects/{project}/locations/{location}/backtests/{backtest}`
+           * @since 1.13
+           */
+          protected Get(java.lang.String name) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1Backtest.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/backtests/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public Get set$Xgafv(java.lang.String $Xgafv) {
+            return (Get) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Get setAccessToken(java.lang.String accessToken) {
+            return (Get) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Get setAlt(java.lang.String alt) {
+            return (Get) super.setAlt(alt);
+          }
+
+          @Override
+          public Get setCallback(java.lang.String callback) {
+            return (Get) super.setCallback(callback);
+          }
+
+          @Override
+          public Get setFields(java.lang.String fields) {
+            return (Get) super.setFields(fields);
+          }
+
+          @Override
+          public Get setKey(java.lang.String key) {
+            return (Get) super.setKey(key);
+          }
+
+          @Override
+          public Get setOauthToken(java.lang.String oauthToken) {
+            return (Get) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Get) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Get setQuotaUser(java.lang.String quotaUser) {
+            return (Get) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Get setUploadType(java.lang.String uploadType) {
+            return (Get) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Get setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Get) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the Backtest resource. Format:
+           * `projects/{project}/locations/{location}/backtests/{backtest}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the Backtest resource. Format:
+         `projects/{project}/locations/{location}/backtests/{backtest}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the Backtest resource. Format:
+           * `projects/{project}/locations/{location}/backtests/{backtest}`
+           */
+          public Get setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/backtests/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          /**
+           * Optional. The resource view to control which fields are returned. Defaults to
+           * `BACKTEST_VIEW_FULL`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String view;
+
+          /** Optional. The resource view to control which fields are returned. Defaults to `BACKTEST_VIEW_FULL`.
+           */
+          public java.lang.String getView() {
+            return view;
+          }
+
+          /**
+           * Optional. The resource view to control which fields are returned. Defaults to
+           * `BACKTEST_VIEW_FULL`.
+           */
+          public Get setView(java.lang.String view) {
+            this.view = view;
+            return this;
+          }
+
+          @Override
+          public Get set(String parameterName, Object value) {
+            return (Get) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Lists Backtests in a Location. The per-session `backtest_results.session_results` are omitted by
+         * default in the list response; use the FULL view to return them, or call GetBacktest for a run's
+         * per-session results.
+         *
+         * Create a request for the method "backtests.list".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the Location to list Backtests from. Format:
+         *        `projects/{project}/locations/{location}`
+         * @return the request
+         */
+        public List list(java.lang.String parent) throws java.io.IOException {
+          List result = new List(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ListBacktestsResponse> {
+
+          private static final String REST_PATH = "v1beta1/{+parent}/backtests";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Lists Backtests in a Location. The per-session `backtest_results.session_results` are omitted
+           * by default in the list response; use the FULL view to return them, or call GetBacktest for a
+           * run's per-session results.
+           *
+           * Create a request for the method "backtests.list".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+           * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the Location to list Backtests from. Format:
+         *        `projects/{project}/locations/{location}`
+           * @since 1.13
+           */
+          protected List(java.lang.String parent) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ListBacktestsResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public List set$Xgafv(java.lang.String $Xgafv) {
+            return (List) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public List setAccessToken(java.lang.String accessToken) {
+            return (List) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public List setAlt(java.lang.String alt) {
+            return (List) super.setAlt(alt);
+          }
+
+          @Override
+          public List setCallback(java.lang.String callback) {
+            return (List) super.setCallback(callback);
+          }
+
+          @Override
+          public List setFields(java.lang.String fields) {
+            return (List) super.setFields(fields);
+          }
+
+          @Override
+          public List setKey(java.lang.String key) {
+            return (List) super.setKey(key);
+          }
+
+          @Override
+          public List setOauthToken(java.lang.String oauthToken) {
+            return (List) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (List) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public List setQuotaUser(java.lang.String quotaUser) {
+            return (List) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public List setUploadType(java.lang.String uploadType) {
+            return (List) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public List setUploadProtocol(java.lang.String uploadProtocol) {
+            return (List) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the Location to list Backtests from. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the Location to list Backtests from. Format:
+         `projects/{project}/locations/{location}`
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the Location to list Backtests from. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          public List setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. Filter expression. Supports a single equality on `detector` (saved-detector
+           * runs); inline-config runs have no detector identity. If empty, lists every run in the
+           * location.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String filter;
+
+          /** Optional. Filter expression. Supports a single equality on `detector` (saved-detector runs);
+         inline-config runs have no detector identity. If empty, lists every run in the location.
+           */
+          public java.lang.String getFilter() {
+            return filter;
+          }
+
+          /**
+           * Optional. Filter expression. Supports a single equality on `detector` (saved-detector
+           * runs); inline-config runs have no detector identity. If empty, lists every run in the
+           * location.
+           */
+          public List setFilter(java.lang.String filter) {
+            this.filter = filter;
+            return this;
+          }
+
+          /**
+           * Optional. The maximum number of Backtests to return. The maximum value is 100; values
+           * above 100 will be coerced to 100. If unspecified, at most 10 Backtests will be
+           * returned.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. The maximum number of Backtests to return. The maximum value is 100; values above 100
+         will be coerced to 100. If unspecified, at most 10 Backtests will be returned.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /**
+           * Optional. The maximum number of Backtests to return. The maximum value is 100; values
+           * above 100 will be coerced to 100. If unspecified, at most 10 Backtests will be
+           * returned.
+           */
+          public List setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListBacktests` call. Provide this to
+           * retrieve the subsequent page. When paginating, all other parameters provided to
+           * `ListBacktests` must match the call that provided the page token.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. A page token, received from a previous `ListBacktests` call. Provide this to retrieve the
+         subsequent page. When paginating, all other parameters provided to `ListBacktests` must match the
+         call that provided the page token.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListBacktests` call. Provide this to
+           * retrieve the subsequent page. When paginating, all other parameters provided to
+           * `ListBacktests` must match the call that provided the page token.
+           */
+          public List setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          /**
+           * Optional. The resource view to control which fields are returned. Defaults to
+           * `BACKTEST_VIEW_BASIC`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String view;
+
+          /** Optional. The resource view to control which fields are returned. Defaults to
+         `BACKTEST_VIEW_BASIC`.
+           */
+          public java.lang.String getView() {
+            return view;
+          }
+
+          /**
+           * Optional. The resource view to control which fields are returned. Defaults to
+           * `BACKTEST_VIEW_BASIC`.
+           */
+          public List setView(java.lang.String view) {
+            this.view = view;
+            return this;
+          }
+
+          @Override
+          public List set(String parameterName, Object value) {
+            return (List) super.set(parameterName, value);
+          }
+        }
+
       }
       /**
        * An accessor for creating requests from the BatchPredictionJobs collection.
@@ -64587,7 +66786,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * parameters, call the {@link List#execute()} method to invoke the remote operation.
            *
            * @param parent Required. The task or collaborative project whose workspace to list. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
            * @return the request
            */
@@ -64620,7 +66821,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * must be called to initialize this instance immediately after invoking the constructor. </p>
              *
              * @param parent Required. The task or collaborative project whose workspace to list. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @since 1.13
              */
@@ -64701,14 +66904,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project whose workspace to list. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             @com.google.api.client.util.Key
             private java.lang.String parent;
 
             /** Required. The task or collaborative project whose workspace to list. Format:
-           projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+           the same ID) or
            projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public java.lang.String getParent() {
@@ -64717,7 +66924,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project whose workspace to list. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public List setParent(java.lang.String parent) {
@@ -64947,7 +67156,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * parameters, call the {@link Preview#execute()} method to invoke the remote operation.
            *
            * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
            * @return the request
            */
@@ -64982,7 +67193,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * be called to initialize this instance immediately after invoking the constructor. </p>
              *
              * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @since 1.13
              */
@@ -65063,14 +67276,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project whose workspace holds the file. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             @com.google.api.client.util.Key
             private java.lang.String parent;
 
             /** Required. The task or collaborative project whose workspace holds the file. Format:
-           projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+           the same ID) or
            projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public java.lang.String getParent() {
@@ -65079,7 +67296,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project whose workspace holds the file. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public Preview setParent(java.lang.String parent) {
@@ -65170,7 +67389,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * parameters, call the {@link Remove#execute()} method to invoke the remote operation.
            *
            * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
            * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest}
            * @return the request
@@ -65205,7 +67426,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * be called to initialize this instance immediately after invoking the constructor. </p>
              *
              * @param parent Required. The task or collaborative project whose workspace holds the file. Format:
-           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           *        projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the
+           *        task with the same ID) or
            *        projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest}
              * @since 1.13
@@ -65277,14 +67500,18 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project whose workspace holds the file. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             @com.google.api.client.util.Key
             private java.lang.String parent;
 
             /** Required. The task or collaborative project whose workspace holds the file. Format:
-           projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+           projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task with
+           the same ID) or
            projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public java.lang.String getParent() {
@@ -65293,7 +67520,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
 
             /**
              * Required. The task or collaborative project whose workspace holds the file. Format:
-             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+             * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction}
+             * (the task with the same ID) or
              * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
              */
             public Remove setParent(java.lang.String parent) {
@@ -172532,6 +174761,161 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         public class Files {
 
           /**
+           * Uploads a file that can be referenced by ID from subsequent Claude model requests.
+           *
+           * Create a request for the method "files.create".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           *
+           * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
+           * @param publishersId
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest}
+           * @return the request
+           */
+          public Create create(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest content) throws java.io.IOException {
+            Create result = new Create(parent, publishersId, content);
+            initialize(result);
+            return result;
+          }
+
+          public class Create extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ClaudeFile> {
+
+            private static final String REST_PATH = "v1beta1/{+parent}/publishers/{publishersId}/files";
+
+            private final java.util.regex.Pattern PARENT_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+            /**
+             * Uploads a file that can be referenced by ID from subsequent Claude model requests.
+             *
+             * Create a request for the method "files.create".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
+             * <p> {@link
+             * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+             * be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
+             * @param publishersId
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest}
+             * @since 1.13
+             */
+            protected Create(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ClaudeFile.class);
+              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+$");
+              }
+              this.publishersId = com.google.api.client.util.Preconditions.checkNotNull(publishersId, "Required parameter publishersId must be specified.");
+            }
+
+            @Override
+            public Create set$Xgafv(java.lang.String $Xgafv) {
+              return (Create) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public Create setAccessToken(java.lang.String accessToken) {
+              return (Create) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public Create setAlt(java.lang.String alt) {
+              return (Create) super.setAlt(alt);
+            }
+
+            @Override
+            public Create setCallback(java.lang.String callback) {
+              return (Create) super.setCallback(callback);
+            }
+
+            @Override
+            public Create setFields(java.lang.String fields) {
+              return (Create) super.setFields(fields);
+            }
+
+            @Override
+            public Create setKey(java.lang.String key) {
+              return (Create) super.setKey(key);
+            }
+
+            @Override
+            public Create setOauthToken(java.lang.String oauthToken) {
+              return (Create) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (Create) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public Create setQuotaUser(java.lang.String quotaUser) {
+              return (Create) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public Create setUploadType(java.lang.String uploadType) {
+              return (Create) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public Create setUploadProtocol(java.lang.String uploadProtocol) {
+              return (Create) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The location to create the file under. Format:
+             * `projects/{project}/locations/{location}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String parent;
+
+            /** Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
+             */
+            public java.lang.String getParent() {
+              return parent;
+            }
+
+            /**
+             * Required. The location to create the file under. Format:
+             * `projects/{project}/locations/{location}`
+             */
+            public Create setParent(java.lang.String parent) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                    "Parameter parent must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+$");
+              }
+              this.parent = parent;
+              return this;
+            }
+
+            @com.google.api.client.util.Key
+            private java.lang.String publishersId;
+
+            /**
+
+             */
+            public java.lang.String getPublishersId() {
+              return publishersId;
+            }
+
+            public Create setPublishersId(java.lang.String publishersId) {
+              this.publishersId = publishersId;
+              return this;
+            }
+
+            @Override
+            public Create set(String parameterName, Object value) {
+              return (Create) super.set(parameterName, value);
+            }
+          }
+          /**
            * Deletes the given file. Returns the deleted file's ID rather than an empty body. See
            * `DeleteFileResponse`.
            *
@@ -173204,213 +175588,6 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
               return (List) super.set(parameterName, value);
             }
           }
-          /**
-           * Uploads a file that can be referenced by ID from subsequent Claude model requests.
-           *
-           * Create a request for the method "files.upload".
-           *
-           * This request holds the parameters needed by the aiplatform server.  After setting any optional
-           * parameters, call the {@link Upload#execute()} method to invoke the remote operation.
-           *
-           * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
-           * @param publishersId
-           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest}
-           * @return the request
-           */
-          public Upload upload(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest content) throws java.io.IOException {
-            Upload result = new Upload(parent, publishersId, content);
-            initialize(result);
-            return result;
-          }
-
-          /**
-           * Uploads a file that can be referenced by ID from subsequent Claude model requests.
-           *
-           * Create a request for the method "files.upload".
-           *
-           * This request holds the parameters needed by the the aiplatform server.  After setting any
-           * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
-           *
-           * <p>
-           * This method should be used for uploading media content.
-           * </p>
-           *
-           * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`@param publishersId
-           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest} media metadata or {@code null} if none
-           * @param mediaContent The media HTTP content.
-           * @return the request
-           * @throws java.io.IOException if the initialization of the request fails
-           */
-          public Upload upload(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest content, com.google.api.client.http.AbstractInputStreamContent mediaContent) throws java.io.IOException {
-            Upload result = new Upload(parent, publishersId, content, mediaContent);
-            initialize(result);
-            return result;
-          }
-
-          public class Upload extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ClaudeFile> {
-
-            private static final String REST_PATH = "v1beta1/{+parent}/publishers/{publishersId}/files";
-
-            private final java.util.regex.Pattern PARENT_PATTERN =
-                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
-
-            /**
-             * Uploads a file that can be referenced by ID from subsequent Claude model requests.
-             *
-             * Create a request for the method "files.upload".
-             *
-             * This request holds the parameters needed by the the aiplatform server.  After setting any
-             * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
-             * <p> {@link
-             * Upload#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
-             * be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
-             * @param publishersId
-             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest}
-             * @since 1.13
-             */
-            protected Upload(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest content) {
-              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ClaudeFile.class);
-              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+$");
-              }
-              this.publishersId = com.google.api.client.util.Preconditions.checkNotNull(publishersId, "Required parameter publishersId must be specified.");
-            }
-
-            /**
-             * Uploads a file that can be referenced by ID from subsequent Claude model requests.
-             *
-             * Create a request for the method "files.upload".
-             *
-             * This request holds the parameters needed by the the aiplatform server.  After setting any
-             * optional parameters, call the {@link Upload#execute()} method to invoke the remote operation.
-             * <p> {@link
-             * Upload#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
-             * be called to initialize this instance immediately after invoking the constructor. </p>
-             *
-             * <p>
-             * This constructor should be used for uploading media content.
-             * </p>
-             *
-             * @param parent Required. The location to create the file under. Format: `projects/{project}/locations/{location}`@param publishersId
-             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest} media metadata or {@code null} if none
-             * @param mediaContent The media HTTP content.
-             * @since 1.13
-             */
-            protected Upload(java.lang.String parent, java.lang.String publishersId, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CreateFileRequest content, com.google.api.client.http.AbstractInputStreamContent mediaContent) {
-              super(Aiplatform.this, "POST", "/upload/" + getServicePath() + REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1ClaudeFile.class);
-              this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
-              this.publishersId = com.google.api.client.util.Preconditions.checkNotNull(publishersId, "Required parameter publishersId must be specified.");
-              com.google.api.client.util.Preconditions.checkNotNull(mediaContent, "Required parameter mediaContent must be specified.");
-              initializeMediaUpload(mediaContent);
-            }
-
-            @Override
-            public Upload set$Xgafv(java.lang.String $Xgafv) {
-              return (Upload) super.set$Xgafv($Xgafv);
-            }
-
-            @Override
-            public Upload setAccessToken(java.lang.String accessToken) {
-              return (Upload) super.setAccessToken(accessToken);
-            }
-
-            @Override
-            public Upload setAlt(java.lang.String alt) {
-              return (Upload) super.setAlt(alt);
-            }
-
-            @Override
-            public Upload setCallback(java.lang.String callback) {
-              return (Upload) super.setCallback(callback);
-            }
-
-            @Override
-            public Upload setFields(java.lang.String fields) {
-              return (Upload) super.setFields(fields);
-            }
-
-            @Override
-            public Upload setKey(java.lang.String key) {
-              return (Upload) super.setKey(key);
-            }
-
-            @Override
-            public Upload setOauthToken(java.lang.String oauthToken) {
-              return (Upload) super.setOauthToken(oauthToken);
-            }
-
-            @Override
-            public Upload setPrettyPrint(java.lang.Boolean prettyPrint) {
-              return (Upload) super.setPrettyPrint(prettyPrint);
-            }
-
-            @Override
-            public Upload setQuotaUser(java.lang.String quotaUser) {
-              return (Upload) super.setQuotaUser(quotaUser);
-            }
-
-            @Override
-            public Upload setUploadType(java.lang.String uploadType) {
-              return (Upload) super.setUploadType(uploadType);
-            }
-
-            @Override
-            public Upload setUploadProtocol(java.lang.String uploadProtocol) {
-              return (Upload) super.setUploadProtocol(uploadProtocol);
-            }
-
-            /**
-             * Required. The location to create the file under. Format:
-             * `projects/{project}/locations/{location}`
-             */
-            @com.google.api.client.util.Key
-            private java.lang.String parent;
-
-            /** Required. The location to create the file under. Format: `projects/{project}/locations/{location}`
-             */
-            public java.lang.String getParent() {
-              return parent;
-            }
-
-            /**
-             * Required. The location to create the file under. Format:
-             * `projects/{project}/locations/{location}`
-             */
-            public Upload setParent(java.lang.String parent) {
-              if (!getSuppressPatternChecks()) {
-                com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
-                    "Parameter parent must conform to the pattern " +
-                    "^projects/[^/]+/locations/[^/]+$");
-              }
-              this.parent = parent;
-              return this;
-            }
-
-            @com.google.api.client.util.Key
-            private java.lang.String publishersId;
-
-            /**
-
-             */
-            public java.lang.String getPublishersId() {
-              return publishersId;
-            }
-
-            public Upload setPublishersId(java.lang.String publishersId) {
-              this.publishersId = publishersId;
-              return this;
-            }
-
-            @Override
-            public Upload set(String parameterName, Object value) {
-              return (Upload) super.set(parameterName, value);
-            }
-          }
 
         }
         /**
@@ -173846,6 +176023,151 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             @Override
             public CountTokens set(String parameterName, Object value) {
               return (CountTokens) super.set(parameterName, value);
+            }
+          }
+          /**
+           * Detects AI-generated content and C2PA Content Credentials in media inputs.
+           *
+           * Create a request for the method "models.detectContent".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link DetectContent#execute()} method to invoke the remote operation.
+           *
+           * @param model Required. The name of the publisher model requested to serve the prediction. Format:
+           *        `projects/{project}/locations/{location}/publishers/models` or
+           *        `projects/{project}/locations/{location}/publishers/models@{version}`
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1DetectContentRequest}
+           * @return the request
+           */
+          public DetectContent detectContent(java.lang.String model, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1DetectContentRequest content) throws java.io.IOException {
+            DetectContent result = new DetectContent(model, content);
+            initialize(result);
+            return result;
+          }
+
+          public class DetectContent extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1DetectContentResponse> {
+
+            private static final String REST_PATH = "v1beta1/{+model}:detectContent";
+
+            private final java.util.regex.Pattern MODEL_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$");
+
+            /**
+             * Detects AI-generated content and C2PA Content Credentials in media inputs.
+             *
+             * Create a request for the method "models.detectContent".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link DetectContent#execute()} method to invoke the remote
+             * operation. <p> {@link DetectContent#initialize(com.google.api.client.googleapis.services.Abstra
+             * ctGoogleClientRequest)} must be called to initialize this instance immediately after invoking
+             * the constructor. </p>
+             *
+             * @param model Required. The name of the publisher model requested to serve the prediction. Format:
+           *        `projects/{project}/locations/{location}/publishers/models` or
+           *        `projects/{project}/locations/{location}/publishers/models@{version}`
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1DetectContentRequest}
+             * @since 1.13
+             */
+            protected DetectContent(java.lang.String model, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1DetectContentRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1DetectContentResponse.class);
+              this.model = com.google.api.client.util.Preconditions.checkNotNull(model, "Required parameter model must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(MODEL_PATTERN.matcher(model).matches(),
+                    "Parameter model must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$");
+              }
+            }
+
+            @Override
+            public DetectContent set$Xgafv(java.lang.String $Xgafv) {
+              return (DetectContent) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public DetectContent setAccessToken(java.lang.String accessToken) {
+              return (DetectContent) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public DetectContent setAlt(java.lang.String alt) {
+              return (DetectContent) super.setAlt(alt);
+            }
+
+            @Override
+            public DetectContent setCallback(java.lang.String callback) {
+              return (DetectContent) super.setCallback(callback);
+            }
+
+            @Override
+            public DetectContent setFields(java.lang.String fields) {
+              return (DetectContent) super.setFields(fields);
+            }
+
+            @Override
+            public DetectContent setKey(java.lang.String key) {
+              return (DetectContent) super.setKey(key);
+            }
+
+            @Override
+            public DetectContent setOauthToken(java.lang.String oauthToken) {
+              return (DetectContent) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public DetectContent setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (DetectContent) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public DetectContent setQuotaUser(java.lang.String quotaUser) {
+              return (DetectContent) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public DetectContent setUploadType(java.lang.String uploadType) {
+              return (DetectContent) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public DetectContent setUploadProtocol(java.lang.String uploadProtocol) {
+              return (DetectContent) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the publisher model requested to serve the prediction. Format:
+             * `projects/{project}/locations/{location}/publishers/models` or
+             * `projects/{project}/locations/{location}/publishers/models@{version}`
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String model;
+
+            /** Required. The name of the publisher model requested to serve the prediction. Format:
+           `projects/{project}/locations/{location}/publishers/models` or
+           `projects/{project}/locations/{location}/publishers/models@{version}`
+             */
+            public java.lang.String getModel() {
+              return model;
+            }
+
+            /**
+             * Required. The name of the publisher model requested to serve the prediction. Format:
+             * `projects/{project}/locations/{location}/publishers/models` or
+             * `projects/{project}/locations/{location}/publishers/models@{version}`
+             */
+            public DetectContent setModel(java.lang.String model) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(MODEL_PATTERN.matcher(model).matches(),
+                    "Parameter model must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$");
+              }
+              this.model = model;
+              return this;
+            }
+
+            @Override
+            public DetectContent set(String parameterName, Object value) {
+              return (DetectContent) super.set(parameterName, value);
             }
           }
           /**
@@ -211944,6 +214266,37 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           }
 
           /**
+           * Optional. Optional. If true, the policy is saved without running the conflict check,
+           * even if it conflicts with other policies on its agent. `policy_analysis.state` is then
+           * SKIPPED, because the check didn't run. If false, the check runs when it's enabled for
+           * the project, and a conflict fails the operation. Set it after an operation failed with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean ignoreConflicts;
+
+          /** Optional. Optional. If true, the policy is saved without running the conflict check, even if it
+         conflicts with other policies on its agent. `policy_analysis.state` is then SKIPPED, because the
+         check didn't run. If false, the check runs when it's enabled for the project, and a conflict fails
+         the operation. Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          public java.lang.Boolean getIgnoreConflicts() {
+            return ignoreConflicts;
+          }
+
+          /**
+           * Optional. Optional. If true, the policy is saved without running the conflict check,
+           * even if it conflicts with other policies on its agent. `policy_analysis.state` is then
+           * SKIPPED, because the check didn't run. If false, the check runs when it's enabled for
+           * the project, and a conflict fails the operation. Set it after an operation failed with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          public Create setIgnoreConflicts(java.lang.Boolean ignoreConflicts) {
+            this.ignoreConflicts = ignoreConflicts;
+            return this;
+          }
+
+          /**
            * Required. The ID to use for the SemanticGovernancePolicy, which will become the final
            * component of the SemanticGovernancePolicy's resource name. This value may be up to 63
            * characters, and valid characters are `[a-z0-9-]`. The first character cannot be a
@@ -212596,6 +214949,40 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                   "^projects/[^/]+/locations/[^/]+/semanticGovernancePolicies/[^/]+$");
             }
             this.name = name;
+            return this;
+          }
+
+          /**
+           * Optional. Optional. If true, the policy is updated without running the conflict check,
+           * even if the result conflicts with other policies on its agent. `policy_analysis.state`
+           * is then SKIPPED, because the check didn't run. If false, the check runs when it's
+           * enabled for the project and the update changes `natural_language_constraint`,
+           * `mcp_tools` or `agent`, and a conflict fails the operation. Set it after an operation
+           * failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean ignoreConflicts;
+
+          /** Optional. Optional. If true, the policy is updated without running the conflict check, even if the
+         result conflicts with other policies on its agent. `policy_analysis.state` is then SKIPPED, because
+         the check didn't run. If false, the check runs when it's enabled for the project and the update
+         changes `natural_language_constraint`, `mcp_tools` or `agent`, and a conflict fails the operation.
+         Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          public java.lang.Boolean getIgnoreConflicts() {
+            return ignoreConflicts;
+          }
+
+          /**
+           * Optional. Optional. If true, the policy is updated without running the conflict check,
+           * even if the result conflicts with other policies on its agent. `policy_analysis.state`
+           * is then SKIPPED, because the check didn't run. If false, the check runs when it's
+           * enabled for the project and the update changes `natural_language_constraint`,
+           * `mcp_tools` or `agent`, and a conflict fails the operation. Set it after an operation
+           * failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           */
+          public Patch setIgnoreConflicts(java.lang.Boolean ignoreConflicts) {
+            this.ignoreConflicts = ignoreConflicts;
             return this;
           }
 

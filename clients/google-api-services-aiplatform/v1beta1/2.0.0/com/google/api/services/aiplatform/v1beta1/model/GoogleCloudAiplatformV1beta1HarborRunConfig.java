@@ -51,6 +51,15 @@ public final class GoogleCloudAiplatformV1beta1HarborRunConfig extends com.googl
   private GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent codingAgent;
 
   /**
+   * Optional. Where the Harbor run writes its results. The Cloud Storage folder holds the agent
+   * trajectories in ATIF format, the Harbor run eval results, etc. Only `gcs_destination` is
+   * supported.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1OutputConfig harborOutputConfig;
+
+  /**
    * Optional. Configuration for the VM.
    * @return value or {@code null} for none
    */
@@ -81,6 +90,27 @@ public final class GoogleCloudAiplatformV1beta1HarborRunConfig extends com.googl
    */
   public GoogleCloudAiplatformV1beta1HarborRunConfig setCodingAgent(GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent codingAgent) {
     this.codingAgent = codingAgent;
+    return this;
+  }
+
+  /**
+   * Optional. Where the Harbor run writes its results. The Cloud Storage folder holds the agent
+   * trajectories in ATIF format, the Harbor run eval results, etc. Only `gcs_destination` is
+   * supported.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1OutputConfig getHarborOutputConfig() {
+    return harborOutputConfig;
+  }
+
+  /**
+   * Optional. Where the Harbor run writes its results. The Cloud Storage folder holds the agent
+   * trajectories in ATIF format, the Harbor run eval results, etc. Only `gcs_destination` is
+   * supported.
+   * @param harborOutputConfig harborOutputConfig or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1HarborRunConfig setHarborOutputConfig(GoogleCloudAiplatformV1beta1OutputConfig harborOutputConfig) {
+    this.harborOutputConfig = harborOutputConfig;
     return this;
   }
 

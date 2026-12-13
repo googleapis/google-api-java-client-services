@@ -18,9 +18,9 @@ package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
  * A set of tool references, each a tool's GCP resource name
- * (`projects/.../mcpServers|endpoints/...`) with optional fine-grained method, CLI tool and
- * resource guardrails. Wraps a repeated field so it can be used as an arm of the
- * `ContextScope.tool_scope` oneof. LINT.IfChange(tool_refs)
+ * (`projects/.../mcpServers|endpoints/...`) or a built-in tool's type, with optional fine-grained
+ * method, CLI tool and resource guardrails. Wraps a repeated field so it can be used as an arm of
+ * the `ContextScope.tool_scope` oneof.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -61,9 +61,11 @@ public final class GoogleCloudAiplatformV1beta1ToolRefs extends com.google.api.c
   }
 
   /**
-   * Optional. Tool GCP resource names. For example: * MCP server: `projects/my-
-   * project/locations/us-central1/mcpServers/jira` * Endpoint: `projects/my-project/locations/us-
-   * central1/endpoints/drive`
+   * Optional. Tool names. For example: * MCP server: `projects/my-project/locations/us-
+   * central1/mcpServers/jira` * Endpoint: `projects/my-project/locations/us-
+   * central1/endpoints/drive` * Built-in tool, by its `AgentTool.type`: `google_search`,
+   * `url_context`, `image_generation`, `video_generation`, `speech_generation` or
+   * `audio_generation`. A built-in name has an effect only in `ContextScope.tool_scope`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -123,9 +125,11 @@ public final class GoogleCloudAiplatformV1beta1ToolRefs extends com.google.api.c
   }
 
   /**
-   * Optional. Tool GCP resource names. For example: * MCP server: `projects/my-
-   * project/locations/us-central1/mcpServers/jira` * Endpoint: `projects/my-project/locations/us-
-   * central1/endpoints/drive`
+   * Optional. Tool names. For example: * MCP server: `projects/my-project/locations/us-
+   * central1/mcpServers/jira` * Endpoint: `projects/my-project/locations/us-
+   * central1/endpoints/drive` * Built-in tool, by its `AgentTool.type`: `google_search`,
+   * `url_context`, `image_generation`, `video_generation`, `speech_generation` or
+   * `audio_generation`. A built-in name has an effect only in `ContextScope.tool_scope`.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getToolNames() {
@@ -133,9 +137,11 @@ public final class GoogleCloudAiplatformV1beta1ToolRefs extends com.google.api.c
   }
 
   /**
-   * Optional. Tool GCP resource names. For example: * MCP server: `projects/my-
-   * project/locations/us-central1/mcpServers/jira` * Endpoint: `projects/my-project/locations/us-
-   * central1/endpoints/drive`
+   * Optional. Tool names. For example: * MCP server: `projects/my-project/locations/us-
+   * central1/mcpServers/jira` * Endpoint: `projects/my-project/locations/us-
+   * central1/endpoints/drive` * Built-in tool, by its `AgentTool.type`: `google_search`,
+   * `url_context`, `image_generation`, `video_generation`, `speech_generation` or
+   * `audio_generation`. A built-in name has an effect only in `ContextScope.tool_scope`.
    * @param toolNames toolNames or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ToolRefs setToolNames(java.util.List<java.lang.String> toolNames) {

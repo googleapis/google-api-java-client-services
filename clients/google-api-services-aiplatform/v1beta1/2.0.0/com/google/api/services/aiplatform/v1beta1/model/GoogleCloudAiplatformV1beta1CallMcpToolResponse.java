@@ -30,6 +30,14 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1CallMcpToolResponse extends com.google.api.client.json.GenericJson {
 
   /**
+   * Set when the tool call requires explicit user approval before running. Mutually exclusive with
+   * `result_json`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1CallMcpToolResponseApprovalNeeded approvalNeeded;
+
+  /**
    * True when the tool returned an application-level MCP tool error (`CallToolResult.isError ==
    * true`).
    * The value may be {@code null}.
@@ -39,11 +47,30 @@ public final class GoogleCloudAiplatformV1beta1CallMcpToolResponse extends com.g
 
   /**
    * The MCP JSON-RPC `result` object of `tools/call` (`CallToolResult`, which has a `content`
-   * array) as the text of a JSON object. Always set on success.
+   * array) as the text of a JSON object. Always set on success unless `approval_needed` is set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String resultJson;
+
+  /**
+   * Set when the tool call requires explicit user approval before running. Mutually exclusive with
+   * `result_json`.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1CallMcpToolResponseApprovalNeeded getApprovalNeeded() {
+    return approvalNeeded;
+  }
+
+  /**
+   * Set when the tool call requires explicit user approval before running. Mutually exclusive with
+   * `result_json`.
+   * @param approvalNeeded approvalNeeded or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1CallMcpToolResponse setApprovalNeeded(GoogleCloudAiplatformV1beta1CallMcpToolResponseApprovalNeeded approvalNeeded) {
+    this.approvalNeeded = approvalNeeded;
+    return this;
+  }
 
   /**
    * True when the tool returned an application-level MCP tool error (`CallToolResult.isError ==
@@ -66,7 +93,7 @@ public final class GoogleCloudAiplatformV1beta1CallMcpToolResponse extends com.g
 
   /**
    * The MCP JSON-RPC `result` object of `tools/call` (`CallToolResult`, which has a `content`
-   * array) as the text of a JSON object. Always set on success.
+   * array) as the text of a JSON object. Always set on success unless `approval_needed` is set.
    * @return value or {@code null} for none
    */
   public java.lang.String getResultJson() {
@@ -75,7 +102,7 @@ public final class GoogleCloudAiplatformV1beta1CallMcpToolResponse extends com.g
 
   /**
    * The MCP JSON-RPC `result` object of `tools/call` (`CallToolResult`, which has a `content`
-   * array) as the text of a JSON object. Always set on success.
+   * array) as the text of a JSON object. Always set on success unless `approval_needed` is set.
    * @param resultJson resultJson or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1CallMcpToolResponse setResultJson(java.lang.String resultJson) {

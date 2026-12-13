@@ -197,6 +197,15 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
   private java.lang.String trajectoryId;
 
   /**
+   * Output only. Non-sensitive per-turn attribution subset echoed on input-echo `step` and
+   * `step_start` events (both live streams and storage replay). Populates only `user_id`,
+   * `channel`, `surface`, and `role`; `location` and `time_zone` are stripped.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1UserContext userContext;
+
+  /**
    * The files that changed in the task's workspace , the files `TaskService.ListTaskArtifacts`
    * lists, as one tool call reported them, or changes no tool call reported. A client matches it to
    * the tool call by `call_id`. It usually follows the tool call's `tool_result`, but the order is
@@ -554,6 +563,27 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
    */
   public GoogleCloudAiplatformV1beta1TaskServerEvent setTrajectoryId(java.lang.String trajectoryId) {
     this.trajectoryId = trajectoryId;
+    return this;
+  }
+
+  /**
+   * Output only. Non-sensitive per-turn attribution subset echoed on input-echo `step` and
+   * `step_start` events (both live streams and storage replay). Populates only `user_id`,
+   * `channel`, `surface`, and `role`; `location` and `time_zone` are stripped.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1UserContext getUserContext() {
+    return userContext;
+  }
+
+  /**
+   * Output only. Non-sensitive per-turn attribution subset echoed on input-echo `step` and
+   * `step_start` events (both live streams and storage replay). Populates only `user_id`,
+   * `channel`, `surface`, and `role`; `location` and `time_zone` are stripped.
+   * @param userContext userContext or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskServerEvent setUserContext(GoogleCloudAiplatformV1beta1UserContext userContext) {
+    this.userContext = userContext;
     return this;
   }
 

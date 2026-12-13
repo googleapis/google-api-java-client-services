@@ -52,6 +52,17 @@ public final class GoogleCloudAiplatformV1beta1EmbedContentRequest extends com.g
   private GoogleCloudAiplatformV1beta1EmbedContentRequestEmbedContentConfig embedContentConfig;
 
   /**
+   * Optional. The labels with user-defined metadata for the request. They are used for billing and
+   * reporting only. Label keys and values can be no longer than 63 characters (Unicode codepoints)
+   * and can only contain lowercase letters, numeric characters, underscores, and dashes.
+   * International characters are allowed. Label values are optional. Label keys must start with a
+   * letter.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.Map<String, java.lang.String> labels;
+
+  /**
    * Required. The name of the publisher model requested to serve the prediction. Format:
    * `projects/{project}/locations/{location}/publishers/models`
    * The value may be {@code null}.
@@ -133,6 +144,31 @@ public final class GoogleCloudAiplatformV1beta1EmbedContentRequest extends com.g
    */
   public GoogleCloudAiplatformV1beta1EmbedContentRequest setEmbedContentConfig(GoogleCloudAiplatformV1beta1EmbedContentRequestEmbedContentConfig embedContentConfig) {
     this.embedContentConfig = embedContentConfig;
+    return this;
+  }
+
+  /**
+   * Optional. The labels with user-defined metadata for the request. They are used for billing and
+   * reporting only. Label keys and values can be no longer than 63 characters (Unicode codepoints)
+   * and can only contain lowercase letters, numeric characters, underscores, and dashes.
+   * International characters are allowed. Label values are optional. Label keys must start with a
+   * letter.
+   * @return value or {@code null} for none
+   */
+  public java.util.Map<String, java.lang.String> getLabels() {
+    return labels;
+  }
+
+  /**
+   * Optional. The labels with user-defined metadata for the request. They are used for billing and
+   * reporting only. Label keys and values can be no longer than 63 characters (Unicode codepoints)
+   * and can only contain lowercase letters, numeric characters, underscores, and dashes.
+   * International characters are allowed. Label values are optional. Label keys must start with a
+   * letter.
+   * @param labels labels or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1EmbedContentRequest setLabels(java.util.Map<String, java.lang.String> labels) {
+    this.labels = labels;
     return this;
   }
 

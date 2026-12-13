@@ -39,11 +39,11 @@ public final class GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent extend
   /**
    * Required. The Vertex AI model the coding agent calls. Accepts the full Vertex AI model resource
    * name of the form projects/{project}/locations/{location}/publishers/{publisher}/models/{model}
-   * The supported models include: * Publisher `google`: `gemini-4-hydrogen`, `gemini-4-carbon`,
-   * `gemini-4-argon`, and `gemini-3.8-flash`, etc. * Publisher `anthropic`: `claude-opus-5-5` and
-   * `claude-sonnet-5-5`. To use a Claude model, enable it in Model Garden for the project of the
-   * evaluation run. If the model is not supported, the evaluation run is not created. The error
-   * lists the supported models.
+   * The supported models include: * Publisher `google`: `gemini-4-hydrogen`, `gemini-4-neon`,
+   * `gemini-4-carbon`, `gemini-4-argon`, and `gemini-3.8-flash`, etc. * Publisher `anthropic`:
+   * `claude-opus-5-5` and `claude-sonnet-5-5`. To use a Claude model, enable it in Model Garden for
+   * the project of the evaluation run. If the model is not supported, the evaluation run is not
+   * created. The error lists the supported models.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -54,9 +54,10 @@ public final class GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent extend
    * not accept a thinking level, set an empty `agent_model_config`. Only
    * `thinking_config.thinking_level` is supported. The models `gemini-4-carbon`, `gemini-4-argon`,
    * `gemini-3.8-flash`, `claude-opus-5-5`, and `claude-sonnet-5-5` accept `LOW`, `MEDIUM`, and
-   * `HIGH`. The model `gemini-4-hydrogen` accepts `LOW`, `MEDIUM`, `HIGH`, and `XHIGH`. Set a level
-   * that the model accepts, or no level for a model that does not accept a level. Otherwise, the
-   * evaluation run is not created. The error lists the levels that the model accepts.
+   * `HIGH`. The models `gemini-4-hydrogen` and `gemini-4-neon` accept `LOW`, `MEDIUM`, `HIGH`, and
+   * `XHIGH`. Set a level that the model accepts, or no level for a model that does not accept a
+   * level. Otherwise, the evaluation run is not created. The error lists the levels that the model
+   * accepts.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -82,11 +83,11 @@ public final class GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent extend
   /**
    * Required. The Vertex AI model the coding agent calls. Accepts the full Vertex AI model resource
    * name of the form projects/{project}/locations/{location}/publishers/{publisher}/models/{model}
-   * The supported models include: * Publisher `google`: `gemini-4-hydrogen`, `gemini-4-carbon`,
-   * `gemini-4-argon`, and `gemini-3.8-flash`, etc. * Publisher `anthropic`: `claude-opus-5-5` and
-   * `claude-sonnet-5-5`. To use a Claude model, enable it in Model Garden for the project of the
-   * evaluation run. If the model is not supported, the evaluation run is not created. The error
-   * lists the supported models.
+   * The supported models include: * Publisher `google`: `gemini-4-hydrogen`, `gemini-4-neon`,
+   * `gemini-4-carbon`, `gemini-4-argon`, and `gemini-3.8-flash`, etc. * Publisher `anthropic`:
+   * `claude-opus-5-5` and `claude-sonnet-5-5`. To use a Claude model, enable it in Model Garden for
+   * the project of the evaluation run. If the model is not supported, the evaluation run is not
+   * created. The error lists the supported models.
    * @return value or {@code null} for none
    */
   public java.lang.String getAgentModel() {
@@ -96,11 +97,11 @@ public final class GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent extend
   /**
    * Required. The Vertex AI model the coding agent calls. Accepts the full Vertex AI model resource
    * name of the form projects/{project}/locations/{location}/publishers/{publisher}/models/{model}
-   * The supported models include: * Publisher `google`: `gemini-4-hydrogen`, `gemini-4-carbon`,
-   * `gemini-4-argon`, and `gemini-3.8-flash`, etc. * Publisher `anthropic`: `claude-opus-5-5` and
-   * `claude-sonnet-5-5`. To use a Claude model, enable it in Model Garden for the project of the
-   * evaluation run. If the model is not supported, the evaluation run is not created. The error
-   * lists the supported models.
+   * The supported models include: * Publisher `google`: `gemini-4-hydrogen`, `gemini-4-neon`,
+   * `gemini-4-carbon`, `gemini-4-argon`, and `gemini-3.8-flash`, etc. * Publisher `anthropic`:
+   * `claude-opus-5-5` and `claude-sonnet-5-5`. To use a Claude model, enable it in Model Garden for
+   * the project of the evaluation run. If the model is not supported, the evaluation run is not
+   * created. The error lists the supported models.
    * @param agentModel agentModel or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent setAgentModel(java.lang.String agentModel) {
@@ -113,9 +114,10 @@ public final class GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent extend
    * not accept a thinking level, set an empty `agent_model_config`. Only
    * `thinking_config.thinking_level` is supported. The models `gemini-4-carbon`, `gemini-4-argon`,
    * `gemini-3.8-flash`, `claude-opus-5-5`, and `claude-sonnet-5-5` accept `LOW`, `MEDIUM`, and
-   * `HIGH`. The model `gemini-4-hydrogen` accepts `LOW`, `MEDIUM`, `HIGH`, and `XHIGH`. Set a level
-   * that the model accepts, or no level for a model that does not accept a level. Otherwise, the
-   * evaluation run is not created. The error lists the levels that the model accepts.
+   * `HIGH`. The models `gemini-4-hydrogen` and `gemini-4-neon` accept `LOW`, `MEDIUM`, `HIGH`, and
+   * `XHIGH`. Set a level that the model accepts, or no level for a model that does not accept a
+   * level. Otherwise, the evaluation run is not created. The error lists the levels that the model
+   * accepts.
    * @return value or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1GenerationConfig getAgentModelConfig() {
@@ -127,9 +129,10 @@ public final class GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent extend
    * not accept a thinking level, set an empty `agent_model_config`. Only
    * `thinking_config.thinking_level` is supported. The models `gemini-4-carbon`, `gemini-4-argon`,
    * `gemini-3.8-flash`, `claude-opus-5-5`, and `claude-sonnet-5-5` accept `LOW`, `MEDIUM`, and
-   * `HIGH`. The model `gemini-4-hydrogen` accepts `LOW`, `MEDIUM`, `HIGH`, and `XHIGH`. Set a level
-   * that the model accepts, or no level for a model that does not accept a level. Otherwise, the
-   * evaluation run is not created. The error lists the levels that the model accepts.
+   * `HIGH`. The models `gemini-4-hydrogen` and `gemini-4-neon` accept `LOW`, `MEDIUM`, `HIGH`, and
+   * `XHIGH`. Set a level that the model accepts, or no level for a model that does not accept a
+   * level. Otherwise, the evaluation run is not created. The error lists the levels that the model
+   * accepts.
    * @param agentModelConfig agentModelConfig or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1HarborRunConfigCodingAgent setAgentModelConfig(GoogleCloudAiplatformV1beta1GenerationConfig agentModelConfig) {

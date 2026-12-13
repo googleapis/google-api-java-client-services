@@ -40,10 +40,12 @@ public final class GoogleCloudAiplatformV1beta1TaskMemoryConfig extends com.goog
    * `Agent.memory_config.disable_memory` wins because it is the mutable one. It can be turned on
    * after tasks have already been created, and a stored task spec keeps whatever it was created
    * with — so if a spec could re-enable memory, the agent-level switch would be unable to cover the
-   * tasks that already exist. The two are therefore OR'ed, and the agent's current value is re-
-   * applied every time a session opens, including on a resume. Scoped to this task. Memories
-   * already stored for the agent are retained and stay readable by the agent's users; this governs
-   * only whether this task can access and modify them.
+   * tasks that already exist. The two are therefore OR'ed, and the agent's current value is read
+   * whenever a task first starts running (including each run of a recurring task and each subtask).
+   * Once a task has started running, later turns and reconnects (including resuming an idle or
+   * suspended task) keep the value it started with. Scoped to this task. Memories already stored
+   * for the agent are retained and stay readable by the agent's users; this governs only whether
+   * this task can access and modify them.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -66,10 +68,12 @@ public final class GoogleCloudAiplatformV1beta1TaskMemoryConfig extends com.goog
    * `Agent.memory_config.disable_memory` wins because it is the mutable one. It can be turned on
    * after tasks have already been created, and a stored task spec keeps whatever it was created
    * with — so if a spec could re-enable memory, the agent-level switch would be unable to cover the
-   * tasks that already exist. The two are therefore OR'ed, and the agent's current value is re-
-   * applied every time a session opens, including on a resume. Scoped to this task. Memories
-   * already stored for the agent are retained and stay readable by the agent's users; this governs
-   * only whether this task can access and modify them.
+   * tasks that already exist. The two are therefore OR'ed, and the agent's current value is read
+   * whenever a task first starts running (including each run of a recurring task and each subtask).
+   * Once a task has started running, later turns and reconnects (including resuming an idle or
+   * suspended task) keep the value it started with. Scoped to this task. Memories already stored
+   * for the agent are retained and stay readable by the agent's users; this governs only whether
+   * this task can access and modify them.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getDisableMemory() {
@@ -86,10 +90,12 @@ public final class GoogleCloudAiplatformV1beta1TaskMemoryConfig extends com.goog
    * `Agent.memory_config.disable_memory` wins because it is the mutable one. It can be turned on
    * after tasks have already been created, and a stored task spec keeps whatever it was created
    * with — so if a spec could re-enable memory, the agent-level switch would be unable to cover the
-   * tasks that already exist. The two are therefore OR'ed, and the agent's current value is re-
-   * applied every time a session opens, including on a resume. Scoped to this task. Memories
-   * already stored for the agent are retained and stay readable by the agent's users; this governs
-   * only whether this task can access and modify them.
+   * tasks that already exist. The two are therefore OR'ed, and the agent's current value is read
+   * whenever a task first starts running (including each run of a recurring task and each subtask).
+   * Once a task has started running, later turns and reconnects (including resuming an idle or
+   * suspended task) keep the value it started with. Scoped to this task. Memories already stored
+   * for the agent are retained and stay readable by the agent's users; this governs only whether
+   * this task can access and modify them.
    * @param disableMemory disableMemory or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskMemoryConfig setDisableMemory(java.lang.Boolean disableMemory) {

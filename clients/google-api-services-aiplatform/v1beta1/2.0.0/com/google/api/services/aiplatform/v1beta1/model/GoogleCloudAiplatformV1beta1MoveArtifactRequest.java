@@ -32,7 +32,9 @@ public final class GoogleCloudAiplatformV1beta1MoveArtifactRequest extends com.g
   /**
    * Required. The task or collaborative project to move the file into, in the same project and
    * location as `parent`. Format:
-   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+   * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task
+   * with the same ID) or
    * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
    * The value may be {@code null}.
    */
@@ -59,7 +61,9 @@ public final class GoogleCloudAiplatformV1beta1MoveArtifactRequest extends com.g
   /**
    * Required. The task or collaborative project to move the file into, in the same project and
    * location as `parent`. Format:
-   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+   * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task
+   * with the same ID) or
    * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
    * @return value or {@code null} for none
    */
@@ -70,7 +74,9 @@ public final class GoogleCloudAiplatformV1beta1MoveArtifactRequest extends com.g
   /**
    * Required. The task or collaborative project to move the file into, in the same project and
    * location as `parent`. Format:
-   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task},
+   * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task
+   * with the same ID) or
    * projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}
    * @param destinationParent destinationParent or {@code null} for none
    */

@@ -32,7 +32,8 @@ public final class GoogleCloudAiplatformV1beta1BatchEmbedContentsRequest extends
   /**
    * Required. Embed requests for the batch. The model in each of these requests must either be
    * empty or match the model specified in `BatchEmbedContentsRequest.model`. All the requests in a
-   * batch must have the same output dimensionality and auto truncation parameters.
+   * batch must have the same output dimensionality and auto truncation parameters, and the same
+   * labels.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -41,7 +42,8 @@ public final class GoogleCloudAiplatformV1beta1BatchEmbedContentsRequest extends
   /**
    * Required. Embed requests for the batch. The model in each of these requests must either be
    * empty or match the model specified in `BatchEmbedContentsRequest.model`. All the requests in a
-   * batch must have the same output dimensionality and auto truncation parameters.
+   * batch must have the same output dimensionality and auto truncation parameters, and the same
+   * labels.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleCloudAiplatformV1beta1EmbedContentRequest> getRequests() {
@@ -51,7 +53,8 @@ public final class GoogleCloudAiplatformV1beta1BatchEmbedContentsRequest extends
   /**
    * Required. Embed requests for the batch. The model in each of these requests must either be
    * empty or match the model specified in `BatchEmbedContentsRequest.model`. All the requests in a
-   * batch must have the same output dimensionality and auto truncation parameters.
+   * batch must have the same output dimensionality and auto truncation parameters, and the same
+   * labels.
    * @param requests requests or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1BatchEmbedContentsRequest setRequests(java.util.List<GoogleCloudAiplatformV1beta1EmbedContentRequest> requests) {

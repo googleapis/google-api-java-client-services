@@ -118,6 +118,13 @@ public final class Connection extends com.google.api.client.json.GenericJson {
   private java.lang.Long lastModifiedTime;
 
   /**
+   * Optional. Model Context Protocol (MCP) properties.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private McpProperties mcp;
+
+  /**
    * Output only. The resource name of the connection in the form of:
    * `projects/{project_id}/locations/{location_id}/connections/{connection_id}`
    * The value may be {@code null}.
@@ -345,6 +352,23 @@ public final class Connection extends com.google.api.client.json.GenericJson {
    */
   public Connection setLastModifiedTime(java.lang.Long lastModifiedTime) {
     this.lastModifiedTime = lastModifiedTime;
+    return this;
+  }
+
+  /**
+   * Optional. Model Context Protocol (MCP) properties.
+   * @return value or {@code null} for none
+   */
+  public McpProperties getMcp() {
+    return mcp;
+  }
+
+  /**
+   * Optional. Model Context Protocol (MCP) properties.
+   * @param mcp mcp or {@code null} for none
+   */
+  public Connection setMcp(McpProperties mcp) {
+    this.mcp = mcp;
     return this;
   }
 

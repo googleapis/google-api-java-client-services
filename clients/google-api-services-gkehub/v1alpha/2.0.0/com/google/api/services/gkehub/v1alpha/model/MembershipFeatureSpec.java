@@ -81,7 +81,10 @@ public final class MembershipFeatureSpec extends com.google.api.client.json.Gene
   private Origin origin;
 
   /**
-   * Policy Controller spec.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policy Controller spec.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -218,7 +221,10 @@ public final class MembershipFeatureSpec extends com.google.api.client.json.Gene
   }
 
   /**
-   * Policy Controller spec.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policy Controller spec.
    * @return value or {@code null} for none
    */
   public PolicyControllerMembershipSpec getPolicycontroller() {
@@ -226,7 +232,10 @@ public final class MembershipFeatureSpec extends com.google.api.client.json.Gene
   }
 
   /**
-   * Policy Controller spec.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policy Controller spec.
    * @param policycontroller policycontroller or {@code null} for none
    */
   public MembershipFeatureSpec setPolicycontroller(PolicyControllerMembershipSpec policycontroller) {

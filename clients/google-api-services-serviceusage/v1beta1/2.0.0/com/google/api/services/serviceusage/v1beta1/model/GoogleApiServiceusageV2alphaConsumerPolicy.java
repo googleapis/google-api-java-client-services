@@ -48,8 +48,8 @@ public final class GoogleApiServiceusageV2alphaConsumerPolicy extends com.google
   private String createTime;
 
   /**
-   * Enable rules define usable services, groups, and categories. There can currently be at most one
-   * `EnableRule`. This restriction will be lifted in later releases.
+   * Enable rules define usable services, groups, categories, and catalogs. There can currently be
+   * at most one `EnableRule`. This restriction will be lifted in later releases.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -120,8 +120,8 @@ public final class GoogleApiServiceusageV2alphaConsumerPolicy extends com.google
   }
 
   /**
-   * Enable rules define usable services, groups, and categories. There can currently be at most one
-   * `EnableRule`. This restriction will be lifted in later releases.
+   * Enable rules define usable services, groups, categories, and catalogs. There can currently be
+   * at most one `EnableRule`. This restriction will be lifted in later releases.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleApiServiceusageV2alphaEnableRule> getEnableRules() {
@@ -129,8 +129,8 @@ public final class GoogleApiServiceusageV2alphaConsumerPolicy extends com.google
   }
 
   /**
-   * Enable rules define usable services, groups, and categories. There can currently be at most one
-   * `EnableRule`. This restriction will be lifted in later releases.
+   * Enable rules define usable services, groups, categories, and catalogs. There can currently be
+   * at most one `EnableRule`. This restriction will be lifted in later releases.
    * @param enableRules enableRules or {@code null} for none
    */
   public GoogleApiServiceusageV2alphaConsumerPolicy setEnableRules(java.util.List<GoogleApiServiceusageV2alphaEnableRule> enableRules) {

@@ -18,11 +18,12 @@ package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
  * Context about the end user who produced a TaskClientEvent. Every field is optional and
- * independent; leave unknown fields unset rather than guessing. When present, the user context is
- * appended to the harness model input for the turn this input starts, so the model can take it into
- * account when interpreting the input and writing its reply. It is not echoed back on
- * TaskServerEvents. The user's device type is intentionally omitted to keep this first version
- * simple; it can be added later if agents need it.
+ * independent; leave unknown fields unset rather than guessing. When present, runtime fields
+ * (`location`, `time_zone`, `channel`) may be appended to the harness model input for the turn this
+ * input starts. On stream egress and replay (`TaskServerEvent.user_context`), only the non-
+ * sensitive attribution subset (`user_id`, `channel`, `surface`, `role`) is echoed; `location` and
+ * `time_zone` are stripped. The user's device type is intentionally omitted to keep this first
+ * version simple; it can be added later if agents need it.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:
@@ -52,12 +53,34 @@ public final class GoogleCloudAiplatformV1beta1UserContext extends com.google.ap
   private java.lang.String location;
 
   /**
+   * Optional. Role of the user in the task for this input.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String role;
+
+  /**
+   * Optional. Originating application surface where this input was produced (distinct from
+   * `channel`, which controls reply tone).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String surface;
+
+  /**
    * Optional. The user's IANA time zone name, e.g. "America/Los_Angeles". The agent uses it to
    * interpret and present dates and times, e.g. to resolve "tomorrow morning".
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String timeZone;
+
+  /**
+   * Optional. Obfuscated Gaia ID of the user who produced this input.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String userId;
 
   /**
    * Optional. How the user's input reached the agent. Leave unset when the user talks to the agent
@@ -100,6 +123,42 @@ public final class GoogleCloudAiplatformV1beta1UserContext extends com.google.ap
   }
 
   /**
+   * Optional. Role of the user in the task for this input.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getRole() {
+    return role;
+  }
+
+  /**
+   * Optional. Role of the user in the task for this input.
+   * @param role role or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1UserContext setRole(java.lang.String role) {
+    this.role = role;
+    return this;
+  }
+
+  /**
+   * Optional. Originating application surface where this input was produced (distinct from
+   * `channel`, which controls reply tone).
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getSurface() {
+    return surface;
+  }
+
+  /**
+   * Optional. Originating application surface where this input was produced (distinct from
+   * `channel`, which controls reply tone).
+   * @param surface surface or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1UserContext setSurface(java.lang.String surface) {
+    this.surface = surface;
+    return this;
+  }
+
+  /**
    * Optional. The user's IANA time zone name, e.g. "America/Los_Angeles". The agent uses it to
    * interpret and present dates and times, e.g. to resolve "tomorrow morning".
    * @return value or {@code null} for none
@@ -115,6 +174,23 @@ public final class GoogleCloudAiplatformV1beta1UserContext extends com.google.ap
    */
   public GoogleCloudAiplatformV1beta1UserContext setTimeZone(java.lang.String timeZone) {
     this.timeZone = timeZone;
+    return this;
+  }
+
+  /**
+   * Optional. Obfuscated Gaia ID of the user who produced this input.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getUserId() {
+    return userId;
+  }
+
+  /**
+   * Optional. Obfuscated Gaia ID of the user who produced this input.
+   * @param userId userId or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1UserContext setUserId(java.lang.String userId) {
+    this.userId = userId;
     return this;
   }
 

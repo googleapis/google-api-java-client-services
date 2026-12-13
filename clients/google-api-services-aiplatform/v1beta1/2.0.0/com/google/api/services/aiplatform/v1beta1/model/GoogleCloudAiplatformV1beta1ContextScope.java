@@ -108,6 +108,27 @@ public final class GoogleCloudAiplatformV1beta1ContextScope extends com.google.a
   private GoogleCloudAiplatformV1beta1TaskMemoryConfig memoryConfig;
 
   /**
+   * Optional. Tools of the task whose connector the end user has not connected (authorized) yet. It
+   * doesn't change the task's tools, which the agent's `tools` and `tool_scope` decide: a named
+   * tool the task has stays, with its skills mounted, and the agent is told it is not connected, so
+   * the agent asks the user to connect it when the task needs it instead of calling it and failing.
+   * The field grants and denies nothing: every tool call is still authorized with the user's own
+   * credentials. Supported values: `tool_names` only, at most 2,000 names and none empty. Setting
+   * `methods`, `resources` or `cli_tool_scope` is rejected with `INVALID_ARGUMENT`, and so is a
+   * name that is not one of the agent's tools, as for `tool_scope`. A name has an effect only when
+   * it is the resource name of one of the agent's `mcp_server` tools
+   * (`projects/{project}/locations/{location}/mcpServers/{id}`) that `tool_scope` keeps; a name
+   * `tool_scope` removes is accepted and ignored, so a subtask that narrows `tool_scope` can keep
+   * its parent's list. A subtask that doesn't set this field inherits its parent task's without
+   * checking it again. `UpdateTask` can change it (mask `spec.scope.unauthorized_tools`) until the
+   * task finishes, for example after the user connects one of the tools; a session that is already
+   * running keeps the value it started with.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1ToolRefs unauthorizedTools;
+
+  /**
    * Keep only these tools from the agent's inherited set.
    * @return value or {@code null} for none
    */
@@ -287,6 +308,51 @@ public final class GoogleCloudAiplatformV1beta1ContextScope extends com.google.a
    */
   public GoogleCloudAiplatformV1beta1ContextScope setMemoryConfig(GoogleCloudAiplatformV1beta1TaskMemoryConfig memoryConfig) {
     this.memoryConfig = memoryConfig;
+    return this;
+  }
+
+  /**
+   * Optional. Tools of the task whose connector the end user has not connected (authorized) yet. It
+   * doesn't change the task's tools, which the agent's `tools` and `tool_scope` decide: a named
+   * tool the task has stays, with its skills mounted, and the agent is told it is not connected, so
+   * the agent asks the user to connect it when the task needs it instead of calling it and failing.
+   * The field grants and denies nothing: every tool call is still authorized with the user's own
+   * credentials. Supported values: `tool_names` only, at most 2,000 names and none empty. Setting
+   * `methods`, `resources` or `cli_tool_scope` is rejected with `INVALID_ARGUMENT`, and so is a
+   * name that is not one of the agent's tools, as for `tool_scope`. A name has an effect only when
+   * it is the resource name of one of the agent's `mcp_server` tools
+   * (`projects/{project}/locations/{location}/mcpServers/{id}`) that `tool_scope` keeps; a name
+   * `tool_scope` removes is accepted and ignored, so a subtask that narrows `tool_scope` can keep
+   * its parent's list. A subtask that doesn't set this field inherits its parent task's without
+   * checking it again. `UpdateTask` can change it (mask `spec.scope.unauthorized_tools`) until the
+   * task finishes, for example after the user connects one of the tools; a session that is already
+   * running keeps the value it started with.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1ToolRefs getUnauthorizedTools() {
+    return unauthorizedTools;
+  }
+
+  /**
+   * Optional. Tools of the task whose connector the end user has not connected (authorized) yet. It
+   * doesn't change the task's tools, which the agent's `tools` and `tool_scope` decide: a named
+   * tool the task has stays, with its skills mounted, and the agent is told it is not connected, so
+   * the agent asks the user to connect it when the task needs it instead of calling it and failing.
+   * The field grants and denies nothing: every tool call is still authorized with the user's own
+   * credentials. Supported values: `tool_names` only, at most 2,000 names and none empty. Setting
+   * `methods`, `resources` or `cli_tool_scope` is rejected with `INVALID_ARGUMENT`, and so is a
+   * name that is not one of the agent's tools, as for `tool_scope`. A name has an effect only when
+   * it is the resource name of one of the agent's `mcp_server` tools
+   * (`projects/{project}/locations/{location}/mcpServers/{id}`) that `tool_scope` keeps; a name
+   * `tool_scope` removes is accepted and ignored, so a subtask that narrows `tool_scope` can keep
+   * its parent's list. A subtask that doesn't set this field inherits its parent task's without
+   * checking it again. `UpdateTask` can change it (mask `spec.scope.unauthorized_tools`) until the
+   * task finishes, for example after the user connects one of the tools; a session that is already
+   * running keeps the value it started with.
+   * @param unauthorizedTools unauthorizedTools or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1ContextScope setUnauthorizedTools(GoogleCloudAiplatformV1beta1ToolRefs unauthorizedTools) {
+    this.unauthorizedTools = unauthorizedTools;
     return this;
   }
 

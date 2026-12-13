@@ -36,6 +36,13 @@ public final class GenaiVertexV1beta1Step extends com.google.api.client.json.Gen
   private GenaiVertexV1beta1ModelOutputStep modelOutput;
 
   /**
+   * A step representing mid-conversation developer instructions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GenaiVertexV1beta1SystemInputStep systemInput;
+
+  /**
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -72,6 +79,23 @@ public final class GenaiVertexV1beta1Step extends com.google.api.client.json.Gen
    */
   public GenaiVertexV1beta1Step setModelOutput(GenaiVertexV1beta1ModelOutputStep modelOutput) {
     this.modelOutput = modelOutput;
+    return this;
+  }
+
+  /**
+   * A step representing mid-conversation developer instructions.
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1beta1SystemInputStep getSystemInput() {
+    return systemInput;
+  }
+
+  /**
+   * A step representing mid-conversation developer instructions.
+   * @param systemInput systemInput or {@code null} for none
+   */
+  public GenaiVertexV1beta1Step setSystemInput(GenaiVertexV1beta1SystemInputStep systemInput) {
+    this.systemInput = systemInput;
     return this;
   }
 

@@ -47,8 +47,9 @@ public final class GoogleCloudAiplatformV1beta1AddArtifactRequest extends com.go
 
   /**
    * Optional. The task to link the file to. Format:
-   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} Exactly one of `task` and
-   * `collaborative_project` must be set.
+   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+   * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task
+   * with the same ID) Exactly one of `task` and `collaborative_project` must be set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -94,8 +95,9 @@ public final class GoogleCloudAiplatformV1beta1AddArtifactRequest extends com.go
 
   /**
    * Optional. The task to link the file to. Format:
-   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} Exactly one of `task` and
-   * `collaborative_project` must be set.
+   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+   * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task
+   * with the same ID) Exactly one of `task` and `collaborative_project` must be set.
    * @return value or {@code null} for none
    */
   public java.lang.String getTask() {
@@ -104,8 +106,9 @@ public final class GoogleCloudAiplatformV1beta1AddArtifactRequest extends com.go
 
   /**
    * Optional. The task to link the file to. Format:
-   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} Exactly one of `task` and
-   * `collaborative_project` must be set.
+   * projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or
+   * projects/{project}/locations/{location}/agents/{agent}/interactions/{interaction} (the task
+   * with the same ID) Exactly one of `task` and `collaborative_project` must be set.
    * @param task task or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AddArtifactRequest setTask(java.lang.String task) {

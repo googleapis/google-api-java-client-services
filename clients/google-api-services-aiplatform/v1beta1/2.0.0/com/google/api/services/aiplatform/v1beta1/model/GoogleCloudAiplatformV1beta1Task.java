@@ -116,6 +116,15 @@ public final class GoogleCloudAiplatformV1beta1Task extends com.google.api.clien
   private String nextRunTime;
 
   /**
+   * Output only. The application that the task was started from. Set when the task is created and
+   * never changed. Unset when the application is not known, and for a task created before the
+   * service recorded it.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String originSurface;
+
+  /**
    * Optional. If this task is a subtask, the parent task's short-form, agent-independent resource
    * name: projects/{project}/locations/{location}/tasks/{task} The short form is used here on
    * purpose (NOT the agent-scoped .../agents/{agent}/tasks/{task}): it stays stable when the parent
@@ -125,6 +134,17 @@ public final class GoogleCloudAiplatformV1beta1Task extends com.google.api.clien
    */
   @com.google.api.client.util.Key
   private java.lang.String parentTaskId;
+
+  /**
+   * Output only. The people who took part in the task: its creator, and everyone who sent it input
+   * afterwards. Each person is listed once, in the order they were added. Only people identified by
+   * a Google Account are listed, so a task can have input from someone who is not in the list, and
+   * a task that no such person created has no `CREATOR`. The list holds at most a service-defined
+   * number of entries. Empty for a task created before the service recorded participants.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudAiplatformV1beta1TaskParticipant> participants;
 
   /**
    * Output only. Lineage group key: the root of this task's tree, materialized from
@@ -368,6 +388,27 @@ public final class GoogleCloudAiplatformV1beta1Task extends com.google.api.clien
   }
 
   /**
+   * Output only. The application that the task was started from. Set when the task is created and
+   * never changed. Unset when the application is not known, and for a task created before the
+   * service recorded it.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getOriginSurface() {
+    return originSurface;
+  }
+
+  /**
+   * Output only. The application that the task was started from. Set when the task is created and
+   * never changed. Unset when the application is not known, and for a task created before the
+   * service recorded it.
+   * @param originSurface originSurface or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1Task setOriginSurface(java.lang.String originSurface) {
+    this.originSurface = originSurface;
+    return this;
+  }
+
+  /**
    * Optional. If this task is a subtask, the parent task's short-form, agent-independent resource
    * name: projects/{project}/locations/{location}/tasks/{task} The short form is used here on
    * purpose (NOT the agent-scoped .../agents/{agent}/tasks/{task}): it stays stable when the parent
@@ -389,6 +430,31 @@ public final class GoogleCloudAiplatformV1beta1Task extends com.google.api.clien
    */
   public GoogleCloudAiplatformV1beta1Task setParentTaskId(java.lang.String parentTaskId) {
     this.parentTaskId = parentTaskId;
+    return this;
+  }
+
+  /**
+   * Output only. The people who took part in the task: its creator, and everyone who sent it input
+   * afterwards. Each person is listed once, in the order they were added. Only people identified by
+   * a Google Account are listed, so a task can have input from someone who is not in the list, and
+   * a task that no such person created has no `CREATOR`. The list holds at most a service-defined
+   * number of entries. Empty for a task created before the service recorded participants.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudAiplatformV1beta1TaskParticipant> getParticipants() {
+    return participants;
+  }
+
+  /**
+   * Output only. The people who took part in the task: its creator, and everyone who sent it input
+   * afterwards. Each person is listed once, in the order they were added. Only people identified by
+   * a Google Account are listed, so a task can have input from someone who is not in the list, and
+   * a task that no such person created has no `CREATOR`. The list holds at most a service-defined
+   * number of entries. Empty for a task created before the service recorded participants.
+   * @param participants participants or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1Task setParticipants(java.util.List<GoogleCloudAiplatformV1beta1TaskParticipant> participants) {
+    this.participants = participants;
     return this;
   }
 

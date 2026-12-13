@@ -39,9 +39,11 @@ public final class GoogleCloudAiplatformV1beta1AgentMemoryConfig extends com.goo
    * `TaskSpec.scope.memory_config.disable_memory`, but cannot turn it back on while this is true;
    * the two are OR'ed. This level wins because it is the mutable one. Turning it on has to cover
    * the tasks that already exist, whose stored specs still say whatever they were created with, so
-   * the agent's current value is re-applied every time a session opens, including on a resume.
-   * Memories already stored are retained and stay readable by the agent's users; this governs only
-   * whether the agent can access and modify them.
+   * the agent's current value is read whenever a task first starts running: a new task, a queued or
+   * not-yet-started task, each run of a recurring task, or a subtask. Once a task has started
+   * running, later turns and reconnects (including resuming an idle or suspended task) keep the
+   * value it started with. Memories already stored are retained and stay readable by the agent's
+   * users; this governs only whether the agent can access and modify them.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -54,9 +56,11 @@ public final class GoogleCloudAiplatformV1beta1AgentMemoryConfig extends com.goo
    * `TaskSpec.scope.memory_config.disable_memory`, but cannot turn it back on while this is true;
    * the two are OR'ed. This level wins because it is the mutable one. Turning it on has to cover
    * the tasks that already exist, whose stored specs still say whatever they were created with, so
-   * the agent's current value is re-applied every time a session opens, including on a resume.
-   * Memories already stored are retained and stay readable by the agent's users; this governs only
-   * whether the agent can access and modify them.
+   * the agent's current value is read whenever a task first starts running: a new task, a queued or
+   * not-yet-started task, each run of a recurring task, or a subtask. Once a task has started
+   * running, later turns and reconnects (including resuming an idle or suspended task) keep the
+   * value it started with. Memories already stored are retained and stay readable by the agent's
+   * users; this governs only whether the agent can access and modify them.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getDisableMemory() {
@@ -70,9 +74,11 @@ public final class GoogleCloudAiplatformV1beta1AgentMemoryConfig extends com.goo
    * `TaskSpec.scope.memory_config.disable_memory`, but cannot turn it back on while this is true;
    * the two are OR'ed. This level wins because it is the mutable one. Turning it on has to cover
    * the tasks that already exist, whose stored specs still say whatever they were created with, so
-   * the agent's current value is re-applied every time a session opens, including on a resume.
-   * Memories already stored are retained and stay readable by the agent's users; this governs only
-   * whether the agent can access and modify them.
+   * the agent's current value is read whenever a task first starts running: a new task, a queued or
+   * not-yet-started task, each run of a recurring task, or a subtask. Once a task has started
+   * running, later turns and reconnects (including resuming an idle or suspended task) keep the
+   * value it started with. Memories already stored are retained and stay readable by the agent's
+   * users; this governs only whether the agent can access and modify them.
    * @param disableMemory disableMemory or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1AgentMemoryConfig setDisableMemory(java.lang.Boolean disableMemory) {

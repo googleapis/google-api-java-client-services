@@ -83,6 +83,24 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEventBatch extends com.
   private GoogleCloudAiplatformV1beta1TaskSubscribedEvent taskSubscribed;
 
   /**
+   * Optional. Set only on the batch that reports that the agent has yielded: it has done all the
+   * work it can and waits for something outside to trigger more, such as new input or an answer to
+   * a request waiting on the user. Unset on every other batch, including while the agent waits on a
+   * running tool. It describes the whole task, not one client's input: with several clients sending
+   * input, it comes after the agent has handled all of it. Input sent with the connect request is
+   * always covered: the server does not send a yield that predates it. A client that sends more
+   * input later should count a yield only after it has seen the echo of that input, matched by
+   * `TaskClientEvent.event_id`. Sent on a batch with no events. Not sequenced and not persisted: it
+   * carries no `seq_num`, does not move resume cursors, and is not replayed. A client that connects
+   * while the agent is yielded gets it once, after the history it is sent. The stream stays open
+   * and the agent resumes when any client sends input; a task that reaches a terminal status still
+   * ends with `task_completed`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1TaskYieldedEvent yielded;
+
+  /**
    * Optional. When non-zero, confirms cumulative receipt of client input through this seq_num
    * (inclusive).
    * @return value or {@code null} for none
@@ -187,6 +205,45 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEventBatch extends com.
    */
   public GoogleCloudAiplatformV1beta1TaskServerEventBatch setTaskSubscribed(GoogleCloudAiplatformV1beta1TaskSubscribedEvent taskSubscribed) {
     this.taskSubscribed = taskSubscribed;
+    return this;
+  }
+
+  /**
+   * Optional. Set only on the batch that reports that the agent has yielded: it has done all the
+   * work it can and waits for something outside to trigger more, such as new input or an answer to
+   * a request waiting on the user. Unset on every other batch, including while the agent waits on a
+   * running tool. It describes the whole task, not one client's input: with several clients sending
+   * input, it comes after the agent has handled all of it. Input sent with the connect request is
+   * always covered: the server does not send a yield that predates it. A client that sends more
+   * input later should count a yield only after it has seen the echo of that input, matched by
+   * `TaskClientEvent.event_id`. Sent on a batch with no events. Not sequenced and not persisted: it
+   * carries no `seq_num`, does not move resume cursors, and is not replayed. A client that connects
+   * while the agent is yielded gets it once, after the history it is sent. The stream stays open
+   * and the agent resumes when any client sends input; a task that reaches a terminal status still
+   * ends with `task_completed`.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskYieldedEvent getYielded() {
+    return yielded;
+  }
+
+  /**
+   * Optional. Set only on the batch that reports that the agent has yielded: it has done all the
+   * work it can and waits for something outside to trigger more, such as new input or an answer to
+   * a request waiting on the user. Unset on every other batch, including while the agent waits on a
+   * running tool. It describes the whole task, not one client's input: with several clients sending
+   * input, it comes after the agent has handled all of it. Input sent with the connect request is
+   * always covered: the server does not send a yield that predates it. A client that sends more
+   * input later should count a yield only after it has seen the echo of that input, matched by
+   * `TaskClientEvent.event_id`. Sent on a batch with no events. Not sequenced and not persisted: it
+   * carries no `seq_num`, does not move resume cursors, and is not replayed. A client that connects
+   * while the agent is yielded gets it once, after the history it is sent. The stream stays open
+   * and the agent resumes when any client sends input; a task that reaches a terminal status still
+   * ends with `task_completed`.
+   * @param yielded yielded or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1TaskServerEventBatch setYielded(GoogleCloudAiplatformV1beta1TaskYieldedEvent yielded) {
+    this.yielded = yielded;
     return this;
   }
 

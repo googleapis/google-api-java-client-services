@@ -52,7 +52,9 @@ public final class GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest extend
 
   /**
    * Required. The EvaluationSet to create. Used to specify 'display_name' and 'metadata'. The
-   * 'evaluation_items' field is ignored and populated by the import process.
+   * 'evaluation_items' field is ignored and populated by the import process. When `import_mode` is
+   * set, `name` selects the existing EvaluationSet to import into, `encryption_spec` must match its
+   * encryption_spec, and other fields are ignored.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -81,8 +83,9 @@ public final class GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest extend
   private GoogleCloudAiplatformV1beta1HarborDataset harborDataset;
 
   /**
-   * Optional. If set, `evaluation_set.name` selects an existing EvaluationSet to import into, and
-   * its other fields are ignored.
+   * Optional. If set, `evaluation_set.name` selects an existing EvaluationSet to import into.
+   * `evaluation_set.encryption_spec` must match that EvaluationSet's encryption_spec (unset if it
+   * has none); other fields are ignored.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -155,7 +158,9 @@ public final class GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest extend
 
   /**
    * Required. The EvaluationSet to create. Used to specify 'display_name' and 'metadata'. The
-   * 'evaluation_items' field is ignored and populated by the import process.
+   * 'evaluation_items' field is ignored and populated by the import process. When `import_mode` is
+   * set, `name` selects the existing EvaluationSet to import into, `encryption_spec` must match its
+   * encryption_spec, and other fields are ignored.
    * @return value or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1EvaluationSet getEvaluationSet() {
@@ -164,7 +169,9 @@ public final class GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest extend
 
   /**
    * Required. The EvaluationSet to create. Used to specify 'display_name' and 'metadata'. The
-   * 'evaluation_items' field is ignored and populated by the import process.
+   * 'evaluation_items' field is ignored and populated by the import process. When `import_mode` is
+   * set, `name` selects the existing EvaluationSet to import into, `encryption_spec` must match its
+   * encryption_spec, and other fields are ignored.
    * @param evaluationSet evaluationSet or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest setEvaluationSet(GoogleCloudAiplatformV1beta1EvaluationSet evaluationSet) {
@@ -226,8 +233,9 @@ public final class GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest extend
   }
 
   /**
-   * Optional. If set, `evaluation_set.name` selects an existing EvaluationSet to import into, and
-   * its other fields are ignored.
+   * Optional. If set, `evaluation_set.name` selects an existing EvaluationSet to import into.
+   * `evaluation_set.encryption_spec` must match that EvaluationSet's encryption_spec (unset if it
+   * has none); other fields are ignored.
    * @return value or {@code null} for none
    */
   public java.lang.String getImportMode() {
@@ -235,8 +243,9 @@ public final class GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest extend
   }
 
   /**
-   * Optional. If set, `evaluation_set.name` selects an existing EvaluationSet to import into, and
-   * its other fields are ignored.
+   * Optional. If set, `evaluation_set.name` selects an existing EvaluationSet to import into.
+   * `evaluation_set.encryption_spec` must match that EvaluationSet's encryption_spec (unset if it
+   * has none); other fields are ignored.
    * @param importMode importMode or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ImportEvaluationSetRequest setImportMode(java.lang.String importMode) {

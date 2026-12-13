@@ -48,7 +48,6 @@ public final class AwsProperties extends com.google.api.client.json.GenericJson 
    * Optional. The Service Directory resource name for routing traffic to AWS over a private network
    * connection through Cross-Cloud Interconnect, in the format
    * `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`.
-   * If both this field and `s3_service_directory_service` are set, this field takes precedence.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -92,7 +91,6 @@ public final class AwsProperties extends com.google.api.client.json.GenericJson 
    * Optional. The Service Directory resource name for routing traffic to AWS over a private network
    * connection through Cross-Cloud Interconnect, in the format
    * `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`.
-   * If both this field and `s3_service_directory_service` are set, this field takes precedence.
    * @return value or {@code null} for none
    */
   public java.lang.String getServiceDirectoryService() {
@@ -103,7 +101,6 @@ public final class AwsProperties extends com.google.api.client.json.GenericJson 
    * Optional. The Service Directory resource name for routing traffic to AWS over a private network
    * connection through Cross-Cloud Interconnect, in the format
    * `projects/{project_id}/locations/{location}/namespaces/{namespace_id}/services/{service_id}`.
-   * If both this field and `s3_service_directory_service` are set, this field takes precedence.
    * @param serviceDirectoryService serviceDirectoryService or {@code null} for none
    */
   public AwsProperties setServiceDirectoryService(java.lang.String serviceDirectoryService) {

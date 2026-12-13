@@ -62,6 +62,13 @@ public final class GoogleFirebaseAppcheckV1AppAttestConfig extends com.google.ap
   private String tokenTtl;
 
   /**
+   * Output only. Timestamp when this App Attest configuration object was most recently updated.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private String updateTime;
+
+  /**
    * This checksum is computed by the server based on the value of other fields, and may be sent on
    * update and delete requests to ensure the client has an up-to-date value before proceeding. This
    * etag is strongly validated as defined by RFC 7232.
@@ -119,6 +126,23 @@ public final class GoogleFirebaseAppcheckV1AppAttestConfig extends com.google.ap
    */
   public GoogleFirebaseAppcheckV1AppAttestConfig setTokenTtl(String tokenTtl) {
     this.tokenTtl = tokenTtl;
+    return this;
+  }
+
+  /**
+   * Output only. Timestamp when this App Attest configuration object was most recently updated.
+   * @return value or {@code null} for none
+   */
+  public String getUpdateTime() {
+    return updateTime;
+  }
+
+  /**
+   * Output only. Timestamp when this App Attest configuration object was most recently updated.
+   * @param updateTime updateTime or {@code null} for none
+   */
+  public GoogleFirebaseAppcheckV1AppAttestConfig setUpdateTime(String updateTime) {
+    this.updateTime = updateTime;
     return this;
   }
 

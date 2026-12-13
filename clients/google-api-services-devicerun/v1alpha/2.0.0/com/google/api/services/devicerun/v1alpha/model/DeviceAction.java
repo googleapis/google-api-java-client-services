@@ -72,6 +72,13 @@ public final class DeviceAction extends com.google.api.client.json.GenericJson {
   private AndroidOrientationDeviceAction androidOrientation;
 
   /**
+   * Collects performance metrics of an Android application from the device.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private AndroidPerformanceMonitorDeviceAction androidPerformanceMonitor;
+
+  /**
    * Pulls directories and files from the device at the end of the run.
    * The value may be {@code null}.
    */
@@ -240,6 +247,23 @@ public final class DeviceAction extends com.google.api.client.json.GenericJson {
    */
   public DeviceAction setAndroidOrientation(AndroidOrientationDeviceAction androidOrientation) {
     this.androidOrientation = androidOrientation;
+    return this;
+  }
+
+  /**
+   * Collects performance metrics of an Android application from the device.
+   * @return value or {@code null} for none
+   */
+  public AndroidPerformanceMonitorDeviceAction getAndroidPerformanceMonitor() {
+    return androidPerformanceMonitor;
+  }
+
+  /**
+   * Collects performance metrics of an Android application from the device.
+   * @param androidPerformanceMonitor androidPerformanceMonitor or {@code null} for none
+   */
+  public DeviceAction setAndroidPerformanceMonitor(AndroidPerformanceMonitorDeviceAction androidPerformanceMonitor) {
+    this.androidPerformanceMonitor = androidPerformanceMonitor;
     return this;
   }
 

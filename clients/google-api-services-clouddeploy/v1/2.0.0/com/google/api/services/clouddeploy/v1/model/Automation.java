@@ -84,8 +84,8 @@ public final class Automation extends com.google.api.client.json.GenericJson {
   private java.util.Map<String, java.lang.String> labels;
 
   /**
-   * Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliv
-   * eryPipelines/{delivery_pipeline}/automations/{automation}`.
+   * Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{location}/delive
+   * ryPipelines/{delivery_pipeline}/automations/{automation}`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -254,8 +254,8 @@ public final class Automation extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliv
-   * eryPipelines/{delivery_pipeline}/automations/{automation}`.
+   * Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{location}/delive
+   * ryPipelines/{delivery_pipeline}/automations/{automation}`.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -263,8 +263,8 @@ public final class Automation extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliv
-   * eryPipelines/{delivery_pipeline}/automations/{automation}`.
+   * Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{location}/delive
+   * ryPipelines/{delivery_pipeline}/automations/{automation}`.
    * @param name name or {@code null} for none
    */
   public Automation setName(java.lang.String name) {

@@ -22,7 +22,7 @@ Add the following lines to your `pom.xml` file:
     <dependency>
       <groupId>com.google.apis</groupId>
       <artifactId>google-api-services-cloudbilling</artifactId>
-      <version>v1beta-rev20261130-2.9.3</version>
+      <version>v1beta-rev20261130-2.9.4</version>
     </dependency>
   </dependencies>
 </project>
@@ -35,7 +35,7 @@ repositories {
   mavenCentral()
 }
 dependencies {
-  implementation 'com.google.apis:google-api-services-cloudbilling:v1beta-rev20261130-2.9.3'
+  implementation 'com.google.apis:google-api-services-cloudbilling:v1beta-rev20261130-2.9.4'
 }
 ```
 

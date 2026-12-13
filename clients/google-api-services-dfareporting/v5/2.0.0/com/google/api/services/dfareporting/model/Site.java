@@ -45,7 +45,7 @@ public final class Site extends com.google.api.client.json.GenericJson {
    * DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk *
    * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`,
    * Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv *
-   * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint
+   * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -165,7 +165,7 @@ public final class Site extends com.google.api.client.json.GenericJson {
    * DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk *
    * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`,
    * Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv *
-   * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint
+   * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok
    * @return value or {@code null} for none
    */
   public java.lang.Long getAdServingPlatformId() {
@@ -180,7 +180,7 @@ public final class Site extends com.google.api.client.json.GenericJson {
    * DV360 (DBM) * `9`, Innovid * `10`, MediaMath * `11`, Roku OneView DSP * `12`, TabMo Hawk *
    * `13`, The Trade Desk * `14`, Xandr Invest DSP * `15`, Yahoo DSP * `16`, Zeta Global * `17`,
    * Scaleout * `18`, Bidtellect * `19`, Unicorn * `20`, Teads * `21`, Quantcast * `22`, Cognitiv *
-   * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint
+   * `23`, AdTheorent * `24`, DeepIntent * `25`, Pulsepoint * `26`, PubMatic * `27`, TikTok
    * @param adServingPlatformId adServingPlatformId or {@code null} for none
    */
   public Site setAdServingPlatformId(java.lang.Long adServingPlatformId) {

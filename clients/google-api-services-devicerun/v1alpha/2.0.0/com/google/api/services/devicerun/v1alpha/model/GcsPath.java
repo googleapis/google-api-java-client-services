@@ -30,14 +30,16 @@ package com.google.api.services.devicerun.v1alpha.model;
 public final class GcsPath extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. The Google Cloud Storage path of the file or directory. Format: `gs:`.
+   * Required. The Google Cloud Storage path of the file or directory. Format: `gs:`. The path must
+   * not contain `.` or `..` segments, e.g. `gs://my-bucket/a/../b.apk` is rejected.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String path;
 
   /**
-   * Required. The Google Cloud Storage path of the file or directory. Format: `gs:`.
+   * Required. The Google Cloud Storage path of the file or directory. Format: `gs:`. The path must
+   * not contain `.` or `..` segments, e.g. `gs://my-bucket/a/../b.apk` is rejected.
    * @return value or {@code null} for none
    */
   public java.lang.String getPath() {
@@ -45,7 +47,8 @@ public final class GcsPath extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Required. The Google Cloud Storage path of the file or directory. Format: `gs:`.
+   * Required. The Google Cloud Storage path of the file or directory. Format: `gs:`. The path must
+   * not contain `.` or `..` segments, e.g. `gs://my-bucket/a/../b.apk` is rejected.
    * @param path path or {@code null} for none
    */
   public GcsPath setPath(java.lang.String path) {

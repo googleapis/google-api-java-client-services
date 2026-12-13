@@ -30,6 +30,15 @@ package com.google.api.services.devicerun.v1alpha.model;
 public final class SessionReport extends com.google.api.client.json.GenericJson {
 
   /**
+   * Output only. The billing report of the session, which aggregates the billing reports of all
+   * jobs in the session. Set once the session is done, unless the billing information is
+   * unavailable.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private BillingReport billingReport;
+
+  /**
    * Output only. The end time of the session.
    * The value may be {@code null}.
    */
@@ -76,6 +85,27 @@ public final class SessionReport extends com.google.api.client.json.GenericJson 
    */
   @com.google.api.client.util.Key
   private Status status;
+
+  /**
+   * Output only. The billing report of the session, which aggregates the billing reports of all
+   * jobs in the session. Set once the session is done, unless the billing information is
+   * unavailable.
+   * @return value or {@code null} for none
+   */
+  public BillingReport getBillingReport() {
+    return billingReport;
+  }
+
+  /**
+   * Output only. The billing report of the session, which aggregates the billing reports of all
+   * jobs in the session. Set once the session is done, unless the billing information is
+   * unavailable.
+   * @param billingReport billingReport or {@code null} for none
+   */
+  public SessionReport setBillingReport(BillingReport billingReport) {
+    this.billingReport = billingReport;
+    return this;
+  }
 
   /**
    * Output only. The end time of the session.

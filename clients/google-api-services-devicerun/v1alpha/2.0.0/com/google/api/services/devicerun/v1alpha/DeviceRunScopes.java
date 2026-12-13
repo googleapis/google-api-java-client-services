@@ -26,6 +26,15 @@ public class DeviceRunScopes {
   /** See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account.. */
   public static final String CLOUD_PLATFORM = "https://www.googleapis.com/auth/cloud-platform";
 
+  /** View your data across Google Cloud services and see the email address of your Google Account. */
+  public static final String CLOUD_PLATFORM_READ_ONLY = "https://www.googleapis.com/auth/cloud-platform.read-only";
+
+  /** See, edit, configure, and delete your Google Cloud Developer Device Platform data and see the email address for your Google Account. */
+  public static final String DEVELOPER_DEVICE_PLATFORM = "https://www.googleapis.com/auth/developer-device-platform";
+
+  /** See your Google Cloud Developer Device Platform data and the email address of your Google Account. */
+  public static final String DEVELOPER_DEVICE_PLATFORM_READONLY = "https://www.googleapis.com/auth/developer-device-platform.readonly";
+
   /**
    * Returns an unmodifiable set that contains all scopes declared by this class.
    *
@@ -34,6 +43,9 @@ public class DeviceRunScopes {
   public static java.util.Set<String> all() {
     java.util.Set<String> set = new java.util.HashSet<String>();
     set.add(CLOUD_PLATFORM);
+    set.add(CLOUD_PLATFORM_READ_ONLY);
+    set.add(DEVELOPER_DEVICE_PLATFORM);
+    set.add(DEVELOPER_DEVICE_PLATFORM_READONLY);
     return java.util.Collections.unmodifiableSet(set);
   }
 

@@ -30,6 +30,15 @@ package com.google.api.services.devicerun.v1alpha.model;
 public final class JobReport extends com.google.api.client.json.GenericJson {
 
   /**
+   * Output only. The billing report of the job, which aggregates the billing reports of all
+   * executions of the job. Set once the session is done, unless the billing information is
+   * unavailable.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private BillingReport billingReport;
+
+  /**
    * Output only. The display name of the job, which is unique within the session. It is the
    * display_name set by users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the
    * position of the job in the session if it is not set.
@@ -106,6 +115,27 @@ public final class JobReport extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private java.util.List<Warning> warnings;
+
+  /**
+   * Output only. The billing report of the job, which aggregates the billing reports of all
+   * executions of the job. Set once the session is done, unless the billing information is
+   * unavailable.
+   * @return value or {@code null} for none
+   */
+  public BillingReport getBillingReport() {
+    return billingReport;
+  }
+
+  /**
+   * Output only. The billing report of the job, which aggregates the billing reports of all
+   * executions of the job. Set once the session is done, unless the billing information is
+   * unavailable.
+   * @param billingReport billingReport or {@code null} for none
+   */
+  public JobReport setBillingReport(BillingReport billingReport) {
+    this.billingReport = billingReport;
+    return this;
+  }
 
   /**
    * Output only. The display name of the job, which is unique within the session. It is the

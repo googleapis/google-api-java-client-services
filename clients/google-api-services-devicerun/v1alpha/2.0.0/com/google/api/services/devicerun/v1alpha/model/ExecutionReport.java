@@ -30,6 +30,15 @@ package com.google.api.services.devicerun.v1alpha.model;
 public final class ExecutionReport extends com.google.api.client.json.GenericJson {
 
   /**
+   * Output only. The billing report of the execution. Set once the session is done, unless the
+   * billing information is unavailable. The billable device time is zero if the execution failed
+   * due to an infrastructure error.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private BillingReport billingReport;
+
+  /**
    * Output only. The display name of the execution, e.g. `execution-000` or
    * `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and
    * the retry attempt of the execution, and is also the name of the execution directory in the
@@ -87,6 +96,27 @@ public final class ExecutionReport extends com.google.api.client.json.GenericJso
    */
   @com.google.api.client.util.Key
   private java.util.List<Warning> warnings;
+
+  /**
+   * Output only. The billing report of the execution. Set once the session is done, unless the
+   * billing information is unavailable. The billable device time is zero if the execution failed
+   * due to an infrastructure error.
+   * @return value or {@code null} for none
+   */
+  public BillingReport getBillingReport() {
+    return billingReport;
+  }
+
+  /**
+   * Output only. The billing report of the execution. Set once the session is done, unless the
+   * billing information is unavailable. The billable device time is zero if the execution failed
+   * due to an infrastructure error.
+   * @param billingReport billingReport or {@code null} for none
+   */
+  public ExecutionReport setBillingReport(BillingReport billingReport) {
+    this.billingReport = billingReport;
+    return this;
+  }
 
   /**
    * Output only. The display name of the execution, e.g. `execution-000` or

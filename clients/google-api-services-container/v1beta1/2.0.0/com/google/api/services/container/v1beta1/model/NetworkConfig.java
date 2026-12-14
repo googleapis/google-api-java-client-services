@@ -128,6 +128,13 @@ public final class NetworkConfig extends com.google.api.client.json.GenericJson 
   private GatewayAPIConfig gatewayApiConfig;
 
   /**
+   * Optional. Configuration of Granular NAT for this cluster.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GranularNATConfig granularNatConfig;
+
+  /**
    * Specify the details of in-transit encryption.
    * The value may be {@code null}.
    */
@@ -149,6 +156,13 @@ public final class NetworkConfig extends com.google.api.client.json.GenericJson 
    */
   @com.google.api.client.util.Key
   private ClusterNetworkPerformanceConfig networkPerformanceConfig;
+
+  /**
+   * Optional. The network suite tier for this cluster.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String networkSuite;
 
   /**
    * The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access
@@ -408,6 +422,23 @@ public final class NetworkConfig extends com.google.api.client.json.GenericJson 
   }
 
   /**
+   * Optional. Configuration of Granular NAT for this cluster.
+   * @return value or {@code null} for none
+   */
+  public GranularNATConfig getGranularNatConfig() {
+    return granularNatConfig;
+  }
+
+  /**
+   * Optional. Configuration of Granular NAT for this cluster.
+   * @param granularNatConfig granularNatConfig or {@code null} for none
+   */
+  public NetworkConfig setGranularNatConfig(GranularNATConfig granularNatConfig) {
+    this.granularNatConfig = granularNatConfig;
+    return this;
+  }
+
+  /**
    * Specify the details of in-transit encryption.
    * @return value or {@code null} for none
    */
@@ -459,6 +490,23 @@ public final class NetworkConfig extends com.google.api.client.json.GenericJson 
    */
   public NetworkConfig setNetworkPerformanceConfig(ClusterNetworkPerformanceConfig networkPerformanceConfig) {
     this.networkPerformanceConfig = networkPerformanceConfig;
+    return this;
+  }
+
+  /**
+   * Optional. The network suite tier for this cluster.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getNetworkSuite() {
+    return networkSuite;
+  }
+
+  /**
+   * Optional. The network suite tier for this cluster.
+   * @param networkSuite networkSuite or {@code null} for none
+   */
+  public NetworkConfig setNetworkSuite(java.lang.String networkSuite) {
+    this.networkSuite = networkSuite;
     return this;
   }
 

@@ -31,11 +31,35 @@ package com.google.api.services.container.v1beta1.model;
 public final class DefaultComputeClassConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Name of the default compute class.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String computeClass;
+
+  /**
    * Enables default compute class.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean enabled;
+
+  /**
+   * Optional. Name of the default compute class.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getComputeClass() {
+    return computeClass;
+  }
+
+  /**
+   * Optional. Name of the default compute class.
+   * @param computeClass computeClass or {@code null} for none
+   */
+  public DefaultComputeClassConfig setComputeClass(java.lang.String computeClass) {
+    this.computeClass = computeClass;
+    return this;
+  }
 
   /**
    * Enables default compute class.

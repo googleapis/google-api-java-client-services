@@ -84,11 +84,26 @@ public final class ClusterAutoscaling extends com.google.api.client.json.Generic
   private java.lang.Boolean enableNodeAutoprovisioning;
 
   /**
+   * Optional. Disable GKE managed autoscaling in the cluster. This setting disables the CA
+   * component in the cluster. It is used to enable self-hosting of GKE CA by customer.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean managedAutoscalingDisabled;
+
+  /**
    * Contains global constraints regarding minimum and maximum amount of resources in the cluster.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.util.List<ResourceLimit> resourceLimits;
+
+  /**
+   * Optional. Configuration for scale-to-zero.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ScaleToZeroConfig scaleToZeroConfig;
 
   /**
    * Autopilot general profile for the cluster, which defines the configuration for the cluster.
@@ -214,6 +229,25 @@ public final class ClusterAutoscaling extends com.google.api.client.json.Generic
   }
 
   /**
+   * Optional. Disable GKE managed autoscaling in the cluster. This setting disables the CA
+   * component in the cluster. It is used to enable self-hosting of GKE CA by customer.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getManagedAutoscalingDisabled() {
+    return managedAutoscalingDisabled;
+  }
+
+  /**
+   * Optional. Disable GKE managed autoscaling in the cluster. This setting disables the CA
+   * component in the cluster. It is used to enable self-hosting of GKE CA by customer.
+   * @param managedAutoscalingDisabled managedAutoscalingDisabled or {@code null} for none
+   */
+  public ClusterAutoscaling setManagedAutoscalingDisabled(java.lang.Boolean managedAutoscalingDisabled) {
+    this.managedAutoscalingDisabled = managedAutoscalingDisabled;
+    return this;
+  }
+
+  /**
    * Contains global constraints regarding minimum and maximum amount of resources in the cluster.
    * @return value or {@code null} for none
    */
@@ -227,6 +261,23 @@ public final class ClusterAutoscaling extends com.google.api.client.json.Generic
    */
   public ClusterAutoscaling setResourceLimits(java.util.List<ResourceLimit> resourceLimits) {
     this.resourceLimits = resourceLimits;
+    return this;
+  }
+
+  /**
+   * Optional. Configuration for scale-to-zero.
+   * @return value or {@code null} for none
+   */
+  public ScaleToZeroConfig getScaleToZeroConfig() {
+    return scaleToZeroConfig;
+  }
+
+  /**
+   * Optional. Configuration for scale-to-zero.
+   * @param scaleToZeroConfig scaleToZeroConfig or {@code null} for none
+   */
+  public ClusterAutoscaling setScaleToZeroConfig(ScaleToZeroConfig scaleToZeroConfig) {
+    this.scaleToZeroConfig = scaleToZeroConfig;
     return this;
   }
 

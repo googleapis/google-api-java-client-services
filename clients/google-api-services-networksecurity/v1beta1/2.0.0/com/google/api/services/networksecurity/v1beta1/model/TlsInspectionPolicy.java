@@ -98,7 +98,7 @@ public final class TlsInspectionPolicy extends com.google.api.client.json.Generi
   /**
    * Required. Name of the resource. Name is of the form
    * projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-   * tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+   * tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -286,7 +286,7 @@ public final class TlsInspectionPolicy extends com.google.api.client.json.Generi
   /**
    * Required. Name of the resource. Name is of the form
    * projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-   * tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+   * tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -296,7 +296,7 @@ public final class TlsInspectionPolicy extends com.google.api.client.json.Generi
   /**
    * Required. Name of the resource. Name is of the form
    * projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-   * tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+   * tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
    * @param name name or {@code null} for none
    */
   public TlsInspectionPolicy setName(java.lang.String name) {

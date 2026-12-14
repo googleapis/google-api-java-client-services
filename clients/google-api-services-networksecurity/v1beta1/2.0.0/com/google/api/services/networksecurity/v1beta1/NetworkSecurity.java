@@ -9713,6 +9713,37 @@ public class NetworkSecurity extends com.google.api.client.googleapis.services.j
             return this;
           }
 
+          /**
+           * Optional. Setting this field to `true` will opt the request into returning the
+           * resources that are reachable, and into including the names of those that were
+           * unreachable in the [ListAuthorizationPoliciesResponse.unreachable] field. This can only
+           * be `true` when reading across collections e.g. when `parent` is set to
+           * `"projects/example/locations/-"`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean returnPartialSuccess;
+
+          /** Optional. Setting this field to `true` will opt the request into returning the resources that are
+         reachable, and into including the names of those that were unreachable in the
+         [ListAuthorizationPoliciesResponse.unreachable] field. This can only be `true` when reading across
+         collections e.g. when `parent` is set to `"projects/example/locations/-"`.
+           */
+          public java.lang.Boolean getReturnPartialSuccess() {
+            return returnPartialSuccess;
+          }
+
+          /**
+           * Optional. Setting this field to `true` will opt the request into returning the
+           * resources that are reachable, and into including the names of those that were
+           * unreachable in the [ListAuthorizationPoliciesResponse.unreachable] field. This can only
+           * be `true` when reading across collections e.g. when `parent` is set to
+           * `"projects/example/locations/-"`.
+           */
+          public List setReturnPartialSuccess(java.lang.Boolean returnPartialSuccess) {
+            this.returnPartialSuccess = returnPartialSuccess;
+            return this;
+          }
+
           @Override
           public List set(String parameterName, Object value) {
             return (List) super.set(parameterName, value);
@@ -33512,7 +33543,7 @@ public class NetworkSecurity extends com.google.api.client.googleapis.services.j
          *
          * @param name Required. Name of the resource. Name is of the form
          *        projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-         *        tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+         *        tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
          * @param content the {@link com.google.api.services.networksecurity.v1beta1.model.TlsInspectionPolicy}
          * @return the request
          */
@@ -33542,7 +33573,7 @@ public class NetworkSecurity extends com.google.api.client.googleapis.services.j
            *
            * @param name Required. Name of the resource. Name is of the form
          *        projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-         *        tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+         *        tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
            * @param content the {@link com.google.api.services.networksecurity.v1beta1.model.TlsInspectionPolicy}
            * @since 1.13
            */
@@ -33614,14 +33645,14 @@ public class NetworkSecurity extends com.google.api.client.googleapis.services.j
           /**
            * Required. Name of the resource. Name is of the form
            * projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-           * tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+           * tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
            */
           @com.google.api.client.util.Key
           private java.lang.String name;
 
           /** Required. Name of the resource. Name is of the form
          projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-         tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+         tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
            */
           public java.lang.String getName() {
             return name;
@@ -33630,7 +33661,7 @@ public class NetworkSecurity extends com.google.api.client.googleapis.services.j
           /**
            * Required. Name of the resource. Name is of the form
            * projects/{project}/locations/{location}/tlsInspectionPolicies/{tls_inspection_policy}
-           * tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
+           * tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$)`.
            */
           public Patch setName(java.lang.String name) {
             if (!getSuppressPatternChecks()) {

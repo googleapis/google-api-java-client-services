@@ -86,6 +86,16 @@ public final class FirewallEndpoint extends com.google.api.client.json.GenericJs
   private java.lang.String explicitPrivateServiceConnectAttachment;
 
   /**
+   * Optional. Immutable. The resource name of the KMS key used for CMEK encryption. If no key is
+   * specified, Google-managed encryption keys are used. The key must be in the same region as the
+   * endpoint. Format:
+   * `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String kmsKey;
+
+  /**
    * Optional. Labels as key-value pairs.
    * The value may be {@code null}.
    */
@@ -271,6 +281,29 @@ public final class FirewallEndpoint extends com.google.api.client.json.GenericJs
    */
   public FirewallEndpoint setExplicitPrivateServiceConnectAttachment(java.lang.String explicitPrivateServiceConnectAttachment) {
     this.explicitPrivateServiceConnectAttachment = explicitPrivateServiceConnectAttachment;
+    return this;
+  }
+
+  /**
+   * Optional. Immutable. The resource name of the KMS key used for CMEK encryption. If no key is
+   * specified, Google-managed encryption keys are used. The key must be in the same region as the
+   * endpoint. Format:
+   * `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getKmsKey() {
+    return kmsKey;
+  }
+
+  /**
+   * Optional. Immutable. The resource name of the KMS key used for CMEK encryption. If no key is
+   * specified, Google-managed encryption keys are used. The key must be in the same region as the
+   * endpoint. Format:
+   * `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{key}`.
+   * @param kmsKey kmsKey or {@code null} for none
+   */
+  public FirewallEndpoint setKmsKey(java.lang.String kmsKey) {
+    this.kmsKey = kmsKey;
     return this;
   }
 

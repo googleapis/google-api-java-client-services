@@ -66,7 +66,10 @@ public final class FeatureState extends com.google.api.client.json.GenericJson {
   private MeteringState metering;
 
   /**
-   * Policy Controller state
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policy Controller state
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -186,7 +189,10 @@ public final class FeatureState extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Policy Controller state
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policy Controller state
    * @return value or {@code null} for none
    */
   public PolicyControllerState getPolicycontroller() {
@@ -194,7 +200,10 @@ public final class FeatureState extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Policy Controller state
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policy Controller state
    * @param policycontroller policycontroller or {@code null} for none
    */
   public FeatureState setPolicycontroller(PolicyControllerState policycontroller) {

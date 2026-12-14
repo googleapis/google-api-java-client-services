@@ -60,7 +60,10 @@ public final class FeatureSpec extends com.google.api.client.json.GenericJson {
   private Origin origin;
 
   /**
-   * Policycontroller-specific FeatureSpec.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policycontroller-specific FeatureSpec.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -160,7 +163,10 @@ public final class FeatureSpec extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Policycontroller-specific FeatureSpec.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policycontroller-specific FeatureSpec.
    * @return value or {@code null} for none
    */
   public PolicyControllerSpec getPolicycontroller() {
@@ -168,7 +174,10 @@ public final class FeatureSpec extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Policycontroller-specific FeatureSpec.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+   * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+   * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+   * controller. Policycontroller-specific FeatureSpec.
    * @param policycontroller policycontroller or {@code null} for none
    */
   public FeatureSpec setPolicycontroller(PolicyControllerSpec policycontroller) {

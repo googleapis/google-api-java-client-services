@@ -91,7 +91,9 @@ public final class Service extends com.google.api.client.json.GenericJson {
   /**
    * Optional. Shipping rate group definitions. Only the last one is allowed to have an empty
    * `applicable_shipping_labels`, which means "everything else". The other
-   * `applicable_shipping_labels` must not overlap.
+   * `applicable_shipping_labels` must not overlap. At least one rate group is required for each
+   * service passed to `InsertShippingSettings`. Omitting `rate_groups` for a service fails with
+   * `INVALID_ARGUMENT`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -255,7 +257,9 @@ public final class Service extends com.google.api.client.json.GenericJson {
   /**
    * Optional. Shipping rate group definitions. Only the last one is allowed to have an empty
    * `applicable_shipping_labels`, which means "everything else". The other
-   * `applicable_shipping_labels` must not overlap.
+   * `applicable_shipping_labels` must not overlap. At least one rate group is required for each
+   * service passed to `InsertShippingSettings`. Omitting `rate_groups` for a service fails with
+   * `INVALID_ARGUMENT`.
    * @return value or {@code null} for none
    */
   public java.util.List<RateGroup> getRateGroups() {
@@ -265,7 +269,9 @@ public final class Service extends com.google.api.client.json.GenericJson {
   /**
    * Optional. Shipping rate group definitions. Only the last one is allowed to have an empty
    * `applicable_shipping_labels`, which means "everything else". The other
-   * `applicable_shipping_labels` must not overlap.
+   * `applicable_shipping_labels` must not overlap. At least one rate group is required for each
+   * service passed to `InsertShippingSettings`. Omitting `rate_groups` for a service fails with
+   * `INVALID_ARGUMENT`.
    * @param rateGroups rateGroups or {@code null} for none
    */
   public Service setRateGroups(java.util.List<RateGroup> rateGroups) {

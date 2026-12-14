@@ -49,7 +49,7 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Cloud Key Management Service (KMS) API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Cloud Key Management Service (KMS) API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -5401,7 +5401,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           }
         }
         /**
-         * Lists KeyHandles.
+         * Lists KeyHandles. For resource types that share a single KeyHandle per project and location, the
+         * response can contain more than one `KeyHandle` for the same resource type. This happens when the
+         * CryptoKey of an earlier `KeyHandle` is unusable, and a new `KeyHandle` and `CryptoKey` have been
+         * provisioned to replace them. For example, a `CryptoKey` becomes unusable when its primary
+         * `CryptoKeyVersion` is `DISABLED` or `DESTROYED`.
          *
          * Create a request for the method "keyHandles.list".
          *
@@ -5426,7 +5430,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
               java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
 
           /**
-           * Lists KeyHandles.
+           * Lists KeyHandles. For resource types that share a single KeyHandle per project and location,
+           * the response can contain more than one `KeyHandle` for the same resource type. This happens
+           * when the CryptoKey of an earlier `KeyHandle` is unusable, and a new `KeyHandle` and `CryptoKey`
+           * have been provisioned to replace them. For example, a `CryptoKey` becomes unusable when its
+           * primary `CryptoKeyVersion` is `DISABLED` or `DESTROYED`.
            *
            * Create a request for the method "keyHandles.list".
            *

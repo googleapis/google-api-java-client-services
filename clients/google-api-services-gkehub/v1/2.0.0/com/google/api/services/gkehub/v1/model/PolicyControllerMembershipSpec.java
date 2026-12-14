@@ -17,7 +17,10 @@
 package com.google.api.services.gkehub.v1.model;
 
 /**
- * **Policy Controller**: Configuration for a single cluster. Intended to parallel the
+ * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed
+ * OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For
+ * migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-
+ * controller. **Policy Controller**: Configuration for a single cluster. Intended to parallel the
  * PolicyController CR.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is

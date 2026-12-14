@@ -45,6 +45,13 @@ public final class RelevanceAnalysis extends com.google.api.client.json.GenericJ
   private Evidence evidence;
 
   /**
+   * Verified organization profile match.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ProfileMatch profileMatch;
+
+  /**
    * Human-readable explanation from the matcher, detailing why a particular result is considered
    * relevant or not relevant.
    * The value may be {@code null}.
@@ -97,6 +104,23 @@ public final class RelevanceAnalysis extends com.google.api.client.json.GenericJ
    */
   public RelevanceAnalysis setEvidence(Evidence evidence) {
     this.evidence = evidence;
+    return this;
+  }
+
+  /**
+   * Verified organization profile match.
+   * @return value or {@code null} for none
+   */
+  public ProfileMatch getProfileMatch() {
+    return profileMatch;
+  }
+
+  /**
+   * Verified organization profile match.
+   * @param profileMatch profileMatch or {@code null} for none
+   */
+  public RelevanceAnalysis setProfileMatch(ProfileMatch profileMatch) {
+    this.profileMatch = profileMatch;
     return this;
   }
 

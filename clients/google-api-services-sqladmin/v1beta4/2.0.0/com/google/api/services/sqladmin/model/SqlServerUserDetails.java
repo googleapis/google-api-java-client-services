@@ -37,6 +37,15 @@ public final class SqlServerUserDetails extends com.google.api.client.json.Gener
   private java.lang.Boolean disabled;
 
   /**
+   * Optional. Lists the password policy boolean flags for this user. This includes flags to enable
+   * or disable password policy and password expiration rules configured on the Cloud SQL for SQL
+   * Server instance.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private SqlServerUserPasswordPolicy passwordPolicy;
+
+  /**
    * Indicates the server roles for this user.
    * The value may be {@code null}.
    */
@@ -57,6 +66,27 @@ public final class SqlServerUserDetails extends com.google.api.client.json.Gener
    */
   public SqlServerUserDetails setDisabled(java.lang.Boolean disabled) {
     this.disabled = disabled;
+    return this;
+  }
+
+  /**
+   * Optional. Lists the password policy boolean flags for this user. This includes flags to enable
+   * or disable password policy and password expiration rules configured on the Cloud SQL for SQL
+   * Server instance.
+   * @return value or {@code null} for none
+   */
+  public SqlServerUserPasswordPolicy getPasswordPolicy() {
+    return passwordPolicy;
+  }
+
+  /**
+   * Optional. Lists the password policy boolean flags for this user. This includes flags to enable
+   * or disable password policy and password expiration rules configured on the Cloud SQL for SQL
+   * Server instance.
+   * @param passwordPolicy passwordPolicy or {@code null} for none
+   */
+  public SqlServerUserDetails setPasswordPolicy(SqlServerUserPasswordPolicy passwordPolicy) {
+    this.passwordPolicy = passwordPolicy;
     return this;
   }
 

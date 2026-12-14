@@ -4085,6 +4085,170 @@ public class BigtableAdmin extends com.google.api.client.googleapis.services.jso
             return (UpdateMemoryLayer) super.set(parameterName, value);
           }
         }
+        /**
+         * Update a cluster's node scaling factor. This updates the cluster's `node_scaling_factor` to the
+         * requested value. Changing the node scaling factor adjusts the node count granularity requirements
+         * (e.g. node counts must be multiples of the target node scaling factor) when manually scaling or
+         * configuring autoscaling. See https://docs.cloud.google.com/bigtable/docs/scaling#node-scaling To
+         * qualify for a node scaling factor update: * For manually scaled clusters, `serve_nodes` must be a
+         * multiple of the target node scaling factor (e.g., an even node count when updating to
+         * `NODE_SCALING_FACTOR_2X`). * For autoscaled clusters, `min_serve_nodes` and `max_serve_nodes` in
+         * `cluster_config.cluster_autoscaling_config.autoscaling_limits` must be multiples of the target
+         * node scaling factor. If the current `serve_nodes` is not a multiple of the target node scaling
+         * factor, it is rounded up to the nearest multiple during the update. Note that node scaling factor
+         * updates are only supported for SSD clusters, and downgrading the node scaling factor is not
+         * supported.
+         *
+         * Create a request for the method "clusters.updateNodeScalingFactor".
+         *
+         * This request holds the parameters needed by the bigtableadmin server.  After setting any optional
+         * parameters, call the {@link UpdateNodeScalingFactor#execute()} method to invoke the remote
+         * operation.
+         *
+         * @param name Required. The unique name of the cluster to update. Values are of the form
+         *        `projects/{project}/instances/{instance}/clusters/{cluster}`.
+         * @param content the {@link com.google.api.services.bigtableadmin.v2.model.UpdateNodeScalingFactorRequest}
+         * @return the request
+         */
+        public UpdateNodeScalingFactor updateNodeScalingFactor(java.lang.String name, com.google.api.services.bigtableadmin.v2.model.UpdateNodeScalingFactorRequest content) throws java.io.IOException {
+          UpdateNodeScalingFactor result = new UpdateNodeScalingFactor(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class UpdateNodeScalingFactor extends BigtableAdminRequest<com.google.api.services.bigtableadmin.v2.model.Operation> {
+
+          private static final String REST_PATH = "v2/{+name}:updateNodeScalingFactor";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/instances/[^/]+/clusters/[^/]+$");
+
+          /**
+           * Update a cluster's node scaling factor. This updates the cluster's `node_scaling_factor` to the
+           * requested value. Changing the node scaling factor adjusts the node count granularity
+           * requirements (e.g. node counts must be multiples of the target node scaling factor) when
+           * manually scaling or configuring autoscaling. See
+           * https://docs.cloud.google.com/bigtable/docs/scaling#node-scaling To qualify for a node scaling
+           * factor update: * For manually scaled clusters, `serve_nodes` must be a multiple of the target
+           * node scaling factor (e.g., an even node count when updating to `NODE_SCALING_FACTOR_2X`). * For
+           * autoscaled clusters, `min_serve_nodes` and `max_serve_nodes` in
+           * `cluster_config.cluster_autoscaling_config.autoscaling_limits` must be multiples of the target
+           * node scaling factor. If the current `serve_nodes` is not a multiple of the target node scaling
+           * factor, it is rounded up to the nearest multiple during the update. Note that node scaling
+           * factor updates are only supported for SSD clusters, and downgrading the node scaling factor is
+           * not supported.
+           *
+           * Create a request for the method "clusters.updateNodeScalingFactor".
+           *
+           * This request holds the parameters needed by the the bigtableadmin server.  After setting any
+           * optional parameters, call the {@link UpdateNodeScalingFactor#execute()} method to invoke the
+           * remote operation. <p> {@link UpdateNodeScalingFactor#initialize(com.google.api.client.googleapi
+           * s.services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+           * after invoking the constructor. </p>
+           *
+           * @param name Required. The unique name of the cluster to update. Values are of the form
+         *        `projects/{project}/instances/{instance}/clusters/{cluster}`.
+           * @param content the {@link com.google.api.services.bigtableadmin.v2.model.UpdateNodeScalingFactorRequest}
+           * @since 1.13
+           */
+          protected UpdateNodeScalingFactor(java.lang.String name, com.google.api.services.bigtableadmin.v2.model.UpdateNodeScalingFactorRequest content) {
+            super(BigtableAdmin.this, "POST", REST_PATH, content, com.google.api.services.bigtableadmin.v2.model.Operation.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/instances/[^/]+/clusters/[^/]+$");
+            }
+          }
+
+          @Override
+          public UpdateNodeScalingFactor set$Xgafv(java.lang.String $Xgafv) {
+            return (UpdateNodeScalingFactor) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setAccessToken(java.lang.String accessToken) {
+            return (UpdateNodeScalingFactor) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setAlt(java.lang.String alt) {
+            return (UpdateNodeScalingFactor) super.setAlt(alt);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setCallback(java.lang.String callback) {
+            return (UpdateNodeScalingFactor) super.setCallback(callback);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setFields(java.lang.String fields) {
+            return (UpdateNodeScalingFactor) super.setFields(fields);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setKey(java.lang.String key) {
+            return (UpdateNodeScalingFactor) super.setKey(key);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setOauthToken(java.lang.String oauthToken) {
+            return (UpdateNodeScalingFactor) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (UpdateNodeScalingFactor) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setQuotaUser(java.lang.String quotaUser) {
+            return (UpdateNodeScalingFactor) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setUploadType(java.lang.String uploadType) {
+            return (UpdateNodeScalingFactor) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public UpdateNodeScalingFactor setUploadProtocol(java.lang.String uploadProtocol) {
+            return (UpdateNodeScalingFactor) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The unique name of the cluster to update. Values are of the form
+           * `projects/{project}/instances/{instance}/clusters/{cluster}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The unique name of the cluster to update. Values are of the form
+         `projects/{project}/instances/{instance}/clusters/{cluster}`.
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The unique name of the cluster to update. Values are of the form
+           * `projects/{project}/instances/{instance}/clusters/{cluster}`.
+           */
+          public UpdateNodeScalingFactor setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/instances/[^/]+/clusters/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public UpdateNodeScalingFactor set(String parameterName, Object value) {
+            return (UpdateNodeScalingFactor) super.set(parameterName, value);
+          }
+        }
 
         /**
          * An accessor for creating requests from the Backups collection.

@@ -5107,7 +5107,7 @@ public class Baremetalsolution extends com.google.api.client.googleapis.services
          * This request holds the parameters needed by the baremetalsolution server.  After setting any
          * optional parameters, call the {@link Patch#execute()} method to invoke the remote operation.
          *
-         * @param name Output only. The system-generated name of the provisioning config. This follows the UUID format.
+         * @param name Identifier. The system-generated name of the provisioning config. This follows the UUID format.
          * @param content the {@link com.google.api.services.baremetalsolution.v2.model.ProvisioningConfig}
          * @return the request
          */
@@ -5135,7 +5135,7 @@ public class Baremetalsolution extends com.google.api.client.googleapis.services
            * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
            * be called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param name Output only. The system-generated name of the provisioning config. This follows the UUID format.
+           * @param name Identifier. The system-generated name of the provisioning config. This follows the UUID format.
            * @param content the {@link com.google.api.services.baremetalsolution.v2.model.ProvisioningConfig}
            * @since 1.13
            */
@@ -5205,21 +5205,21 @@ public class Baremetalsolution extends com.google.api.client.googleapis.services
           }
 
           /**
-           * Output only. The system-generated name of the provisioning config. This follows the
-           * UUID format.
+           * Identifier. The system-generated name of the provisioning config. This follows the UUID
+           * format.
            */
           @com.google.api.client.util.Key
           private java.lang.String name;
 
-          /** Output only. The system-generated name of the provisioning config. This follows the UUID format.
+          /** Identifier. The system-generated name of the provisioning config. This follows the UUID format.
            */
           public java.lang.String getName() {
             return name;
           }
 
           /**
-           * Output only. The system-generated name of the provisioning config. This follows the
-           * UUID format.
+           * Identifier. The system-generated name of the provisioning config. This follows the UUID
+           * format.
            */
           public Patch setName(java.lang.String name) {
             if (!getSuppressPatternChecks()) {

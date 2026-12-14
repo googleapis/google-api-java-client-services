@@ -81,8 +81,7 @@ public final class ProvisioningConfig extends com.google.api.client.json.Generic
   private java.lang.String location;
 
   /**
-   * Output only. The system-generated name of the provisioning config. This follows the UUID
-   * format.
+   * Identifier. The system-generated name of the provisioning config. This follows the UUID format.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -258,8 +257,7 @@ public final class ProvisioningConfig extends com.google.api.client.json.Generic
   }
 
   /**
-   * Output only. The system-generated name of the provisioning config. This follows the UUID
-   * format.
+   * Identifier. The system-generated name of the provisioning config. This follows the UUID format.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -267,8 +265,7 @@ public final class ProvisioningConfig extends com.google.api.client.json.Generic
   }
 
   /**
-   * Output only. The system-generated name of the provisioning config. This follows the UUID
-   * format.
+   * Identifier. The system-generated name of the provisioning config. This follows the UUID format.
    * @param name name or {@code null} for none
    */
   public ProvisioningConfig setName(java.lang.String name) {

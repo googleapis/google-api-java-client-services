@@ -67,7 +67,7 @@ public final class EndpointAttachment extends com.google.api.client.json.Generic
   private java.util.Map<String, java.lang.String> labels;
 
   /**
-   * Output only. Resource name of the Endpoint Attachment. Format:
+   * Identifier. Resource name of the Endpoint Attachment. Format:
    * projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
    * The value may be {@code null}.
    */
@@ -186,7 +186,7 @@ public final class EndpointAttachment extends com.google.api.client.json.Generic
   }
 
   /**
-   * Output only. Resource name of the Endpoint Attachment. Format:
+   * Identifier. Resource name of the Endpoint Attachment. Format:
    * projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
    * @return value or {@code null} for none
    */
@@ -195,7 +195,7 @@ public final class EndpointAttachment extends com.google.api.client.json.Generic
   }
 
   /**
-   * Output only. Resource name of the Endpoint Attachment. Format:
+   * Identifier. Resource name of the Endpoint Attachment. Format:
    * projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
    * @param name name or {@code null} for none
    */

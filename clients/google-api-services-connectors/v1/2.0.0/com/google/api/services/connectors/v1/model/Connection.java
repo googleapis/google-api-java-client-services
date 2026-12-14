@@ -232,7 +232,7 @@ public final class Connection extends com.google.api.client.json.GenericJson {
   private ConnectorsLogConfig logConfig;
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/connections/{connection}
    * The value may be {@code null}.
    */
@@ -767,7 +767,7 @@ public final class Connection extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/connections/{connection}
    * @return value or {@code null} for none
    */
@@ -776,7 +776,7 @@ public final class Connection extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/connections/{connection}
    * @param name name or {@code null} for none
    */

@@ -49,7 +49,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
         com.google.api.client.googleapis.GoogleUtils.MAJOR_VERSION >= 2,
         "You are currently running with version %s of google-api-client. " +
         "You need at least version 1.31.1 of google-api-client to run version " +
-        "2.9.3 of the Connectors API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
+        "2.9.4 of the Connectors API library.", com.google.api.client.googleapis.GoogleUtils.VERSION);
   }
 
   /**
@@ -838,7 +838,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
        * parameters, call the {@link UpdateRegionalSettings#execute()} method to invoke the remote
        * operation.
        *
-       * @param name Output only. Resource name of the Connection. Format:
+       * @param name Identifier. Resource name of the Connection. Format:
        *        projects/{project}/locations/{location}/regionalSettings
        * @param content the {@link com.google.api.services.connectors.v1.model.RegionalSettings}
        * @return the request
@@ -867,7 +867,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
          * .services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
          * after invoking the constructor. </p>
          *
-         * @param name Output only. Resource name of the Connection. Format:
+         * @param name Identifier. Resource name of the Connection. Format:
        *        projects/{project}/locations/{location}/regionalSettings
          * @param content the {@link com.google.api.services.connectors.v1.model.RegionalSettings}
          * @since 1.13
@@ -938,13 +938,13 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
         }
 
         /**
-         * Output only. Resource name of the Connection. Format:
+         * Identifier. Resource name of the Connection. Format:
          * projects/{project}/locations/{location}/regionalSettings
          */
         @com.google.api.client.util.Key
         private java.lang.String name;
 
-        /** Output only. Resource name of the Connection. Format:
+        /** Identifier. Resource name of the Connection. Format:
        projects/{project}/locations/{location}/regionalSettings
          */
         public java.lang.String getName() {
@@ -952,7 +952,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
         }
 
         /**
-         * Output only. Resource name of the Connection. Format:
+         * Identifier. Resource name of the Connection. Format:
          * projects/{project}/locations/{location}/regionalSettings
          */
         public UpdateRegionalSettings setName(java.lang.String name) {
@@ -2605,7 +2605,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
          * This request holds the parameters needed by the connectors server.  After setting any optional
          * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
          *
-         * @param name Output only. Resource name of the Connection. Format:
+         * @param name Identifier. Resource name of the Connection. Format:
          *        projects/{project}/locations/{location}/connections/{connection}
          * @param content the {@link com.google.api.services.connectors.v1.model.Connection}
          * @return the request
@@ -2634,7 +2634,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
            * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
            * be called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param name Output only. Resource name of the Connection. Format:
+           * @param name Identifier. Resource name of the Connection. Format:
          *        projects/{project}/locations/{location}/connections/{connection}
            * @param content the {@link com.google.api.services.connectors.v1.model.Connection}
            * @since 1.13
@@ -2705,13 +2705,13 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
           }
 
           /**
-           * Output only. Resource name of the Connection. Format:
+           * Identifier. Resource name of the Connection. Format:
            * projects/{project}/locations/{location}/connections/{connection}
            */
           @com.google.api.client.util.Key
           private java.lang.String name;
 
-          /** Output only. Resource name of the Connection. Format:
+          /** Identifier. Resource name of the Connection. Format:
          projects/{project}/locations/{location}/connections/{connection}
            */
           public java.lang.String getName() {
@@ -2719,7 +2719,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
           }
 
           /**
-           * Output only. Resource name of the Connection. Format:
+           * Identifier. Resource name of the Connection. Format:
            * projects/{project}/locations/{location}/connections/{connection}
            */
           public Patch setName(java.lang.String name) {
@@ -8202,7 +8202,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
          * This request holds the parameters needed by the connectors server.  After setting any optional
          * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
          *
-         * @param name Output only. Resource name of the Endpoint Attachment. Format:
+         * @param name Identifier. Resource name of the Endpoint Attachment. Format:
          *        projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
          * @param content the {@link com.google.api.services.connectors.v1.model.EndpointAttachment}
          * @return the request
@@ -8231,7 +8231,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
            * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
            * be called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param name Output only. Resource name of the Endpoint Attachment. Format:
+           * @param name Identifier. Resource name of the Endpoint Attachment. Format:
          *        projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
            * @param content the {@link com.google.api.services.connectors.v1.model.EndpointAttachment}
            * @since 1.13
@@ -8302,13 +8302,13 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
           }
 
           /**
-           * Output only. Resource name of the Endpoint Attachment. Format:
+           * Identifier. Resource name of the Endpoint Attachment. Format:
            * projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
            */
           @com.google.api.client.util.Key
           private java.lang.String name;
 
-          /** Output only. Resource name of the Endpoint Attachment. Format:
+          /** Identifier. Resource name of the Endpoint Attachment. Format:
          projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
            */
           public java.lang.String getName() {
@@ -8316,7 +8316,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
           }
 
           /**
-           * Output only. Resource name of the Endpoint Attachment. Format:
+           * Identifier. Resource name of the Endpoint Attachment. Format:
            * projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}
            */
           public Patch setName(java.lang.String name) {
@@ -9157,7 +9157,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
             }
           }
           /**
-           * List CustomConnectorVersions in a given project
+           * List CustomConnectors in a given project
            *
            * Create a request for the method "customConnectors.list".
            *
@@ -9182,7 +9182,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/global$");
 
             /**
-             * List CustomConnectorVersions in a given project
+             * List CustomConnectors in a given project
              *
              * Create a request for the method "customConnectors.list".
              *
@@ -10718,7 +10718,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
            * This request holds the parameters needed by the connectors server.  After setting any optional
            * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
            *
-           * @param name Output only. Resource name of the Managed Zone. Format:
+           * @param name Identifier. Resource name of the Managed Zone. Format:
            *        projects/{project}/locations/global/managedZones/{managed_zone}
            * @param content the {@link com.google.api.services.connectors.v1.model.ManagedZone}
            * @return the request
@@ -10747,7 +10747,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
              * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
              * be called to initialize this instance immediately after invoking the constructor. </p>
              *
-             * @param name Output only. Resource name of the Managed Zone. Format:
+             * @param name Identifier. Resource name of the Managed Zone. Format:
            *        projects/{project}/locations/global/managedZones/{managed_zone}
              * @param content the {@link com.google.api.services.connectors.v1.model.ManagedZone}
              * @since 1.13
@@ -10818,13 +10818,13 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
             }
 
             /**
-             * Output only. Resource name of the Managed Zone. Format:
+             * Identifier. Resource name of the Managed Zone. Format:
              * projects/{project}/locations/global/managedZones/{managed_zone}
              */
             @com.google.api.client.util.Key
             private java.lang.String name;
 
-            /** Output only. Resource name of the Managed Zone. Format:
+            /** Identifier. Resource name of the Managed Zone. Format:
            projects/{project}/locations/global/managedZones/{managed_zone}
              */
             public java.lang.String getName() {
@@ -10832,7 +10832,7 @@ public class Connectors extends com.google.api.client.googleapis.services.json.A
             }
 
             /**
-             * Output only. Resource name of the Managed Zone. Format:
+             * Identifier. Resource name of the Managed Zone. Format:
              * projects/{project}/locations/global/managedZones/{managed_zone}
              */
             public Patch setName(java.lang.String name) {

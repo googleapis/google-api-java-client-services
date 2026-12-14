@@ -59,7 +59,7 @@ public final class ManagedZone extends com.google.api.client.json.GenericJson {
   private java.util.Map<String, java.lang.String> labels;
 
   /**
-   * Output only. Resource name of the Managed Zone. Format:
+   * Identifier. Resource name of the Managed Zone. Format:
    * projects/{project}/locations/global/managedZones/{managed_zone}
    * The value may be {@code null}.
    */
@@ -158,7 +158,7 @@ public final class ManagedZone extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Resource name of the Managed Zone. Format:
+   * Identifier. Resource name of the Managed Zone. Format:
    * projects/{project}/locations/global/managedZones/{managed_zone}
    * @return value or {@code null} for none
    */
@@ -167,7 +167,7 @@ public final class ManagedZone extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. Resource name of the Managed Zone. Format:
+   * Identifier. Resource name of the Managed Zone. Format:
    * projects/{project}/locations/global/managedZones/{managed_zone}
    * @param name name or {@code null} for none
    */

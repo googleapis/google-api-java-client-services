@@ -44,7 +44,7 @@ public final class RegionalSettings extends com.google.api.client.json.GenericJs
   private EncryptionConfig encryptionConfig;
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/regionalSettings
    * The value may be {@code null}.
    */
@@ -100,7 +100,7 @@ public final class RegionalSettings extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/regionalSettings
    * @return value or {@code null} for none
    */
@@ -109,7 +109,7 @@ public final class RegionalSettings extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * Output only. Resource name of the Connection. Format:
+   * Identifier. Resource name of the Connection. Format:
    * projects/{project}/locations/{location}/regionalSettings
    * @param name name or {@code null} for none
    */

@@ -8,8 +8,8 @@
 
   <groupId>com.google.apis</groupId>
   <artifactId>google-api-services-baremetalsolution</artifactId>
-  <version>v2-rev20260805-2.9.4</version>
-  <name>Bare Metal Solution API v2-rev20260805-2.9.4</name>
+  <version>v2-rev20261209-2.9.4</version>
+  <name>Bare Metal Solution API v2-rev20261209-2.9.4</name>
   <packaging>jar</packaging>
 
   <inceptionYear>2011</inceptionYear>

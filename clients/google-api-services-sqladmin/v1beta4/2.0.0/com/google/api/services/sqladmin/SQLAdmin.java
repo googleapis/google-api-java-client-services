@@ -2975,6 +2975,501 @@ public class SQLAdmin extends com.google.api.client.googleapis.services.json.Abs
   }
 
   /**
+   * An accessor for creating requests from the CustomerManagedCertificates collection.
+   *
+   * <p>The typical use is:</p>
+   * <pre>
+   *   {@code SQLAdmin sqladmin = new SQLAdmin(...);}
+   *   {@code SQLAdmin.CustomerManagedCertificates.List request = sqladmin.customerManagedCertificates().list(parameters ...)}
+   * </pre>
+   *
+   * @return the resource collection
+   */
+  public CustomerManagedCertificates customerManagedCertificates() {
+    return new CustomerManagedCertificates();
+  }
+
+  /**
+   * The "customerManagedCertificates" collection of methods.
+   */
+  public class CustomerManagedCertificates {
+
+    /**
+     * Delete customer managed certificate bundle for an existing Cloud SQL instance.
+     *
+     * Create a request for the method "customerManagedCertificates.delete".
+     *
+     * This request holds the parameters needed by the sqladmin server.  After setting any optional
+     * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+     *
+     * @param project Required. Project ID of the project that contains the instance.
+     * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+     * @param certificateBundle Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and
+     *        have a maximum length of 10 characters.
+     * @return the request
+     */
+    public Delete delete(java.lang.String project, java.lang.String instance, java.lang.String certificateBundle) throws java.io.IOException {
+      Delete result = new Delete(project, instance, certificateBundle);
+      initialize(result);
+      return result;
+    }
+
+    public class Delete extends SQLAdminRequest<com.google.api.services.sqladmin.model.Operation> {
+
+      private static final String REST_PATH = "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}";
+
+      /**
+       * Delete customer managed certificate bundle for an existing Cloud SQL instance.
+       *
+       * Create a request for the method "customerManagedCertificates.delete".
+       *
+       * This request holds the parameters needed by the the sqladmin server.  After setting any
+       * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+       * <p> {@link
+       * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+       * be called to initialize this instance immediately after invoking the constructor. </p>
+       *
+       * @param project Required. Project ID of the project that contains the instance.
+       * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+       * @param certificateBundle Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and
+     *        have a maximum length of 10 characters.
+       * @since 1.13
+       */
+      protected Delete(java.lang.String project, java.lang.String instance, java.lang.String certificateBundle) {
+        super(SQLAdmin.this, "DELETE", REST_PATH, null, com.google.api.services.sqladmin.model.Operation.class);
+        this.project = com.google.api.client.util.Preconditions.checkNotNull(project, "Required parameter project must be specified.");
+        this.instance = com.google.api.client.util.Preconditions.checkNotNull(instance, "Required parameter instance must be specified.");
+        this.certificateBundle = com.google.api.client.util.Preconditions.checkNotNull(certificateBundle, "Required parameter certificateBundle must be specified.");
+      }
+
+      @Override
+      public Delete set$Xgafv(java.lang.String $Xgafv) {
+        return (Delete) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public Delete setAccessToken(java.lang.String accessToken) {
+        return (Delete) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public Delete setAlt(java.lang.String alt) {
+        return (Delete) super.setAlt(alt);
+      }
+
+      @Override
+      public Delete setCallback(java.lang.String callback) {
+        return (Delete) super.setCallback(callback);
+      }
+
+      @Override
+      public Delete setFields(java.lang.String fields) {
+        return (Delete) super.setFields(fields);
+      }
+
+      @Override
+      public Delete setKey(java.lang.String key) {
+        return (Delete) super.setKey(key);
+      }
+
+      @Override
+      public Delete setOauthToken(java.lang.String oauthToken) {
+        return (Delete) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (Delete) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public Delete setQuotaUser(java.lang.String quotaUser) {
+        return (Delete) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public Delete setUploadType(java.lang.String uploadType) {
+        return (Delete) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+        return (Delete) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /** Required. Project ID of the project that contains the instance. */
+      @com.google.api.client.util.Key
+      private java.lang.String project;
+
+      /** Required. Project ID of the project that contains the instance.
+       */
+      public java.lang.String getProject() {
+        return project;
+      }
+
+      /** Required. Project ID of the project that contains the instance. */
+      public Delete setProject(java.lang.String project) {
+        this.project = project;
+        return this;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      @com.google.api.client.util.Key
+      private java.lang.String instance;
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID.
+       */
+      public java.lang.String getInstance() {
+        return instance;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      public Delete setInstance(java.lang.String instance) {
+        this.instance = instance;
+        return this;
+      }
+
+      /**
+       * Required. Name tag of the customer managed certificate bundle to delete. It must be
+       * alphanumeric and have a maximum length of 10 characters.
+       */
+      @com.google.api.client.util.Key
+      private java.lang.String certificateBundle;
+
+      /** Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric
+     and have a maximum length of 10 characters.
+       */
+      public java.lang.String getCertificateBundle() {
+        return certificateBundle;
+      }
+
+      /**
+       * Required. Name tag of the customer managed certificate bundle to delete. It must be
+       * alphanumeric and have a maximum length of 10 characters.
+       */
+      public Delete setCertificateBundle(java.lang.String certificateBundle) {
+        this.certificateBundle = certificateBundle;
+        return this;
+      }
+
+      @Override
+      public Delete set(String parameterName, Object value) {
+        return (Delete) super.set(parameterName, value);
+      }
+    }
+    /**
+     * List all customer managed certificate bundles for an existing Cloud SQL instance.
+     *
+     * Create a request for the method "customerManagedCertificates.list".
+     *
+     * This request holds the parameters needed by the sqladmin server.  After setting any optional
+     * parameters, call the {@link List#execute()} method to invoke the remote operation.
+     *
+     * @param project Required. Project ID of the project that contains the instance.
+     * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+     * @return the request
+     */
+    public List list(java.lang.String project, java.lang.String instance) throws java.io.IOException {
+      List result = new List(project, instance);
+      initialize(result);
+      return result;
+    }
+
+    public class List extends SQLAdminRequest<com.google.api.services.sqladmin.model.ListCustomerManagedCertificatesResponse> {
+
+      private static final String REST_PATH = "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates";
+
+      /**
+       * List all customer managed certificate bundles for an existing Cloud SQL instance.
+       *
+       * Create a request for the method "customerManagedCertificates.list".
+       *
+       * This request holds the parameters needed by the the sqladmin server.  After setting any
+       * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+       * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+       * must be called to initialize this instance immediately after invoking the constructor. </p>
+       *
+       * @param project Required. Project ID of the project that contains the instance.
+       * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+       * @since 1.13
+       */
+      protected List(java.lang.String project, java.lang.String instance) {
+        super(SQLAdmin.this, "GET", REST_PATH, null, com.google.api.services.sqladmin.model.ListCustomerManagedCertificatesResponse.class);
+        this.project = com.google.api.client.util.Preconditions.checkNotNull(project, "Required parameter project must be specified.");
+        this.instance = com.google.api.client.util.Preconditions.checkNotNull(instance, "Required parameter instance must be specified.");
+      }
+
+      @Override
+      public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+        return super.executeUsingHead();
+      }
+
+      @Override
+      public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+        return super.buildHttpRequestUsingHead();
+      }
+
+      @Override
+      public List set$Xgafv(java.lang.String $Xgafv) {
+        return (List) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public List setAccessToken(java.lang.String accessToken) {
+        return (List) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public List setAlt(java.lang.String alt) {
+        return (List) super.setAlt(alt);
+      }
+
+      @Override
+      public List setCallback(java.lang.String callback) {
+        return (List) super.setCallback(callback);
+      }
+
+      @Override
+      public List setFields(java.lang.String fields) {
+        return (List) super.setFields(fields);
+      }
+
+      @Override
+      public List setKey(java.lang.String key) {
+        return (List) super.setKey(key);
+      }
+
+      @Override
+      public List setOauthToken(java.lang.String oauthToken) {
+        return (List) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (List) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public List setQuotaUser(java.lang.String quotaUser) {
+        return (List) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public List setUploadType(java.lang.String uploadType) {
+        return (List) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public List setUploadProtocol(java.lang.String uploadProtocol) {
+        return (List) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /** Required. Project ID of the project that contains the instance. */
+      @com.google.api.client.util.Key
+      private java.lang.String project;
+
+      /** Required. Project ID of the project that contains the instance.
+       */
+      public java.lang.String getProject() {
+        return project;
+      }
+
+      /** Required. Project ID of the project that contains the instance. */
+      public List setProject(java.lang.String project) {
+        this.project = project;
+        return this;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      @com.google.api.client.util.Key
+      private java.lang.String instance;
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID.
+       */
+      public java.lang.String getInstance() {
+        return instance;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      public List setInstance(java.lang.String instance) {
+        this.instance = instance;
+        return this;
+      }
+
+      @Override
+      public List set(String parameterName, Object value) {
+        return (List) super.set(parameterName, value);
+      }
+    }
+    /**
+     * Upload and update customer managed certificate bundle for an existing Cloud SQL instance.
+     *
+     * Create a request for the method "customerManagedCertificates.update".
+     *
+     * This request holds the parameters needed by the sqladmin server.  After setting any optional
+     * parameters, call the {@link Update#execute()} method to invoke the remote operation.
+     *
+     * @param project Required. Project ID of the project that contains the instance.
+     * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+     * @param certificateBundle Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric and
+     *        have a maximum length of 10 characters.
+     * @param content the {@link com.google.api.services.sqladmin.model.UpdateCustomerManagedCertificateRequest}
+     * @return the request
+     */
+    public Update update(java.lang.String project, java.lang.String instance, java.lang.String certificateBundle, com.google.api.services.sqladmin.model.UpdateCustomerManagedCertificateRequest content) throws java.io.IOException {
+      Update result = new Update(project, instance, certificateBundle, content);
+      initialize(result);
+      return result;
+    }
+
+    public class Update extends SQLAdminRequest<com.google.api.services.sqladmin.model.Operation> {
+
+      private static final String REST_PATH = "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}";
+
+      /**
+       * Upload and update customer managed certificate bundle for an existing Cloud SQL instance.
+       *
+       * Create a request for the method "customerManagedCertificates.update".
+       *
+       * This request holds the parameters needed by the the sqladmin server.  After setting any
+       * optional parameters, call the {@link Update#execute()} method to invoke the remote operation.
+       * <p> {@link
+       * Update#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+       * be called to initialize this instance immediately after invoking the constructor. </p>
+       *
+       * @param project Required. Project ID of the project that contains the instance.
+       * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+       * @param certificateBundle Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric and
+     *        have a maximum length of 10 characters.
+       * @param content the {@link com.google.api.services.sqladmin.model.UpdateCustomerManagedCertificateRequest}
+       * @since 1.13
+       */
+      protected Update(java.lang.String project, java.lang.String instance, java.lang.String certificateBundle, com.google.api.services.sqladmin.model.UpdateCustomerManagedCertificateRequest content) {
+        super(SQLAdmin.this, "PATCH", REST_PATH, content, com.google.api.services.sqladmin.model.Operation.class);
+        this.project = com.google.api.client.util.Preconditions.checkNotNull(project, "Required parameter project must be specified.");
+        this.instance = com.google.api.client.util.Preconditions.checkNotNull(instance, "Required parameter instance must be specified.");
+        this.certificateBundle = com.google.api.client.util.Preconditions.checkNotNull(certificateBundle, "Required parameter certificateBundle must be specified.");
+      }
+
+      @Override
+      public Update set$Xgafv(java.lang.String $Xgafv) {
+        return (Update) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public Update setAccessToken(java.lang.String accessToken) {
+        return (Update) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public Update setAlt(java.lang.String alt) {
+        return (Update) super.setAlt(alt);
+      }
+
+      @Override
+      public Update setCallback(java.lang.String callback) {
+        return (Update) super.setCallback(callback);
+      }
+
+      @Override
+      public Update setFields(java.lang.String fields) {
+        return (Update) super.setFields(fields);
+      }
+
+      @Override
+      public Update setKey(java.lang.String key) {
+        return (Update) super.setKey(key);
+      }
+
+      @Override
+      public Update setOauthToken(java.lang.String oauthToken) {
+        return (Update) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public Update setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (Update) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public Update setQuotaUser(java.lang.String quotaUser) {
+        return (Update) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public Update setUploadType(java.lang.String uploadType) {
+        return (Update) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public Update setUploadProtocol(java.lang.String uploadProtocol) {
+        return (Update) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /** Required. Project ID of the project that contains the instance. */
+      @com.google.api.client.util.Key
+      private java.lang.String project;
+
+      /** Required. Project ID of the project that contains the instance.
+       */
+      public java.lang.String getProject() {
+        return project;
+      }
+
+      /** Required. Project ID of the project that contains the instance. */
+      public Update setProject(java.lang.String project) {
+        this.project = project;
+        return this;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      @com.google.api.client.util.Key
+      private java.lang.String instance;
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID.
+       */
+      public java.lang.String getInstance() {
+        return instance;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      public Update setInstance(java.lang.String instance) {
+        this.instance = instance;
+        return this;
+      }
+
+      /**
+       * Required. Name tag of the customer managed certificate bundle to update. It must be
+       * alphanumeric and have a maximum length of 10 characters.
+       */
+      @com.google.api.client.util.Key
+      private java.lang.String certificateBundle;
+
+      /** Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric
+     and have a maximum length of 10 characters.
+       */
+      public java.lang.String getCertificateBundle() {
+        return certificateBundle;
+      }
+
+      /**
+       * Required. Name tag of the customer managed certificate bundle to update. It must be
+       * alphanumeric and have a maximum length of 10 characters.
+       */
+      public Update setCertificateBundle(java.lang.String certificateBundle) {
+        this.certificateBundle = certificateBundle;
+        return this;
+      }
+
+      @Override
+      public Update set(String parameterName, Object value) {
+        return (Update) super.set(parameterName, value);
+      }
+    }
+
+  }
+
+  /**
    * An accessor for creating requests from the Databases collection.
    *
    * <p>The typical use is:</p>
@@ -6339,6 +6834,159 @@ public class SQLAdmin extends com.google.api.client.googleapis.services.json.Abs
       }
     }
     /**
+     * Execute SQL statements in read-only mode.
+     *
+     * Create a request for the method "instances.executeSqlReadOnly".
+     *
+     * This request holds the parameters needed by the sqladmin server.  After setting any optional
+     * parameters, call the {@link ExecuteSqlReadOnly#execute()} method to invoke the remote operation.
+     *
+     * @param project Required. Project ID of the project that contains the instance.
+     * @param instance Required. Database instance ID. This does not include the project ID.
+     * @param content the {@link com.google.api.services.sqladmin.model.ExecuteSqlReadOnlyPayload}
+     * @return the request
+     */
+    public ExecuteSqlReadOnly executeSqlReadOnly(java.lang.String project, java.lang.String instance, com.google.api.services.sqladmin.model.ExecuteSqlReadOnlyPayload content) throws java.io.IOException {
+      ExecuteSqlReadOnly result = new ExecuteSqlReadOnly(project, instance, content);
+      initialize(result);
+      return result;
+    }
+
+    public class ExecuteSqlReadOnly extends SQLAdminRequest<com.google.api.services.sqladmin.model.SqlInstancesExecuteSqlReadOnlyResponse> {
+
+      private static final String REST_PATH = "sql/v1beta4/projects/{project}/instances/{instance}/executeSqlReadOnly";
+
+      /**
+       * Execute SQL statements in read-only mode.
+       *
+       * Create a request for the method "instances.executeSqlReadOnly".
+       *
+       * This request holds the parameters needed by the the sqladmin server.  After setting any
+       * optional parameters, call the {@link ExecuteSqlReadOnly#execute()} method to invoke the remote
+       * operation. <p> {@link ExecuteSqlReadOnly#initialize(com.google.api.client.googleapis.services.A
+       * bstractGoogleClientRequest)} must be called to initialize this instance immediately after
+       * invoking the constructor. </p>
+       *
+       * @param project Required. Project ID of the project that contains the instance.
+       * @param instance Required. Database instance ID. This does not include the project ID.
+       * @param content the {@link com.google.api.services.sqladmin.model.ExecuteSqlReadOnlyPayload}
+       * @since 1.13
+       */
+      protected ExecuteSqlReadOnly(java.lang.String project, java.lang.String instance, com.google.api.services.sqladmin.model.ExecuteSqlReadOnlyPayload content) {
+        super(SQLAdmin.this, "POST", REST_PATH, content, com.google.api.services.sqladmin.model.SqlInstancesExecuteSqlReadOnlyResponse.class);
+        this.project = com.google.api.client.util.Preconditions.checkNotNull(project, "Required parameter project must be specified.");
+        this.instance = com.google.api.client.util.Preconditions.checkNotNull(instance, "Required parameter instance must be specified.");
+      }
+
+      @Override
+      public ExecuteSqlReadOnly set$Xgafv(java.lang.String $Xgafv) {
+        return (ExecuteSqlReadOnly) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setAccessToken(java.lang.String accessToken) {
+        return (ExecuteSqlReadOnly) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setAlt(java.lang.String alt) {
+        return (ExecuteSqlReadOnly) super.setAlt(alt);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setCallback(java.lang.String callback) {
+        return (ExecuteSqlReadOnly) super.setCallback(callback);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setFields(java.lang.String fields) {
+        return (ExecuteSqlReadOnly) super.setFields(fields);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setKey(java.lang.String key) {
+        return (ExecuteSqlReadOnly) super.setKey(key);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setOauthToken(java.lang.String oauthToken) {
+        return (ExecuteSqlReadOnly) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (ExecuteSqlReadOnly) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setQuotaUser(java.lang.String quotaUser) {
+        return (ExecuteSqlReadOnly) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setUploadType(java.lang.String uploadType) {
+        return (ExecuteSqlReadOnly) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public ExecuteSqlReadOnly setUploadProtocol(java.lang.String uploadProtocol) {
+        return (ExecuteSqlReadOnly) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /** Required. Project ID of the project that contains the instance. */
+      @com.google.api.client.util.Key
+      private java.lang.String project;
+
+      /** Required. Project ID of the project that contains the instance.
+       */
+      public java.lang.String getProject() {
+        return project;
+      }
+
+      /** Required. Project ID of the project that contains the instance. */
+      public ExecuteSqlReadOnly setProject(java.lang.String project) {
+        this.project = project;
+        return this;
+      }
+
+      /** Required. Database instance ID. This does not include the project ID. */
+      @com.google.api.client.util.Key
+      private java.lang.String instance;
+
+      /** Required. Database instance ID. This does not include the project ID.
+       */
+      public java.lang.String getInstance() {
+        return instance;
+      }
+
+      /** Required. Database instance ID. This does not include the project ID. */
+      public ExecuteSqlReadOnly setInstance(java.lang.String instance) {
+        this.instance = instance;
+        return this;
+      }
+
+      /** Optional. Region of the Cloud SQL instance. */
+      @com.google.api.client.util.Key
+      private java.lang.String location;
+
+      /** Optional. Region of the Cloud SQL instance.
+       */
+      public java.lang.String getLocation() {
+        return location;
+      }
+
+      /** Optional. Region of the Cloud SQL instance. */
+      public ExecuteSqlReadOnly setLocation(java.lang.String location) {
+        this.location = location;
+        return this;
+      }
+
+      @Override
+      public ExecuteSqlReadOnly set(String parameterName, Object value) {
+        return (ExecuteSqlReadOnly) super.set(parameterName, value);
+      }
+    }
+    /**
      * Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump or CSV file.
      *
      * Create a request for the method "instances.export".
@@ -9116,6 +9764,164 @@ public class SQLAdmin extends com.google.api.client.googleapis.services.json.Abs
       }
     }
     /**
+     * Starts a Cloud SQL instance.
+     *
+     * Create a request for the method "instances.start".
+     *
+     * This request holds the parameters needed by the sqladmin server.  After setting any optional
+     * parameters, call the {@link Start#execute()} method to invoke the remote operation.
+     *
+     * @param project Required. Project ID of the project that contains the instance to be started.
+     * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+     * @return the request
+     */
+    public Start start(java.lang.String project, java.lang.String instance) throws java.io.IOException {
+      Start result = new Start(project, instance);
+      initialize(result);
+      return result;
+    }
+
+    public class Start extends SQLAdminRequest<com.google.api.services.sqladmin.model.Operation> {
+
+      private static final String REST_PATH = "sql/v1beta4/projects/{project}/instances/{instance}:start";
+
+      /**
+       * Starts a Cloud SQL instance.
+       *
+       * Create a request for the method "instances.start".
+       *
+       * This request holds the parameters needed by the the sqladmin server.  After setting any
+       * optional parameters, call the {@link Start#execute()} method to invoke the remote operation.
+       * <p> {@link
+       * Start#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+       * be called to initialize this instance immediately after invoking the constructor. </p>
+       *
+       * @param project Required. Project ID of the project that contains the instance to be started.
+       * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+       * @since 1.13
+       */
+      protected Start(java.lang.String project, java.lang.String instance) {
+        super(SQLAdmin.this, "POST", REST_PATH, null, com.google.api.services.sqladmin.model.Operation.class);
+        this.project = com.google.api.client.util.Preconditions.checkNotNull(project, "Required parameter project must be specified.");
+        this.instance = com.google.api.client.util.Preconditions.checkNotNull(instance, "Required parameter instance must be specified.");
+      }
+
+      @Override
+      public Start set$Xgafv(java.lang.String $Xgafv) {
+        return (Start) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public Start setAccessToken(java.lang.String accessToken) {
+        return (Start) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public Start setAlt(java.lang.String alt) {
+        return (Start) super.setAlt(alt);
+      }
+
+      @Override
+      public Start setCallback(java.lang.String callback) {
+        return (Start) super.setCallback(callback);
+      }
+
+      @Override
+      public Start setFields(java.lang.String fields) {
+        return (Start) super.setFields(fields);
+      }
+
+      @Override
+      public Start setKey(java.lang.String key) {
+        return (Start) super.setKey(key);
+      }
+
+      @Override
+      public Start setOauthToken(java.lang.String oauthToken) {
+        return (Start) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public Start setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (Start) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public Start setQuotaUser(java.lang.String quotaUser) {
+        return (Start) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public Start setUploadType(java.lang.String uploadType) {
+        return (Start) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public Start setUploadProtocol(java.lang.String uploadProtocol) {
+        return (Start) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /** Required. Project ID of the project that contains the instance to be started. */
+      @com.google.api.client.util.Key
+      private java.lang.String project;
+
+      /** Required. Project ID of the project that contains the instance to be started.
+       */
+      public java.lang.String getProject() {
+        return project;
+      }
+
+      /** Required. Project ID of the project that contains the instance to be started. */
+      public Start setProject(java.lang.String project) {
+        this.project = project;
+        return this;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      @com.google.api.client.util.Key
+      private java.lang.String instance;
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID.
+       */
+      public java.lang.String getInstance() {
+        return instance;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      public Start setInstance(java.lang.String instance) {
+        this.instance = instance;
+        return this;
+      }
+
+      /**
+       * Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the
+       * region is determined from the instance.
+       */
+      @com.google.api.client.util.Key
+      private java.lang.String location;
+
+      /** Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region
+     is determined from the instance.
+       */
+      public java.lang.String getLocation() {
+        return location;
+      }
+
+      /**
+       * Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the
+       * region is determined from the instance.
+       */
+      public Start setLocation(java.lang.String location) {
+        this.location = location;
+        return this;
+      }
+
+      @Override
+      public Start set(String parameterName, Object value) {
+        return (Start) super.set(parameterName, value);
+      }
+    }
+    /**
      * Starts the replication in the read replica instance.
      *
      * Create a request for the method "instances.startReplica".
@@ -9264,6 +10070,163 @@ public class SQLAdmin extends com.google.api.client.googleapis.services.json.Abs
       @Override
       public StartReplica set(String parameterName, Object value) {
         return (StartReplica) super.set(parameterName, value);
+      }
+    }
+    /**
+     * Stops a Cloud SQL instance.
+     *
+     * Create a request for the method "instances.stop".
+     *
+     * This request holds the parameters needed by the sqladmin server.  After setting any optional
+     * parameters, call the {@link Stop#execute()} method to invoke the remote operation.
+     *
+     * @param project Required. Project ID of the project that contains the instance to be stopped.
+     * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+     * @return the request
+     */
+    public Stop stop(java.lang.String project, java.lang.String instance) throws java.io.IOException {
+      Stop result = new Stop(project, instance);
+      initialize(result);
+      return result;
+    }
+
+    public class Stop extends SQLAdminRequest<com.google.api.services.sqladmin.model.Operation> {
+
+      private static final String REST_PATH = "sql/v1beta4/projects/{project}/instances/{instance}:stop";
+
+      /**
+       * Stops a Cloud SQL instance.
+       *
+       * Create a request for the method "instances.stop".
+       *
+       * This request holds the parameters needed by the the sqladmin server.  After setting any
+       * optional parameters, call the {@link Stop#execute()} method to invoke the remote operation. <p>
+       * {@link Stop#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+       * must be called to initialize this instance immediately after invoking the constructor. </p>
+       *
+       * @param project Required. Project ID of the project that contains the instance to be stopped.
+       * @param instance Required. Cloud SQL instance ID. This does not include the project ID.
+       * @since 1.13
+       */
+      protected Stop(java.lang.String project, java.lang.String instance) {
+        super(SQLAdmin.this, "POST", REST_PATH, null, com.google.api.services.sqladmin.model.Operation.class);
+        this.project = com.google.api.client.util.Preconditions.checkNotNull(project, "Required parameter project must be specified.");
+        this.instance = com.google.api.client.util.Preconditions.checkNotNull(instance, "Required parameter instance must be specified.");
+      }
+
+      @Override
+      public Stop set$Xgafv(java.lang.String $Xgafv) {
+        return (Stop) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public Stop setAccessToken(java.lang.String accessToken) {
+        return (Stop) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public Stop setAlt(java.lang.String alt) {
+        return (Stop) super.setAlt(alt);
+      }
+
+      @Override
+      public Stop setCallback(java.lang.String callback) {
+        return (Stop) super.setCallback(callback);
+      }
+
+      @Override
+      public Stop setFields(java.lang.String fields) {
+        return (Stop) super.setFields(fields);
+      }
+
+      @Override
+      public Stop setKey(java.lang.String key) {
+        return (Stop) super.setKey(key);
+      }
+
+      @Override
+      public Stop setOauthToken(java.lang.String oauthToken) {
+        return (Stop) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public Stop setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (Stop) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public Stop setQuotaUser(java.lang.String quotaUser) {
+        return (Stop) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public Stop setUploadType(java.lang.String uploadType) {
+        return (Stop) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public Stop setUploadProtocol(java.lang.String uploadProtocol) {
+        return (Stop) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /** Required. Project ID of the project that contains the instance to be stopped. */
+      @com.google.api.client.util.Key
+      private java.lang.String project;
+
+      /** Required. Project ID of the project that contains the instance to be stopped.
+       */
+      public java.lang.String getProject() {
+        return project;
+      }
+
+      /** Required. Project ID of the project that contains the instance to be stopped. */
+      public Stop setProject(java.lang.String project) {
+        this.project = project;
+        return this;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      @com.google.api.client.util.Key
+      private java.lang.String instance;
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID.
+       */
+      public java.lang.String getInstance() {
+        return instance;
+      }
+
+      /** Required. Cloud SQL instance ID. This does not include the project ID. */
+      public Stop setInstance(java.lang.String instance) {
+        this.instance = instance;
+        return this;
+      }
+
+      /**
+       * Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the
+       * region is determined from the instance.
+       */
+      @com.google.api.client.util.Key
+      private java.lang.String location;
+
+      /** Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region
+     is determined from the instance.
+       */
+      public java.lang.String getLocation() {
+        return location;
+      }
+
+      /**
+       * Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the
+       * region is determined from the instance.
+       */
+      public Stop setLocation(java.lang.String location) {
+        this.location = location;
+        return this;
+      }
+
+      @Override
+      public Stop set(String parameterName, Object value) {
+        return (Stop) super.set(parameterName, value);
       }
     }
     /**
@@ -10973,6 +11936,147 @@ public class SQLAdmin extends com.google.api.client.googleapis.services.json.Abs
         @Override
         public PerformDiskShrink set(String parameterName, Object value) {
           return (PerformDiskShrink) super.set(parameterName, value);
+        }
+      }
+      /**
+       * Repairs and recreates networking resources for a Cloud SQL instance. For Private Service Connect
+       * (PSC), this operation recreates PSC DNS write endpoints on specified VPC networks and reconciles
+       * Private Service Connect connectivity infrastructure for the instance.
+       *
+       * Create a request for the method "instances.reconcileNetworking".
+       *
+       * This request holds the parameters needed by the sqladmin server.  After setting any optional
+       * parameters, call the {@link ReconcileNetworking#execute()} method to invoke the remote operation.
+       *
+       * @param project Required. Project ID of the project that contains the instance.
+       * @param instance Required. Cloud SQL instance ID.
+       * @param content the {@link com.google.api.services.sqladmin.model.SqlInstancesReconcileNetworkingRequest}
+       * @return the request
+       */
+      public ReconcileNetworking reconcileNetworking(java.lang.String project, java.lang.String instance, com.google.api.services.sqladmin.model.SqlInstancesReconcileNetworkingRequest content) throws java.io.IOException {
+        ReconcileNetworking result = new ReconcileNetworking(project, instance, content);
+        initialize(result);
+        return result;
+      }
+
+      public class ReconcileNetworking extends SQLAdminRequest<com.google.api.services.sqladmin.model.Operation> {
+
+        private static final String REST_PATH = "sql/v1beta4/projects/{project}/instances/{instance}:reconcileNetworking";
+
+        /**
+         * Repairs and recreates networking resources for a Cloud SQL instance. For Private Service
+         * Connect (PSC), this operation recreates PSC DNS write endpoints on specified VPC networks and
+         * reconciles Private Service Connect connectivity infrastructure for the instance.
+         *
+         * Create a request for the method "instances.reconcileNetworking".
+         *
+         * This request holds the parameters needed by the the sqladmin server.  After setting any
+         * optional parameters, call the {@link ReconcileNetworking#execute()} method to invoke the remote
+         * operation. <p> {@link ReconcileNetworking#initialize(com.google.api.client.googleapis.services.
+         * AbstractGoogleClientRequest)} must be called to initialize this instance immediately after
+         * invoking the constructor. </p>
+         *
+         * @param project Required. Project ID of the project that contains the instance.
+         * @param instance Required. Cloud SQL instance ID.
+         * @param content the {@link com.google.api.services.sqladmin.model.SqlInstancesReconcileNetworkingRequest}
+         * @since 1.13
+         */
+        protected ReconcileNetworking(java.lang.String project, java.lang.String instance, com.google.api.services.sqladmin.model.SqlInstancesReconcileNetworkingRequest content) {
+          super(SQLAdmin.this, "POST", REST_PATH, content, com.google.api.services.sqladmin.model.Operation.class);
+          this.project = com.google.api.client.util.Preconditions.checkNotNull(project, "Required parameter project must be specified.");
+          this.instance = com.google.api.client.util.Preconditions.checkNotNull(instance, "Required parameter instance must be specified.");
+        }
+
+        @Override
+        public ReconcileNetworking set$Xgafv(java.lang.String $Xgafv) {
+          return (ReconcileNetworking) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public ReconcileNetworking setAccessToken(java.lang.String accessToken) {
+          return (ReconcileNetworking) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public ReconcileNetworking setAlt(java.lang.String alt) {
+          return (ReconcileNetworking) super.setAlt(alt);
+        }
+
+        @Override
+        public ReconcileNetworking setCallback(java.lang.String callback) {
+          return (ReconcileNetworking) super.setCallback(callback);
+        }
+
+        @Override
+        public ReconcileNetworking setFields(java.lang.String fields) {
+          return (ReconcileNetworking) super.setFields(fields);
+        }
+
+        @Override
+        public ReconcileNetworking setKey(java.lang.String key) {
+          return (ReconcileNetworking) super.setKey(key);
+        }
+
+        @Override
+        public ReconcileNetworking setOauthToken(java.lang.String oauthToken) {
+          return (ReconcileNetworking) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public ReconcileNetworking setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (ReconcileNetworking) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public ReconcileNetworking setQuotaUser(java.lang.String quotaUser) {
+          return (ReconcileNetworking) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public ReconcileNetworking setUploadType(java.lang.String uploadType) {
+          return (ReconcileNetworking) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public ReconcileNetworking setUploadProtocol(java.lang.String uploadProtocol) {
+          return (ReconcileNetworking) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /** Required. Project ID of the project that contains the instance. */
+        @com.google.api.client.util.Key
+        private java.lang.String project;
+
+        /** Required. Project ID of the project that contains the instance.
+         */
+        public java.lang.String getProject() {
+          return project;
+        }
+
+        /** Required. Project ID of the project that contains the instance. */
+        public ReconcileNetworking setProject(java.lang.String project) {
+          this.project = project;
+          return this;
+        }
+
+        /** Required. Cloud SQL instance ID. */
+        @com.google.api.client.util.Key
+        private java.lang.String instance;
+
+        /** Required. Cloud SQL instance ID.
+         */
+        public java.lang.String getInstance() {
+          return instance;
+        }
+
+        /** Required. Cloud SQL instance ID. */
+        public ReconcileNetworking setInstance(java.lang.String instance) {
+          this.instance = instance;
+          return this;
+        }
+
+        @Override
+        public ReconcileNetworking set(String parameterName, Object value) {
+          return (ReconcileNetworking) super.set(parameterName, value);
         }
       }
       /**

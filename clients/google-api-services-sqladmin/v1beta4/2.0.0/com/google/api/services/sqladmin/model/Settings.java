@@ -104,6 +104,16 @@ public final class Settings extends com.google.api.client.json.GenericJson {
   private java.lang.String collation;
 
   /**
+   * Optional. Controls whether to allow connecting to the instance using the managed connect
+   * tunnel. When `ENABLED`, authorized users can connect to the instance through the managed
+   * connect tunnel. When `DISABLED` (the default), connections through the managed connect tunnel
+   * are rejected.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String connectTunnelAccess;
+
+  /**
    * Optional. The managed connection pooling configuration for the instance.
    * The value may be {@code null}.
    */
@@ -256,6 +266,13 @@ public final class Settings extends com.google.api.client.json.GenericJson {
   private FinalBackupConfig finalBackupConfig;
 
   /**
+   * Optional. Input only. Users to be created on the instance during instance creation.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private InitialUsersConfig initialUsersConfig;
+
+  /**
    * Insights configuration, for now relevant only for Postgres.
    * The value may be {@code null}.
    */
@@ -296,7 +313,25 @@ public final class Settings extends com.google.api.client.json.GenericJson {
   private MaintenanceWindow maintenanceWindow;
 
   /**
-   * The local user password validation policy of the instance for PostgreSQL and MySQL.
+   * Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is enabled for the
+   * instance. MSDTC is supported only for Cloud SQL for SQL Server instances that use private
+   * services access, with public IP and Private Service Connect disabled.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean msdtcEnabled;
+
+  /**
+   * Optional. The RPC authentication mode for Microsoft Distributed Transaction Coordinator
+   * (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String msdtcRpcAuthMode;
+
+  /**
+   * The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL
+   * Server, see `sql_server_password_validation_policy`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -365,6 +400,13 @@ public final class Settings extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private SqlServerAuditConfig sqlServerAuditConfig;
+
+  /**
+   * Optional. Instance-level password validation policy configuration for SQL Server local logins.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private SqlServerPasswordValidationPolicy sqlServerPasswordValidationPolicy;
 
   /**
    * Configuration to increase storage size automatically. The default value is true.
@@ -575,6 +617,29 @@ public final class Settings extends com.google.api.client.json.GenericJson {
    */
   public Settings setCollation(java.lang.String collation) {
     this.collation = collation;
+    return this;
+  }
+
+  /**
+   * Optional. Controls whether to allow connecting to the instance using the managed connect
+   * tunnel. When `ENABLED`, authorized users can connect to the instance through the managed
+   * connect tunnel. When `DISABLED` (the default), connections through the managed connect tunnel
+   * are rejected.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getConnectTunnelAccess() {
+    return connectTunnelAccess;
+  }
+
+  /**
+   * Optional. Controls whether to allow connecting to the instance using the managed connect
+   * tunnel. When `ENABLED`, authorized users can connect to the instance through the managed
+   * connect tunnel. When `DISABLED` (the default), connections through the managed connect tunnel
+   * are rejected.
+   * @param connectTunnelAccess connectTunnelAccess or {@code null} for none
+   */
+  public Settings setConnectTunnelAccess(java.lang.String connectTunnelAccess) {
+    this.connectTunnelAccess = connectTunnelAccess;
     return this;
   }
 
@@ -913,6 +978,23 @@ public final class Settings extends com.google.api.client.json.GenericJson {
   }
 
   /**
+   * Optional. Input only. Users to be created on the instance during instance creation.
+   * @return value or {@code null} for none
+   */
+  public InitialUsersConfig getInitialUsersConfig() {
+    return initialUsersConfig;
+  }
+
+  /**
+   * Optional. Input only. Users to be created on the instance during instance creation.
+   * @param initialUsersConfig initialUsersConfig or {@code null} for none
+   */
+  public Settings setInitialUsersConfig(InitialUsersConfig initialUsersConfig) {
+    this.initialUsersConfig = initialUsersConfig;
+    return this;
+  }
+
+  /**
    * Insights configuration, for now relevant only for Postgres.
    * @return value or {@code null} for none
    */
@@ -1008,7 +1090,48 @@ public final class Settings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The local user password validation policy of the instance for PostgreSQL and MySQL.
+   * Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is enabled for the
+   * instance. MSDTC is supported only for Cloud SQL for SQL Server instances that use private
+   * services access, with public IP and Private Service Connect disabled.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getMsdtcEnabled() {
+    return msdtcEnabled;
+  }
+
+  /**
+   * Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is enabled for the
+   * instance. MSDTC is supported only for Cloud SQL for SQL Server instances that use private
+   * services access, with public IP and Private Service Connect disabled.
+   * @param msdtcEnabled msdtcEnabled or {@code null} for none
+   */
+  public Settings setMsdtcEnabled(java.lang.Boolean msdtcEnabled) {
+    this.msdtcEnabled = msdtcEnabled;
+    return this;
+  }
+
+  /**
+   * Optional. The RPC authentication mode for Microsoft Distributed Transaction Coordinator
+   * (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getMsdtcRpcAuthMode() {
+    return msdtcRpcAuthMode;
+  }
+
+  /**
+   * Optional. The RPC authentication mode for Microsoft Distributed Transaction Coordinator
+   * (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+   * @param msdtcRpcAuthMode msdtcRpcAuthMode or {@code null} for none
+   */
+  public Settings setMsdtcRpcAuthMode(java.lang.String msdtcRpcAuthMode) {
+    this.msdtcRpcAuthMode = msdtcRpcAuthMode;
+    return this;
+  }
+
+  /**
+   * The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL
+   * Server, see `sql_server_password_validation_policy`.
    * @return value or {@code null} for none
    */
   public PasswordValidationPolicy getPasswordValidationPolicy() {
@@ -1016,7 +1139,8 @@ public final class Settings extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * The local user password validation policy of the instance for PostgreSQL and MySQL.
+   * The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL
+   * Server, see `sql_server_password_validation_policy`.
    * @param passwordValidationPolicy passwordValidationPolicy or {@code null} for none
    */
   public Settings setPasswordValidationPolicy(PasswordValidationPolicy passwordValidationPolicy) {
@@ -1173,6 +1297,23 @@ public final class Settings extends com.google.api.client.json.GenericJson {
    */
   public Settings setSqlServerAuditConfig(SqlServerAuditConfig sqlServerAuditConfig) {
     this.sqlServerAuditConfig = sqlServerAuditConfig;
+    return this;
+  }
+
+  /**
+   * Optional. Instance-level password validation policy configuration for SQL Server local logins.
+   * @return value or {@code null} for none
+   */
+  public SqlServerPasswordValidationPolicy getSqlServerPasswordValidationPolicy() {
+    return sqlServerPasswordValidationPolicy;
+  }
+
+  /**
+   * Optional. Instance-level password validation policy configuration for SQL Server local logins.
+   * @param sqlServerPasswordValidationPolicy sqlServerPasswordValidationPolicy or {@code null} for none
+   */
+  public Settings setSqlServerPasswordValidationPolicy(SqlServerPasswordValidationPolicy sqlServerPasswordValidationPolicy) {
+    this.sqlServerPasswordValidationPolicy = sqlServerPasswordValidationPolicy;
     return this;
   }
 

@@ -51,7 +51,7 @@ public final class GenerateEphemeralCertRequest extends com.google.api.client.js
   private String readTime;
 
   /**
-   * Optional. If set, it will contain the cert valid duration.
+   * Optional. The valid duration of the certificate. The maximum duration is 25 hours.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -109,7 +109,7 @@ public final class GenerateEphemeralCertRequest extends com.google.api.client.js
   }
 
   /**
-   * Optional. If set, it will contain the cert valid duration.
+   * Optional. The valid duration of the certificate. The maximum duration is 25 hours.
    * @return value or {@code null} for none
    */
   public String getValidDuration() {
@@ -117,7 +117,7 @@ public final class GenerateEphemeralCertRequest extends com.google.api.client.js
   }
 
   /**
-   * Optional. If set, it will contain the cert valid duration.
+   * Optional. The valid duration of the certificate. The maximum duration is 25 hours.
    * @param validDuration validDuration or {@code null} for none
    */
   public GenerateEphemeralCertRequest setValidDuration(String validDuration) {

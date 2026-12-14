@@ -37,11 +37,25 @@ public final class WorkloadCapture extends com.google.api.client.json.GenericJso
   private java.lang.String backupId;
 
   /**
+   * Output only. The capture mode of the workload capture.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String captureMode;
+
+  /**
    * Output only. The end time of the workload capture.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private String endTime;
+
+  /**
+   * Output only. The maximum duration for this workload capture.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private String maxCaptureDuration;
 
   /**
    * Output only. The name of the replay instance, if live replay was enabled.
@@ -103,6 +117,23 @@ public final class WorkloadCapture extends com.google.api.client.json.GenericJso
   }
 
   /**
+   * Output only. The capture mode of the workload capture.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getCaptureMode() {
+    return captureMode;
+  }
+
+  /**
+   * Output only. The capture mode of the workload capture.
+   * @param captureMode captureMode or {@code null} for none
+   */
+  public WorkloadCapture setCaptureMode(java.lang.String captureMode) {
+    this.captureMode = captureMode;
+    return this;
+  }
+
+  /**
    * Output only. The end time of the workload capture.
    * @return value or {@code null} for none
    */
@@ -116,6 +147,23 @@ public final class WorkloadCapture extends com.google.api.client.json.GenericJso
    */
   public WorkloadCapture setEndTime(String endTime) {
     this.endTime = endTime;
+    return this;
+  }
+
+  /**
+   * Output only. The maximum duration for this workload capture.
+   * @return value or {@code null} for none
+   */
+  public String getMaxCaptureDuration() {
+    return maxCaptureDuration;
+  }
+
+  /**
+   * Output only. The maximum duration for this workload capture.
+   * @param maxCaptureDuration maxCaptureDuration or {@code null} for none
+   */
+  public WorkloadCapture setMaxCaptureDuration(String maxCaptureDuration) {
+    this.maxCaptureDuration = maxCaptureDuration;
     return this;
   }
 

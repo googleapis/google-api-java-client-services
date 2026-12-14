@@ -29,6 +29,30 @@ package com.google.api.services.vmmigration.v1.model;
 @SuppressWarnings("javadoc")
 public final class StartMigrationRequest extends com.google.api.client.json.GenericJson {
 
+  /**
+   * Required. The name of the MigratingVm.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String migratingVm;
+
+  /**
+   * Required. The name of the MigratingVm.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getMigratingVm() {
+    return migratingVm;
+  }
+
+  /**
+   * Required. The name of the MigratingVm.
+   * @param migratingVm migratingVm or {@code null} for none
+   */
+  public StartMigrationRequest setMigratingVm(java.lang.String migratingVm) {
+    this.migratingVm = migratingVm;
+    return this;
+  }
+
   @Override
   public StartMigrationRequest set(String fieldName, Object value) {
     return (StartMigrationRequest) super.set(fieldName, value);

@@ -10798,15 +10798,25 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
            * value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed
            * comparison operators: `>` and `<`. * `resource_uri` - A URI to the deployment resource.
            * Allowed comparison operators: `=`. * `api_versions` - The API versions linked to this
-           * deployment. Allowed comparison operators: `:`. * `source_project` - The
-           * project/organization at source for the deployment. Allowed comparison operators: `=`. *
-           * `source_environment` - The environment at source for the deployment. Allowed comparison
-           * operators: `=`. * `deployment_type.enum_values.values.id` - The allowed value id of the
-           * deployment_type attribute associated with the Deployment. Allowed comparison operators:
-           * `:`. * `deployment_type.enum_values.values.display_name` - The allowed value display
-           * name of the deployment_type attribute associated with the Deployment. Allowed
-           * comparison operators: `:`. * `slo.string_values.values` -The allowed string value of
-           * the slo attribute associated with the deployment. Allowed comparison operators: `:`. *
+           * deployment. Allowed comparison operators: `:`. * `specs` - The specs linked to this
+           * deployment. Supports exact spec resource names
+           * (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}`)
+           * and version-scoped prefix wildcards
+           * (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs`).
+           * Allowed comparison operators: `:`. * `api_operations` - The API operations linked to
+           * this deployment. Supports exact operation resource names (`projects/{project}/locations
+           * /{location}/apis/{api}/versions/{version}/operations/{operation}`) and version-scoped
+           * prefix wildcards
+           * (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations`).
+           * Allowed comparison operators: `:`. * `source_project` - The project/organization at
+           * source for the deployment. Allowed comparison operators: `=`. * `source_environment` -
+           * The environment at source for the deployment. Allowed comparison operators: `=`. *
+           * `deployment_type.enum_values.values.id` - The allowed value id of the deployment_type
+           * attribute associated with the Deployment. Allowed comparison operators: `:`. *
+           * `deployment_type.enum_values.values.display_name` - The allowed value display name of
+           * the deployment_type attribute associated with the Deployment. Allowed comparison
+           * operators: `:`. * `slo.string_values.values` -The allowed string value of the slo
+           * attribute associated with the deployment. Allowed comparison operators: `:`. *
            * `environment.enum_values.values.id` - The allowed value id of the environment attribute
            * associated with the deployment. Allowed comparison operators: `:`. *
            * `environment.enum_values.values.display_name` - The allowed value display name of the
@@ -10868,7 +10878,17 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
          was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format.
          Allowed comparison operators: `>` and `<`. * `resource_uri` - A URI to the deployment resource.
          Allowed comparison operators: `=`. * `api_versions` - The API versions linked to this deployment.
-         Allowed comparison operators: `:`. * `source_project` - The project/organization at source for the
+         Allowed comparison operators: `:`. * `specs` - The specs linked to this deployment. Supports exact
+         spec resource names
+         (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}`) and version-
+         scoped prefix wildcards
+         (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs`). Allowed comparison
+         operators: `:`. * `api_operations` - The API operations linked to this deployment. Supports exact
+         operation resource names
+         (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations/{operation}`)
+         and version-scoped prefix wildcards
+         (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations`). Allowed
+         comparison operators: `:`. * `source_project` - The project/organization at source for the
          deployment. Allowed comparison operators: `=`. * `source_environment` - The environment at source
          for the deployment. Allowed comparison operators: `=`. * `deployment_type.enum_values.values.id` -
          The allowed value id of the deployment_type attribute associated with the Deployment. Allowed
@@ -10934,15 +10954,25 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
            * value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed
            * comparison operators: `>` and `<`. * `resource_uri` - A URI to the deployment resource.
            * Allowed comparison operators: `=`. * `api_versions` - The API versions linked to this
-           * deployment. Allowed comparison operators: `:`. * `source_project` - The
-           * project/organization at source for the deployment. Allowed comparison operators: `=`. *
-           * `source_environment` - The environment at source for the deployment. Allowed comparison
-           * operators: `=`. * `deployment_type.enum_values.values.id` - The allowed value id of the
-           * deployment_type attribute associated with the Deployment. Allowed comparison operators:
-           * `:`. * `deployment_type.enum_values.values.display_name` - The allowed value display
-           * name of the deployment_type attribute associated with the Deployment. Allowed
-           * comparison operators: `:`. * `slo.string_values.values` -The allowed string value of
-           * the slo attribute associated with the deployment. Allowed comparison operators: `:`. *
+           * deployment. Allowed comparison operators: `:`. * `specs` - The specs linked to this
+           * deployment. Supports exact spec resource names
+           * (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs/{spec}`)
+           * and version-scoped prefix wildcards
+           * (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/specs`).
+           * Allowed comparison operators: `:`. * `api_operations` - The API operations linked to
+           * this deployment. Supports exact operation resource names (`projects/{project}/locations
+           * /{location}/apis/{api}/versions/{version}/operations/{operation}`) and version-scoped
+           * prefix wildcards
+           * (`projects/{project}/locations/{location}/apis/{api}/versions/{version}/operations`).
+           * Allowed comparison operators: `:`. * `source_project` - The project/organization at
+           * source for the deployment. Allowed comparison operators: `=`. * `source_environment` -
+           * The environment at source for the deployment. Allowed comparison operators: `=`. *
+           * `deployment_type.enum_values.values.id` - The allowed value id of the deployment_type
+           * attribute associated with the Deployment. Allowed comparison operators: `:`. *
+           * `deployment_type.enum_values.values.display_name` - The allowed value display name of
+           * the deployment_type attribute associated with the Deployment. Allowed comparison
+           * operators: `:`. * `slo.string_values.values` -The allowed string value of the slo
+           * attribute associated with the deployment. Allowed comparison operators: `:`. *
            * `environment.enum_values.values.id` - The allowed value id of the environment attribute
            * associated with the deployment. Allowed comparison operators: `:`. *
            * `environment.enum_values.values.display_name` - The allowed value display name of the
@@ -13540,6 +13570,147 @@ public class APIhub extends com.google.api.client.googleapis.services.json.Abstr
           @Override
           public Create set(String parameterName, Object value) {
             return (Create) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Deletes a host project registration. The registration can be deleted only if no runtime projects
+         * are attached to the host project and the host project has no API hub instance.
+         *
+         * Create a request for the method "hostProjectRegistrations.delete".
+         *
+         * This request holds the parameters needed by the apihub server.  After setting any optional
+         * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the Host Project Registration to delete. Format:
+         *        `projects/{project}/locations/{location}/hostProjectRegistrations/{host_project_registrati
+         *        on}`
+         * @return the request
+         */
+        public Delete delete(java.lang.String name) throws java.io.IOException {
+          Delete result = new Delete(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Delete extends APIhubRequest<com.google.api.services.apihub.v1.model.Empty> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/hostProjectRegistrations/[^/]+$");
+
+          /**
+           * Deletes a host project registration. The registration can be deleted only if no runtime
+           * projects are attached to the host project and the host project has no API hub instance.
+           *
+           * Create a request for the method "hostProjectRegistrations.delete".
+           *
+           * This request holds the parameters needed by the the apihub server.  After setting any optional
+           * parameters, call the {@link Delete#execute()} method to invoke the remote operation. <p> {@link
+           * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the Host Project Registration to delete. Format:
+         *        `projects/{project}/locations/{location}/hostProjectRegistrations/{host_project_registrati
+         *        on}`
+           * @since 1.13
+           */
+          protected Delete(java.lang.String name) {
+            super(APIhub.this, "DELETE", REST_PATH, null, com.google.api.services.apihub.v1.model.Empty.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/hostProjectRegistrations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Delete set$Xgafv(java.lang.String $Xgafv) {
+            return (Delete) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Delete setAccessToken(java.lang.String accessToken) {
+            return (Delete) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Delete setAlt(java.lang.String alt) {
+            return (Delete) super.setAlt(alt);
+          }
+
+          @Override
+          public Delete setCallback(java.lang.String callback) {
+            return (Delete) super.setCallback(callback);
+          }
+
+          @Override
+          public Delete setFields(java.lang.String fields) {
+            return (Delete) super.setFields(fields);
+          }
+
+          @Override
+          public Delete setKey(java.lang.String key) {
+            return (Delete) super.setKey(key);
+          }
+
+          @Override
+          public Delete setOauthToken(java.lang.String oauthToken) {
+            return (Delete) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Delete) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Delete setQuotaUser(java.lang.String quotaUser) {
+            return (Delete) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Delete setUploadType(java.lang.String uploadType) {
+            return (Delete) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Delete) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the Host Project Registration to delete. Format: `projects/{proje
+           * ct}/locations/{location}/hostProjectRegistrations/{host_project_registration}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the Host Project Registration to delete. Format:
+         `projects/{project}/locations/{location}/hostProjectRegistrations/{host_project_registration}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the Host Project Registration to delete. Format: `projects/{proje
+           * ct}/locations/{location}/hostProjectRegistrations/{host_project_registration}`
+           */
+          public Delete setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/hostProjectRegistrations/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Delete set(String parameterName, Object value) {
+            return (Delete) super.set(parameterName, value);
           }
         }
         /**

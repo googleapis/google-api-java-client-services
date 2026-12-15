@@ -30,6 +30,14 @@ package com.google.api.services.dataplex.v1.model;
 public final class GoogleCloudDataplexV1SearchEntriesResult extends com.google.api.client.json.GenericJson {
 
   /**
+   * Values of the retrievable fields of the aspects of the entry, populated for semantic search
+   * (SearchEntriesRequest.semantic_search set to true).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue> aspectFieldValues;
+
+  /**
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -48,6 +56,25 @@ public final class GoogleCloudDataplexV1SearchEntriesResult extends com.google.a
    */
   @com.google.api.client.util.Key
   private GoogleCloudDataplexV1SearchEntriesResultSnippets snippets;
+
+  /**
+   * Values of the retrievable fields of the aspects of the entry, populated for semantic search
+   * (SearchEntriesRequest.semantic_search set to true).
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue> getAspectFieldValues() {
+    return aspectFieldValues;
+  }
+
+  /**
+   * Values of the retrievable fields of the aspects of the entry, populated for semantic search
+   * (SearchEntriesRequest.semantic_search set to true).
+   * @param aspectFieldValues aspectFieldValues or {@code null} for none
+   */
+  public GoogleCloudDataplexV1SearchEntriesResult setAspectFieldValues(java.util.List<GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue> aspectFieldValues) {
+    this.aspectFieldValues = aspectFieldValues;
+    return this;
+  }
 
   /**
    * @return value or {@code null} for none

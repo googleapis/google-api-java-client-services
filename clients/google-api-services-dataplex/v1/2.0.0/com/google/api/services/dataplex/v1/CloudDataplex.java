@@ -14145,7 +14145,9 @@ public class CloudDataplex extends com.google.api.client.googleapis.services.jso
         public class Jobs {
 
           /**
-           * Cancels a running/pending DataScan job.
+           * Cancels a running or pending DataScanJob resource.Canceling a job for a DataScan resource of type
+           * DATA_DOCUMENTATION is not supported. You can cancel jobs only for DataScan resources of type
+           * DATA_QUALITY, DATA_PROFILE, or DATA_DISCOVERY.
            *
            * Create a request for the method "jobs.cancel".
            *
@@ -14172,7 +14174,9 @@ public class CloudDataplex extends com.google.api.client.googleapis.services.jso
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/dataScans/[^/]+/jobs/[^/]+$");
 
             /**
-             * Cancels a running/pending DataScan job.
+             * Cancels a running or pending DataScanJob resource.Canceling a job for a DataScan resource of
+             * type DATA_DOCUMENTATION is not supported. You can cancel jobs only for DataScan resources of
+             * type DATA_QUALITY, DATA_PROFILE, or DATA_DISCOVERY.
              *
              * Create a request for the method "jobs.cancel".
              *

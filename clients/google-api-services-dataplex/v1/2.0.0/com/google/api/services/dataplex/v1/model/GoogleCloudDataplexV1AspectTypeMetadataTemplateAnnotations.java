@@ -58,6 +58,13 @@ public final class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotations ex
   private java.lang.Integer displayOrder;
 
   /**
+   * Optional. The Search annotation defines how a field is indexed and retrieved in search.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch search;
+
+  /**
    * Optional. You can use String Type annotations to specify special meaning to string fields. The
    * following values are supported: richText: The field must be interpreted as a rich text field.
    * markdown: The field must be interpreted as a markdown field. url: A fully qualified URL link.
@@ -140,6 +147,23 @@ public final class GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotations ex
    */
   public GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotations setDisplayOrder(java.lang.Integer displayOrder) {
     this.displayOrder = displayOrder;
+    return this;
+  }
+
+  /**
+   * Optional. The Search annotation defines how a field is indexed and retrieved in search.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch getSearch() {
+    return search;
+  }
+
+  /**
+   * Optional. The Search annotation defines how a field is indexed and retrieved in search.
+   * @param search search or {@code null} for none
+   */
+  public GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotations setSearch(GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch search) {
+    this.search = search;
     return this;
   }
 

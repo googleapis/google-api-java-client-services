@@ -31,7 +31,8 @@ package com.google.api.services.dataplex.v1.model;
 public final class GoogleCloudDataplexV1Contacts extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. Identities of the business contacts.
+   * Required. Identities of the business contacts. Must not be empty, and at least one contact must
+   * have the role owner.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -44,7 +45,8 @@ public final class GoogleCloudDataplexV1Contacts extends com.google.api.client.j
   }
 
   /**
-   * Required. Identities of the business contacts.
+   * Required. Identities of the business contacts. Must not be empty, and at least one contact must
+   * have the role owner.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleCloudDataplexV1ContactIdentity> getIdentities() {
@@ -52,7 +54,8 @@ public final class GoogleCloudDataplexV1Contacts extends com.google.api.client.j
   }
 
   /**
-   * Required. Identities of the business contacts.
+   * Required. Identities of the business contacts. Must not be empty, and at least one contact must
+   * have the role owner.
    * @param identities identities or {@code null} for none
    */
   public GoogleCloudDataplexV1Contacts setIdentities(java.util.List<GoogleCloudDataplexV1ContactIdentity> identities) {

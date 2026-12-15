@@ -30,14 +30,16 @@ package com.google.api.services.dataplex.v1.model;
 public final class GoogleCloudDataplexV1ContactIdentity extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. Email ID or freeform ID of the Contact person.
+   * Optional. Email ID or freeform ID of the Contact person. If provided, must not be blank and
+   * cannot have leading or trailing whitespace.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String contactId;
 
   /**
-   * Required. Name of the contact person for the Data Domain; unvalidated freeform text.
+   * Required. Name of the contact person for the Data Domain; freeform text. Must not be blank and
+   * cannot have leading or trailing whitespace.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -45,14 +47,15 @@ public final class GoogleCloudDataplexV1ContactIdentity extends com.google.api.c
 
   /**
    * Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner,
-   * steward, producer, admin.
+   * steward, producer, admin. Must not be blank and cannot have leading or trailing whitespace.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String contactRole;
 
   /**
-   * Optional. Email ID or freeform ID of the Contact person.
+   * Optional. Email ID or freeform ID of the Contact person. If provided, must not be blank and
+   * cannot have leading or trailing whitespace.
    * @return value or {@code null} for none
    */
   public java.lang.String getContactId() {
@@ -60,7 +63,8 @@ public final class GoogleCloudDataplexV1ContactIdentity extends com.google.api.c
   }
 
   /**
-   * Optional. Email ID or freeform ID of the Contact person.
+   * Optional. Email ID or freeform ID of the Contact person. If provided, must not be blank and
+   * cannot have leading or trailing whitespace.
    * @param contactId contactId or {@code null} for none
    */
   public GoogleCloudDataplexV1ContactIdentity setContactId(java.lang.String contactId) {
@@ -69,7 +73,8 @@ public final class GoogleCloudDataplexV1ContactIdentity extends com.google.api.c
   }
 
   /**
-   * Required. Name of the contact person for the Data Domain; unvalidated freeform text.
+   * Required. Name of the contact person for the Data Domain; freeform text. Must not be blank and
+   * cannot have leading or trailing whitespace.
    * @return value or {@code null} for none
    */
   public java.lang.String getContactName() {
@@ -77,7 +82,8 @@ public final class GoogleCloudDataplexV1ContactIdentity extends com.google.api.c
   }
 
   /**
-   * Required. Name of the contact person for the Data Domain; unvalidated freeform text.
+   * Required. Name of the contact person for the Data Domain; freeform text. Must not be blank and
+   * cannot have leading or trailing whitespace.
    * @param contactName contactName or {@code null} for none
    */
   public GoogleCloudDataplexV1ContactIdentity setContactName(java.lang.String contactName) {
@@ -87,7 +93,7 @@ public final class GoogleCloudDataplexV1ContactIdentity extends com.google.api.c
 
   /**
    * Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner,
-   * steward, producer, admin.
+   * steward, producer, admin. Must not be blank and cannot have leading or trailing whitespace.
    * @return value or {@code null} for none
    */
   public java.lang.String getContactRole() {
@@ -96,7 +102,7 @@ public final class GoogleCloudDataplexV1ContactIdentity extends com.google.api.c
 
   /**
    * Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner,
-   * steward, producer, admin.
+   * steward, producer, admin. Must not be blank and cannot have leading or trailing whitespace.
    * @param contactRole contactRole or {@code null} for none
    */
   public GoogleCloudDataplexV1ContactIdentity setContactRole(java.lang.String contactRole) {

@@ -41,6 +41,13 @@ public final class GoogleCloudDataplexV1DataAsset extends com.google.api.client.
   private java.util.Map<String, GoogleCloudDataplexV1DataAssetAccessGroupConfig> accessGroupConfigs;
 
   /**
+   * Output only. Type of the data asset.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String assetType;
+
+  /**
    * Output only. The time at which the data asset was created.
    * The value may be {@code null}.
    */
@@ -121,6 +128,23 @@ public final class GoogleCloudDataplexV1DataAsset extends com.google.api.client.
    */
   public GoogleCloudDataplexV1DataAsset setAccessGroupConfigs(java.util.Map<String, GoogleCloudDataplexV1DataAssetAccessGroupConfig> accessGroupConfigs) {
     this.accessGroupConfigs = accessGroupConfigs;
+    return this;
+  }
+
+  /**
+   * Output only. Type of the data asset.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getAssetType() {
+    return assetType;
+  }
+
+  /**
+   * Output only. Type of the data asset.
+   * @param assetType assetType or {@code null} for none
+   */
+  public GoogleCloudDataplexV1DataAsset setAssetType(java.lang.String assetType) {
+    this.assetType = assetType;
     return this;
   }
 

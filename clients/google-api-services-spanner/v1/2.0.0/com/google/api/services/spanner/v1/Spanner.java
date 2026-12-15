@@ -17180,6 +17180,29 @@ public class Spanner extends com.google.api.client.googleapis.services.json.Abst
       }
 
       /**
+       * Optional. If true, allow partial responses for requests that span multiple locations.
+       * Otherwise, if one of the locations is unavailable, the request fails.
+       */
+      @com.google.api.client.util.Key
+      private java.lang.Boolean returnPartialSuccess;
+
+      /** Optional. If true, allow partial responses for requests that span multiple locations. Otherwise, if
+     one of the locations is unavailable, the request fails.
+       */
+      public java.lang.Boolean getReturnPartialSuccess() {
+        return returnPartialSuccess;
+      }
+
+      /**
+       * Optional. If true, allow partial responses for requests that span multiple locations.
+       * Otherwise, if one of the locations is unavailable, the request fails.
+       */
+      public List setReturnPartialSuccess(java.lang.Boolean returnPartialSuccess) {
+        this.returnPartialSuccess = returnPartialSuccess;
+        return this;
+      }
+
+      /**
        * Specifies which parts of the Scan should be returned in the response. Note, only the
        * SUMMARY view (the default) is currently supported for ListScans.
        */

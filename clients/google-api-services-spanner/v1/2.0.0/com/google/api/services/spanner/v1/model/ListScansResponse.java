@@ -44,6 +44,14 @@ public final class ListScansResponse extends com.google.api.client.json.GenericJ
   private java.util.List<Scan> scans;
 
   /**
+   * Unordered list. Locations that could not be reached. Populated when the request sets
+   * `return_partial_success` to true.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> unreachable;
+
+  /**
    * Token to retrieve the next page of results, or empty if there are no more results in the list.
    * @return value or {@code null} for none
    */
@@ -74,6 +82,25 @@ public final class ListScansResponse extends com.google.api.client.json.GenericJ
    */
   public ListScansResponse setScans(java.util.List<Scan> scans) {
     this.scans = scans;
+    return this;
+  }
+
+  /**
+   * Unordered list. Locations that could not be reached. Populated when the request sets
+   * `return_partial_success` to true.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getUnreachable() {
+    return unreachable;
+  }
+
+  /**
+   * Unordered list. Locations that could not be reached. Populated when the request sets
+   * `return_partial_success` to true.
+   * @param unreachable unreachable or {@code null} for none
+   */
+  public ListScansResponse setUnreachable(java.util.List<java.lang.String> unreachable) {
+    this.unreachable = unreachable;
     return this;
   }
 

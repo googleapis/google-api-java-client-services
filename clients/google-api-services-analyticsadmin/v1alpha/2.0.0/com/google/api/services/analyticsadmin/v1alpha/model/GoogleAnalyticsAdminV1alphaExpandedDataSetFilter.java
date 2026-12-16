@@ -31,6 +31,13 @@ package com.google.api.services.analyticsadmin.v1alpha.model;
 public final class GoogleAnalyticsAdminV1alphaExpandedDataSetFilter extends com.google.api.client.json.GenericJson {
 
   /**
+   * A filter for empty values such as `(not set)` and `""` values.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter emptyFilter;
+
+  /**
    * Required. The dimension name to filter.
    * The value may be {@code null}.
    */
@@ -50,6 +57,23 @@ public final class GoogleAnalyticsAdminV1alphaExpandedDataSetFilter extends com.
    */
   @com.google.api.client.util.Key
   private GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter stringFilter;
+
+  /**
+   * A filter for empty values such as `(not set)` and `""` values.
+   * @return value or {@code null} for none
+   */
+  public GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter getEmptyFilter() {
+    return emptyFilter;
+  }
+
+  /**
+   * A filter for empty values such as `(not set)` and `""` values.
+   * @param emptyFilter emptyFilter or {@code null} for none
+   */
+  public GoogleAnalyticsAdminV1alphaExpandedDataSetFilter setEmptyFilter(GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter emptyFilter) {
+    this.emptyFilter = emptyFilter;
+    return this;
+  }
 
   /**
    * Required. The dimension name to filter.

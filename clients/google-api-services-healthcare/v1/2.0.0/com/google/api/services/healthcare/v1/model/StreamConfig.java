@@ -66,8 +66,9 @@ public final class StreamConfig extends com.google.api.client.json.GenericJson {
    * trigger the streaming. If the source store already contains resources when this option is
    * enabled, those resources will not be copied to the destination store unless they are
    * subsequently updated. This may result in invalid references in the destination store. Before
-   * adding this config, you must grant the healthcare.fhirResources.update permission on the
-   * destination store to your project's **Cloud Healthcare Service Agent** [service
+   * adding this config, you must grant the `healthcare.fhirResources.update` and
+   * `healthcare.fhirResources.delete` permissions on the destination store to your project's
+   * **Cloud Healthcare Service Agent** [service
    * account](https://cloud.google.com/healthcare/docs/how-tos/permissions-healthcare-api-gcp-
    * products#the_cloud_healthcare_service_agent). The destination store must set
    * enable_update_create to true. The destination store must have disable_referential_integrity set
@@ -158,8 +159,9 @@ public final class StreamConfig extends com.google.api.client.json.GenericJson {
    * trigger the streaming. If the source store already contains resources when this option is
    * enabled, those resources will not be copied to the destination store unless they are
    * subsequently updated. This may result in invalid references in the destination store. Before
-   * adding this config, you must grant the healthcare.fhirResources.update permission on the
-   * destination store to your project's **Cloud Healthcare Service Agent** [service
+   * adding this config, you must grant the `healthcare.fhirResources.update` and
+   * `healthcare.fhirResources.delete` permissions on the destination store to your project's
+   * **Cloud Healthcare Service Agent** [service
    * account](https://cloud.google.com/healthcare/docs/how-tos/permissions-healthcare-api-gcp-
    * products#the_cloud_healthcare_service_agent). The destination store must set
    * enable_update_create to true. The destination store must have disable_referential_integrity set
@@ -180,8 +182,9 @@ public final class StreamConfig extends com.google.api.client.json.GenericJson {
    * trigger the streaming. If the source store already contains resources when this option is
    * enabled, those resources will not be copied to the destination store unless they are
    * subsequently updated. This may result in invalid references in the destination store. Before
-   * adding this config, you must grant the healthcare.fhirResources.update permission on the
-   * destination store to your project's **Cloud Healthcare Service Agent** [service
+   * adding this config, you must grant the `healthcare.fhirResources.update` and
+   * `healthcare.fhirResources.delete` permissions on the destination store to your project's
+   * **Cloud Healthcare Service Agent** [service
    * account](https://cloud.google.com/healthcare/docs/how-tos/permissions-healthcare-api-gcp-
    * products#the_cloud_healthcare_service_agent). The destination store must set
    * enable_update_create to true. The destination store must have disable_referential_integrity set

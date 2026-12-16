@@ -17,7 +17,9 @@
 package com.google.api.services.aiplatform.v1beta1.model;
 
 /**
- * Server reply confirming a new task was created.
+ * Server reply confirming a new task was created. Does not confirm that
+ * `create_task.task.spec.inputs` was accepted; see `TaskClientEventBatch` for when it is safe to
+ * close the stream.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Agent Platform API. For a detailed explanation see:

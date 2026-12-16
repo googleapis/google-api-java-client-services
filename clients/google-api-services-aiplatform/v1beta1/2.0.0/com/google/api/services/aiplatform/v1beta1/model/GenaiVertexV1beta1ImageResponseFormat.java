@@ -37,11 +37,26 @@ public final class GenaiVertexV1beta1ImageResponseFormat extends com.google.api.
   private java.lang.String aspectRatio;
 
   /**
+   * Background transparency mode for the image output.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String background;
+
+  /**
    * The delivery mode for the image output.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String delivery;
+
+  /**
+   * The Cloud Storage URI to write the image output to. Required for Vertex if delivery mode is
+   * URI.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String gcsUri;
 
   /**
    * The size of the image output.
@@ -75,6 +90,23 @@ public final class GenaiVertexV1beta1ImageResponseFormat extends com.google.api.
   }
 
   /**
+   * Background transparency mode for the image output.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getBackground() {
+    return background;
+  }
+
+  /**
+   * Background transparency mode for the image output.
+   * @param background background or {@code null} for none
+   */
+  public GenaiVertexV1beta1ImageResponseFormat setBackground(java.lang.String background) {
+    this.background = background;
+    return this;
+  }
+
+  /**
    * The delivery mode for the image output.
    * @return value or {@code null} for none
    */
@@ -88,6 +120,25 @@ public final class GenaiVertexV1beta1ImageResponseFormat extends com.google.api.
    */
   public GenaiVertexV1beta1ImageResponseFormat setDelivery(java.lang.String delivery) {
     this.delivery = delivery;
+    return this;
+  }
+
+  /**
+   * The Cloud Storage URI to write the image output to. Required for Vertex if delivery mode is
+   * URI.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGcsUri() {
+    return gcsUri;
+  }
+
+  /**
+   * The Cloud Storage URI to write the image output to. Required for Vertex if delivery mode is
+   * URI.
+   * @param gcsUri gcsUri or {@code null} for none
+   */
+  public GenaiVertexV1beta1ImageResponseFormat setGcsUri(java.lang.String gcsUri) {
+    this.gcsUri = gcsUri;
     return this;
   }
 

@@ -113,11 +113,22 @@ public final class GoogleCloudAiplatformV1SemanticGovernancePolicy extends com.g
   private java.lang.String name;
 
   /**
-   * Required. The natural language constraint of the SemanticGovernancePolicy.
+   * Optional. The natural language constraint of the SemanticGovernancePolicy. Exactly one of this
+   * field and `tool_call_rule` must be set.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String naturalLanguageConstraint;
+
+  /**
+   * Optional. A rule, written in Common Expression Language (CEL), that allows or blocks each call
+   * the agent makes to the MCP tool named in `mcp_tools`. A policy that sets this field must have
+   * exactly one `mcp_tools` entry, and that entry's `tools` must list exactly one tool. Exactly one
+   * of this field and `natural_language_constraint` must be set.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1ToolCallRule toolCallRule;
 
   /**
    * Output only. Timestamp when this SemanticGovernancePolicy was last updated.
@@ -321,7 +332,8 @@ public final class GoogleCloudAiplatformV1SemanticGovernancePolicy extends com.g
   }
 
   /**
-   * Required. The natural language constraint of the SemanticGovernancePolicy.
+   * Optional. The natural language constraint of the SemanticGovernancePolicy. Exactly one of this
+   * field and `tool_call_rule` must be set.
    * @return value or {@code null} for none
    */
   public java.lang.String getNaturalLanguageConstraint() {
@@ -329,11 +341,35 @@ public final class GoogleCloudAiplatformV1SemanticGovernancePolicy extends com.g
   }
 
   /**
-   * Required. The natural language constraint of the SemanticGovernancePolicy.
+   * Optional. The natural language constraint of the SemanticGovernancePolicy. Exactly one of this
+   * field and `tool_call_rule` must be set.
    * @param naturalLanguageConstraint naturalLanguageConstraint or {@code null} for none
    */
   public GoogleCloudAiplatformV1SemanticGovernancePolicy setNaturalLanguageConstraint(java.lang.String naturalLanguageConstraint) {
     this.naturalLanguageConstraint = naturalLanguageConstraint;
+    return this;
+  }
+
+  /**
+   * Optional. A rule, written in Common Expression Language (CEL), that allows or blocks each call
+   * the agent makes to the MCP tool named in `mcp_tools`. A policy that sets this field must have
+   * exactly one `mcp_tools` entry, and that entry's `tools` must list exactly one tool. Exactly one
+   * of this field and `natural_language_constraint` must be set.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1ToolCallRule getToolCallRule() {
+    return toolCallRule;
+  }
+
+  /**
+   * Optional. A rule, written in Common Expression Language (CEL), that allows or blocks each call
+   * the agent makes to the MCP tool named in `mcp_tools`. A policy that sets this field must have
+   * exactly one `mcp_tools` entry, and that entry's `tools` must list exactly one tool. Exactly one
+   * of this field and `natural_language_constraint` must be set.
+   * @param toolCallRule toolCallRule or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1SemanticGovernancePolicy setToolCallRule(GoogleCloudAiplatformV1ToolCallRule toolCallRule) {
+    this.toolCallRule = toolCallRule;
     return this;
   }
 

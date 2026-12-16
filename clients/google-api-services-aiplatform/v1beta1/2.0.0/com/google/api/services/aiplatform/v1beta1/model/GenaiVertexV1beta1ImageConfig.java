@@ -47,6 +47,29 @@ public final class GenaiVertexV1beta1ImageConfig extends com.google.api.client.j
   private java.lang.String imageSize;
 
   /**
+   * Controls whether the model can generate images of people.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String personGeneration;
+
+  /**
+   * Controls whether the model can generate images of prominent people. If used with
+   * `person_generation`, `person_generation` takes precedence.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String prominentPeople;
+
+  /**
+   * Optional image task. If not specified, the model decides what to do from the input prompt and
+   * images.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String task;
+
+  /**
    * The aspect ratio of the image to generate. Supported aspect ratios: 1:1, 2:3, 3:2, 3:4, 4:3,
    * 9:16, 16:9, 21:9. If not specified, the model will choose a default aspect ratio based on any
    * reference images provided.
@@ -83,6 +106,61 @@ public final class GenaiVertexV1beta1ImageConfig extends com.google.api.client.j
    */
   public GenaiVertexV1beta1ImageConfig setImageSize(java.lang.String imageSize) {
     this.imageSize = imageSize;
+    return this;
+  }
+
+  /**
+   * Controls whether the model can generate images of people.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getPersonGeneration() {
+    return personGeneration;
+  }
+
+  /**
+   * Controls whether the model can generate images of people.
+   * @param personGeneration personGeneration or {@code null} for none
+   */
+  public GenaiVertexV1beta1ImageConfig setPersonGeneration(java.lang.String personGeneration) {
+    this.personGeneration = personGeneration;
+    return this;
+  }
+
+  /**
+   * Controls whether the model can generate images of prominent people. If used with
+   * `person_generation`, `person_generation` takes precedence.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getProminentPeople() {
+    return prominentPeople;
+  }
+
+  /**
+   * Controls whether the model can generate images of prominent people. If used with
+   * `person_generation`, `person_generation` takes precedence.
+   * @param prominentPeople prominentPeople or {@code null} for none
+   */
+  public GenaiVertexV1beta1ImageConfig setProminentPeople(java.lang.String prominentPeople) {
+    this.prominentPeople = prominentPeople;
+    return this;
+  }
+
+  /**
+   * Optional image task. If not specified, the model decides what to do from the input prompt and
+   * images.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getTask() {
+    return task;
+  }
+
+  /**
+   * Optional image task. If not specified, the model decides what to do from the input prompt and
+   * images.
+   * @param task task or {@code null} for none
+   */
+  public GenaiVertexV1beta1ImageConfig setTask(java.lang.String task) {
+    this.task = task;
     return this;
   }
 

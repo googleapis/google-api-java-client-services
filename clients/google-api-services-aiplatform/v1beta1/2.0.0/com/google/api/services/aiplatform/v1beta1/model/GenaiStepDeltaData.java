@@ -63,6 +63,12 @@ public final class GenaiStepDeltaData extends com.google.api.client.json.Generic
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GenaiImageAnnotationDelta imageAnnotationDelta;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private GenaiServerToolCallDelta serverToolCall;
 
   /**
@@ -173,6 +179,21 @@ public final class GenaiStepDeltaData extends com.google.api.client.json.Generic
    */
   public GenaiStepDeltaData setImage(GenaiImageDelta image) {
     this.image = image;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiImageAnnotationDelta getImageAnnotationDelta() {
+    return imageAnnotationDelta;
+  }
+
+  /**
+   * @param imageAnnotationDelta imageAnnotationDelta or {@code null} for none
+   */
+  public GenaiStepDeltaData setImageAnnotationDelta(GenaiImageAnnotationDelta imageAnnotationDelta) {
+    this.imageAnnotationDelta = imageAnnotationDelta;
     return this;
   }
 

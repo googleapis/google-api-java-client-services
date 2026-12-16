@@ -30,6 +30,13 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiVertexV1beta1ImageContent extends com.google.api.client.json.GenericJson {
 
   /**
+   * Metadata and annotations for this image.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GenaiVertexV1beta1ImageContentImageAnnotation> annotations;
+
+  /**
    * The image content.
    * The value may be {@code null}.
    */
@@ -57,6 +64,23 @@ public final class GenaiVertexV1beta1ImageContent extends com.google.api.client.
    */
   @com.google.api.client.util.Key
   private java.lang.String uri;
+
+  /**
+   * Metadata and annotations for this image.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GenaiVertexV1beta1ImageContentImageAnnotation> getAnnotations() {
+    return annotations;
+  }
+
+  /**
+   * Metadata and annotations for this image.
+   * @param annotations annotations or {@code null} for none
+   */
+  public GenaiVertexV1beta1ImageContent setAnnotations(java.util.List<GenaiVertexV1beta1ImageContentImageAnnotation> annotations) {
+    this.annotations = annotations;
+    return this;
+  }
 
   /**
    * The image content.

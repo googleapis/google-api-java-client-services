@@ -41,14 +41,6 @@ public final class GoogleCloudAiplatformV1beta1AgentModelConfig extends com.goog
   private java.lang.String model;
 
   /**
-   * Optional. Sampling temperature for the model's generation config (valid range (0.0, 2.0]); a
-   * value outside that range leaves the backend default standing.
-   * The value may be {@code null}.
-   */
-  @com.google.api.client.util.Key
-  private java.lang.Float temperature;
-
-  /**
    * Optional. Publisher model resource name (an `aiplatform.googleapis.com/PublisherModel`) of the
    * form "publishers/{publisher}/models/{model}", e.g. "publishers/anthropic/models/claude-
    * opus-4-8" or "publishers/google/models/gemini-3-flash". Empty means the agent's default gemini
@@ -68,25 +60,6 @@ public final class GoogleCloudAiplatformV1beta1AgentModelConfig extends com.goog
    */
   public GoogleCloudAiplatformV1beta1AgentModelConfig setModel(java.lang.String model) {
     this.model = model;
-    return this;
-  }
-
-  /**
-   * Optional. Sampling temperature for the model's generation config (valid range (0.0, 2.0]); a
-   * value outside that range leaves the backend default standing.
-   * @return value or {@code null} for none
-   */
-  public java.lang.Float getTemperature() {
-    return temperature;
-  }
-
-  /**
-   * Optional. Sampling temperature for the model's generation config (valid range (0.0, 2.0]); a
-   * value outside that range leaves the backend default standing.
-   * @param temperature temperature or {@code null} for none
-   */
-  public GoogleCloudAiplatformV1beta1AgentModelConfig setTemperature(java.lang.Float temperature) {
-    this.temperature = temperature;
     return this;
   }
 

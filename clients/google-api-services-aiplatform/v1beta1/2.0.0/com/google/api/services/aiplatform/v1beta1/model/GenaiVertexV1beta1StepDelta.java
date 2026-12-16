@@ -36,6 +36,7 @@ public final class GenaiVertexV1beta1StepDelta extends com.google.api.client.jso
   private GenaiVertexV1beta1StepDeltaData delta;
 
   /**
+   * Required. The 0-based index of the step to which this delta applies.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -57,6 +58,7 @@ public final class GenaiVertexV1beta1StepDelta extends com.google.api.client.jso
   }
 
   /**
+   * Required. The 0-based index of the step to which this delta applies.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getIndex() {
@@ -64,6 +66,7 @@ public final class GenaiVertexV1beta1StepDelta extends com.google.api.client.jso
   }
 
   /**
+   * Required. The 0-based index of the step to which this delta applies.
    * @param index index or {@code null} for none
    */
   public GenaiVertexV1beta1StepDelta setIndex(java.lang.Integer index) {

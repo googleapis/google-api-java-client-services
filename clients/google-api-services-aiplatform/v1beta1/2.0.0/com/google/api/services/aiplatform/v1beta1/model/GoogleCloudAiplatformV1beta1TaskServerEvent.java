@@ -65,15 +65,18 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
   private java.lang.String continuationToken;
 
   /**
-   * Optional. The TaskClientEvent.event_id this event was derived from, echoed back verbatim. Set
-   * only on the events that carry a client input back out: the `step` echoing the input, and the
-   * `step_start` of a streamed step the input opened. Empty everywhere else -- on model-generated
-   * steps the server produced on its own, on the step_delta/step_stop frames continuing a run
-   * (correlate those by `index` with their step_start), and on any event whose client input carried
-   * no event_id. Purely a correlation handle: it does not order or acknowledge anything, and the
-   * server never derives behavior from it. Since the server does not enforce uniqueness, a client
-   * that reuses an id sees it on every echo it produced. Delivered to every client subscribed to
-   * the task, not just the one that sent the input, including on a later replay from storage.
+   * Optional. The client-supplied id this event was derived from (`TaskClientEvent.event_id`, or
+   * `CreateTaskEvent.unique_creation_token` when at most 128 bytes and the task starts immediately
+   * on the create stream), echoed back verbatim. Set only on the events that carry a client input
+   * back out: the `step` echoing the input, and the `step_start` of a streamed step the input
+   * opened. Empty everywhere else -- on model-generated steps the server produced on its own, on
+   * the step_delta/step_stop frames continuing a run (correlate those by `index` with their
+   * step_start), on inputs dispatched later after a queued create, and on any event whose client
+   * input carried no event_id. Purely a correlation handle: it does not order or acknowledge
+   * anything, and the server never derives behavior from it. Since the server does not enforce
+   * uniqueness, a client that reuses an id sees it on every echo it produced. Delivered to every
+   * client subscribed to the task, not just the one that sent the input, including on a later
+   * replay from storage.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -270,15 +273,18 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
   }
 
   /**
-   * Optional. The TaskClientEvent.event_id this event was derived from, echoed back verbatim. Set
-   * only on the events that carry a client input back out: the `step` echoing the input, and the
-   * `step_start` of a streamed step the input opened. Empty everywhere else -- on model-generated
-   * steps the server produced on its own, on the step_delta/step_stop frames continuing a run
-   * (correlate those by `index` with their step_start), and on any event whose client input carried
-   * no event_id. Purely a correlation handle: it does not order or acknowledge anything, and the
-   * server never derives behavior from it. Since the server does not enforce uniqueness, a client
-   * that reuses an id sees it on every echo it produced. Delivered to every client subscribed to
-   * the task, not just the one that sent the input, including on a later replay from storage.
+   * Optional. The client-supplied id this event was derived from (`TaskClientEvent.event_id`, or
+   * `CreateTaskEvent.unique_creation_token` when at most 128 bytes and the task starts immediately
+   * on the create stream), echoed back verbatim. Set only on the events that carry a client input
+   * back out: the `step` echoing the input, and the `step_start` of a streamed step the input
+   * opened. Empty everywhere else -- on model-generated steps the server produced on its own, on
+   * the step_delta/step_stop frames continuing a run (correlate those by `index` with their
+   * step_start), on inputs dispatched later after a queued create, and on any event whose client
+   * input carried no event_id. Purely a correlation handle: it does not order or acknowledge
+   * anything, and the server never derives behavior from it. Since the server does not enforce
+   * uniqueness, a client that reuses an id sees it on every echo it produced. Delivered to every
+   * client subscribed to the task, not just the one that sent the input, including on a later
+   * replay from storage.
    * @return value or {@code null} for none
    */
   public java.lang.String getEventId() {
@@ -286,15 +292,18 @@ public final class GoogleCloudAiplatformV1beta1TaskServerEvent extends com.googl
   }
 
   /**
-   * Optional. The TaskClientEvent.event_id this event was derived from, echoed back verbatim. Set
-   * only on the events that carry a client input back out: the `step` echoing the input, and the
-   * `step_start` of a streamed step the input opened. Empty everywhere else -- on model-generated
-   * steps the server produced on its own, on the step_delta/step_stop frames continuing a run
-   * (correlate those by `index` with their step_start), and on any event whose client input carried
-   * no event_id. Purely a correlation handle: it does not order or acknowledge anything, and the
-   * server never derives behavior from it. Since the server does not enforce uniqueness, a client
-   * that reuses an id sees it on every echo it produced. Delivered to every client subscribed to
-   * the task, not just the one that sent the input, including on a later replay from storage.
+   * Optional. The client-supplied id this event was derived from (`TaskClientEvent.event_id`, or
+   * `CreateTaskEvent.unique_creation_token` when at most 128 bytes and the task starts immediately
+   * on the create stream), echoed back verbatim. Set only on the events that carry a client input
+   * back out: the `step` echoing the input, and the `step_start` of a streamed step the input
+   * opened. Empty everywhere else -- on model-generated steps the server produced on its own, on
+   * the step_delta/step_stop frames continuing a run (correlate those by `index` with their
+   * step_start), on inputs dispatched later after a queued create, and on any event whose client
+   * input carried no event_id. Purely a correlation handle: it does not order or acknowledge
+   * anything, and the server never derives behavior from it. Since the server does not enforce
+   * uniqueness, a client that reuses an id sees it on every echo it produced. Delivered to every
+   * client subscribed to the task, not just the one that sent the input, including on a later
+   * replay from storage.
    * @param eventId eventId or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskServerEvent setEventId(java.lang.String eventId) {

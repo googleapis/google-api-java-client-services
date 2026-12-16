@@ -39,6 +39,15 @@ public final class GenaiWordInfo extends com.google.api.client.json.GenericJson 
   private String endOffset;
 
   /**
+   * Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag)
+   * language code of the detected language for this word or segment (e.g. "en", "es"). Populated
+   * automatically in `verbatim` transcription mode.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String languageCode;
+
+  /**
    * Optional. Speaker label for this word (e.g. "spk_1", "spk_2"). Present when diarization_mode is
    * set in TranscriptionConfig.
    * The value may be {@code null}.
@@ -77,6 +86,27 @@ public final class GenaiWordInfo extends com.google.api.client.json.GenericJson 
    */
   public GenaiWordInfo setEndOffset(String endOffset) {
     this.endOffset = endOffset;
+    return this;
+  }
+
+  /**
+   * Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag)
+   * language code of the detected language for this word or segment (e.g. "en", "es"). Populated
+   * automatically in `verbatim` transcription mode.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getLanguageCode() {
+    return languageCode;
+  }
+
+  /**
+   * Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag)
+   * language code of the detected language for this word or segment (e.g. "en", "es"). Populated
+   * automatically in `verbatim` transcription mode.
+   * @param languageCode languageCode or {@code null} for none
+   */
+  public GenaiWordInfo setLanguageCode(java.lang.String languageCode) {
+    this.languageCode = languageCode;
     return this;
   }
 

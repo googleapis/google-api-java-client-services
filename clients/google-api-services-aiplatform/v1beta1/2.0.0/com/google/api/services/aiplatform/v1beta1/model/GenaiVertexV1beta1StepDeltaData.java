@@ -63,6 +63,12 @@ public final class GenaiVertexV1beta1StepDeltaData extends com.google.api.client
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GenaiVertexV1beta1ImageAnnotationDelta imageAnnotationDelta;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private GenaiVertexV1beta1ServerToolCallDelta serverToolCall;
 
   /**
@@ -173,6 +179,21 @@ public final class GenaiVertexV1beta1StepDeltaData extends com.google.api.client
    */
   public GenaiVertexV1beta1StepDeltaData setImage(GenaiVertexV1beta1ImageDelta image) {
     this.image = image;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GenaiVertexV1beta1ImageAnnotationDelta getImageAnnotationDelta() {
+    return imageAnnotationDelta;
+  }
+
+  /**
+   * @param imageAnnotationDelta imageAnnotationDelta or {@code null} for none
+   */
+  public GenaiVertexV1beta1StepDeltaData setImageAnnotationDelta(GenaiVertexV1beta1ImageAnnotationDelta imageAnnotationDelta) {
+    this.imageAnnotationDelta = imageAnnotationDelta;
     return this;
   }
 

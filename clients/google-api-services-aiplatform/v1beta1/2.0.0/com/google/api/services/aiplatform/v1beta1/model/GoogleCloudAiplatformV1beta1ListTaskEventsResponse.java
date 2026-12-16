@@ -41,9 +41,12 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
    * The task's events, in the order they were delivered. A page starts after the last event of the
    * page that returned `page_token`, or at the task's first event when `page_token` is empty.
    * `seq_num` counts from 1 on each page. Each event also carries a `continuation_token` wherever
-   * StreamTask issues one. A page carries a `status_changed` event only where the status changed,
-   * so the status in effect when the page starts is not repeated on it; read the current status of
-   * a task that is not over with GetTask. How a task that is over ended is in `task_completed`.
+   * StreamTask issues one. With `reverse`, the events are in the opposite order, newest first. A
+   * page starts before the last event of the page that returned `page_token`, or at the newest
+   * stored event when `page_token` is empty. `seq_num` counts down to 1 on each page. A page
+   * carries a `status_changed` event only where the status changed, so the status in effect when
+   * the page starts is not repeated on it; read the current status of a task that is not over with
+   * GetTask. How a task that is over ended is in `task_completed`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -52,7 +55,9 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   /**
    * A token to retrieve the next page. Empty only when the task is in a terminal state and every
    * stored event has been returned. While the task can still produce events it is set even when
-   * `events` is empty, so a caller can poll with it for events stored later.
+   * `events` is empty, so a caller can poll with it for events stored later. With `reverse`, it is
+   * instead the `continuation_token` of the last event of the page, the oldest one listed, and is
+   * empty when no event is older.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -61,7 +66,9 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   /**
    * How the task ended. Set only on the last page, the one whose `next_page_token` is empty: the
    * end signal that StreamTask ends with. It is a field of the response, not one of `events`, so
-   * the events listed are the same as the stream's.
+   * the events listed are the same as the stream's. With `reverse`, set instead on the first page,
+   * the one requested with no `page_token`, when the task is in a terminal state and all its events
+   * are stored.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -90,9 +97,12 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
    * The task's events, in the order they were delivered. A page starts after the last event of the
    * page that returned `page_token`, or at the task's first event when `page_token` is empty.
    * `seq_num` counts from 1 on each page. Each event also carries a `continuation_token` wherever
-   * StreamTask issues one. A page carries a `status_changed` event only where the status changed,
-   * so the status in effect when the page starts is not repeated on it; read the current status of
-   * a task that is not over with GetTask. How a task that is over ended is in `task_completed`.
+   * StreamTask issues one. With `reverse`, the events are in the opposite order, newest first. A
+   * page starts before the last event of the page that returned `page_token`, or at the newest
+   * stored event when `page_token` is empty. `seq_num` counts down to 1 on each page. A page
+   * carries a `status_changed` event only where the status changed, so the status in effect when
+   * the page starts is not repeated on it; read the current status of a task that is not over with
+   * GetTask. How a task that is over ended is in `task_completed`.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleCloudAiplatformV1beta1TaskServerEvent> getEvents() {
@@ -103,9 +113,12 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
    * The task's events, in the order they were delivered. A page starts after the last event of the
    * page that returned `page_token`, or at the task's first event when `page_token` is empty.
    * `seq_num` counts from 1 on each page. Each event also carries a `continuation_token` wherever
-   * StreamTask issues one. A page carries a `status_changed` event only where the status changed,
-   * so the status in effect when the page starts is not repeated on it; read the current status of
-   * a task that is not over with GetTask. How a task that is over ended is in `task_completed`.
+   * StreamTask issues one. With `reverse`, the events are in the opposite order, newest first. A
+   * page starts before the last event of the page that returned `page_token`, or at the newest
+   * stored event when `page_token` is empty. `seq_num` counts down to 1 on each page. A page
+   * carries a `status_changed` event only where the status changed, so the status in effect when
+   * the page starts is not repeated on it; read the current status of a task that is not over with
+   * GetTask. How a task that is over ended is in `task_completed`.
    * @param events events or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ListTaskEventsResponse setEvents(java.util.List<GoogleCloudAiplatformV1beta1TaskServerEvent> events) {
@@ -116,7 +129,9 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   /**
    * A token to retrieve the next page. Empty only when the task is in a terminal state and every
    * stored event has been returned. While the task can still produce events it is set even when
-   * `events` is empty, so a caller can poll with it for events stored later.
+   * `events` is empty, so a caller can poll with it for events stored later. With `reverse`, it is
+   * instead the `continuation_token` of the last event of the page, the oldest one listed, and is
+   * empty when no event is older.
    * @return value or {@code null} for none
    */
   public java.lang.String getNextPageToken() {
@@ -126,7 +141,9 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   /**
    * A token to retrieve the next page. Empty only when the task is in a terminal state and every
    * stored event has been returned. While the task can still produce events it is set even when
-   * `events` is empty, so a caller can poll with it for events stored later.
+   * `events` is empty, so a caller can poll with it for events stored later. With `reverse`, it is
+   * instead the `continuation_token` of the last event of the page, the oldest one listed, and is
+   * empty when no event is older.
    * @param nextPageToken nextPageToken or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ListTaskEventsResponse setNextPageToken(java.lang.String nextPageToken) {
@@ -137,7 +154,9 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   /**
    * How the task ended. Set only on the last page, the one whose `next_page_token` is empty: the
    * end signal that StreamTask ends with. It is a field of the response, not one of `events`, so
-   * the events listed are the same as the stream's.
+   * the events listed are the same as the stream's. With `reverse`, set instead on the first page,
+   * the one requested with no `page_token`, when the task is in a terminal state and all its events
+   * are stored.
    * @return value or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1TaskCompletedEvent getTaskCompleted() {
@@ -147,7 +166,9 @@ public final class GoogleCloudAiplatformV1beta1ListTaskEventsResponse extends co
   /**
    * How the task ended. Set only on the last page, the one whose `next_page_token` is empty: the
    * end signal that StreamTask ends with. It is a field of the response, not one of `events`, so
-   * the events listed are the same as the stream's.
+   * the events listed are the same as the stream's. With `reverse`, set instead on the first page,
+   * the one requested with no `page_token`, when the task is in a terminal state and all its events
+   * are stored.
    * @param taskCompleted taskCompleted or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ListTaskEventsResponse setTaskCompleted(GoogleCloudAiplatformV1beta1TaskCompletedEvent taskCompleted) {

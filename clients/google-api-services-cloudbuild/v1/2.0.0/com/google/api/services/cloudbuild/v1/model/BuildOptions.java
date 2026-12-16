@@ -103,6 +103,13 @@ public final class BuildOptions extends com.google.api.client.json.GenericJson {
   private java.lang.String machineType;
 
   /**
+   * Optional. Custom build metrics configuration.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private Metrics metrics;
+
+  /**
    * Optional. Specification for execution on a `WorkerPool`. See [running builds in a private
    * pool](https://cloud.google.com/build/docs/private-pools/run-builds-in-private-pool) for more
    * information.
@@ -361,6 +368,23 @@ public final class BuildOptions extends com.google.api.client.json.GenericJson {
    */
   public BuildOptions setMachineType(java.lang.String machineType) {
     this.machineType = machineType;
+    return this;
+  }
+
+  /**
+   * Optional. Custom build metrics configuration.
+   * @return value or {@code null} for none
+   */
+  public Metrics getMetrics() {
+    return metrics;
+  }
+
+  /**
+   * Optional. Custom build metrics configuration.
+   * @param metrics metrics or {@code null} for none
+   */
+  public BuildOptions setMetrics(Metrics metrics) {
+    this.metrics = metrics;
     return this;
   }
 

@@ -17,8 +17,10 @@
 package com.google.api.services.places.v1.model;
 
 /**
- * An entrance is a single latitude/longitude coordinate pair that defines the location of an entry
- * and exit point for a place.
+ * An entrance is a single latitude/longitude coordinate pair that defines the location of a
+ * building entry point for a place. Entrances are only populated for public places, such as
+ * businesses, venues, or multi-unit complexes associated with a point of interest. Entrances are
+ * not populated for private residences, such as single-family homes.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Places API (New). For a detailed explanation see:

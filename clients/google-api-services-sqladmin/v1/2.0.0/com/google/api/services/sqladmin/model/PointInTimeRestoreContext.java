@@ -75,8 +75,8 @@ public final class PointInTimeRestoreContext extends com.google.api.client.json.
   private java.lang.String preferredZone;
 
   /**
-   * Optional. The resource link for the VPC network from which the Cloud SQL instance is accessible
-   * for private IP. For example, `/projects/myProject/global/networks/default`.
+   * Optional. The resource name for the VPC network that your Cloud SQL instance uses for private
+   * IP connectivity. For example: `projects/myProject/global/networks/default`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -217,8 +217,8 @@ public final class PointInTimeRestoreContext extends com.google.api.client.json.
   }
 
   /**
-   * Optional. The resource link for the VPC network from which the Cloud SQL instance is accessible
-   * for private IP. For example, `/projects/myProject/global/networks/default`.
+   * Optional. The resource name for the VPC network that your Cloud SQL instance uses for private
+   * IP connectivity. For example: `projects/myProject/global/networks/default`.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrivateNetwork() {
@@ -226,8 +226,8 @@ public final class PointInTimeRestoreContext extends com.google.api.client.json.
   }
 
   /**
-   * Optional. The resource link for the VPC network from which the Cloud SQL instance is accessible
-   * for private IP. For example, `/projects/myProject/global/networks/default`.
+   * Optional. The resource name for the VPC network that your Cloud SQL instance uses for private
+   * IP connectivity. For example: `projects/myProject/global/networks/default`.
    * @param privateNetwork privateNetwork or {@code null} for none
    */
   public PointInTimeRestoreContext setPrivateNetwork(java.lang.String privateNetwork) {

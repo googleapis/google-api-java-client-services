@@ -30,6 +30,15 @@ package com.google.api.services.sqladmin.model;
 public final class DiskEncryptionConfiguration extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Automatic CMEK re-encryption configuration. If not set on create, the server applies
+   * the default (`[INSTANCE]` for CMEK instances). If not set on update, the current value is kept.
+   * Set it with an empty `resources` list to opt out.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private AutoReencryptConfig autoReencryptConfig;
+
+  /**
    * Optional. Whether to enforce CMEK log encryption at source. When enforced, transaction logs are
    * encrypted prior to being uploaded to Cloud Storage. If not enforced, then CMEK logs are
    * encrypted by the Cloud Storage service.
@@ -59,6 +68,27 @@ public final class DiskEncryptionConfiguration extends com.google.api.client.jso
    */
   @com.google.api.client.util.Key
   private java.lang.String kmsKeyName;
+
+  /**
+   * Optional. Automatic CMEK re-encryption configuration. If not set on create, the server applies
+   * the default (`[INSTANCE]` for CMEK instances). If not set on update, the current value is kept.
+   * Set it with an empty `resources` list to opt out.
+   * @return value or {@code null} for none
+   */
+  public AutoReencryptConfig getAutoReencryptConfig() {
+    return autoReencryptConfig;
+  }
+
+  /**
+   * Optional. Automatic CMEK re-encryption configuration. If not set on create, the server applies
+   * the default (`[INSTANCE]` for CMEK instances). If not set on update, the current value is kept.
+   * Set it with an empty `resources` list to opt out.
+   * @param autoReencryptConfig autoReencryptConfig or {@code null} for none
+   */
+  public DiskEncryptionConfiguration setAutoReencryptConfig(AutoReencryptConfig autoReencryptConfig) {
+    this.autoReencryptConfig = autoReencryptConfig;
+    return this;
+  }
 
   /**
    * Optional. Whether to enforce CMEK log encryption at source. When enforced, transaction logs are

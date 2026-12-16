@@ -448,6 +448,22 @@ public final class DatabaseInstance extends com.google.api.client.json.GenericJs
   }
 
   /**
+   * Output only. The workload capture configuration for this instance. This field is set only when
+   * an active workload capture is present on the instance.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private WorkloadCaptureConfig workloadCaptureConfig;
+
+  /**
+   * Output only. The workload replay configuration for this instance. This field is set only for
+   * workload replay instances.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private WorkloadReplayConfig workloadReplayConfig;
+
+  /**
    * Output only. The dns name of the primary instance in a replication group.
    * The value may be {@code null}.
    */
@@ -1437,6 +1453,44 @@ public final class DatabaseInstance extends com.google.api.client.json.GenericJs
    */
   public DatabaseInstance setUpgradableDatabaseVersions(java.util.List<AvailableDatabaseVersion> upgradableDatabaseVersions) {
     this.upgradableDatabaseVersions = upgradableDatabaseVersions;
+    return this;
+  }
+
+  /**
+   * Output only. The workload capture configuration for this instance. This field is set only when
+   * an active workload capture is present on the instance.
+   * @return value or {@code null} for none
+   */
+  public WorkloadCaptureConfig getWorkloadCaptureConfig() {
+    return workloadCaptureConfig;
+  }
+
+  /**
+   * Output only. The workload capture configuration for this instance. This field is set only when
+   * an active workload capture is present on the instance.
+   * @param workloadCaptureConfig workloadCaptureConfig or {@code null} for none
+   */
+  public DatabaseInstance setWorkloadCaptureConfig(WorkloadCaptureConfig workloadCaptureConfig) {
+    this.workloadCaptureConfig = workloadCaptureConfig;
+    return this;
+  }
+
+  /**
+   * Output only. The workload replay configuration for this instance. This field is set only for
+   * workload replay instances.
+   * @return value or {@code null} for none
+   */
+  public WorkloadReplayConfig getWorkloadReplayConfig() {
+    return workloadReplayConfig;
+  }
+
+  /**
+   * Output only. The workload replay configuration for this instance. This field is set only for
+   * workload replay instances.
+   * @param workloadReplayConfig workloadReplayConfig or {@code null} for none
+   */
+  public DatabaseInstance setWorkloadReplayConfig(WorkloadReplayConfig workloadReplayConfig) {
+    this.workloadReplayConfig = workloadReplayConfig;
     return this;
   }
 

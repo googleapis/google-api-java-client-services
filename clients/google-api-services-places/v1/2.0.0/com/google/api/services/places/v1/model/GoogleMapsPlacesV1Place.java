@@ -136,6 +136,13 @@ public final class GoogleMapsPlacesV1Place extends com.google.api.client.json.Ge
   private java.util.List<GoogleMapsPlacesV1PlaceOpeningHours> currentSecondaryOpeningHours;
 
   /**
+   * Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String darkIconBackgroundColor;
+
+  /**
    * Specifies if the business supports delivery.
    * The value may be {@code null}.
    */
@@ -167,7 +174,9 @@ public final class GoogleMapsPlacesV1Place extends com.google.api.client.json.Ge
   private GoogleTypeLocalizedText editorialSummary;
 
   /**
-   * Entrances for this destination.
+   * Entrances for this destination. Entrances are only populated for public places, such as
+   * businesses, venues, or multi-unit complexes associated with a point of interest. Entrances are
+   * not populated for private residences, such as single-family homes.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -914,6 +923,23 @@ public final class GoogleMapsPlacesV1Place extends com.google.api.client.json.Ge
   }
 
   /**
+   * Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getDarkIconBackgroundColor() {
+    return darkIconBackgroundColor;
+  }
+
+  /**
+   * Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+   * @param darkIconBackgroundColor darkIconBackgroundColor or {@code null} for none
+   */
+  public GoogleMapsPlacesV1Place setDarkIconBackgroundColor(java.lang.String darkIconBackgroundColor) {
+    this.darkIconBackgroundColor = darkIconBackgroundColor;
+    return this;
+  }
+
+  /**
    * Specifies if the business supports delivery.
    * @return value or {@code null} for none
    */
@@ -988,7 +1014,9 @@ public final class GoogleMapsPlacesV1Place extends com.google.api.client.json.Ge
   }
 
   /**
-   * Entrances for this destination.
+   * Entrances for this destination. Entrances are only populated for public places, such as
+   * businesses, venues, or multi-unit complexes associated with a point of interest. Entrances are
+   * not populated for private residences, such as single-family homes.
    * @return value or {@code null} for none
    */
   public java.util.List<GoogleMapsPlacesV1PlaceEntrance> getEntrances() {
@@ -996,7 +1024,9 @@ public final class GoogleMapsPlacesV1Place extends com.google.api.client.json.Ge
   }
 
   /**
-   * Entrances for this destination.
+   * Entrances for this destination. Entrances are only populated for public places, such as
+   * businesses, venues, or multi-unit complexes associated with a point of interest. Entrances are
+   * not populated for private residences, such as single-family homes.
    * @param entrances entrances or {@code null} for none
    */
   public GoogleMapsPlacesV1Place setEntrances(java.util.List<GoogleMapsPlacesV1PlaceEntrance> entrances) {

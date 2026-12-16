@@ -3926,7 +3926,9 @@ public final class File extends com.google.api.client.json.GenericJson {
 
     /**
      * Output only. The MIME type of the file that this shortcut points to. The value of this field is
-     * a snapshot of the target's MIME type, captured when the shortcut is created.
+     * a snapshot of the target's MIME type, captured when the shortcut is created. For external
+     * shortcuts, the MIME type of the linked resource, such as `text/x-url`. You can't search for
+     * external shortcuts by `targetMimeType`.
      * The value may be {@code null}.
      */
     @com.google.api.client.util.Key
@@ -3938,6 +3940,14 @@ public final class File extends com.google.api.client.json.GenericJson {
      */
     @com.google.api.client.util.Key
     private java.lang.String targetResourceKey;
+
+    /**
+     * Output only. The URL that this shortcut points to. Only populated for shortcuts with the MIME
+     * type `application/vnd.google-apps.external-shortcut`. Never set together with `targetId`.
+     * The value may be {@code null}.
+     */
+    @com.google.api.client.util.Key
+    private java.lang.String targetUrl;
 
     /**
      * The ID of the file that this shortcut points to. Can only be set on `files.create` requests.
@@ -3958,7 +3968,9 @@ public final class File extends com.google.api.client.json.GenericJson {
 
     /**
      * Output only. The MIME type of the file that this shortcut points to. The value of this field is
-     * a snapshot of the target's MIME type, captured when the shortcut is created.
+     * a snapshot of the target's MIME type, captured when the shortcut is created. For external
+     * shortcuts, the MIME type of the linked resource, such as `text/x-url`. You can't search for
+     * external shortcuts by `targetMimeType`.
      * @return value or {@code null} for none
      */
     public java.lang.String getTargetMimeType() {
@@ -3967,7 +3979,9 @@ public final class File extends com.google.api.client.json.GenericJson {
 
     /**
      * Output only. The MIME type of the file that this shortcut points to. The value of this field is
-     * a snapshot of the target's MIME type, captured when the shortcut is created.
+     * a snapshot of the target's MIME type, captured when the shortcut is created. For external
+     * shortcuts, the MIME type of the linked resource, such as `text/x-url`. You can't search for
+     * external shortcuts by `targetMimeType`.
      * @param targetMimeType targetMimeType or {@code null} for none
      */
     public ShortcutDetails setTargetMimeType(java.lang.String targetMimeType) {
@@ -3989,6 +4003,25 @@ public final class File extends com.google.api.client.json.GenericJson {
      */
     public ShortcutDetails setTargetResourceKey(java.lang.String targetResourceKey) {
       this.targetResourceKey = targetResourceKey;
+      return this;
+    }
+
+    /**
+     * Output only. The URL that this shortcut points to. Only populated for shortcuts with the MIME
+     * type `application/vnd.google-apps.external-shortcut`. Never set together with `targetId`.
+     * @return value or {@code null} for none
+     */
+    public java.lang.String getTargetUrl() {
+      return targetUrl;
+    }
+
+    /**
+     * Output only. The URL that this shortcut points to. Only populated for shortcuts with the MIME
+     * type `application/vnd.google-apps.external-shortcut`. Never set together with `targetId`.
+     * @param targetUrl targetUrl or {@code null} for none
+     */
+    public ShortcutDetails setTargetUrl(java.lang.String targetUrl) {
+      this.targetUrl = targetUrl;
       return this;
     }
 

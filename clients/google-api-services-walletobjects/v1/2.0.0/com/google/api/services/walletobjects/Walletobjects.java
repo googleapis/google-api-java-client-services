@@ -134,6 +134,291 @@ public class Walletobjects extends com.google.api.client.googleapis.services.jso
   }
 
   /**
+   * An accessor for creating requests from the Analytics collection.
+   *
+   * <p>The typical use is:</p>
+   * <pre>
+   *   {@code Walletobjects walletobjects = new Walletobjects(...);}
+   *   {@code Walletobjects.Analytics.List request = walletobjects.analytics().list(parameters ...)}
+   * </pre>
+   *
+   * @return the resource collection
+   */
+  public Analytics analytics() {
+    return new Analytics();
+  }
+
+  /**
+   * The "analytics" collection of methods.
+   */
+  public class Analytics {
+
+    /**
+     * Returns analytics for a particular class over a requested date range.
+     *
+     * Create a request for the method "analytics.queryAnalytics".
+     *
+     * This request holds the parameters needed by the walletobjects server.  After setting any optional
+     * parameters, call the {@link QueryAnalytics#execute()} method to invoke the remote operation.
+     *
+     * @param issuerId Required. The ID of the issuer account.
+     * @return the request
+     */
+    public QueryAnalytics queryAnalytics(java.lang.Long issuerId) throws java.io.IOException {
+      QueryAnalytics result = new QueryAnalytics(issuerId);
+      initialize(result);
+      return result;
+    }
+
+    public class QueryAnalytics extends WalletobjectsRequest<com.google.api.services.walletobjects.model.QueryAnalyticsResponse> {
+
+      private static final String REST_PATH = "walletobjects/v1/analytics/{issuerId}";
+
+      /**
+       * Returns analytics for a particular class over a requested date range.
+       *
+       * Create a request for the method "analytics.queryAnalytics".
+       *
+       * This request holds the parameters needed by the the walletobjects server.  After setting any
+       * optional parameters, call the {@link QueryAnalytics#execute()} method to invoke the remote
+       * operation. <p> {@link QueryAnalytics#initialize(com.google.api.client.googleapis.services.Abstr
+       * actGoogleClientRequest)} must be called to initialize this instance immediately after invoking
+       * the constructor. </p>
+       *
+       * @param issuerId Required. The ID of the issuer account.
+       * @since 1.13
+       */
+      protected QueryAnalytics(java.lang.Long issuerId) {
+        super(Walletobjects.this, "GET", REST_PATH, null, com.google.api.services.walletobjects.model.QueryAnalyticsResponse.class);
+        this.issuerId = com.google.api.client.util.Preconditions.checkNotNull(issuerId, "Required parameter issuerId must be specified.");
+      }
+
+      @Override
+      public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+        return super.executeUsingHead();
+      }
+
+      @Override
+      public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+        return super.buildHttpRequestUsingHead();
+      }
+
+      @Override
+      public QueryAnalytics set$Xgafv(java.lang.String $Xgafv) {
+        return (QueryAnalytics) super.set$Xgafv($Xgafv);
+      }
+
+      @Override
+      public QueryAnalytics setAccessToken(java.lang.String accessToken) {
+        return (QueryAnalytics) super.setAccessToken(accessToken);
+      }
+
+      @Override
+      public QueryAnalytics setAlt(java.lang.String alt) {
+        return (QueryAnalytics) super.setAlt(alt);
+      }
+
+      @Override
+      public QueryAnalytics setCallback(java.lang.String callback) {
+        return (QueryAnalytics) super.setCallback(callback);
+      }
+
+      @Override
+      public QueryAnalytics setFields(java.lang.String fields) {
+        return (QueryAnalytics) super.setFields(fields);
+      }
+
+      @Override
+      public QueryAnalytics setKey(java.lang.String key) {
+        return (QueryAnalytics) super.setKey(key);
+      }
+
+      @Override
+      public QueryAnalytics setOauthToken(java.lang.String oauthToken) {
+        return (QueryAnalytics) super.setOauthToken(oauthToken);
+      }
+
+      @Override
+      public QueryAnalytics setPrettyPrint(java.lang.Boolean prettyPrint) {
+        return (QueryAnalytics) super.setPrettyPrint(prettyPrint);
+      }
+
+      @Override
+      public QueryAnalytics setQuotaUser(java.lang.String quotaUser) {
+        return (QueryAnalytics) super.setQuotaUser(quotaUser);
+      }
+
+      @Override
+      public QueryAnalytics setUploadType(java.lang.String uploadType) {
+        return (QueryAnalytics) super.setUploadType(uploadType);
+      }
+
+      @Override
+      public QueryAnalytics setUploadProtocol(java.lang.String uploadProtocol) {
+        return (QueryAnalytics) super.setUploadProtocol(uploadProtocol);
+      }
+
+      /** Required. The ID of the issuer account. */
+      @com.google.api.client.util.Key
+      private java.lang.Long issuerId;
+
+      /** Required. The ID of the issuer account.
+       */
+      public java.lang.Long getIssuerId() {
+        return issuerId;
+      }
+
+      /** Required. The ID of the issuer account. */
+      public QueryAnalytics setIssuerId(java.lang.Long issuerId) {
+        this.issuerId = issuerId;
+        return this;
+      }
+
+      /**
+       * Required. The ID of the class. Analytics data is queried on a per-class basis. Class IDs
+       * should follow the format `issuerID.identifier` where `issuerID` is issued by Google and
+       * `identifier` is chosen by you.
+       */
+      @com.google.api.client.util.Key
+      private java.lang.String classId;
+
+      /** Required. The ID of the class. Analytics data is queried on a per-class basis. Class IDs should
+     follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is
+     chosen by you.
+       */
+      public java.lang.String getClassId() {
+        return classId;
+      }
+
+      /**
+       * Required. The ID of the class. Analytics data is queried on a per-class basis. Class IDs
+       * should follow the format `issuerID.identifier` where `issuerID` is issued by Google and
+       * `identifier` is chosen by you.
+       */
+      public QueryAnalytics setClassId(java.lang.String classId) {
+        this.classId = classId;
+        return this;
+      }
+
+      /**
+       * Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a
+       * year by itself or a year and month where the day isn't significant.
+       */
+      @com.google.api.client.util.Key("endDate.day")
+      private java.lang.Integer endDateDay;
+
+      /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by
+     itself or a year and month where the day isn't significant.
+       */
+      public java.lang.Integer getEndDateDay() {
+        return endDateDay;
+      }
+
+      /**
+       * Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a
+       * year by itself or a year and month where the day isn't significant.
+       */
+      public QueryAnalytics setEndDateDay(java.lang.Integer endDateDay) {
+        this.endDateDay = endDateDay;
+        return this;
+      }
+
+      /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+      @com.google.api.client.util.Key("endDate.month")
+      private java.lang.Integer endDateMonth;
+
+      /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+       */
+      public java.lang.Integer getEndDateMonth() {
+        return endDateMonth;
+      }
+
+      /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+      public QueryAnalytics setEndDateMonth(java.lang.Integer endDateMonth) {
+        this.endDateMonth = endDateMonth;
+        return this;
+      }
+
+      /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+      @com.google.api.client.util.Key("endDate.year")
+      private java.lang.Integer endDateYear;
+
+      /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+       */
+      public java.lang.Integer getEndDateYear() {
+        return endDateYear;
+      }
+
+      /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+      public QueryAnalytics setEndDateYear(java.lang.Integer endDateYear) {
+        this.endDateYear = endDateYear;
+        return this;
+      }
+
+      /**
+       * Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a
+       * year by itself or a year and month where the day isn't significant.
+       */
+      @com.google.api.client.util.Key("startDate.day")
+      private java.lang.Integer startDateDay;
+
+      /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by
+     itself or a year and month where the day isn't significant.
+       */
+      public java.lang.Integer getStartDateDay() {
+        return startDateDay;
+      }
+
+      /**
+       * Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a
+       * year by itself or a year and month where the day isn't significant.
+       */
+      public QueryAnalytics setStartDateDay(java.lang.Integer startDateDay) {
+        this.startDateDay = startDateDay;
+        return this;
+      }
+
+      /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+      @com.google.api.client.util.Key("startDate.month")
+      private java.lang.Integer startDateMonth;
+
+      /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+       */
+      public java.lang.Integer getStartDateMonth() {
+        return startDateMonth;
+      }
+
+      /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+      public QueryAnalytics setStartDateMonth(java.lang.Integer startDateMonth) {
+        this.startDateMonth = startDateMonth;
+        return this;
+      }
+
+      /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+      @com.google.api.client.util.Key("startDate.year")
+      private java.lang.Integer startDateYear;
+
+      /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+       */
+      public java.lang.Integer getStartDateYear() {
+        return startDateYear;
+      }
+
+      /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+      public QueryAnalytics setStartDateYear(java.lang.Integer startDateYear) {
+        this.startDateYear = startDateYear;
+        return this;
+      }
+
+      @Override
+      public QueryAnalytics set(String parameterName, Object value) {
+        return (QueryAnalytics) super.set(parameterName, value);
+      }
+    }
+
+  }
+
+  /**
    * An accessor for creating requests from the Eventticketclass collection.
    *
    * <p>The typical use is:</p>

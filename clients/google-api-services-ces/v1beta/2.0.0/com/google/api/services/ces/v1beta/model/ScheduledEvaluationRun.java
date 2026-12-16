@@ -104,7 +104,7 @@ public final class ScheduledEvaluationRun extends com.google.api.client.json.Gen
   private String nextScheduledExecutionTime;
 
   /**
-   * Required. The RunEvaluationRequest to schedule
+   * Required. The RunEvaluationRequest to schedule.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -308,7 +308,7 @@ public final class ScheduledEvaluationRun extends com.google.api.client.json.Gen
   }
 
   /**
-   * Required. The RunEvaluationRequest to schedule
+   * Required. The RunEvaluationRequest to schedule.
    * @return value or {@code null} for none
    */
   public RunEvaluationRequest getRequest() {
@@ -316,7 +316,7 @@ public final class ScheduledEvaluationRun extends com.google.api.client.json.Gen
   }
 
   /**
-   * Required. The RunEvaluationRequest to schedule
+   * Required. The RunEvaluationRequest to schedule.
    * @param request request or {@code null} for none
    */
   public ScheduledEvaluationRun setRequest(RunEvaluationRequest request) {

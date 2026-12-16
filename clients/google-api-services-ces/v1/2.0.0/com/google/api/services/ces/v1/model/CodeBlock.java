@@ -35,7 +35,8 @@ public final class CodeBlock extends com.google.api.client.json.GenericJson {
    * signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any],
    * callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call:
    * def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) ->
-   * Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead.
+   * Optional[dict[str, Any]]: If the function returns None, an empty dictionary ({}) will be
+   * returned.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -46,7 +47,8 @@ public final class CodeBlock extends com.google.api.client.json.GenericJson {
    * signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any],
    * callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call:
    * def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) ->
-   * Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead.
+   * Optional[dict[str, Any]]: If the function returns None, an empty dictionary ({}) will be
+   * returned.
    * @return value or {@code null} for none
    */
   public java.lang.String getPythonCode() {
@@ -58,7 +60,8 @@ public final class CodeBlock extends com.google.api.client.json.GenericJson {
    * signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any],
    * callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call:
    * def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) ->
-   * Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead.
+   * Optional[dict[str, Any]]: If the function returns None, an empty dictionary ({}) will be
+   * returned.
    * @param pythonCode pythonCode or {@code null} for none
    */
   public CodeBlock setPythonCode(java.lang.String pythonCode) {

@@ -44,6 +44,14 @@ public final class EvaluationResultGoldenResult extends com.google.api.client.js
   }
 
   /**
+   * Output only. The result of the redaction evaluation. Set only when
+   * EvaluationConfig.enable_redaction_evaluation is set for the run.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private EvaluationResultRedactionEvaluationResult redactionEvaluationResult;
+
+  /**
    * Output only. The result of running each turn of the golden conversation.
    * The value may be {@code null}.
    */
@@ -64,6 +72,25 @@ public final class EvaluationResultGoldenResult extends com.google.api.client.js
    */
   public EvaluationResultGoldenResult setEvaluationExpectationResults(java.util.List<EvaluationResultEvaluationExpectationResult> evaluationExpectationResults) {
     this.evaluationExpectationResults = evaluationExpectationResults;
+    return this;
+  }
+
+  /**
+   * Output only. The result of the redaction evaluation. Set only when
+   * EvaluationConfig.enable_redaction_evaluation is set for the run.
+   * @return value or {@code null} for none
+   */
+  public EvaluationResultRedactionEvaluationResult getRedactionEvaluationResult() {
+    return redactionEvaluationResult;
+  }
+
+  /**
+   * Output only. The result of the redaction evaluation. Set only when
+   * EvaluationConfig.enable_redaction_evaluation is set for the run.
+   * @param redactionEvaluationResult redactionEvaluationResult or {@code null} for none
+   */
+  public EvaluationResultGoldenResult setRedactionEvaluationResult(EvaluationResultRedactionEvaluationResult redactionEvaluationResult) {
+    this.redactionEvaluationResult = redactionEvaluationResult;
     return this;
   }
 

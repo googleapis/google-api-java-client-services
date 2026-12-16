@@ -31,6 +31,17 @@ package com.google.api.services.ces.v1beta.model;
 public final class EvaluationConfig extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Whether to evaluate redaction. If true, golden evaluations whose turns set
+   * redaction_expectation also redact the replayed turns (the user input and the agent's actual
+   * responses) with the app's redaction settings, without storing anything, and check the redacted
+   * turns against the expectations. Turns that were not replayed are redacted as written in the
+   * golden.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean enableRedactionEvaluation;
+
+  /**
    * Optional. The channel to evaluate.
    * The value may be {@code null}.
    */
@@ -52,11 +63,45 @@ public final class EvaluationConfig extends com.google.api.client.json.GenericJs
   private OutputAudioConfig outputAudioConfig;
 
   /**
+   * Optional. Redaction settings to evaluate instead of the app's saved settings, for example to
+   * try a template before saving it. Used only when `enable_redaction_evaluation` is true.
+   * `enable_redaction` is ignored: the turns are always redacted.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private RedactionConfig redactionConfigOverride;
+
+  /**
    * Optional. Specifies whether the evaluation should use real tool calls or fake tools.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String toolCallBehaviour;
+
+  /**
+   * Optional. Whether to evaluate redaction. If true, golden evaluations whose turns set
+   * redaction_expectation also redact the replayed turns (the user input and the agent's actual
+   * responses) with the app's redaction settings, without storing anything, and check the redacted
+   * turns against the expectations. Turns that were not replayed are redacted as written in the
+   * golden.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getEnableRedactionEvaluation() {
+    return enableRedactionEvaluation;
+  }
+
+  /**
+   * Optional. Whether to evaluate redaction. If true, golden evaluations whose turns set
+   * redaction_expectation also redact the replayed turns (the user input and the agent's actual
+   * responses) with the app's redaction settings, without storing anything, and check the redacted
+   * turns against the expectations. Turns that were not replayed are redacted as written in the
+   * golden.
+   * @param enableRedactionEvaluation enableRedactionEvaluation or {@code null} for none
+   */
+  public EvaluationConfig setEnableRedactionEvaluation(java.lang.Boolean enableRedactionEvaluation) {
+    this.enableRedactionEvaluation = enableRedactionEvaluation;
+    return this;
+  }
 
   /**
    * Optional. The channel to evaluate.
@@ -106,6 +151,27 @@ public final class EvaluationConfig extends com.google.api.client.json.GenericJs
    */
   public EvaluationConfig setOutputAudioConfig(OutputAudioConfig outputAudioConfig) {
     this.outputAudioConfig = outputAudioConfig;
+    return this;
+  }
+
+  /**
+   * Optional. Redaction settings to evaluate instead of the app's saved settings, for example to
+   * try a template before saving it. Used only when `enable_redaction_evaluation` is true.
+   * `enable_redaction` is ignored: the turns are always redacted.
+   * @return value or {@code null} for none
+   */
+  public RedactionConfig getRedactionConfigOverride() {
+    return redactionConfigOverride;
+  }
+
+  /**
+   * Optional. Redaction settings to evaluate instead of the app's saved settings, for example to
+   * try a template before saving it. Used only when `enable_redaction_evaluation` is true.
+   * `enable_redaction` is ignored: the turns are always redacted.
+   * @param redactionConfigOverride redactionConfigOverride or {@code null} for none
+   */
+  public EvaluationConfig setRedactionConfigOverride(RedactionConfig redactionConfigOverride) {
+    this.redactionConfigOverride = redactionConfigOverride;
     return this;
   }
 

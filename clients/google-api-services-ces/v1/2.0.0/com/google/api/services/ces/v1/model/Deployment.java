@@ -93,8 +93,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   private InstagramCredentials instagramCredentials;
 
   /**
-   * Optional. The modality of the deployment. Note: Deployment-level modality override is gated
-   * behind an allowlist. Contact the CXAS team to enable this field.
+   * Optional. The modality of the deployment.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -102,8 +101,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Model settings for the deployment. Overrides model settings configured at the
-   * app/agent levels. Note: Deployment-level model settings override is gated behind an allowlist.
-   * Contact the CXAS team to enable this field.
+   * app/agent levels.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -279,8 +277,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. The modality of the deployment. Note: Deployment-level modality override is gated
-   * behind an allowlist. Contact the CXAS team to enable this field.
+   * Optional. The modality of the deployment.
    * @return value or {@code null} for none
    */
   public java.lang.String getModality() {
@@ -288,8 +285,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Optional. The modality of the deployment. Note: Deployment-level modality override is gated
-   * behind an allowlist. Contact the CXAS team to enable this field.
+   * Optional. The modality of the deployment.
    * @param modality modality or {@code null} for none
    */
   public Deployment setModality(java.lang.String modality) {
@@ -299,8 +295,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Model settings for the deployment. Overrides model settings configured at the
-   * app/agent levels. Note: Deployment-level model settings override is gated behind an allowlist.
-   * Contact the CXAS team to enable this field.
+   * app/agent levels.
    * @return value or {@code null} for none
    */
   public ModelSettings getModelSettings() {
@@ -309,8 +304,7 @@ public final class Deployment extends com.google.api.client.json.GenericJson {
 
   /**
    * Optional. Model settings for the deployment. Overrides model settings configured at the
-   * app/agent levels. Note: Deployment-level model settings override is gated behind an allowlist.
-   * Contact the CXAS team to enable this field.
+   * app/agent levels.
    * @param modelSettings modelSettings or {@code null} for none
    */
   public Deployment setModelSettings(ModelSettings modelSettings) {

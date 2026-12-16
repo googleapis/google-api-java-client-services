@@ -123,6 +123,12 @@ public final class GoogleCloudDialogflowV2Generator extends com.google.api.clien
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
+  private GoogleCloudDialogflowV2TranslationContext translationContext;
+
+  /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
   private java.lang.String triggerEvent;
 
   /**
@@ -323,6 +329,21 @@ public final class GoogleCloudDialogflowV2Generator extends com.google.api.clien
    */
   public GoogleCloudDialogflowV2Generator setToolsetTools(java.util.List<GoogleCloudDialogflowV2ToolsetTool> toolsetTools) {
     this.toolsetTools = toolsetTools;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudDialogflowV2TranslationContext getTranslationContext() {
+    return translationContext;
+  }
+
+  /**
+   * @param translationContext translationContext or {@code null} for none
+   */
+  public GoogleCloudDialogflowV2Generator setTranslationContext(GoogleCloudDialogflowV2TranslationContext translationContext) {
+    this.translationContext = translationContext;
     return this;
   }
 

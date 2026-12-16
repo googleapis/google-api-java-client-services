@@ -54,6 +54,12 @@ public final class GoogleCloudDialogflowV2GeneratorSuggestion extends com.google
   private java.util.List<GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo> toolCallInfo;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudDialogflowV2TranslationSuggestion translationSuggestion;
+
+  /**
    * @return value or {@code null} for none
    */
   public GoogleCloudDialogflowV2AgentCoachingSuggestion getAgentCoachingSuggestion() {
@@ -110,6 +116,21 @@ public final class GoogleCloudDialogflowV2GeneratorSuggestion extends com.google
    */
   public GoogleCloudDialogflowV2GeneratorSuggestion setToolCallInfo(java.util.List<GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo> toolCallInfo) {
     this.toolCallInfo = toolCallInfo;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudDialogflowV2TranslationSuggestion getTranslationSuggestion() {
+    return translationSuggestion;
+  }
+
+  /**
+   * @param translationSuggestion translationSuggestion or {@code null} for none
+   */
+  public GoogleCloudDialogflowV2GeneratorSuggestion setTranslationSuggestion(GoogleCloudDialogflowV2TranslationSuggestion translationSuggestion) {
+    this.translationSuggestion = translationSuggestion;
     return this;
   }
 

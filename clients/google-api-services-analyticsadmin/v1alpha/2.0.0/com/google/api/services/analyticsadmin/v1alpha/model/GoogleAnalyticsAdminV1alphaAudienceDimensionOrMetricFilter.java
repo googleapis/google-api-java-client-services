@@ -49,6 +49,13 @@ public final class GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter ex
   private GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter betweenFilter;
 
   /**
+   * A filter for empty values such as `(not set)` and `""` values.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter emptyFilter;
+
+  /**
    * Required. Immutable. The dimension name or metric name to filter. If the field name refers to a
    * custom dimension or metric, a scope prefix will be added to the front of the custom dimensions
    * or metric name. For more on scope prefixes or custom dimensions/metrics, reference the [Google
@@ -131,6 +138,23 @@ public final class GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter ex
    */
   public GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter setBetweenFilter(GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter betweenFilter) {
     this.betweenFilter = betweenFilter;
+    return this;
+  }
+
+  /**
+   * A filter for empty values such as `(not set)` and `""` values.
+   * @return value or {@code null} for none
+   */
+  public GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter getEmptyFilter() {
+    return emptyFilter;
+  }
+
+  /**
+   * A filter for empty values such as `(not set)` and `""` values.
+   * @param emptyFilter emptyFilter or {@code null} for none
+   */
+  public GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilter setEmptyFilter(GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter emptyFilter) {
+    this.emptyFilter = emptyFilter;
     return this;
   }
 

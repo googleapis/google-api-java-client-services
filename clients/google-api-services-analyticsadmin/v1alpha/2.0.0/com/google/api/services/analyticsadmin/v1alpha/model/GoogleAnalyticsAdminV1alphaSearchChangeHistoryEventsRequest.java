@@ -38,7 +38,8 @@ public final class GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest e
   private java.util.List<java.lang.String> action;
 
   /**
-   * Optional. If set, only return changes if they are made by a user in this list.
+   * Optional. If set, only return changes if they are made by a user in this list. At most 100
+   * email addresses can be specified.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -113,7 +114,8 @@ public final class GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest e
   }
 
   /**
-   * Optional. If set, only return changes if they are made by a user in this list.
+   * Optional. If set, only return changes if they are made by a user in this list. At most 100
+   * email addresses can be specified.
    * @return value or {@code null} for none
    */
   public java.util.List<java.lang.String> getActorEmail() {
@@ -121,7 +123,8 @@ public final class GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest e
   }
 
   /**
-   * Optional. If set, only return changes if they are made by a user in this list.
+   * Optional. If set, only return changes if they are made by a user in this list. At most 100
+   * email addresses can be specified.
    * @param actorEmail actorEmail or {@code null} for none
    */
   public GoogleAnalyticsAdminV1alphaSearchChangeHistoryEventsRequest setActorEmail(java.util.List<java.lang.String> actorEmail) {

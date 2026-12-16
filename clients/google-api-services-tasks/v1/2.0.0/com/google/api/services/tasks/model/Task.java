@@ -40,29 +40,38 @@ public final class Task extends com.google.api.client.json.GenericJson {
   private AssignmentInfo assignmentInfo;
 
   /**
-   * Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has
-   * not been completed.
+   * Optional. Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the
+   * task has not been completed.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String completed;
 
   /**
-   * Flag indicating whether the task has been deleted. For assigned tasks this field is read-only.
-   * They can only be deleted by calling tasks.delete, in which case both the assigned task and the
-   * original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate
-   * to the assignment surface and unassign the task from there. The default is False.
+   * Optional. The date by which the task should be completed. Not permitted to be set on recurring
+   * tasks. Clearing or omitting it never fails.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private Deadline deadline;
+
+  /**
+   * Optional. Flag indicating whether the task has been deleted. For assigned tasks this field is
+   * read-only. They can only be deleted by calling tasks.delete, in which case both the assigned
+   * task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task
+   * only, navigate to the assignment surface and unassign the task from there. The default is
+   * False.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Boolean deleted;
 
   /**
-   * Scheduled date for the task (as an RFC 3339 timestamp). Optional. This represents the day that
+   * Optional. Scheduled date for the task (as an RFC 3339 timestamp). This represents the day that
    * the task should be done, or that the task is visible on the calendar grid. It doesn't represent
-   * the deadline of the task. Only date information is recorded; the time portion of the timestamp
-   * is discarded when setting this field. It isn't possible to read or write the time that a task
-   * is scheduled for using the API.
+   * the deadline of the task; use `deadline` for that. Only date information is recorded; the time
+   * portion of the timestamp is discarded when setting this field. It isn't possible to read or
+   * write the time that a task is scheduled for using the API.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -111,7 +120,7 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Notes describing the task. Tasks assigned from Google Docs cannot have notes. Optional. Maximum
+   * Optional. Notes describing the task. Tasks assigned from Google Docs cannot have notes. Maximum
    * length allowed: 8192 characters.
    * The value may be {@code null}.
    */
@@ -146,14 +155,14 @@ public final class Task extends com.google.api.client.json.GenericJson {
   private java.lang.String selfLink;
 
   /**
-   * Status of the task. This is either "needsAction" or "completed".
+   * Optional. Status of the task. This is either "needsAction" or "completed".
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String status;
 
   /**
-   * Title of the task. Maximum length allowed: 1024 characters.
+   * Optional. Title of the task. Maximum length allowed: 1024 characters.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -197,8 +206,8 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has
-   * not been completed.
+   * Optional. Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the
+   * task has not been completed.
    * @return value or {@code null} for none
    */
   public java.lang.String getCompleted() {
@@ -206,8 +215,8 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has
-   * not been completed.
+   * Optional. Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the
+   * task has not been completed.
    * @param completed completed or {@code null} for none
    */
   public Task setCompleted(java.lang.String completed) {
@@ -216,10 +225,30 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Flag indicating whether the task has been deleted. For assigned tasks this field is read-only.
-   * They can only be deleted by calling tasks.delete, in which case both the assigned task and the
-   * original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate
-   * to the assignment surface and unassign the task from there. The default is False.
+   * Optional. The date by which the task should be completed. Not permitted to be set on recurring
+   * tasks. Clearing or omitting it never fails.
+   * @return value or {@code null} for none
+   */
+  public Deadline getDeadline() {
+    return deadline;
+  }
+
+  /**
+   * Optional. The date by which the task should be completed. Not permitted to be set on recurring
+   * tasks. Clearing or omitting it never fails.
+   * @param deadline deadline or {@code null} for none
+   */
+  public Task setDeadline(Deadline deadline) {
+    this.deadline = deadline;
+    return this;
+  }
+
+  /**
+   * Optional. Flag indicating whether the task has been deleted. For assigned tasks this field is
+   * read-only. They can only be deleted by calling tasks.delete, in which case both the assigned
+   * task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task
+   * only, navigate to the assignment surface and unassign the task from there. The default is
+   * False.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getDeleted() {
@@ -227,10 +256,11 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Flag indicating whether the task has been deleted. For assigned tasks this field is read-only.
-   * They can only be deleted by calling tasks.delete, in which case both the assigned task and the
-   * original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate
-   * to the assignment surface and unassign the task from there. The default is False.
+   * Optional. Flag indicating whether the task has been deleted. For assigned tasks this field is
+   * read-only. They can only be deleted by calling tasks.delete, in which case both the assigned
+   * task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task
+   * only, navigate to the assignment surface and unassign the task from there. The default is
+   * False.
    * @param deleted deleted or {@code null} for none
    */
   public Task setDeleted(java.lang.Boolean deleted) {
@@ -239,11 +269,11 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Scheduled date for the task (as an RFC 3339 timestamp). Optional. This represents the day that
+   * Optional. Scheduled date for the task (as an RFC 3339 timestamp). This represents the day that
    * the task should be done, or that the task is visible on the calendar grid. It doesn't represent
-   * the deadline of the task. Only date information is recorded; the time portion of the timestamp
-   * is discarded when setting this field. It isn't possible to read or write the time that a task
-   * is scheduled for using the API.
+   * the deadline of the task; use `deadline` for that. Only date information is recorded; the time
+   * portion of the timestamp is discarded when setting this field. It isn't possible to read or
+   * write the time that a task is scheduled for using the API.
    * @return value or {@code null} for none
    */
   public java.lang.String getDue() {
@@ -251,11 +281,11 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Scheduled date for the task (as an RFC 3339 timestamp). Optional. This represents the day that
+   * Optional. Scheduled date for the task (as an RFC 3339 timestamp). This represents the day that
    * the task should be done, or that the task is visible on the calendar grid. It doesn't represent
-   * the deadline of the task. Only date information is recorded; the time portion of the timestamp
-   * is discarded when setting this field. It isn't possible to read or write the time that a task
-   * is scheduled for using the API.
+   * the deadline of the task; use `deadline` for that. Only date information is recorded; the time
+   * portion of the timestamp is discarded when setting this field. It isn't possible to read or
+   * write the time that a task is scheduled for using the API.
    * @param due due or {@code null} for none
    */
   public Task setDue(java.lang.String due) {
@@ -351,7 +381,7 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Notes describing the task. Tasks assigned from Google Docs cannot have notes. Optional. Maximum
+   * Optional. Notes describing the task. Tasks assigned from Google Docs cannot have notes. Maximum
    * length allowed: 8192 characters.
    * @return value or {@code null} for none
    */
@@ -360,7 +390,7 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Notes describing the task. Tasks assigned from Google Docs cannot have notes. Optional. Maximum
+   * Optional. Notes describing the task. Tasks assigned from Google Docs cannot have notes. Maximum
    * length allowed: 8192 characters.
    * @param notes notes or {@code null} for none
    */
@@ -433,7 +463,7 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Status of the task. This is either "needsAction" or "completed".
+   * Optional. Status of the task. This is either "needsAction" or "completed".
    * @return value or {@code null} for none
    */
   public java.lang.String getStatus() {
@@ -441,7 +471,7 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Status of the task. This is either "needsAction" or "completed".
+   * Optional. Status of the task. This is either "needsAction" or "completed".
    * @param status status or {@code null} for none
    */
   public Task setStatus(java.lang.String status) {
@@ -450,7 +480,7 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Title of the task. Maximum length allowed: 1024 characters.
+   * Optional. Title of the task. Maximum length allowed: 1024 characters.
    * @return value or {@code null} for none
    */
   public java.lang.String getTitle() {
@@ -458,7 +488,7 @@ public final class Task extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Title of the task. Maximum length allowed: 1024 characters.
+   * Optional. Title of the task. Maximum length allowed: 1024 characters.
    * @param title title or {@code null} for none
    */
   public Task setTitle(java.lang.String title) {

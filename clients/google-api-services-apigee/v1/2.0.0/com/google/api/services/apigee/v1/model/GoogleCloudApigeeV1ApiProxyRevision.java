@@ -153,6 +153,32 @@ public final class GoogleCloudApigeeV1ApiProxyRevision extends com.google.api.cl
   private java.util.List<java.lang.String> proxyEndpoints;
 
   /**
+   * Output only. Total number of resource file validation findings from the create or update call
+   * that produced this revision, including findings left out of `resource_file_validation_errors`
+   * because of its size limit.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Integer resourceFileValidationErrorCount;
+
+  /**
+   * Output only. Resource file validation findings, such as problems in OpenAPI specs, from the
+   * create or update call that produced this revision. Findings are stored with the revision and
+   * returned on later `Get` calls. Each finding keeps the severity it had when the upload was
+   * checked. Without `treat_resource_file_validation_errors_as_warnings`, any finding, `WARNING`
+   * included, would have blocked the upload. The severity only says how serious the problem is. At
+   * most 100 findings are returned, errors before warnings. The total number of findings is in
+   * `resource_file_validation_error_count`. Each entry's `details` include a `google.rpc.ErrorInfo`
+   * with domain `apigee.googleapis.com`. Its `reason` is the finding category in UPPER_SNAKE_CASE
+   * (for example, `PARSE_ERROR`), and its `metadata` has the `file`, the `location` in the file as
+   * an RFC 6901 JSON Pointer (for example, `/paths/~1pets/get`), and the `severity` (`ERROR` or
+   * `WARNING`).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GoogleRpcStatus> resourceFileValidationErrors;
+
+  /**
    * List of resource files included in the API proxy revision.
    * The value may be {@code null}.
    */
@@ -518,6 +544,64 @@ public final class GoogleCloudApigeeV1ApiProxyRevision extends com.google.api.cl
    */
   public GoogleCloudApigeeV1ApiProxyRevision setProxyEndpoints(java.util.List<java.lang.String> proxyEndpoints) {
     this.proxyEndpoints = proxyEndpoints;
+    return this;
+  }
+
+  /**
+   * Output only. Total number of resource file validation findings from the create or update call
+   * that produced this revision, including findings left out of `resource_file_validation_errors`
+   * because of its size limit.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Integer getResourceFileValidationErrorCount() {
+    return resourceFileValidationErrorCount;
+  }
+
+  /**
+   * Output only. Total number of resource file validation findings from the create or update call
+   * that produced this revision, including findings left out of `resource_file_validation_errors`
+   * because of its size limit.
+   * @param resourceFileValidationErrorCount resourceFileValidationErrorCount or {@code null} for none
+   */
+  public GoogleCloudApigeeV1ApiProxyRevision setResourceFileValidationErrorCount(java.lang.Integer resourceFileValidationErrorCount) {
+    this.resourceFileValidationErrorCount = resourceFileValidationErrorCount;
+    return this;
+  }
+
+  /**
+   * Output only. Resource file validation findings, such as problems in OpenAPI specs, from the
+   * create or update call that produced this revision. Findings are stored with the revision and
+   * returned on later `Get` calls. Each finding keeps the severity it had when the upload was
+   * checked. Without `treat_resource_file_validation_errors_as_warnings`, any finding, `WARNING`
+   * included, would have blocked the upload. The severity only says how serious the problem is. At
+   * most 100 findings are returned, errors before warnings. The total number of findings is in
+   * `resource_file_validation_error_count`. Each entry's `details` include a `google.rpc.ErrorInfo`
+   * with domain `apigee.googleapis.com`. Its `reason` is the finding category in UPPER_SNAKE_CASE
+   * (for example, `PARSE_ERROR`), and its `metadata` has the `file`, the `location` in the file as
+   * an RFC 6901 JSON Pointer (for example, `/paths/~1pets/get`), and the `severity` (`ERROR` or
+   * `WARNING`).
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleRpcStatus> getResourceFileValidationErrors() {
+    return resourceFileValidationErrors;
+  }
+
+  /**
+   * Output only. Resource file validation findings, such as problems in OpenAPI specs, from the
+   * create or update call that produced this revision. Findings are stored with the revision and
+   * returned on later `Get` calls. Each finding keeps the severity it had when the upload was
+   * checked. Without `treat_resource_file_validation_errors_as_warnings`, any finding, `WARNING`
+   * included, would have blocked the upload. The severity only says how serious the problem is. At
+   * most 100 findings are returned, errors before warnings. The total number of findings is in
+   * `resource_file_validation_error_count`. Each entry's `details` include a `google.rpc.ErrorInfo`
+   * with domain `apigee.googleapis.com`. Its `reason` is the finding category in UPPER_SNAKE_CASE
+   * (for example, `PARSE_ERROR`), and its `metadata` has the `file`, the `location` in the file as
+   * an RFC 6901 JSON Pointer (for example, `/paths/~1pets/get`), and the `severity` (`ERROR` or
+   * `WARNING`).
+   * @param resourceFileValidationErrors resourceFileValidationErrors or {@code null} for none
+   */
+  public GoogleCloudApigeeV1ApiProxyRevision setResourceFileValidationErrors(java.util.List<GoogleRpcStatus> resourceFileValidationErrors) {
+    this.resourceFileValidationErrors = resourceFileValidationErrors;
     return this;
   }
 

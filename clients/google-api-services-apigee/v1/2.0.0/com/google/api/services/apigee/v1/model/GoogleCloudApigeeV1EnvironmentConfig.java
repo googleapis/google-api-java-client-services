@@ -37,8 +37,9 @@ public final class GoogleCloudApigeeV1EnvironmentConfig extends com.google.api.c
   private GoogleCloudApigeeV1RuntimeAddonsConfig addonsConfig;
 
   /**
-   * The location for the config blob of API Runtime Control, aka Envoy Adapter, for op-based
-   * authentication as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The location for the
+   * config blob of API Runtime Control, aka Envoy Adapter, for op-based authentication as a URI,
+   * e.g. a Cloud Storage URI. This is only used by Envoy-based gateways.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -135,8 +136,9 @@ public final class GoogleCloudApigeeV1EnvironmentConfig extends com.google.api.c
   private java.lang.String forwardProxyUri;
 
   /**
-   * The location for the gateway config blob as a URI, e.g. a Cloud Storage URI. This is only used
-   * by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The location for the
+   * gateway config blob as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based
+   * gateways.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -242,8 +244,9 @@ public final class GoogleCloudApigeeV1EnvironmentConfig extends com.google.api.c
   }
 
   /**
-   * The location for the config blob of API Runtime Control, aka Envoy Adapter, for op-based
-   * authentication as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The location for the
+   * config blob of API Runtime Control, aka Envoy Adapter, for op-based authentication as a URI,
+   * e.g. a Cloud Storage URI. This is only used by Envoy-based gateways.
    * @return value or {@code null} for none
    */
   public java.lang.String getArcConfigLocation() {
@@ -251,8 +254,9 @@ public final class GoogleCloudApigeeV1EnvironmentConfig extends com.google.api.c
   }
 
   /**
-   * The location for the config blob of API Runtime Control, aka Envoy Adapter, for op-based
-   * authentication as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The location for the
+   * config blob of API Runtime Control, aka Envoy Adapter, for op-based authentication as a URI,
+   * e.g. a Cloud Storage URI. This is only used by Envoy-based gateways.
    * @param arcConfigLocation arcConfigLocation or {@code null} for none
    */
   public GoogleCloudApigeeV1EnvironmentConfig setArcConfigLocation(java.lang.String arcConfigLocation) {
@@ -435,8 +439,9 @@ public final class GoogleCloudApigeeV1EnvironmentConfig extends com.google.api.c
   }
 
   /**
-   * The location for the gateway config blob as a URI, e.g. a Cloud Storage URI. This is only used
-   * by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The location for the
+   * gateway config blob as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based
+   * gateways.
    * @return value or {@code null} for none
    */
   public java.lang.String getGatewayConfigLocation() {
@@ -444,8 +449,9 @@ public final class GoogleCloudApigeeV1EnvironmentConfig extends com.google.api.c
   }
 
   /**
-   * The location for the gateway config blob as a URI, e.g. a Cloud Storage URI. This is only used
-   * by Envoy-based gateways.
+   * Deprecated: Envoy-based configurable gateways are no longer supported. The location for the
+   * gateway config blob as a URI, e.g. a Cloud Storage URI. This is only used by Envoy-based
+   * gateways.
    * @param gatewayConfigLocation gatewayConfigLocation or {@code null} for none
    */
   public GoogleCloudApigeeV1EnvironmentConfig setGatewayConfigLocation(java.lang.String gatewayConfigLocation) {

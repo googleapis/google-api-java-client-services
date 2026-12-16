@@ -128,6 +128,20 @@ public final class GoogleCloudApigeeV1ApiProduct extends com.google.api.client.j
   private GoogleCloudApigeeV1GrpcOperationGroup grpcOperationGroup;
 
   /**
+   * Optional. Grants this API product to callers that an AuthProvider verifies, without a developer
+   * app. Each binding names an AuthProvider in the organization's project and a CEL expression over
+   * `identity`. The API product is granted when any binding evaluates to true. Once any API product
+   * in the organization names an AuthProvider, every API proxy that uses that AuthProvider requires
+   * a matching API product ("enforced"). Until then, the AuthProvider only verifies callers
+   * ("verify-only"). AuthProviders with an API key binding are always enforced. You can specify a
+   * maximum of 10 bindings. An update replaces the whole list: an empty or omitted list removes all
+   * bindings from the API product.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<GoogleCloudApigeeV1IdentityBinding> identityBindings;
+
+  /**
    * Response only. Modified time of this environment as milliseconds since epoch.
    * The value may be {@code null}.
    */
@@ -491,6 +505,37 @@ public final class GoogleCloudApigeeV1ApiProduct extends com.google.api.client.j
    */
   public GoogleCloudApigeeV1ApiProduct setGrpcOperationGroup(GoogleCloudApigeeV1GrpcOperationGroup grpcOperationGroup) {
     this.grpcOperationGroup = grpcOperationGroup;
+    return this;
+  }
+
+  /**
+   * Optional. Grants this API product to callers that an AuthProvider verifies, without a developer
+   * app. Each binding names an AuthProvider in the organization's project and a CEL expression over
+   * `identity`. The API product is granted when any binding evaluates to true. Once any API product
+   * in the organization names an AuthProvider, every API proxy that uses that AuthProvider requires
+   * a matching API product ("enforced"). Until then, the AuthProvider only verifies callers
+   * ("verify-only"). AuthProviders with an API key binding are always enforced. You can specify a
+   * maximum of 10 bindings. An update replaces the whole list: an empty or omitted list removes all
+   * bindings from the API product.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<GoogleCloudApigeeV1IdentityBinding> getIdentityBindings() {
+    return identityBindings;
+  }
+
+  /**
+   * Optional. Grants this API product to callers that an AuthProvider verifies, without a developer
+   * app. Each binding names an AuthProvider in the organization's project and a CEL expression over
+   * `identity`. The API product is granted when any binding evaluates to true. Once any API product
+   * in the organization names an AuthProvider, every API proxy that uses that AuthProvider requires
+   * a matching API product ("enforced"). Until then, the AuthProvider only verifies callers
+   * ("verify-only"). AuthProviders with an API key binding are always enforced. You can specify a
+   * maximum of 10 bindings. An update replaces the whole list: an empty or omitted list removes all
+   * bindings from the API product.
+   * @param identityBindings identityBindings or {@code null} for none
+   */
+  public GoogleCloudApigeeV1ApiProduct setIdentityBindings(java.util.List<GoogleCloudApigeeV1IdentityBinding> identityBindings) {
+    this.identityBindings = identityBindings;
     return this;
   }
 

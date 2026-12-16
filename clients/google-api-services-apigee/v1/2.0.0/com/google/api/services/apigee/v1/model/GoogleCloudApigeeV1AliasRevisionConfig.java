@@ -30,7 +30,35 @@ package com.google.api.services.apigee.v1.model;
 public final class GoogleCloudApigeeV1AliasRevisionConfig extends com.google.api.client.json.GenericJson {
 
   /**
-   * Location of the alias file. For example, a Google Cloud Storage URI.
+   * Location of the certificate-only file for an alias whose private key is provisioned in the
+   * hybrid runtime cluster (`key_ref` set, `cert_ref` empty). `location` is empty for such aliases.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String certLocation;
+
+  /**
+   * Reference to the certificate chain provisioned in the hybrid runtime cluster, in the same form
+   * as `key_ref`. When set, `location` and `cert_location` are empty and the runtime loads the
+   * certificate locally.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String certRef;
+
+  /**
+   * Reference to the private key provisioned in the hybrid runtime cluster, in the form `NAME`,
+   * `k8s://NAME`, `csi://NAME` or `file:PATH`. When set, `location` is empty and the runtime pairs
+   * the locally provisioned key with the certificate at `cert_location`, or with `cert_ref` if that
+   * is set.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String keyRef;
+
+  /**
+   * Location of the alias file. For example, a Google Cloud Storage URI. Set only for aliases
+   * without `key_ref` or `cert_ref`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -45,13 +73,78 @@ public final class GoogleCloudApigeeV1AliasRevisionConfig extends com.google.api
   private java.lang.String name;
 
   /**
+   * Type of alias.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String type;
 
   /**
-   * Location of the alias file. For example, a Google Cloud Storage URI.
+   * Location of the certificate-only file for an alias whose private key is provisioned in the
+   * hybrid runtime cluster (`key_ref` set, `cert_ref` empty). `location` is empty for such aliases.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getCertLocation() {
+    return certLocation;
+  }
+
+  /**
+   * Location of the certificate-only file for an alias whose private key is provisioned in the
+   * hybrid runtime cluster (`key_ref` set, `cert_ref` empty). `location` is empty for such aliases.
+   * @param certLocation certLocation or {@code null} for none
+   */
+  public GoogleCloudApigeeV1AliasRevisionConfig setCertLocation(java.lang.String certLocation) {
+    this.certLocation = certLocation;
+    return this;
+  }
+
+  /**
+   * Reference to the certificate chain provisioned in the hybrid runtime cluster, in the same form
+   * as `key_ref`. When set, `location` and `cert_location` are empty and the runtime loads the
+   * certificate locally.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getCertRef() {
+    return certRef;
+  }
+
+  /**
+   * Reference to the certificate chain provisioned in the hybrid runtime cluster, in the same form
+   * as `key_ref`. When set, `location` and `cert_location` are empty and the runtime loads the
+   * certificate locally.
+   * @param certRef certRef or {@code null} for none
+   */
+  public GoogleCloudApigeeV1AliasRevisionConfig setCertRef(java.lang.String certRef) {
+    this.certRef = certRef;
+    return this;
+  }
+
+  /**
+   * Reference to the private key provisioned in the hybrid runtime cluster, in the form `NAME`,
+   * `k8s://NAME`, `csi://NAME` or `file:PATH`. When set, `location` is empty and the runtime pairs
+   * the locally provisioned key with the certificate at `cert_location`, or with `cert_ref` if that
+   * is set.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getKeyRef() {
+    return keyRef;
+  }
+
+  /**
+   * Reference to the private key provisioned in the hybrid runtime cluster, in the form `NAME`,
+   * `k8s://NAME`, `csi://NAME` or `file:PATH`. When set, `location` is empty and the runtime pairs
+   * the locally provisioned key with the certificate at `cert_location`, or with `cert_ref` if that
+   * is set.
+   * @param keyRef keyRef or {@code null} for none
+   */
+  public GoogleCloudApigeeV1AliasRevisionConfig setKeyRef(java.lang.String keyRef) {
+    this.keyRef = keyRef;
+    return this;
+  }
+
+  /**
+   * Location of the alias file. For example, a Google Cloud Storage URI. Set only for aliases
+   * without `key_ref` or `cert_ref`.
    * @return value or {@code null} for none
    */
   public java.lang.String getLocation() {
@@ -59,7 +152,8 @@ public final class GoogleCloudApigeeV1AliasRevisionConfig extends com.google.api
   }
 
   /**
-   * Location of the alias file. For example, a Google Cloud Storage URI.
+   * Location of the alias file. For example, a Google Cloud Storage URI. Set only for aliases
+   * without `key_ref` or `cert_ref`.
    * @param location location or {@code null} for none
    */
   public GoogleCloudApigeeV1AliasRevisionConfig setLocation(java.lang.String location) {
@@ -87,6 +181,7 @@ public final class GoogleCloudApigeeV1AliasRevisionConfig extends com.google.api
   }
 
   /**
+   * Type of alias.
    * @return value or {@code null} for none
    */
   public java.lang.String getType() {
@@ -94,6 +189,7 @@ public final class GoogleCloudApigeeV1AliasRevisionConfig extends com.google.api
   }
 
   /**
+   * Type of alias.
    * @param type type or {@code null} for none
    */
   public GoogleCloudApigeeV1AliasRevisionConfig setType(java.lang.String type) {

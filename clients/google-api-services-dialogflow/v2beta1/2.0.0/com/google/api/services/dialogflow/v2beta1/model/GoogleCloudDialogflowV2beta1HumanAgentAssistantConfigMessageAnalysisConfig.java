@@ -48,6 +48,12 @@ public final class GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageA
   private java.lang.Boolean enableSentimentAnalysisV3;
 
   /**
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig sentimentAnalysisConfig;
+
+  /**
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getEnableEntityExtraction() {
@@ -89,6 +95,21 @@ public final class GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageA
    */
   public GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfig setEnableSentimentAnalysisV3(java.lang.Boolean enableSentimentAnalysisV3) {
     this.enableSentimentAnalysisV3 = enableSentimentAnalysisV3;
+    return this;
+  }
+
+  /**
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig getSentimentAnalysisConfig() {
+    return sentimentAnalysisConfig;
+  }
+
+  /**
+   * @param sentimentAnalysisConfig sentimentAnalysisConfig or {@code null} for none
+   */
+  public GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfig setSentimentAnalysisConfig(GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig sentimentAnalysisConfig) {
+    this.sentimentAnalysisConfig = sentimentAnalysisConfig;
     return this;
   }
 

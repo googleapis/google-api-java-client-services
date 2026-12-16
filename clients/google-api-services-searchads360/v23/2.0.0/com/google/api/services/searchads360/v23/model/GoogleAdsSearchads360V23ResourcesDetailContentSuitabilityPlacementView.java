@@ -17,7 +17,16 @@
 package com.google.api.services.searchads360.v23.model;
 
 /**
- * A detail content suitability placement view.
+ * A view for reviewing content suitability across specific placements where your ads showed,
+ * aggregated at the detail level (specific webpage URLs, mobile applications, and YouTube videos).
+ * This view returns impressions only. Unlike `detail_placement_view`, it is designed for brand
+ * safety and content suitability review and includes both targetable and non-targetable placements
+ * where your ads served, such as websites on the Search Partners Network and adjacent organic
+ * videos on feed surfaces like YouTube Shorts (where both the preceding and following videos may be
+ * reported). Offers a more granular breakdown compared to
+ * `group_content_suitability_placement_view`, which aggregates placements at the domain and YouTube
+ * channel level. Low-traffic placements that do not meet minimum impression or interaction
+ * thresholds may be excluded.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Search Ads 360 Reporting API. For a detailed
@@ -31,24 +40,27 @@ package com.google.api.services.searchads360.v23.model;
 public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlacementView extends com.google.api.client.json.GenericJson {
 
   /**
-   * Output only. The display name is URL for websites, YouTube video name for YouTube videos, and
-   * translated mobile app name for mobile apps.
+   * Output only. The human-readable display name of the placement: webpage URL for websites (for
+   * example, `http://www.example.com/page`), video title for YouTube videos (for example, `My Video
+   * Title`), or localized app name for mobile applications (for example, `Example App`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String displayName;
 
   /**
-   * Output only. The automatic placement string at detail level, for example. website url, mobile
-   * application id, or a YouTube video id.
+   * Output only. The detail-level placement identifier: webpage URL for websites (for example,
+   * `http://www.example.com/page`), mobile application ID for mobile apps (for example,
+   * `mobileapp::2-com.example.app`), or YouTube video ID for YouTube videos (for example,
+   * `wtLJPvx7-ys`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String placement;
 
   /**
-   * Output only. Represents the type of the placement, for example, Website, YouTubeVideo and
-   * MobileApplication.
+   * Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_VIDEO`, or
+   * `MOBILE_APPLICATION`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -64,16 +76,21 @@ public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlac
   private java.lang.String resourceName;
 
   /**
-   * Output only. URL of the placement, for example, website, link to the mobile application in app
-   * store, or a YouTube video URL.
+   * Output only. URL of the placement. This is a historical reporting field and does not indicate a
+   * targeting rule or guarantee that ads will serve on this URL in the future. Examples: webpage
+   * URL for websites (for example, `http://www.example.com/page`), app store link for mobile apps
+   * (for example, `https://play.google.com/store/apps/details?id=com.example.app` or
+   * `https://itunes.apple.com/us/app/id123456789`), or YouTube video URL for YouTube videos (for
+   * example, `youtube.com/video/wtLJPvx7-ys`).
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String targetUrl;
 
   /**
-   * Output only. The display name is URL for websites, YouTube video name for YouTube videos, and
-   * translated mobile app name for mobile apps.
+   * Output only. The human-readable display name of the placement: webpage URL for websites (for
+   * example, `http://www.example.com/page`), video title for YouTube videos (for example, `My Video
+   * Title`), or localized app name for mobile applications (for example, `Example App`).
    * @return value or {@code null} for none
    */
   public java.lang.String getDisplayName() {
@@ -81,8 +98,9 @@ public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlac
   }
 
   /**
-   * Output only. The display name is URL for websites, YouTube video name for YouTube videos, and
-   * translated mobile app name for mobile apps.
+   * Output only. The human-readable display name of the placement: webpage URL for websites (for
+   * example, `http://www.example.com/page`), video title for YouTube videos (for example, `My Video
+   * Title`), or localized app name for mobile applications (for example, `Example App`).
    * @param displayName displayName or {@code null} for none
    */
   public GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlacementView setDisplayName(java.lang.String displayName) {
@@ -91,8 +109,10 @@ public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlac
   }
 
   /**
-   * Output only. The automatic placement string at detail level, for example. website url, mobile
-   * application id, or a YouTube video id.
+   * Output only. The detail-level placement identifier: webpage URL for websites (for example,
+   * `http://www.example.com/page`), mobile application ID for mobile apps (for example,
+   * `mobileapp::2-com.example.app`), or YouTube video ID for YouTube videos (for example,
+   * `wtLJPvx7-ys`).
    * @return value or {@code null} for none
    */
   public java.lang.String getPlacement() {
@@ -100,8 +120,10 @@ public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlac
   }
 
   /**
-   * Output only. The automatic placement string at detail level, for example. website url, mobile
-   * application id, or a YouTube video id.
+   * Output only. The detail-level placement identifier: webpage URL for websites (for example,
+   * `http://www.example.com/page`), mobile application ID for mobile apps (for example,
+   * `mobileapp::2-com.example.app`), or YouTube video ID for YouTube videos (for example,
+   * `wtLJPvx7-ys`).
    * @param placement placement or {@code null} for none
    */
   public GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlacementView setPlacement(java.lang.String placement) {
@@ -110,8 +132,8 @@ public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlac
   }
 
   /**
-   * Output only. Represents the type of the placement, for example, Website, YouTubeVideo and
-   * MobileApplication.
+   * Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_VIDEO`, or
+   * `MOBILE_APPLICATION`.
    * @return value or {@code null} for none
    */
   public java.lang.String getPlacementType() {
@@ -119,8 +141,8 @@ public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlac
   }
 
   /**
-   * Output only. Represents the type of the placement, for example, Website, YouTubeVideo and
-   * MobileApplication.
+   * Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_VIDEO`, or
+   * `MOBILE_APPLICATION`.
    * @param placementType placementType or {@code null} for none
    */
   public GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlacementView setPlacementType(java.lang.String placementType) {
@@ -150,8 +172,12 @@ public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlac
   }
 
   /**
-   * Output only. URL of the placement, for example, website, link to the mobile application in app
-   * store, or a YouTube video URL.
+   * Output only. URL of the placement. This is a historical reporting field and does not indicate a
+   * targeting rule or guarantee that ads will serve on this URL in the future. Examples: webpage
+   * URL for websites (for example, `http://www.example.com/page`), app store link for mobile apps
+   * (for example, `https://play.google.com/store/apps/details?id=com.example.app` or
+   * `https://itunes.apple.com/us/app/id123456789`), or YouTube video URL for YouTube videos (for
+   * example, `youtube.com/video/wtLJPvx7-ys`).
    * @return value or {@code null} for none
    */
   public java.lang.String getTargetUrl() {
@@ -159,8 +185,12 @@ public final class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlac
   }
 
   /**
-   * Output only. URL of the placement, for example, website, link to the mobile application in app
-   * store, or a YouTube video URL.
+   * Output only. URL of the placement. This is a historical reporting field and does not indicate a
+   * targeting rule or guarantee that ads will serve on this URL in the future. Examples: webpage
+   * URL for websites (for example, `http://www.example.com/page`), app store link for mobile apps
+   * (for example, `https://play.google.com/store/apps/details?id=com.example.app` or
+   * `https://itunes.apple.com/us/app/id123456789`), or YouTube video URL for YouTube videos (for
+   * example, `youtube.com/video/wtLJPvx7-ys`).
    * @param targetUrl targetUrl or {@code null} for none
    */
   public GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlacementView setTargetUrl(java.lang.String targetUrl) {

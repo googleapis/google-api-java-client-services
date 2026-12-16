@@ -39,6 +39,30 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double absoluteTopImpressionPercentage;
 
   /**
+   * All average cart size is the average number of products in each order attributed to your ads.
+   * Includes the amount from the average_cart_size metric, plus avg. cart size from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allAverageCartSize;
+
+  /**
+   * All average order value is the average revenue you made per order attributed to your ads.
+   * Includes the amount from the average_order_value metric, plus avg. order value from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allAverageOrderValueMicros;
+
+  /**
    * The total number of conversions. This includes all conversions regardless of the value of
    * include_in_conversions_metric.
    * The value may be {@code null}.
@@ -87,6 +111,62 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   @com.google.api.client.util.Key
   private java.lang.Double allConversionsFromInteractionsValuePerInteraction;
+
+  /**
+   * Number of call button clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allConversionsFromLocationAssetClickToCall;
+
+  /**
+   * Number of driving directions clicks on any location surface after a chargeable ad event (click
+   * or impression). This measure is coming from Asset based location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allConversionsFromLocationAssetDirections;
+
+  /**
+   * Number of menu link clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allConversionsFromLocationAssetMenu;
+
+  /**
+   * Number of order clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allConversionsFromLocationAssetOrder;
+
+  /**
+   * Number of other types of local action clicks on any location surface after a chargeable ad
+   * event (click or impression). This measure is coming from Asset based location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allConversionsFromLocationAssetOtherEngagement;
+
+  /**
+   * Estimated number of visits to the business after a chargeable ad event (click or impression).
+   * This measure is coming from Asset based location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allConversionsFromLocationAssetStoreVisits;
+
+  /**
+   * Number of website URL clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allConversionsFromLocationAssetWebsite;
 
   /**
    * The number of times people clicked a link to view a business's menu after clicking an ad. This
@@ -153,12 +233,190 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double allConversionsValuePerCost;
 
   /**
+   * All cost of goods sold is the total cost of the products you sold in orders attributed to your
+   * ads. Includes the amount from the cost_of_goods_sold_micros metric, plus cost of goods sold
+   * from all conversion actions, even if your campaigns are not actively optimizing towards them.
+   * It's calculated using product info from cart data to give more detail than conversion value
+   * alone. In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allCostOfGoodsSoldMicros;
+
+  /**
+   * All cross-sell cost of goods sold is the total cost of products sold as a result of advertising
+   * a different product. Includes the amount from the
+   * client_account_cross_sell_cost_of_goods_sold_micros metric, plus cross-sell cost of goods sold
+   * from all your conversion actions, even if your campaigns are not actively optimizing towards
+   * them. It's calculated using product info from cart data to give more detail than conversion
+   * value alone. In Search Ads 360, this includes both client account conversions and Search Ads
+   * 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allCrossSellCostOfGoodsSoldMicros;
+
+  /**
+   * All cross-sell gross profit is the profit you made from products sold as a result of
+   * advertising a different product, minus cost of goods sold (COGS). Includes the amount from the
+   * client_account_cross_sell_gross_profit_micros metric, plus cross-sell gross profit from all
+   * your conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allCrossSellGrossProfitMicros;
+
+  /**
+   * All cross-sell revenue is the total amount you made from products sold as a result of
+   * advertising a different product. Includes the amount from the
+   * client_account_cross_sell_revenue_micros metric, plus cross-sell revenue from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allCrossSellRevenueMicros;
+
+  /**
+   * All cross-sell units sold is the total number of products sold as a result of advertising a
+   * different product. Includes the amount shown in the client_account_cross_sell_units_sold
+   * metric, plus cross-sell units sold from all your conversion actions, even if your campaigns are
+   * not actively optimizing towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes both client account
+   * conversions and Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allCrossSellUnitsSold;
+
+  /**
+   * All gross profit margin is the percentage gross profit you made from orders attributed to your
+   * ads, after taking out the cost of goods sold (COGS). This value is between 0.0 and 1.0, where
+   * 1.0 means 100%. Includes the amount from the gross_profit_margin metric, plus gross profit
+   * margin across all conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give more detail than
+   * conversion value alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allGrossProfitMargin;
+
+  /**
+   * All gross profit is the total profit made from orders attributed to your ads minus the cost of
+   * goods sold (COGS). Includes the amount from the gross_profit_micros metric, plus gross profit
+   * from all your conversion actions, even if your campaigns are not actively optimizing towards
+   * them. It's calculated using product info from cart data to give more detail than conversion
+   * value alone. In Search Ads 360, this includes both client account conversions and Search Ads
+   * 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allGrossProfitMicros;
+
+  /**
+   * All lead cost of goods sold is the total cost of products sold as a result of advertising the
+   * same product. Includes the amount shown in the client_account_lead_cost_of_goods_sold_micros
+   * metric, plus lead cost of goods sold from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product info from cart data to
+   * give more detail than conversion value alone. In Search Ads 360, this includes both client
+   * account conversions and Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allLeadCostOfGoodsSoldMicros;
+
+  /**
+   * All lead gross profit is the profit you made from products sold as a result of advertising the
+   * same product, minus cost of goods sold (COGS). Includes the amount from the
+   * client_account_lead_gross_profit_micros metric, plus lead gross profit from all your conversion
+   * actions, even if your campaigns are not actively optimizing towards them. It's calculated using
+   * product info from cart data to give more detail than conversion value alone. In Search Ads 360,
+   * this includes both client account conversions and Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allLeadGrossProfitMicros;
+
+  /**
+   * All lead revenue is the total amount you made from products sold as a result of advertising the
+   * same product. Includes the amount shown in the client_account_lead_revenue_micros metric, plus
+   * lead revenue from all your conversion actions, even if your campaigns are not actively
+   * optimizing towards them. It's calculated using product info from cart data to give more detail
+   * than conversion value alone. In Search Ads 360, this includes both client account conversions
+   * and Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allLeadRevenueMicros;
+
+  /**
+   * All lead units sold is the total number of products sold as a result of advertising the same
+   * product. Includes the amount shown in the client_account_lead_units_sold metric, plus lead
+   * units sold from all your conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give more detail than
+   * conversion value alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allLeadUnitsSold;
+
+  /**
+   * All orders is total number of purchase conversions attributed to your ads. Includes the amount
+   * from the orders metric, plus orders from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product info from cart data to
+   * give more detail than conversion value alone. In Search Ads 360, this includes both client
+   * account conversions and Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allOrders;
+
+  /**
+   * All revenue is the total you made from orders attributed to your ads. Includes the amount from
+   * the revenue_micros metric, plus revenue from all your conversion actions, even if your
+   * campaigns are not actively optimizing towards them. It's calculated using product info from
+   * cart data to give more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long allRevenueMicros;
+
+  /**
+   * All units sold is the total number of products sold from orders attributed to your ads.
+   * Includes the amount from the units_sold metric, plus units sold from all your conversion
+   * actions, even if your campaigns are not actively optimizing towards them. It's calculated using
+   * product info from cart data to give more detail than conversion value alone. In Search Ads 360,
+   * this includes both client account conversions and Search Ads 360 conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allUnitsSold;
+
+  /**
+   * The conversion value rule adjustment from all conversions in all conversion categories.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double allValueAdjustment;
+
+  /**
    * Average cart size is the average number of products in each order attributed to your ads. How
    * it works: You report conversions with cart data for completed purchases on your website.
    * Average cart size is the total number of products sold divided by the total number of orders
    * you received. Example: You received 2 orders, the first included 3 products and the second
    * included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only available if
-   * you report conversions with cart data.
+   * you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_average_cart_size`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -194,8 +452,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
 
   /**
    * The average number of times a unique user saw your ad during the requested time period. This
-   * metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. This
-   * metric is available for following campaign types - Display, Video, Discovery and App.
+   * metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. Data
+   * is only available for the last 3 years.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -207,7 +465,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * order value is the total revenue from your orders divided by the total number of orders.
    * Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order
    * value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions
-   * with cart data.
+   * with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_average_order_value_micros`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -221,11 +481,49 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double averageQualityScore;
 
   /**
+   * The average Target CPA, or unset if not available (for example, for campaigns that had traffic
+   * from portfolio bidding strategies or non-tCPA).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long averageTargetCpaMicros;
+
+  /**
+   * The average Target ROAS, or unset if not available (for example, for campaigns that had traffic
+   * from portfolio bidding strategies or non-tROAS).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double averageTargetRoas;
+
+  /**
+   * An indication of how other advertisers are bidding on similar products.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double benchmarkAverageMaxCpc;
+
+  /**
+   * An indication on how other advertisers' Shopping ads for similar products are performing based
+   * on the frequency with which people who see their ad click on it.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double benchmarkCtr;
+
+  /**
    * The number of clicks.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long clicks;
+
+  /**
+   * Unique query intent cluster count for clicks.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long clicksUniqueQueryClusters;
 
   /**
    * The number of client account conversions. This only includes conversion actions which
@@ -235,6 +533,13 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   @com.google.api.client.util.Key
   private java.lang.Double clientAccountConversions;
+
+  /**
+   * Unique query intent cluster count for client account conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long clientAccountConversionsUniqueQueryClusters;
 
   /**
    * The value of client account conversions. This only includes conversion actions which
@@ -320,6 +625,35 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double clientAccountCrossSellUnitsSold;
 
   /**
+   * Shows how your historic client account conversions data would look under the attribution model
+   * you've currently selected. This only includes conversion actions which
+   * include_in_client_account_conversions_metric attribute is set to true. If you use conversion-
+   * based bidding, your bid strategies will optimize for these conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountCurrentModelAttributedConversions;
+
+  /**
+   * The value of client account current model attributed conversions. This only includes conversion
+   * actions which include_in_client_account_conversions_metric attribute is set to true. If you use
+   * conversion-based bidding, your bid strategies will optimize for these conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountCurrentModelAttributedConversionsValue;
+
+  /**
+   * The value of client account current model attributed conversions divided by the cost of ad
+   * interactions. This only includes conversion actions which
+   * include_in_client_account_conversions_metric attribute is set to true. If you use conversion-
+   * based bidding, your bid strategies will optimize for these conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountCurrentModelAttributedConversionsValuePerCost;
+
+  /**
    * Client account lead cost of goods sold (COGS) is the total cost of products sold as a result of
    * advertising the same product. How it works: You report conversions with cart data for completed
    * purchases on your website. If the ad that was interacted with has an associated product (see
@@ -390,6 +724,32 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double clientAccountLeadUnitsSold;
 
   /**
+   * The amount of business visits attributed by the last click model. This metric only includes
+   * client account conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountStoreVisitsLastClickModelAttributedConversions;
+
+  /**
+   * The conversion value rule adjustment from client account conversions in all conversion
+   * categories.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountValueAdjustment;
+
+  /**
+   * The value of client account current model attributed conversions divided by the number of the
+   * conversions. This only includes conversion actions for which the
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. If you use
+   * conversion-based bidding, your bid strategies will optimize for these conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountValuePerCurrentModelAttributedConversion;
+
+  /**
    * The total number of view-through conversions. These happen when a customer sees an image or
    * rich media ad, then later completes a conversion on your site without interacting with (for
    * example, clicking on) another ad.
@@ -399,7 +759,39 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Long clientAccountViewThroughConversions;
 
   /**
-   * The estimated percent of times that your ad was eligible to show on the Display Network but
+   * Number of driving directions clicks on any location surface after an impression. This measure
+   * is coming from Asset based location. This metric only includes client account conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountViewThroughConversionsFromLocationAssetDirections;
+
+  /**
+   * Number of menu link clicks on any location surface after an impression. This measure is coming
+   * from Asset based location. This metric only includes client account conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountViewThroughConversionsFromLocationAssetMenu;
+
+  /**
+   * Number of order clicks on any location surface after an impression. This measure is coming from
+   * Asset based location. This metric only includes client account conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountViewThroughConversionsFromLocationAssetOrder;
+
+  /**
+   * Number of website URL clicks on any location surface after an impression. This measure is
+   * coming from Asset based location. This metric only includes client account conversions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double clientAccountViewThroughConversionsFromLocationAssetWebsite;
+
+  /**
+   * The estimated percentage of times that your ad was eligible to show on the Display Network but
    * didn't because your budget was too low. Note: Content budget lost impression share is reported
    * in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * The value may be {@code null}.
@@ -431,6 +823,25 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   @com.google.api.client.util.Key
   private java.util.List<GoogleAdsSearchads360V23CommonValue> conversionCustomMetrics;
+
+  /**
+   * The date of the most recent conversion for this conversion action. The date is in the
+   * customer's time zone.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String conversionLastConversionDate;
+
+  /**
+   * The last date/time a conversion tag for this conversion action successfully fired and was seen
+   * by Google Ads. This firing event may not have been the result of an attributable conversion
+   * (for example, because the tag was fired from a browser that did not previously click an ad from
+   * an appropriate advertiser). The date/time is in the customer's time zone. In Search Ads 360,
+   * this only reflects Google Ads conversion tags, not Floodlight tags.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String conversionLastReceivedRequestDateTime;
 
   /**
    * The number of conversions. This only includes conversion actions which
@@ -508,7 +919,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a
    * shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value
    * of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if
-   * you report conversions with cart data.
+   * you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_cost_of_goods_sold_micros`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -650,6 +1063,14 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double ctr;
 
   /**
+   * Number of impressions in which the business location was shown or the location was used for
+   * targeting. This measure is coming from Asset based location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long eligibleImpressionsFromLocationAssetStoreReach;
+
+  /**
    * The percentage of clicks that have been filtered out of your total number of clicks (filtered +
    * non-filtered clicks) due to being general invalid clicks. These are clicks Google considers
    * illegitimate that are detected through routine means of filtration (that is, known invalid
@@ -682,7 +1103,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * goods sold value of $3. The shirt is priced $20 but has no cost of goods sold value. Gross
    * profit margin for this order will only take into account the hat because it has a cost of goods
    * sold value, so it's 70% = ($10 - $3)/$10 x 100%. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -697,6 +1119,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no
    * cost of goods sold value. Gross profit for this order will only take into account the hat, so
    * it's $7 = $10 - $3. This metric is only available if you report conversions with cart data.
+   * This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_gross_profit_micros`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -737,6 +1162,13 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long impressions;
+
+  /**
+   * Unique query intent cluster count for impressions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long impressionsUniqueQueryClusters;
 
   /**
    * The types of payable and free interactions.
@@ -860,11 +1292,35 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * ads, views for video ads etc.) it's counted as an order. Example: Someone clicked on a Shopping
    * ad for a hat then bought the same hat and a shirt in an order on your website. Even though they
    * bought 2 products, this would count as 1 order. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_orders`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Double orders;
+
+  /**
+   * Number of offline phone calls.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long phoneCalls;
+
+  /**
+   * Number of offline phone impressions.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long phoneImpressions;
+
+  /**
+   * Number of phone calls received (`phone_calls`) divided by the number of times your phone number
+   * is shown (`phone_impressions`).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double phoneThroughRate;
 
   /**
    * The raw event conversion metrics.
@@ -880,15 +1336,17 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order
    * from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5
    * discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available
-   * if you report conversions with cart data.
+   * if you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_revenue_micros`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
   private java.lang.Long revenueMicros;
 
   /**
-   * The percentage of the customer's Shopping or Search ad impressions that are shown in the most
-   * prominent Shopping position. See [About top and absolute top
+   * The percentage of the customer's Shopping or Search ad impressions that are shown in the
+   * absolute top position (Position 1). See [About top and absolute top
    * metrics](https://support.google.com/sa360/answer/9566729) for details. Any value below 0.1 is
    * reported as 0.0999.
    * The value may be {@code null}.
@@ -897,7 +1355,124 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double searchAbsoluteTopImpressionShare;
 
   /**
-   * The number estimating how often your ad wasn't the very first ad among the top ads in the
+   * Search Ads 360 average cart size is the average number of products in each order attributed to
+   * your ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Average cart size is the total number of products sold divided by the total number of
+   * orders you received. Example: You received 2 orders, the first included 3 products and the
+   * second included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only
+   * available if you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`. For client account
+   * conversions, use `average_cart_size`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double searchAds360AverageCartSize;
+
+  /**
+   * Search Ads 360 average order value is the average revenue you made per order attributed to your
+   * ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Average order value is the total revenue from your orders divided by the total number
+   * of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The
+   * average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `average_order_value_micros`. This metric is a monetary value and returned in the customer's
+   * currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long searchAds360AverageOrderValueMicros;
+
+  /**
+   * Search Ads 360 cost of goods sold (COGS) is the total cost of the products you sold in orders
+   * attributed to your ads. How it works: You can add a cost of goods sold value to every product
+   * in Merchant Center. If you report conversions with cart data, the products you sold are matched
+   * with their cost of goods sold value and this can be used to calculate the gross profit you made
+   * on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and
+   * a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value
+   * of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if
+   * you report conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `cost_of_goods_sold_micros`. This metric is a monetary value and returned in the customer's
+   * currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long searchAds360CostOfGoodsSoldMicros;
+
+  /**
+   * Search Ads 360 gross profit is the profit you made from orders attributed to your ads minus the
+   * cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales
+   * attributed to your ads minus cost of goods sold. Gross profit calculations only include
+   * products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a
+   * Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The
+   * hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3,
+   * but the shirt has no cost of goods sold value. Gross profit for this order will only take into
+   * account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions
+   * with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `gross_profit_micros`. This metric is a monetary value and returned in the customer's currency
+   * by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long searchAds360GrossProfitMicros;
+
+  /**
+   * Search Ads 360 orders is the total number of purchase conversions you received attributed to
+   * your ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. If a conversion is attributed to previous interactions with your ads (clicks for text
+   * or Shopping ads, views for video ads etc.) it's counted as an order. Example: Someone clicked
+   * on a Shopping ad for a hat then bought the same hat and a shirt in an order on your website.
+   * Even though they bought 2 products, this would count as 1 order. This metric is only available
+   * if you report conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `orders`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double searchAds360Orders;
+
+  /**
+   * Search Ads 360 revenue is the total amount you made from orders attributed to your ads. How it
+   * works: You report conversions with cart data for completed purchases on your website. Revenue
+   * is the total value of all the orders you received attributed to your ads, minus any discount.
+   * Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an
+   * order from your website. The hat is priced $10 and the shirt is priced $20. The entire order
+   * has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only
+   * available if you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`. For client account
+   * conversions, use `revenue_micros`. This metric is a monetary value and returned in the
+   * customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long searchAds360RevenueMicros;
+
+  /**
+   * Search Ads 360 units sold is the total number of products sold from orders attributed to your
+   * ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Units sold is the total number of products sold from all orders attributed to your
+   * ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and
+   * a jacket. The units sold in this order is 3. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `units_sold`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double searchAds360UnitsSold;
+
+  /**
+   * The estimated percentage of times your ad wasn't the very first ad among the top ads in the
    * search results due to a low budget. Note: Search budget lost absolute top impression share is
    * reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * The value may be {@code null}.
@@ -906,7 +1481,7 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double searchBudgetLostAbsoluteTopImpressionShare;
 
   /**
-   * The estimated percent of times that your ad was eligible to show on the Search Network but
+   * The estimated percentage of times that your ad was eligible to show on the Search Network but
    * didn't because your budget was too low. Note: Search budget lost impression share is reported
    * in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * The value may be {@code null}.
@@ -983,7 +1558,7 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * The impressions you've received among the top ads compared to the estimated number of
    * impressions you were eligible to receive among the top ads. Note: Search top impression share
    * is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. Top ads are
-   * generally above the top organic results, although they may show below the top organic results
+   * typically above the top organic results, although they may show below the top organic results
    * on certain queries.
    * The value may be {@code null}.
    */
@@ -991,7 +1566,16 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   private java.lang.Double searchTopImpressionShare;
 
   /**
-   * The percent of your ad impressions that are shown adjacent to the top organic search results.
+   * A measure of how quickly your page loads after clicks on your mobile ads. The score is a range
+   * from 1 to 10, 10 being the fastest.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long speedScore;
+
+  /**
+   * The percentage of your ad impressions that are shown adjacent to the top organic search
+   * results.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -999,8 +1583,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
 
   /**
    * The number of unique users who saw your ad during the requested time period. This metric cannot
-   * be aggregated, and can only be requested for date ranges of 92 days or less. This metric is
-   * available for following campaign types - Display, Video, Discovery and App.
+   * be aggregated, and can only be requested for date ranges of 92 days or less. Data is only
+   * available for the last 3 years.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key @com.google.api.client.json.JsonString
@@ -1012,11 +1596,21 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * sold is the total number of products sold from all orders attributed to your ads. Example:
    * Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The
    * units sold in this order is 3. This metric is only available if you report conversions with
-   * cart data.
+   * cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_units_sold`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.Double unitsSold;
+
+  /**
+   * The percentage of ad clicks to Accelerated Mobile Pages (AMP) landing pages that reach a valid
+   * AMP page.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Double validAcceleratedMobilePagesClicksPercentage;
 
   /**
    * The value of all conversions divided by the number of all conversions.
@@ -1077,6 +1671,60 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   public GoogleAdsSearchads360V23CommonMetrics setAbsoluteTopImpressionPercentage(java.lang.Double absoluteTopImpressionPercentage) {
     this.absoluteTopImpressionPercentage = absoluteTopImpressionPercentage;
+    return this;
+  }
+
+  /**
+   * All average cart size is the average number of products in each order attributed to your ads.
+   * Includes the amount from the average_cart_size metric, plus avg. cart size from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllAverageCartSize() {
+    return allAverageCartSize;
+  }
+
+  /**
+   * All average cart size is the average number of products in each order attributed to your ads.
+   * Includes the amount from the average_cart_size metric, plus avg. cart size from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @param allAverageCartSize allAverageCartSize or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllAverageCartSize(java.lang.Double allAverageCartSize) {
+    this.allAverageCartSize = allAverageCartSize;
+    return this;
+  }
+
+  /**
+   * All average order value is the average revenue you made per order attributed to your ads.
+   * Includes the amount from the average_order_value metric, plus avg. order value from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllAverageOrderValueMicros() {
+    return allAverageOrderValueMicros;
+  }
+
+  /**
+   * All average order value is the average revenue you made per order attributed to your ads.
+   * Includes the amount from the average_order_value metric, plus avg. order value from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @param allAverageOrderValueMicros allAverageOrderValueMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllAverageOrderValueMicros(java.lang.Long allAverageOrderValueMicros) {
+    this.allAverageOrderValueMicros = allAverageOrderValueMicros;
     return this;
   }
 
@@ -1195,6 +1843,139 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   public GoogleAdsSearchads360V23CommonMetrics setAllConversionsFromInteractionsValuePerInteraction(java.lang.Double allConversionsFromInteractionsValuePerInteraction) {
     this.allConversionsFromInteractionsValuePerInteraction = allConversionsFromInteractionsValuePerInteraction;
+    return this;
+  }
+
+  /**
+   * Number of call button clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllConversionsFromLocationAssetClickToCall() {
+    return allConversionsFromLocationAssetClickToCall;
+  }
+
+  /**
+   * Number of call button clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * @param allConversionsFromLocationAssetClickToCall allConversionsFromLocationAssetClickToCall or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllConversionsFromLocationAssetClickToCall(java.lang.Double allConversionsFromLocationAssetClickToCall) {
+    this.allConversionsFromLocationAssetClickToCall = allConversionsFromLocationAssetClickToCall;
+    return this;
+  }
+
+  /**
+   * Number of driving directions clicks on any location surface after a chargeable ad event (click
+   * or impression). This measure is coming from Asset based location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllConversionsFromLocationAssetDirections() {
+    return allConversionsFromLocationAssetDirections;
+  }
+
+  /**
+   * Number of driving directions clicks on any location surface after a chargeable ad event (click
+   * or impression). This measure is coming from Asset based location.
+   * @param allConversionsFromLocationAssetDirections allConversionsFromLocationAssetDirections or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllConversionsFromLocationAssetDirections(java.lang.Double allConversionsFromLocationAssetDirections) {
+    this.allConversionsFromLocationAssetDirections = allConversionsFromLocationAssetDirections;
+    return this;
+  }
+
+  /**
+   * Number of menu link clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllConversionsFromLocationAssetMenu() {
+    return allConversionsFromLocationAssetMenu;
+  }
+
+  /**
+   * Number of menu link clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * @param allConversionsFromLocationAssetMenu allConversionsFromLocationAssetMenu or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllConversionsFromLocationAssetMenu(java.lang.Double allConversionsFromLocationAssetMenu) {
+    this.allConversionsFromLocationAssetMenu = allConversionsFromLocationAssetMenu;
+    return this;
+  }
+
+  /**
+   * Number of order clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllConversionsFromLocationAssetOrder() {
+    return allConversionsFromLocationAssetOrder;
+  }
+
+  /**
+   * Number of order clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * @param allConversionsFromLocationAssetOrder allConversionsFromLocationAssetOrder or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllConversionsFromLocationAssetOrder(java.lang.Double allConversionsFromLocationAssetOrder) {
+    this.allConversionsFromLocationAssetOrder = allConversionsFromLocationAssetOrder;
+    return this;
+  }
+
+  /**
+   * Number of other types of local action clicks on any location surface after a chargeable ad
+   * event (click or impression). This measure is coming from Asset based location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllConversionsFromLocationAssetOtherEngagement() {
+    return allConversionsFromLocationAssetOtherEngagement;
+  }
+
+  /**
+   * Number of other types of local action clicks on any location surface after a chargeable ad
+   * event (click or impression). This measure is coming from Asset based location.
+   * @param allConversionsFromLocationAssetOtherEngagement allConversionsFromLocationAssetOtherEngagement or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllConversionsFromLocationAssetOtherEngagement(java.lang.Double allConversionsFromLocationAssetOtherEngagement) {
+    this.allConversionsFromLocationAssetOtherEngagement = allConversionsFromLocationAssetOtherEngagement;
+    return this;
+  }
+
+  /**
+   * Estimated number of visits to the business after a chargeable ad event (click or impression).
+   * This measure is coming from Asset based location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllConversionsFromLocationAssetStoreVisits() {
+    return allConversionsFromLocationAssetStoreVisits;
+  }
+
+  /**
+   * Estimated number of visits to the business after a chargeable ad event (click or impression).
+   * This measure is coming from Asset based location.
+   * @param allConversionsFromLocationAssetStoreVisits allConversionsFromLocationAssetStoreVisits or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllConversionsFromLocationAssetStoreVisits(java.lang.Double allConversionsFromLocationAssetStoreVisits) {
+    this.allConversionsFromLocationAssetStoreVisits = allConversionsFromLocationAssetStoreVisits;
+    return this;
+  }
+
+  /**
+   * Number of website URL clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllConversionsFromLocationAssetWebsite() {
+    return allConversionsFromLocationAssetWebsite;
+  }
+
+  /**
+   * Number of website URL clicks on any location surface after a chargeable ad event (click or
+   * impression). This measure is coming from Asset based location.
+   * @param allConversionsFromLocationAssetWebsite allConversionsFromLocationAssetWebsite or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllConversionsFromLocationAssetWebsite(java.lang.Double allConversionsFromLocationAssetWebsite) {
+    this.allConversionsFromLocationAssetWebsite = allConversionsFromLocationAssetWebsite;
     return this;
   }
 
@@ -1351,12 +2132,411 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
+   * All cost of goods sold is the total cost of the products you sold in orders attributed to your
+   * ads. Includes the amount from the cost_of_goods_sold_micros metric, plus cost of goods sold
+   * from all conversion actions, even if your campaigns are not actively optimizing towards them.
+   * It's calculated using product info from cart data to give more detail than conversion value
+   * alone. In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllCostOfGoodsSoldMicros() {
+    return allCostOfGoodsSoldMicros;
+  }
+
+  /**
+   * All cost of goods sold is the total cost of the products you sold in orders attributed to your
+   * ads. Includes the amount from the cost_of_goods_sold_micros metric, plus cost of goods sold
+   * from all conversion actions, even if your campaigns are not actively optimizing towards them.
+   * It's calculated using product info from cart data to give more detail than conversion value
+   * alone. In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @param allCostOfGoodsSoldMicros allCostOfGoodsSoldMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllCostOfGoodsSoldMicros(java.lang.Long allCostOfGoodsSoldMicros) {
+    this.allCostOfGoodsSoldMicros = allCostOfGoodsSoldMicros;
+    return this;
+  }
+
+  /**
+   * All cross-sell cost of goods sold is the total cost of products sold as a result of advertising
+   * a different product. Includes the amount from the
+   * client_account_cross_sell_cost_of_goods_sold_micros metric, plus cross-sell cost of goods sold
+   * from all your conversion actions, even if your campaigns are not actively optimizing towards
+   * them. It's calculated using product info from cart data to give more detail than conversion
+   * value alone. In Search Ads 360, this includes both client account conversions and Search Ads
+   * 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllCrossSellCostOfGoodsSoldMicros() {
+    return allCrossSellCostOfGoodsSoldMicros;
+  }
+
+  /**
+   * All cross-sell cost of goods sold is the total cost of products sold as a result of advertising
+   * a different product. Includes the amount from the
+   * client_account_cross_sell_cost_of_goods_sold_micros metric, plus cross-sell cost of goods sold
+   * from all your conversion actions, even if your campaigns are not actively optimizing towards
+   * them. It's calculated using product info from cart data to give more detail than conversion
+   * value alone. In Search Ads 360, this includes both client account conversions and Search Ads
+   * 360 conversions.
+   * @param allCrossSellCostOfGoodsSoldMicros allCrossSellCostOfGoodsSoldMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllCrossSellCostOfGoodsSoldMicros(java.lang.Long allCrossSellCostOfGoodsSoldMicros) {
+    this.allCrossSellCostOfGoodsSoldMicros = allCrossSellCostOfGoodsSoldMicros;
+    return this;
+  }
+
+  /**
+   * All cross-sell gross profit is the profit you made from products sold as a result of
+   * advertising a different product, minus cost of goods sold (COGS). Includes the amount from the
+   * client_account_cross_sell_gross_profit_micros metric, plus cross-sell gross profit from all
+   * your conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllCrossSellGrossProfitMicros() {
+    return allCrossSellGrossProfitMicros;
+  }
+
+  /**
+   * All cross-sell gross profit is the profit you made from products sold as a result of
+   * advertising a different product, minus cost of goods sold (COGS). Includes the amount from the
+   * client_account_cross_sell_gross_profit_micros metric, plus cross-sell gross profit from all
+   * your conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @param allCrossSellGrossProfitMicros allCrossSellGrossProfitMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllCrossSellGrossProfitMicros(java.lang.Long allCrossSellGrossProfitMicros) {
+    this.allCrossSellGrossProfitMicros = allCrossSellGrossProfitMicros;
+    return this;
+  }
+
+  /**
+   * All cross-sell revenue is the total amount you made from products sold as a result of
+   * advertising a different product. Includes the amount from the
+   * client_account_cross_sell_revenue_micros metric, plus cross-sell revenue from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllCrossSellRevenueMicros() {
+    return allCrossSellRevenueMicros;
+  }
+
+  /**
+   * All cross-sell revenue is the total amount you made from products sold as a result of
+   * advertising a different product. Includes the amount from the
+   * client_account_cross_sell_revenue_micros metric, plus cross-sell revenue from all your
+   * conversion actions, even if your campaigns are not actively optimizing towards them. It's
+   * calculated using product info from cart data to give more detail than conversion value alone.
+   * In Search Ads 360, this includes both client account conversions and Search Ads 360
+   * conversions.
+   * @param allCrossSellRevenueMicros allCrossSellRevenueMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllCrossSellRevenueMicros(java.lang.Long allCrossSellRevenueMicros) {
+    this.allCrossSellRevenueMicros = allCrossSellRevenueMicros;
+    return this;
+  }
+
+  /**
+   * All cross-sell units sold is the total number of products sold as a result of advertising a
+   * different product. Includes the amount shown in the client_account_cross_sell_units_sold
+   * metric, plus cross-sell units sold from all your conversion actions, even if your campaigns are
+   * not actively optimizing towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes both client account
+   * conversions and Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllCrossSellUnitsSold() {
+    return allCrossSellUnitsSold;
+  }
+
+  /**
+   * All cross-sell units sold is the total number of products sold as a result of advertising a
+   * different product. Includes the amount shown in the client_account_cross_sell_units_sold
+   * metric, plus cross-sell units sold from all your conversion actions, even if your campaigns are
+   * not actively optimizing towards them. It's calculated using product info from cart data to give
+   * more detail than conversion value alone. In Search Ads 360, this includes both client account
+   * conversions and Search Ads 360 conversions.
+   * @param allCrossSellUnitsSold allCrossSellUnitsSold or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllCrossSellUnitsSold(java.lang.Double allCrossSellUnitsSold) {
+    this.allCrossSellUnitsSold = allCrossSellUnitsSold;
+    return this;
+  }
+
+  /**
+   * All gross profit margin is the percentage gross profit you made from orders attributed to your
+   * ads, after taking out the cost of goods sold (COGS). This value is between 0.0 and 1.0, where
+   * 1.0 means 100%. Includes the amount from the gross_profit_margin metric, plus gross profit
+   * margin across all conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give more detail than
+   * conversion value alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllGrossProfitMargin() {
+    return allGrossProfitMargin;
+  }
+
+  /**
+   * All gross profit margin is the percentage gross profit you made from orders attributed to your
+   * ads, after taking out the cost of goods sold (COGS). This value is between 0.0 and 1.0, where
+   * 1.0 means 100%. Includes the amount from the gross_profit_margin metric, plus gross profit
+   * margin across all conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give more detail than
+   * conversion value alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   * @param allGrossProfitMargin allGrossProfitMargin or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllGrossProfitMargin(java.lang.Double allGrossProfitMargin) {
+    this.allGrossProfitMargin = allGrossProfitMargin;
+    return this;
+  }
+
+  /**
+   * All gross profit is the total profit made from orders attributed to your ads minus the cost of
+   * goods sold (COGS). Includes the amount from the gross_profit_micros metric, plus gross profit
+   * from all your conversion actions, even if your campaigns are not actively optimizing towards
+   * them. It's calculated using product info from cart data to give more detail than conversion
+   * value alone. In Search Ads 360, this includes both client account conversions and Search Ads
+   * 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllGrossProfitMicros() {
+    return allGrossProfitMicros;
+  }
+
+  /**
+   * All gross profit is the total profit made from orders attributed to your ads minus the cost of
+   * goods sold (COGS). Includes the amount from the gross_profit_micros metric, plus gross profit
+   * from all your conversion actions, even if your campaigns are not actively optimizing towards
+   * them. It's calculated using product info from cart data to give more detail than conversion
+   * value alone. In Search Ads 360, this includes both client account conversions and Search Ads
+   * 360 conversions.
+   * @param allGrossProfitMicros allGrossProfitMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllGrossProfitMicros(java.lang.Long allGrossProfitMicros) {
+    this.allGrossProfitMicros = allGrossProfitMicros;
+    return this;
+  }
+
+  /**
+   * All lead cost of goods sold is the total cost of products sold as a result of advertising the
+   * same product. Includes the amount shown in the client_account_lead_cost_of_goods_sold_micros
+   * metric, plus lead cost of goods sold from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product info from cart data to
+   * give more detail than conversion value alone. In Search Ads 360, this includes both client
+   * account conversions and Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllLeadCostOfGoodsSoldMicros() {
+    return allLeadCostOfGoodsSoldMicros;
+  }
+
+  /**
+   * All lead cost of goods sold is the total cost of products sold as a result of advertising the
+   * same product. Includes the amount shown in the client_account_lead_cost_of_goods_sold_micros
+   * metric, plus lead cost of goods sold from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product info from cart data to
+   * give more detail than conversion value alone. In Search Ads 360, this includes both client
+   * account conversions and Search Ads 360 conversions.
+   * @param allLeadCostOfGoodsSoldMicros allLeadCostOfGoodsSoldMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllLeadCostOfGoodsSoldMicros(java.lang.Long allLeadCostOfGoodsSoldMicros) {
+    this.allLeadCostOfGoodsSoldMicros = allLeadCostOfGoodsSoldMicros;
+    return this;
+  }
+
+  /**
+   * All lead gross profit is the profit you made from products sold as a result of advertising the
+   * same product, minus cost of goods sold (COGS). Includes the amount from the
+   * client_account_lead_gross_profit_micros metric, plus lead gross profit from all your conversion
+   * actions, even if your campaigns are not actively optimizing towards them. It's calculated using
+   * product info from cart data to give more detail than conversion value alone. In Search Ads 360,
+   * this includes both client account conversions and Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllLeadGrossProfitMicros() {
+    return allLeadGrossProfitMicros;
+  }
+
+  /**
+   * All lead gross profit is the profit you made from products sold as a result of advertising the
+   * same product, minus cost of goods sold (COGS). Includes the amount from the
+   * client_account_lead_gross_profit_micros metric, plus lead gross profit from all your conversion
+   * actions, even if your campaigns are not actively optimizing towards them. It's calculated using
+   * product info from cart data to give more detail than conversion value alone. In Search Ads 360,
+   * this includes both client account conversions and Search Ads 360 conversions.
+   * @param allLeadGrossProfitMicros allLeadGrossProfitMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllLeadGrossProfitMicros(java.lang.Long allLeadGrossProfitMicros) {
+    this.allLeadGrossProfitMicros = allLeadGrossProfitMicros;
+    return this;
+  }
+
+  /**
+   * All lead revenue is the total amount you made from products sold as a result of advertising the
+   * same product. Includes the amount shown in the client_account_lead_revenue_micros metric, plus
+   * lead revenue from all your conversion actions, even if your campaigns are not actively
+   * optimizing towards them. It's calculated using product info from cart data to give more detail
+   * than conversion value alone. In Search Ads 360, this includes both client account conversions
+   * and Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllLeadRevenueMicros() {
+    return allLeadRevenueMicros;
+  }
+
+  /**
+   * All lead revenue is the total amount you made from products sold as a result of advertising the
+   * same product. Includes the amount shown in the client_account_lead_revenue_micros metric, plus
+   * lead revenue from all your conversion actions, even if your campaigns are not actively
+   * optimizing towards them. It's calculated using product info from cart data to give more detail
+   * than conversion value alone. In Search Ads 360, this includes both client account conversions
+   * and Search Ads 360 conversions.
+   * @param allLeadRevenueMicros allLeadRevenueMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllLeadRevenueMicros(java.lang.Long allLeadRevenueMicros) {
+    this.allLeadRevenueMicros = allLeadRevenueMicros;
+    return this;
+  }
+
+  /**
+   * All lead units sold is the total number of products sold as a result of advertising the same
+   * product. Includes the amount shown in the client_account_lead_units_sold metric, plus lead
+   * units sold from all your conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give more detail than
+   * conversion value alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllLeadUnitsSold() {
+    return allLeadUnitsSold;
+  }
+
+  /**
+   * All lead units sold is the total number of products sold as a result of advertising the same
+   * product. Includes the amount shown in the client_account_lead_units_sold metric, plus lead
+   * units sold from all your conversion actions, even if your campaigns are not actively optimizing
+   * towards them. It's calculated using product info from cart data to give more detail than
+   * conversion value alone. In Search Ads 360, this includes both client account conversions and
+   * Search Ads 360 conversions.
+   * @param allLeadUnitsSold allLeadUnitsSold or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllLeadUnitsSold(java.lang.Double allLeadUnitsSold) {
+    this.allLeadUnitsSold = allLeadUnitsSold;
+    return this;
+  }
+
+  /**
+   * All orders is total number of purchase conversions attributed to your ads. Includes the amount
+   * from the orders metric, plus orders from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product info from cart data to
+   * give more detail than conversion value alone. In Search Ads 360, this includes both client
+   * account conversions and Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllOrders() {
+    return allOrders;
+  }
+
+  /**
+   * All orders is total number of purchase conversions attributed to your ads. Includes the amount
+   * from the orders metric, plus orders from all your conversion actions, even if your campaigns
+   * are not actively optimizing towards them. It's calculated using product info from cart data to
+   * give more detail than conversion value alone. In Search Ads 360, this includes both client
+   * account conversions and Search Ads 360 conversions.
+   * @param allOrders allOrders or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllOrders(java.lang.Double allOrders) {
+    this.allOrders = allOrders;
+    return this;
+  }
+
+  /**
+   * All revenue is the total you made from orders attributed to your ads. Includes the amount from
+   * the revenue_micros metric, plus revenue from all your conversion actions, even if your
+   * campaigns are not actively optimizing towards them. It's calculated using product info from
+   * cart data to give more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAllRevenueMicros() {
+    return allRevenueMicros;
+  }
+
+  /**
+   * All revenue is the total you made from orders attributed to your ads. Includes the amount from
+   * the revenue_micros metric, plus revenue from all your conversion actions, even if your
+   * campaigns are not actively optimizing towards them. It's calculated using product info from
+   * cart data to give more detail than conversion value alone. In Search Ads 360, this includes
+   * both client account conversions and Search Ads 360 conversions.
+   * @param allRevenueMicros allRevenueMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllRevenueMicros(java.lang.Long allRevenueMicros) {
+    this.allRevenueMicros = allRevenueMicros;
+    return this;
+  }
+
+  /**
+   * All units sold is the total number of products sold from orders attributed to your ads.
+   * Includes the amount from the units_sold metric, plus units sold from all your conversion
+   * actions, even if your campaigns are not actively optimizing towards them. It's calculated using
+   * product info from cart data to give more detail than conversion value alone. In Search Ads 360,
+   * this includes both client account conversions and Search Ads 360 conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllUnitsSold() {
+    return allUnitsSold;
+  }
+
+  /**
+   * All units sold is the total number of products sold from orders attributed to your ads.
+   * Includes the amount from the units_sold metric, plus units sold from all your conversion
+   * actions, even if your campaigns are not actively optimizing towards them. It's calculated using
+   * product info from cart data to give more detail than conversion value alone. In Search Ads 360,
+   * this includes both client account conversions and Search Ads 360 conversions.
+   * @param allUnitsSold allUnitsSold or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllUnitsSold(java.lang.Double allUnitsSold) {
+    this.allUnitsSold = allUnitsSold;
+    return this;
+  }
+
+  /**
+   * The conversion value rule adjustment from all conversions in all conversion categories.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAllValueAdjustment() {
+    return allValueAdjustment;
+  }
+
+  /**
+   * The conversion value rule adjustment from all conversions in all conversion categories.
+   * @param allValueAdjustment allValueAdjustment or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAllValueAdjustment(java.lang.Double allValueAdjustment) {
+    this.allValueAdjustment = allValueAdjustment;
+    return this;
+  }
+
+  /**
    * Average cart size is the average number of products in each order attributed to your ads. How
    * it works: You report conversions with cart data for completed purchases on your website.
    * Average cart size is the total number of products sold divided by the total number of orders
    * you received. Example: You received 2 orders, the first included 3 products and the second
    * included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only available if
-   * you report conversions with cart data.
+   * you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_average_cart_size`.
    * @return value or {@code null} for none
    */
   public java.lang.Double getAverageCartSize() {
@@ -1369,7 +2549,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * Average cart size is the total number of products sold divided by the total number of orders
    * you received. Example: You received 2 orders, the first included 3 products and the second
    * included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only available if
-   * you report conversions with cart data.
+   * you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_average_cart_size`.
    * @param averageCartSize averageCartSize or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setAverageCartSize(java.lang.Double averageCartSize) {
@@ -1444,8 +2626,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
 
   /**
    * The average number of times a unique user saw your ad during the requested time period. This
-   * metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. This
-   * metric is available for following campaign types - Display, Video, Discovery and App.
+   * metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. Data
+   * is only available for the last 3 years.
    * @return value or {@code null} for none
    */
   public java.lang.Double getAverageImpressionFrequencyPerUser() {
@@ -1454,8 +2636,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
 
   /**
    * The average number of times a unique user saw your ad during the requested time period. This
-   * metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. This
-   * metric is available for following campaign types - Display, Video, Discovery and App.
+   * metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. Data
+   * is only available for the last 3 years.
    * @param averageImpressionFrequencyPerUser averageImpressionFrequencyPerUser or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setAverageImpressionFrequencyPerUser(java.lang.Double averageImpressionFrequencyPerUser) {
@@ -1469,7 +2651,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * order value is the total revenue from your orders divided by the total number of orders.
    * Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order
    * value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions
-   * with cart data.
+   * with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_average_order_value_micros`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getAverageOrderValueMicros() {
@@ -1482,7 +2666,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * order value is the total revenue from your orders divided by the total number of orders.
    * Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order
    * value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions
-   * with cart data.
+   * with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_average_order_value_micros`.
    * @param averageOrderValueMicros averageOrderValueMicros or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setAverageOrderValueMicros(java.lang.Long averageOrderValueMicros) {
@@ -1508,6 +2694,80 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
+   * The average Target CPA, or unset if not available (for example, for campaigns that had traffic
+   * from portfolio bidding strategies or non-tCPA).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getAverageTargetCpaMicros() {
+    return averageTargetCpaMicros;
+  }
+
+  /**
+   * The average Target CPA, or unset if not available (for example, for campaigns that had traffic
+   * from portfolio bidding strategies or non-tCPA).
+   * @param averageTargetCpaMicros averageTargetCpaMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAverageTargetCpaMicros(java.lang.Long averageTargetCpaMicros) {
+    this.averageTargetCpaMicros = averageTargetCpaMicros;
+    return this;
+  }
+
+  /**
+   * The average Target ROAS, or unset if not available (for example, for campaigns that had traffic
+   * from portfolio bidding strategies or non-tROAS).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getAverageTargetRoas() {
+    return averageTargetRoas;
+  }
+
+  /**
+   * The average Target ROAS, or unset if not available (for example, for campaigns that had traffic
+   * from portfolio bidding strategies or non-tROAS).
+   * @param averageTargetRoas averageTargetRoas or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setAverageTargetRoas(java.lang.Double averageTargetRoas) {
+    this.averageTargetRoas = averageTargetRoas;
+    return this;
+  }
+
+  /**
+   * An indication of how other advertisers are bidding on similar products.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getBenchmarkAverageMaxCpc() {
+    return benchmarkAverageMaxCpc;
+  }
+
+  /**
+   * An indication of how other advertisers are bidding on similar products.
+   * @param benchmarkAverageMaxCpc benchmarkAverageMaxCpc or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setBenchmarkAverageMaxCpc(java.lang.Double benchmarkAverageMaxCpc) {
+    this.benchmarkAverageMaxCpc = benchmarkAverageMaxCpc;
+    return this;
+  }
+
+  /**
+   * An indication on how other advertisers' Shopping ads for similar products are performing based
+   * on the frequency with which people who see their ad click on it.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getBenchmarkCtr() {
+    return benchmarkCtr;
+  }
+
+  /**
+   * An indication on how other advertisers' Shopping ads for similar products are performing based
+   * on the frequency with which people who see their ad click on it.
+   * @param benchmarkCtr benchmarkCtr or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setBenchmarkCtr(java.lang.Double benchmarkCtr) {
+    this.benchmarkCtr = benchmarkCtr;
+    return this;
+  }
+
+  /**
    * The number of clicks.
    * @return value or {@code null} for none
    */
@@ -1521,6 +2781,23 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   public GoogleAdsSearchads360V23CommonMetrics setClicks(java.lang.Long clicks) {
     this.clicks = clicks;
+    return this;
+  }
+
+  /**
+   * Unique query intent cluster count for clicks.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getClicksUniqueQueryClusters() {
+    return clicksUniqueQueryClusters;
+  }
+
+  /**
+   * Unique query intent cluster count for clicks.
+   * @param clicksUniqueQueryClusters clicksUniqueQueryClusters or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClicksUniqueQueryClusters(java.lang.Long clicksUniqueQueryClusters) {
+    this.clicksUniqueQueryClusters = clicksUniqueQueryClusters;
     return this;
   }
 
@@ -1542,6 +2819,23 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   public GoogleAdsSearchads360V23CommonMetrics setClientAccountConversions(java.lang.Double clientAccountConversions) {
     this.clientAccountConversions = clientAccountConversions;
+    return this;
+  }
+
+  /**
+   * Unique query intent cluster count for client account conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getClientAccountConversionsUniqueQueryClusters() {
+    return clientAccountConversionsUniqueQueryClusters;
+  }
+
+  /**
+   * Unique query intent cluster count for client account conversions.
+   * @param clientAccountConversionsUniqueQueryClusters clientAccountConversionsUniqueQueryClusters or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountConversionsUniqueQueryClusters(java.lang.Long clientAccountConversionsUniqueQueryClusters) {
+    this.clientAccountConversionsUniqueQueryClusters = clientAccountConversionsUniqueQueryClusters;
     return this;
   }
 
@@ -1727,6 +3021,73 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
+   * Shows how your historic client account conversions data would look under the attribution model
+   * you've currently selected. This only includes conversion actions which
+   * include_in_client_account_conversions_metric attribute is set to true. If you use conversion-
+   * based bidding, your bid strategies will optimize for these conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountCurrentModelAttributedConversions() {
+    return clientAccountCurrentModelAttributedConversions;
+  }
+
+  /**
+   * Shows how your historic client account conversions data would look under the attribution model
+   * you've currently selected. This only includes conversion actions which
+   * include_in_client_account_conversions_metric attribute is set to true. If you use conversion-
+   * based bidding, your bid strategies will optimize for these conversions.
+   * @param clientAccountCurrentModelAttributedConversions clientAccountCurrentModelAttributedConversions or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountCurrentModelAttributedConversions(java.lang.Double clientAccountCurrentModelAttributedConversions) {
+    this.clientAccountCurrentModelAttributedConversions = clientAccountCurrentModelAttributedConversions;
+    return this;
+  }
+
+  /**
+   * The value of client account current model attributed conversions. This only includes conversion
+   * actions which include_in_client_account_conversions_metric attribute is set to true. If you use
+   * conversion-based bidding, your bid strategies will optimize for these conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountCurrentModelAttributedConversionsValue() {
+    return clientAccountCurrentModelAttributedConversionsValue;
+  }
+
+  /**
+   * The value of client account current model attributed conversions. This only includes conversion
+   * actions which include_in_client_account_conversions_metric attribute is set to true. If you use
+   * conversion-based bidding, your bid strategies will optimize for these conversions.
+   * @param clientAccountCurrentModelAttributedConversionsValue clientAccountCurrentModelAttributedConversionsValue or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountCurrentModelAttributedConversionsValue(java.lang.Double clientAccountCurrentModelAttributedConversionsValue) {
+    this.clientAccountCurrentModelAttributedConversionsValue = clientAccountCurrentModelAttributedConversionsValue;
+    return this;
+  }
+
+  /**
+   * The value of client account current model attributed conversions divided by the cost of ad
+   * interactions. This only includes conversion actions which
+   * include_in_client_account_conversions_metric attribute is set to true. If you use conversion-
+   * based bidding, your bid strategies will optimize for these conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountCurrentModelAttributedConversionsValuePerCost() {
+    return clientAccountCurrentModelAttributedConversionsValuePerCost;
+  }
+
+  /**
+   * The value of client account current model attributed conversions divided by the cost of ad
+   * interactions. This only includes conversion actions which
+   * include_in_client_account_conversions_metric attribute is set to true. If you use conversion-
+   * based bidding, your bid strategies will optimize for these conversions.
+   * @param clientAccountCurrentModelAttributedConversionsValuePerCost clientAccountCurrentModelAttributedConversionsValuePerCost or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountCurrentModelAttributedConversionsValuePerCost(java.lang.Double clientAccountCurrentModelAttributedConversionsValuePerCost) {
+    this.clientAccountCurrentModelAttributedConversionsValuePerCost = clientAccountCurrentModelAttributedConversionsValuePerCost;
+    return this;
+  }
+
+  /**
    * Client account lead cost of goods sold (COGS) is the total cost of products sold as a result of
    * advertising the same product. How it works: You report conversions with cart data for completed
    * purchases on your website. If the ad that was interacted with has an associated product (see
@@ -1879,6 +3240,67 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
+   * The amount of business visits attributed by the last click model. This metric only includes
+   * client account conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountStoreVisitsLastClickModelAttributedConversions() {
+    return clientAccountStoreVisitsLastClickModelAttributedConversions;
+  }
+
+  /**
+   * The amount of business visits attributed by the last click model. This metric only includes
+   * client account conversions.
+   * @param clientAccountStoreVisitsLastClickModelAttributedConversions clientAccountStoreVisitsLastClickModelAttributedConversions or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountStoreVisitsLastClickModelAttributedConversions(java.lang.Double clientAccountStoreVisitsLastClickModelAttributedConversions) {
+    this.clientAccountStoreVisitsLastClickModelAttributedConversions = clientAccountStoreVisitsLastClickModelAttributedConversions;
+    return this;
+  }
+
+  /**
+   * The conversion value rule adjustment from client account conversions in all conversion
+   * categories.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountValueAdjustment() {
+    return clientAccountValueAdjustment;
+  }
+
+  /**
+   * The conversion value rule adjustment from client account conversions in all conversion
+   * categories.
+   * @param clientAccountValueAdjustment clientAccountValueAdjustment or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountValueAdjustment(java.lang.Double clientAccountValueAdjustment) {
+    this.clientAccountValueAdjustment = clientAccountValueAdjustment;
+    return this;
+  }
+
+  /**
+   * The value of client account current model attributed conversions divided by the number of the
+   * conversions. This only includes conversion actions for which the
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. If you use
+   * conversion-based bidding, your bid strategies will optimize for these conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountValuePerCurrentModelAttributedConversion() {
+    return clientAccountValuePerCurrentModelAttributedConversion;
+  }
+
+  /**
+   * The value of client account current model attributed conversions divided by the number of the
+   * conversions. This only includes conversion actions for which the
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. If you use
+   * conversion-based bidding, your bid strategies will optimize for these conversions.
+   * @param clientAccountValuePerCurrentModelAttributedConversion clientAccountValuePerCurrentModelAttributedConversion or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountValuePerCurrentModelAttributedConversion(java.lang.Double clientAccountValuePerCurrentModelAttributedConversion) {
+    this.clientAccountValuePerCurrentModelAttributedConversion = clientAccountValuePerCurrentModelAttributedConversion;
+    return this;
+  }
+
+  /**
    * The total number of view-through conversions. These happen when a customer sees an image or
    * rich media ad, then later completes a conversion on your site without interacting with (for
    * example, clicking on) another ad.
@@ -1900,7 +3322,83 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The estimated percent of times that your ad was eligible to show on the Display Network but
+   * Number of driving directions clicks on any location surface after an impression. This measure
+   * is coming from Asset based location. This metric only includes client account conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountViewThroughConversionsFromLocationAssetDirections() {
+    return clientAccountViewThroughConversionsFromLocationAssetDirections;
+  }
+
+  /**
+   * Number of driving directions clicks on any location surface after an impression. This measure
+   * is coming from Asset based location. This metric only includes client account conversions.
+   * @param clientAccountViewThroughConversionsFromLocationAssetDirections clientAccountViewThroughConversionsFromLocationAssetDirections or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountViewThroughConversionsFromLocationAssetDirections(java.lang.Double clientAccountViewThroughConversionsFromLocationAssetDirections) {
+    this.clientAccountViewThroughConversionsFromLocationAssetDirections = clientAccountViewThroughConversionsFromLocationAssetDirections;
+    return this;
+  }
+
+  /**
+   * Number of menu link clicks on any location surface after an impression. This measure is coming
+   * from Asset based location. This metric only includes client account conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountViewThroughConversionsFromLocationAssetMenu() {
+    return clientAccountViewThroughConversionsFromLocationAssetMenu;
+  }
+
+  /**
+   * Number of menu link clicks on any location surface after an impression. This measure is coming
+   * from Asset based location. This metric only includes client account conversions.
+   * @param clientAccountViewThroughConversionsFromLocationAssetMenu clientAccountViewThroughConversionsFromLocationAssetMenu or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountViewThroughConversionsFromLocationAssetMenu(java.lang.Double clientAccountViewThroughConversionsFromLocationAssetMenu) {
+    this.clientAccountViewThroughConversionsFromLocationAssetMenu = clientAccountViewThroughConversionsFromLocationAssetMenu;
+    return this;
+  }
+
+  /**
+   * Number of order clicks on any location surface after an impression. This measure is coming from
+   * Asset based location. This metric only includes client account conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountViewThroughConversionsFromLocationAssetOrder() {
+    return clientAccountViewThroughConversionsFromLocationAssetOrder;
+  }
+
+  /**
+   * Number of order clicks on any location surface after an impression. This measure is coming from
+   * Asset based location. This metric only includes client account conversions.
+   * @param clientAccountViewThroughConversionsFromLocationAssetOrder clientAccountViewThroughConversionsFromLocationAssetOrder or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountViewThroughConversionsFromLocationAssetOrder(java.lang.Double clientAccountViewThroughConversionsFromLocationAssetOrder) {
+    this.clientAccountViewThroughConversionsFromLocationAssetOrder = clientAccountViewThroughConversionsFromLocationAssetOrder;
+    return this;
+  }
+
+  /**
+   * Number of website URL clicks on any location surface after an impression. This measure is
+   * coming from Asset based location. This metric only includes client account conversions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getClientAccountViewThroughConversionsFromLocationAssetWebsite() {
+    return clientAccountViewThroughConversionsFromLocationAssetWebsite;
+  }
+
+  /**
+   * Number of website URL clicks on any location surface after an impression. This measure is
+   * coming from Asset based location. This metric only includes client account conversions.
+   * @param clientAccountViewThroughConversionsFromLocationAssetWebsite clientAccountViewThroughConversionsFromLocationAssetWebsite or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setClientAccountViewThroughConversionsFromLocationAssetWebsite(java.lang.Double clientAccountViewThroughConversionsFromLocationAssetWebsite) {
+    this.clientAccountViewThroughConversionsFromLocationAssetWebsite = clientAccountViewThroughConversionsFromLocationAssetWebsite;
+    return this;
+  }
+
+  /**
+   * The estimated percentage of times that your ad was eligible to show on the Display Network but
    * didn't because your budget was too low. Note: Content budget lost impression share is reported
    * in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * @return value or {@code null} for none
@@ -1910,7 +3408,7 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The estimated percent of times that your ad was eligible to show on the Display Network but
+   * The estimated percentage of times that your ad was eligible to show on the Display Network but
    * didn't because your budget was too low. Note: Content budget lost impression share is reported
    * in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * @param contentBudgetLostImpressionShare contentBudgetLostImpressionShare or {@code null} for none
@@ -1976,6 +3474,50 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   public GoogleAdsSearchads360V23CommonMetrics setConversionCustomMetrics(java.util.List<GoogleAdsSearchads360V23CommonValue> conversionCustomMetrics) {
     this.conversionCustomMetrics = conversionCustomMetrics;
+    return this;
+  }
+
+  /**
+   * The date of the most recent conversion for this conversion action. The date is in the
+   * customer's time zone.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getConversionLastConversionDate() {
+    return conversionLastConversionDate;
+  }
+
+  /**
+   * The date of the most recent conversion for this conversion action. The date is in the
+   * customer's time zone.
+   * @param conversionLastConversionDate conversionLastConversionDate or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setConversionLastConversionDate(java.lang.String conversionLastConversionDate) {
+    this.conversionLastConversionDate = conversionLastConversionDate;
+    return this;
+  }
+
+  /**
+   * The last date/time a conversion tag for this conversion action successfully fired and was seen
+   * by Google Ads. This firing event may not have been the result of an attributable conversion
+   * (for example, because the tag was fired from a browser that did not previously click an ad from
+   * an appropriate advertiser). The date/time is in the customer's time zone. In Search Ads 360,
+   * this only reflects Google Ads conversion tags, not Floodlight tags.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getConversionLastReceivedRequestDateTime() {
+    return conversionLastReceivedRequestDateTime;
+  }
+
+  /**
+   * The last date/time a conversion tag for this conversion action successfully fired and was seen
+   * by Google Ads. This firing event may not have been the result of an attributable conversion
+   * (for example, because the tag was fired from a browser that did not previously click an ad from
+   * an appropriate advertiser). The date/time is in the customer's time zone. In Search Ads 360,
+   * this only reflects Google Ads conversion tags, not Floodlight tags.
+   * @param conversionLastReceivedRequestDateTime conversionLastReceivedRequestDateTime or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setConversionLastReceivedRequestDateTime(java.lang.String conversionLastReceivedRequestDateTime) {
+    this.conversionLastReceivedRequestDateTime = conversionLastReceivedRequestDateTime;
     return this;
   }
 
@@ -2147,7 +3689,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a
    * shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value
    * of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if
-   * you report conversions with cart data.
+   * you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_cost_of_goods_sold_micros`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getCostOfGoodsSoldMicros() {
@@ -2162,7 +3706,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a
    * shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value
    * of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if
-   * you report conversions with cart data.
+   * you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_cost_of_goods_sold_micros`.
    * @param costOfGoodsSoldMicros costOfGoodsSoldMicros or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setCostOfGoodsSoldMicros(java.lang.Long costOfGoodsSoldMicros) {
@@ -2477,6 +4023,25 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
+   * Number of impressions in which the business location was shown or the location was used for
+   * targeting. This measure is coming from Asset based location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getEligibleImpressionsFromLocationAssetStoreReach() {
+    return eligibleImpressionsFromLocationAssetStoreReach;
+  }
+
+  /**
+   * Number of impressions in which the business location was shown or the location was used for
+   * targeting. This measure is coming from Asset based location.
+   * @param eligibleImpressionsFromLocationAssetStoreReach eligibleImpressionsFromLocationAssetStoreReach or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setEligibleImpressionsFromLocationAssetStoreReach(java.lang.Long eligibleImpressionsFromLocationAssetStoreReach) {
+    this.eligibleImpressionsFromLocationAssetStoreReach = eligibleImpressionsFromLocationAssetStoreReach;
+    return this;
+  }
+
+  /**
    * The percentage of clicks that have been filtered out of your total number of clicks (filtered +
    * non-filtered clicks) due to being general invalid clicks. These are clicks Google considers
    * illegitimate that are detected through routine means of filtration (that is, known invalid
@@ -2538,7 +4103,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * goods sold value of $3. The shirt is priced $20 but has no cost of goods sold value. Gross
    * profit margin for this order will only take into account the hat because it has a cost of goods
    * sold value, so it's 70% = ($10 - $3)/$10 x 100%. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`.
    * @return value or {@code null} for none
    */
   public java.lang.Double getGrossProfitMargin() {
@@ -2555,7 +4121,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * goods sold value of $3. The shirt is priced $20 but has no cost of goods sold value. Gross
    * profit margin for this order will only take into account the hat because it has a cost of goods
    * sold value, so it's 70% = ($10 - $3)/$10 x 100%. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`.
    * @param grossProfitMargin grossProfitMargin or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setGrossProfitMargin(java.lang.Double grossProfitMargin) {
@@ -2572,6 +4139,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no
    * cost of goods sold value. Gross profit for this order will only take into account the hat, so
    * it's $7 = $10 - $3. This metric is only available if you report conversions with cart data.
+   * This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_gross_profit_micros`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getGrossProfitMicros() {
@@ -2587,6 +4157,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no
    * cost of goods sold value. Gross profit for this order will only take into account the hat, so
    * it's $7 = $10 - $3. This metric is only available if you report conversions with cart data.
+   * This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_gross_profit_micros`.
    * @param grossProfitMicros grossProfitMicros or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setGrossProfitMicros(java.lang.Long grossProfitMicros) {
@@ -2678,6 +4251,23 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    */
   public GoogleAdsSearchads360V23CommonMetrics setImpressions(java.lang.Long impressions) {
     this.impressions = impressions;
+    return this;
+  }
+
+  /**
+   * Unique query intent cluster count for impressions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getImpressionsUniqueQueryClusters() {
+    return impressionsUniqueQueryClusters;
+  }
+
+  /**
+   * Unique query intent cluster count for impressions.
+   * @param impressionsUniqueQueryClusters impressionsUniqueQueryClusters or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setImpressionsUniqueQueryClusters(java.lang.Long impressionsUniqueQueryClusters) {
+    this.impressionsUniqueQueryClusters = impressionsUniqueQueryClusters;
     return this;
   }
 
@@ -2948,7 +4538,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * ads, views for video ads etc.) it's counted as an order. Example: Someone clicked on a Shopping
    * ad for a hat then bought the same hat and a shirt in an order on your website. Even though they
    * bought 2 products, this would count as 1 order. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_orders`.
    * @return value or {@code null} for none
    */
   public java.lang.Double getOrders() {
@@ -2962,11 +4554,66 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * ads, views for video ads etc.) it's counted as an order. Example: Someone clicked on a Shopping
    * ad for a hat then bought the same hat and a shirt in an order on your website. Even though they
    * bought 2 products, this would count as 1 order. This metric is only available if you report
-   * conversions with cart data.
+   * conversions with cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_orders`.
    * @param orders orders or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setOrders(java.lang.Double orders) {
     this.orders = orders;
+    return this;
+  }
+
+  /**
+   * Number of offline phone calls.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getPhoneCalls() {
+    return phoneCalls;
+  }
+
+  /**
+   * Number of offline phone calls.
+   * @param phoneCalls phoneCalls or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setPhoneCalls(java.lang.Long phoneCalls) {
+    this.phoneCalls = phoneCalls;
+    return this;
+  }
+
+  /**
+   * Number of offline phone impressions.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getPhoneImpressions() {
+    return phoneImpressions;
+  }
+
+  /**
+   * Number of offline phone impressions.
+   * @param phoneImpressions phoneImpressions or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setPhoneImpressions(java.lang.Long phoneImpressions) {
+    this.phoneImpressions = phoneImpressions;
+    return this;
+  }
+
+  /**
+   * Number of phone calls received (`phone_calls`) divided by the number of times your phone number
+   * is shown (`phone_impressions`).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getPhoneThroughRate() {
+    return phoneThroughRate;
+  }
+
+  /**
+   * Number of phone calls received (`phone_calls`) divided by the number of times your phone number
+   * is shown (`phone_impressions`).
+   * @param phoneThroughRate phoneThroughRate or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setPhoneThroughRate(java.lang.Double phoneThroughRate) {
+    this.phoneThroughRate = phoneThroughRate;
     return this;
   }
 
@@ -2994,7 +4641,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order
    * from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5
    * discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available
-   * if you report conversions with cart data.
+   * if you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_revenue_micros`.
    * @return value or {@code null} for none
    */
   public java.lang.Long getRevenueMicros() {
@@ -3008,7 +4657,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order
    * from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5
    * discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available
-   * if you report conversions with cart data.
+   * if you report conversions with cart data. This metric only includes client account conversion
+   * actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For
+   * Search Ads 360 conversions, use `search_ads360_revenue_micros`.
    * @param revenueMicros revenueMicros or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setRevenueMicros(java.lang.Long revenueMicros) {
@@ -3017,8 +4668,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The percentage of the customer's Shopping or Search ad impressions that are shown in the most
-   * prominent Shopping position. See [About top and absolute top
+   * The percentage of the customer's Shopping or Search ad impressions that are shown in the
+   * absolute top position (Position 1). See [About top and absolute top
    * metrics](https://support.google.com/sa360/answer/9566729) for details. Any value below 0.1 is
    * reported as 0.0999.
    * @return value or {@code null} for none
@@ -3028,8 +4679,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The percentage of the customer's Shopping or Search ad impressions that are shown in the most
-   * prominent Shopping position. See [About top and absolute top
+   * The percentage of the customer's Shopping or Search ad impressions that are shown in the
+   * absolute top position (Position 1). See [About top and absolute top
    * metrics](https://support.google.com/sa360/answer/9566729) for details. Any value below 0.1 is
    * reported as 0.0999.
    * @param searchAbsoluteTopImpressionShare searchAbsoluteTopImpressionShare or {@code null} for none
@@ -3040,7 +4691,262 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The number estimating how often your ad wasn't the very first ad among the top ads in the
+   * Search Ads 360 average cart size is the average number of products in each order attributed to
+   * your ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Average cart size is the total number of products sold divided by the total number of
+   * orders you received. Example: You received 2 orders, the first included 3 products and the
+   * second included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only
+   * available if you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`. For client account
+   * conversions, use `average_cart_size`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getSearchAds360AverageCartSize() {
+    return searchAds360AverageCartSize;
+  }
+
+  /**
+   * Search Ads 360 average cart size is the average number of products in each order attributed to
+   * your ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Average cart size is the total number of products sold divided by the total number of
+   * orders you received. Example: You received 2 orders, the first included 3 products and the
+   * second included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only
+   * available if you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`. For client account
+   * conversions, use `average_cart_size`.
+   * @param searchAds360AverageCartSize searchAds360AverageCartSize or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setSearchAds360AverageCartSize(java.lang.Double searchAds360AverageCartSize) {
+    this.searchAds360AverageCartSize = searchAds360AverageCartSize;
+    return this;
+  }
+
+  /**
+   * Search Ads 360 average order value is the average revenue you made per order attributed to your
+   * ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Average order value is the total revenue from your orders divided by the total number
+   * of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The
+   * average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `average_order_value_micros`. This metric is a monetary value and returned in the customer's
+   * currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSearchAds360AverageOrderValueMicros() {
+    return searchAds360AverageOrderValueMicros;
+  }
+
+  /**
+   * Search Ads 360 average order value is the average revenue you made per order attributed to your
+   * ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Average order value is the total revenue from your orders divided by the total number
+   * of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The
+   * average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `average_order_value_micros`. This metric is a monetary value and returned in the customer's
+   * currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * @param searchAds360AverageOrderValueMicros searchAds360AverageOrderValueMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setSearchAds360AverageOrderValueMicros(java.lang.Long searchAds360AverageOrderValueMicros) {
+    this.searchAds360AverageOrderValueMicros = searchAds360AverageOrderValueMicros;
+    return this;
+  }
+
+  /**
+   * Search Ads 360 cost of goods sold (COGS) is the total cost of the products you sold in orders
+   * attributed to your ads. How it works: You can add a cost of goods sold value to every product
+   * in Merchant Center. If you report conversions with cart data, the products you sold are matched
+   * with their cost of goods sold value and this can be used to calculate the gross profit you made
+   * on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and
+   * a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value
+   * of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if
+   * you report conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `cost_of_goods_sold_micros`. This metric is a monetary value and returned in the customer's
+   * currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSearchAds360CostOfGoodsSoldMicros() {
+    return searchAds360CostOfGoodsSoldMicros;
+  }
+
+  /**
+   * Search Ads 360 cost of goods sold (COGS) is the total cost of the products you sold in orders
+   * attributed to your ads. How it works: You can add a cost of goods sold value to every product
+   * in Merchant Center. If you report conversions with cart data, the products you sold are matched
+   * with their cost of goods sold value and this can be used to calculate the gross profit you made
+   * on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and
+   * a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value
+   * of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if
+   * you report conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `cost_of_goods_sold_micros`. This metric is a monetary value and returned in the customer's
+   * currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * @param searchAds360CostOfGoodsSoldMicros searchAds360CostOfGoodsSoldMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setSearchAds360CostOfGoodsSoldMicros(java.lang.Long searchAds360CostOfGoodsSoldMicros) {
+    this.searchAds360CostOfGoodsSoldMicros = searchAds360CostOfGoodsSoldMicros;
+    return this;
+  }
+
+  /**
+   * Search Ads 360 gross profit is the profit you made from orders attributed to your ads minus the
+   * cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales
+   * attributed to your ads minus cost of goods sold. Gross profit calculations only include
+   * products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a
+   * Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The
+   * hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3,
+   * but the shirt has no cost of goods sold value. Gross profit for this order will only take into
+   * account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions
+   * with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `gross_profit_micros`. This metric is a monetary value and returned in the customer's currency
+   * by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSearchAds360GrossProfitMicros() {
+    return searchAds360GrossProfitMicros;
+  }
+
+  /**
+   * Search Ads 360 gross profit is the profit you made from orders attributed to your ads minus the
+   * cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales
+   * attributed to your ads minus cost of goods sold. Gross profit calculations only include
+   * products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a
+   * Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The
+   * hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3,
+   * but the shirt has no cost of goods sold value. Gross profit for this order will only take into
+   * account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions
+   * with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `gross_profit_micros`. This metric is a monetary value and returned in the customer's currency
+   * by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * @param searchAds360GrossProfitMicros searchAds360GrossProfitMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setSearchAds360GrossProfitMicros(java.lang.Long searchAds360GrossProfitMicros) {
+    this.searchAds360GrossProfitMicros = searchAds360GrossProfitMicros;
+    return this;
+  }
+
+  /**
+   * Search Ads 360 orders is the total number of purchase conversions you received attributed to
+   * your ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. If a conversion is attributed to previous interactions with your ads (clicks for text
+   * or Shopping ads, views for video ads etc.) it's counted as an order. Example: Someone clicked
+   * on a Shopping ad for a hat then bought the same hat and a shirt in an order on your website.
+   * Even though they bought 2 products, this would count as 1 order. This metric is only available
+   * if you report conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `orders`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getSearchAds360Orders() {
+    return searchAds360Orders;
+  }
+
+  /**
+   * Search Ads 360 orders is the total number of purchase conversions you received attributed to
+   * your ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. If a conversion is attributed to previous interactions with your ads (clicks for text
+   * or Shopping ads, views for video ads etc.) it's counted as an order. Example: Someone clicked
+   * on a Shopping ad for a hat then bought the same hat and a shirt in an order on your website.
+   * Even though they bought 2 products, this would count as 1 order. This metric is only available
+   * if you report conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `orders`.
+   * @param searchAds360Orders searchAds360Orders or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setSearchAds360Orders(java.lang.Double searchAds360Orders) {
+    this.searchAds360Orders = searchAds360Orders;
+    return this;
+  }
+
+  /**
+   * Search Ads 360 revenue is the total amount you made from orders attributed to your ads. How it
+   * works: You report conversions with cart data for completed purchases on your website. Revenue
+   * is the total value of all the orders you received attributed to your ads, minus any discount.
+   * Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an
+   * order from your website. The hat is priced $10 and the shirt is priced $20. The entire order
+   * has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only
+   * available if you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`. For client account
+   * conversions, use `revenue_micros`. This metric is a monetary value and returned in the
+   * customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSearchAds360RevenueMicros() {
+    return searchAds360RevenueMicros;
+  }
+
+  /**
+   * Search Ads 360 revenue is the total amount you made from orders attributed to your ads. How it
+   * works: You report conversions with cart data for completed purchases on your website. Revenue
+   * is the total value of all the orders you received attributed to your ads, minus any discount.
+   * Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an
+   * order from your website. The hat is priced $10 and the shirt is priced $20. The entire order
+   * has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only
+   * available if you report conversions with cart data. This metric only includes conversion
+   * actions whose `include_in_conversions_metric` attribute is set to `true`. For client account
+   * conversions, use `revenue_micros`. This metric is a monetary value and returned in the
+   * customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS
+   * clause](https://developers.google.com/search-ads/reporting/query/query-
+   * structure#parameters_clause).
+   * @param searchAds360RevenueMicros searchAds360RevenueMicros or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setSearchAds360RevenueMicros(java.lang.Long searchAds360RevenueMicros) {
+    this.searchAds360RevenueMicros = searchAds360RevenueMicros;
+    return this;
+  }
+
+  /**
+   * Search Ads 360 units sold is the total number of products sold from orders attributed to your
+   * ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Units sold is the total number of products sold from all orders attributed to your
+   * ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and
+   * a jacket. The units sold in this order is 3. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `units_sold`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getSearchAds360UnitsSold() {
+    return searchAds360UnitsSold;
+  }
+
+  /**
+   * Search Ads 360 units sold is the total number of products sold from orders attributed to your
+   * ads. How it works: You report conversions with cart data for completed purchases on your
+   * website. Units sold is the total number of products sold from all orders attributed to your
+   * ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and
+   * a jacket. The units sold in this order is 3. This metric is only available if you report
+   * conversions with cart data. This metric only includes conversion actions whose
+   * `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use
+   * `units_sold`.
+   * @param searchAds360UnitsSold searchAds360UnitsSold or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setSearchAds360UnitsSold(java.lang.Double searchAds360UnitsSold) {
+    this.searchAds360UnitsSold = searchAds360UnitsSold;
+    return this;
+  }
+
+  /**
+   * The estimated percentage of times your ad wasn't the very first ad among the top ads in the
    * search results due to a low budget. Note: Search budget lost absolute top impression share is
    * reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * @return value or {@code null} for none
@@ -3050,7 +4956,7 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The number estimating how often your ad wasn't the very first ad among the top ads in the
+   * The estimated percentage of times your ad wasn't the very first ad among the top ads in the
    * search results due to a low budget. Note: Search budget lost absolute top impression share is
    * reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * @param searchBudgetLostAbsoluteTopImpressionShare searchBudgetLostAbsoluteTopImpressionShare or {@code null} for none
@@ -3061,7 +4967,7 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The estimated percent of times that your ad was eligible to show on the Search Network but
+   * The estimated percentage of times that your ad was eligible to show on the Search Network but
    * didn't because your budget was too low. Note: Search budget lost impression share is reported
    * in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * @return value or {@code null} for none
@@ -3071,7 +4977,7 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The estimated percent of times that your ad was eligible to show on the Search Network but
+   * The estimated percentage of times that your ad was eligible to show on the Search Network but
    * didn't because your budget was too low. Note: Search budget lost impression share is reported
    * in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
    * @param searchBudgetLostImpressionShare searchBudgetLostImpressionShare or {@code null} for none
@@ -3236,7 +5142,7 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * The impressions you've received among the top ads compared to the estimated number of
    * impressions you were eligible to receive among the top ads. Note: Search top impression share
    * is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. Top ads are
-   * generally above the top organic results, although they may show below the top organic results
+   * typically above the top organic results, although they may show below the top organic results
    * on certain queries.
    * @return value or {@code null} for none
    */
@@ -3248,7 +5154,7 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * The impressions you've received among the top ads compared to the estimated number of
    * impressions you were eligible to receive among the top ads. Note: Search top impression share
    * is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. Top ads are
-   * generally above the top organic results, although they may show below the top organic results
+   * typically above the top organic results, although they may show below the top organic results
    * on certain queries.
    * @param searchTopImpressionShare searchTopImpressionShare or {@code null} for none
    */
@@ -3258,7 +5164,27 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The percent of your ad impressions that are shown adjacent to the top organic search results.
+   * A measure of how quickly your page loads after clicks on your mobile ads. The score is a range
+   * from 1 to 10, 10 being the fastest.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getSpeedScore() {
+    return speedScore;
+  }
+
+  /**
+   * A measure of how quickly your page loads after clicks on your mobile ads. The score is a range
+   * from 1 to 10, 10 being the fastest.
+   * @param speedScore speedScore or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setSpeedScore(java.lang.Long speedScore) {
+    this.speedScore = speedScore;
+    return this;
+  }
+
+  /**
+   * The percentage of your ad impressions that are shown adjacent to the top organic search
+   * results.
    * @return value or {@code null} for none
    */
   public java.lang.Double getTopImpressionPercentage() {
@@ -3266,7 +5192,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
   }
 
   /**
-   * The percent of your ad impressions that are shown adjacent to the top organic search results.
+   * The percentage of your ad impressions that are shown adjacent to the top organic search
+   * results.
    * @param topImpressionPercentage topImpressionPercentage or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setTopImpressionPercentage(java.lang.Double topImpressionPercentage) {
@@ -3276,8 +5203,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
 
   /**
    * The number of unique users who saw your ad during the requested time period. This metric cannot
-   * be aggregated, and can only be requested for date ranges of 92 days or less. This metric is
-   * available for following campaign types - Display, Video, Discovery and App.
+   * be aggregated, and can only be requested for date ranges of 92 days or less. Data is only
+   * available for the last 3 years.
    * @return value or {@code null} for none
    */
   public java.lang.Long getUniqueUsers() {
@@ -3286,8 +5213,8 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
 
   /**
    * The number of unique users who saw your ad during the requested time period. This metric cannot
-   * be aggregated, and can only be requested for date ranges of 92 days or less. This metric is
-   * available for following campaign types - Display, Video, Discovery and App.
+   * be aggregated, and can only be requested for date ranges of 92 days or less. Data is only
+   * available for the last 3 years.
    * @param uniqueUsers uniqueUsers or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setUniqueUsers(java.lang.Long uniqueUsers) {
@@ -3301,7 +5228,9 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * sold is the total number of products sold from all orders attributed to your ads. Example:
    * Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The
    * units sold in this order is 3. This metric is only available if you report conversions with
-   * cart data.
+   * cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_units_sold`.
    * @return value or {@code null} for none
    */
   public java.lang.Double getUnitsSold() {
@@ -3314,11 +5243,32 @@ public final class GoogleAdsSearchads360V23CommonMetrics extends com.google.api.
    * sold is the total number of products sold from all orders attributed to your ads. Example:
    * Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The
    * units sold in this order is 3. This metric is only available if you report conversions with
-   * cart data.
+   * cart data. This metric only includes client account conversion actions whose
+   * `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360
+   * conversions, use `search_ads360_units_sold`.
    * @param unitsSold unitsSold or {@code null} for none
    */
   public GoogleAdsSearchads360V23CommonMetrics setUnitsSold(java.lang.Double unitsSold) {
     this.unitsSold = unitsSold;
+    return this;
+  }
+
+  /**
+   * The percentage of ad clicks to Accelerated Mobile Pages (AMP) landing pages that reach a valid
+   * AMP page.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Double getValidAcceleratedMobilePagesClicksPercentage() {
+    return validAcceleratedMobilePagesClicksPercentage;
+  }
+
+  /**
+   * The percentage of ad clicks to Accelerated Mobile Pages (AMP) landing pages that reach a valid
+   * AMP page.
+   * @param validAcceleratedMobilePagesClicksPercentage validAcceleratedMobilePagesClicksPercentage or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonMetrics setValidAcceleratedMobilePagesClicksPercentage(java.lang.Double validAcceleratedMobilePagesClicksPercentage) {
+    this.validAcceleratedMobilePagesClicksPercentage = validAcceleratedMobilePagesClicksPercentage;
     return this;
   }
 

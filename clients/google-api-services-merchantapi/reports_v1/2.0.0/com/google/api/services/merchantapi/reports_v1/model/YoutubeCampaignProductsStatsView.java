@@ -33,7 +33,7 @@ package com.google.api.services.merchantapi.reports_v1.model;
 public final class YoutubeCampaignProductsStatsView extends com.google.api.client.json.GenericJson {
 
   /**
-   * Required. The id of the campaign. Required filter in `WHERE` clause.
+   * Required. The id of the campaign. Required filter in `WHERE` clause. Cannot be selected.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -146,7 +146,7 @@ public final class YoutubeCampaignProductsStatsView extends com.google.api.clien
   private java.lang.Long views;
 
   /**
-   * Required. The id of the campaign. Required filter in `WHERE` clause.
+   * Required. The id of the campaign. Required filter in `WHERE` clause. Cannot be selected.
    * @return value or {@code null} for none
    */
   public java.lang.String getCampaignId() {
@@ -154,7 +154,7 @@ public final class YoutubeCampaignProductsStatsView extends com.google.api.clien
   }
 
   /**
-   * Required. The id of the campaign. Required filter in `WHERE` clause.
+   * Required. The id of the campaign. Required filter in `WHERE` clause. Cannot be selected.
    * @param campaignId campaignId or {@code null} for none
    */
   public YoutubeCampaignProductsStatsView setCampaignId(java.lang.String campaignId) {

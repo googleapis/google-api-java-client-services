@@ -57029,6 +57029,171 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             }
           }
           /**
+           * Cancels a task and returns a long-running Operation. Same cancellation semantics as `CancelTask`
+           * (idempotent; first terminal state wins; takes precedence over `complete_task`), but the return
+           * type is `google.longrunning.Operation` so future cascade features -- specifically recurring-
+           * parent cascade cancellation -- can extend this RPC without another wire-breaking change. Today
+           * the returned Operation is an "immediate-success" shortcut LRO per : `done = true` on the initial
+           * response with the resulting Task packed in `Operation.response`. Callers that only need the
+           * synchronous behavior can read the response inline; callers written against the LRO contract may
+           * poll GetOperation on the returned name. In-tree `CancelTask` callers are being migrated to this
+           * RPC under Phase B of the rollout. The migration is transient: in Phase D the sync `CancelTask`
+           * RPC's return type will be atomically flipped to match this one, in Phase E callers will be re-
+           * migrated back onto the canonical `CancelTask` name, and in Phase F this RPC will be removed. New
+           * in-tree callers of Cancel should prefer `CancelTaskLro` for the duration of the rollout; external
+           * partners should continue to use `CancelTask`.
+           *
+           * Create a request for the method "tasks.cancelLro".
+           *
+           * This request holds the parameters needed by the aiplatform server.  After setting any optional
+           * parameters, call the {@link CancelLro#execute()} method to invoke the remote operation.
+           *
+           * @param name Required. The name of the task to cancel. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+           * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CancelTaskRequest}
+           * @return the request
+           */
+          public CancelLro cancelLro(java.lang.String name, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CancelTaskRequest content) throws java.io.IOException {
+            CancelLro result = new CancelLro(name, content);
+            initialize(result);
+            return result;
+          }
+
+          public class CancelLro extends AiplatformRequest<com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation> {
+
+            private static final String REST_PATH = "v1beta1/{+name}:cancelLro";
+
+            private final java.util.regex.Pattern NAME_PATTERN =
+                java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+
+            /**
+             * Cancels a task and returns a long-running Operation. Same cancellation semantics as
+             * `CancelTask` (idempotent; first terminal state wins; takes precedence over `complete_task`),
+             * but the return type is `google.longrunning.Operation` so future cascade features --
+             * specifically recurring-parent cascade cancellation -- can extend this RPC without another wire-
+             * breaking change. Today the returned Operation is an "immediate-success" shortcut LRO per :
+             * `done = true` on the initial response with the resulting Task packed in `Operation.response`.
+             * Callers that only need the synchronous behavior can read the response inline; callers written
+             * against the LRO contract may poll GetOperation on the returned name. In-tree `CancelTask`
+             * callers are being migrated to this RPC under Phase B of the rollout. The migration is
+             * transient: in Phase D the sync `CancelTask` RPC's return type will be atomically flipped to
+             * match this one, in Phase E callers will be re-migrated back onto the canonical `CancelTask`
+             * name, and in Phase F this RPC will be removed. New in-tree callers of Cancel should prefer
+             * `CancelTaskLro` for the duration of the rollout; external partners should continue to use
+             * `CancelTask`.
+             *
+             * Create a request for the method "tasks.cancelLro".
+             *
+             * This request holds the parameters needed by the the aiplatform server.  After setting any
+             * optional parameters, call the {@link CancelLro#execute()} method to invoke the remote
+             * operation. <p> {@link
+             * CancelLro#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+             * must be called to initialize this instance immediately after invoking the constructor. </p>
+             *
+             * @param name Required. The name of the task to cancel. Format:
+           *        projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             * @param content the {@link com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CancelTaskRequest}
+             * @since 1.13
+             */
+            protected CancelLro(java.lang.String name, com.google.api.services.aiplatform.v1beta1.model.GoogleCloudAiplatformV1beta1CancelTaskRequest content) {
+              super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1beta1.model.GoogleLongrunningOperation.class);
+              this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+            }
+
+            @Override
+            public CancelLro set$Xgafv(java.lang.String $Xgafv) {
+              return (CancelLro) super.set$Xgafv($Xgafv);
+            }
+
+            @Override
+            public CancelLro setAccessToken(java.lang.String accessToken) {
+              return (CancelLro) super.setAccessToken(accessToken);
+            }
+
+            @Override
+            public CancelLro setAlt(java.lang.String alt) {
+              return (CancelLro) super.setAlt(alt);
+            }
+
+            @Override
+            public CancelLro setCallback(java.lang.String callback) {
+              return (CancelLro) super.setCallback(callback);
+            }
+
+            @Override
+            public CancelLro setFields(java.lang.String fields) {
+              return (CancelLro) super.setFields(fields);
+            }
+
+            @Override
+            public CancelLro setKey(java.lang.String key) {
+              return (CancelLro) super.setKey(key);
+            }
+
+            @Override
+            public CancelLro setOauthToken(java.lang.String oauthToken) {
+              return (CancelLro) super.setOauthToken(oauthToken);
+            }
+
+            @Override
+            public CancelLro setPrettyPrint(java.lang.Boolean prettyPrint) {
+              return (CancelLro) super.setPrettyPrint(prettyPrint);
+            }
+
+            @Override
+            public CancelLro setQuotaUser(java.lang.String quotaUser) {
+              return (CancelLro) super.setQuotaUser(quotaUser);
+            }
+
+            @Override
+            public CancelLro setUploadType(java.lang.String uploadType) {
+              return (CancelLro) super.setUploadType(uploadType);
+            }
+
+            @Override
+            public CancelLro setUploadProtocol(java.lang.String uploadProtocol) {
+              return (CancelLro) super.setUploadProtocol(uploadProtocol);
+            }
+
+            /**
+             * Required. The name of the task to cancel. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            @com.google.api.client.util.Key
+            private java.lang.String name;
+
+            /** Required. The name of the task to cancel. Format:
+           projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public java.lang.String getName() {
+              return name;
+            }
+
+            /**
+             * Required. The name of the task to cancel. Format:
+             * projects/{project}/locations/{location}/agents/{agent}/tasks/{task}
+             */
+            public CancelLro setName(java.lang.String name) {
+              if (!getSuppressPatternChecks()) {
+                com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                    "Parameter name must conform to the pattern " +
+                    "^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
+              }
+              this.name = name;
+              return this;
+            }
+
+            @Override
+            public CancelLro set(String parameterName, Object value) {
+              return (CancelLro) super.set(parameterName, value);
+            }
+          }
+          /**
            * Creates a task without opening a live channel. Convenient for scheduled/background tasks where
            * the caller does not need to drive the execution interactively; observe progress later via
            * StreamTask (or by reconnecting to CreateTaskBidiStream with a `subscribe_task` request).
@@ -58722,11 +58887,19 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             }
           }
           /**
-           * Lists the files in a task's workspace. By default only the immediate children of `path` are
-           * returned; set `recursive` to descend into subdirectories. Entries are returned in breadth-first
-           * order. While the task's sandbox is running, paths it writes locally are read from the sandbox so
-           * the listing reflects files not yet synced to storage; otherwise they are read from storage. Which
-           * one served a request is not visible to the caller.
+           * Deprecated: use `ArtifactService.ListWorkspaceArtifacts` instead. Pass this request's `task` as
+           * its `parent`, with the same `path`, `recursive` and `page_token`. Differences: entries come back
+           * in `workspace_artifacts` (a `WorkspaceArtifact` per entry) rather than `artifacts`; a negative
+           * `page_size` is rejected rather than treated as the default; a `path` that names a file lists that
+           * file instead of failing; a `path` that does not exist lists as empty instead of `NOT_FOUND`;
+           * `deliverables/manifest.json` is not listed; and a valid `.link.json` file directly in `userdata/`
+           * or `deliverables/` lists as the link it records. ListWorkspaceArtifacts also adds `filter` and
+           * `include_hidden`. This method keeps working unchanged while callers migrate. Lists the files in a
+           * task's workspace. By default only the immediate children of `path` are returned; set `recursive`
+           * to descend into subdirectories. Entries are returned in breadth-first order. While the task's
+           * sandbox is running, paths it writes locally are read from the sandbox so the listing reflects
+           * files not yet synced to storage; otherwise they are read from storage. Which one served a request
+           * is not visible to the caller.
            *
            * Create a request for the method "tasks.listArtifacts".
            *
@@ -58751,6 +58924,14 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/agents/[^/]+/tasks/[^/]+$");
 
             /**
+             * Deprecated: use `ArtifactService.ListWorkspaceArtifacts` instead. Pass this request's `task` as
+             * its `parent`, with the same `path`, `recursive` and `page_token`. Differences: entries come
+             * back in `workspace_artifacts` (a `WorkspaceArtifact` per entry) rather than `artifacts`; a
+             * negative `page_size` is rejected rather than treated as the default; a `path` that names a file
+             * lists that file instead of failing; a `path` that does not exist lists as empty instead of
+             * `NOT_FOUND`; `deliverables/manifest.json` is not listed; and a valid `.link.json` file directly
+             * in `userdata/` or `deliverables/` lists as the link it records. ListWorkspaceArtifacts also
+             * adds `filter` and `include_hidden`. This method keeps working unchanged while callers migrate.
              * Lists the files in a task's workspace. By default only the immediate children of `path` are
              * returned; set `recursive` to descend into subdirectories. Entries are returned in breadth-first
              * order. While the task's sandbox is running, paths it writes locally are read from the sandbox
@@ -58975,8 +59156,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * Lists a task's execution events -- trajectory steps, status changes, and task detail and artifact
            * updates -- one page at a time. The unary counterpart of StreamTask with `snapshot` set: it reads
            * the same stored events, in the same order and with the same content, and returns them in pages
-           * instead of on a stream, for callers that cannot hold a stream open. Like StreamTask, it reads the
-           * task's trajectory from interaction storage and never restores the runtime actor. Unlike
+           * instead of on a stream, for callers that cannot hold a stream open. With
+           * `ListTaskEventsRequest.reverse`, it returns the events from newest to oldest. Like StreamTask, it
+           * reads the task's trajectory from interaction storage and never restores the runtime actor. Unlike
            * StreamTask, it never waits: a task that has not started running yet returns no events. Storage
            * can trail the live stream by a few seconds, so the newest events a participant sees on
            * CreateTaskBidiStream may not be listed yet.
@@ -59007,11 +59189,12 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * Lists a task's execution events -- trajectory steps, status changes, and task detail and
              * artifact updates -- one page at a time. The unary counterpart of StreamTask with `snapshot`
              * set: it reads the same stored events, in the same order and with the same content, and returns
-             * them in pages instead of on a stream, for callers that cannot hold a stream open. Like
-             * StreamTask, it reads the task's trajectory from interaction storage and never restores the
-             * runtime actor. Unlike StreamTask, it never waits: a task that has not started running yet
-             * returns no events. Storage can trail the live stream by a few seconds, so the newest events a
-             * participant sees on CreateTaskBidiStream may not be listed yet.
+             * them in pages instead of on a stream, for callers that cannot hold a stream open. With
+             * `ListTaskEventsRequest.reverse`, it returns the events from newest to oldest. Like StreamTask,
+             * it reads the task's trajectory from interaction storage and never restores the runtime actor.
+             * Unlike StreamTask, it never waits: a task that has not started running yet returns no events.
+             * Storage can trail the live stream by a few seconds, so the newest events a participant sees on
+             * CreateTaskBidiStream may not be listed yet.
              *
              * Create a request for the method "tasks.listEvents".
              *
@@ -59160,8 +59343,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * StreamTask API uses and hence could be used interchangeably. Opaque: pass it back
              * unchanged and send it only to the task it was issued for. A token this call cannot
              * redeem is rejected with INVALID_ARGUMENT rather than listing from the start. When
-             * paginating, all other parameters except `page_size` must match the call that provided
-             * the page token.
+             * paginating, all other parameters except `page_size` and `reverse` must match the call
+             * that provided the page token.
              */
             @com.google.api.client.util.Key
             private java.lang.String pageToken;
@@ -59171,8 +59354,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            event. This token is the same token that the StreamTask API uses and hence could be used
            interchangeably. Opaque: pass it back unchanged and send it only to the task it was issued for. A
            token this call cannot redeem is rejected with INVALID_ARGUMENT rather than listing from the start.
-           When paginating, all other parameters except `page_size` must match the call that provided the page
-           token.
+           When paginating, all other parameters except `page_size` and `reverse` must match the call that
+           provided the page token.
              */
             public java.lang.String getPageToken() {
               return pageToken;
@@ -59185,11 +59368,37 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
              * StreamTask API uses and hence could be used interchangeably. Opaque: pass it back
              * unchanged and send it only to the task it was issued for. A token this call cannot
              * redeem is rejected with INVALID_ARGUMENT rather than listing from the start. When
-             * paginating, all other parameters except `page_size` must match the call that provided
-             * the page token.
+             * paginating, all other parameters except `page_size` and `reverse` must match the call
+             * that provided the page token.
              */
             public ListEvents setPageToken(java.lang.String pageToken) {
               this.pageToken = pageToken;
+              return this;
+            }
+
+            /**
+             * Optional. If true, events are listed from newest to oldest. A call with no
+             * `page_token` starts at the newest stored event. A call with a `page_token` starts
+             * immediately before the event that carries that token as its `continuation_token`.
+             */
+            @com.google.api.client.util.Key
+            private java.lang.Boolean reverse;
+
+            /** Optional. If true, events are listed from newest to oldest. A call with no `page_token` starts at
+           the newest stored event. A call with a `page_token` starts immediately before the event that
+           carries that token as its `continuation_token`.
+             */
+            public java.lang.Boolean getReverse() {
+              return reverse;
+            }
+
+            /**
+             * Optional. If true, events are listed from newest to oldest. A call with no
+             * `page_token` starts at the newest stored event. A call with a `page_token` starts
+             * immediately before the event that carries that token as its `continuation_token`.
+             */
+            public ListEvents setReverse(java.lang.Boolean reverse) {
+              this.reverse = reverse;
               return this;
             }
 
@@ -206594,14 +206803,23 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             /**
              * Optional. The fields to update. Only these paths are supported: *
              * `custom_container_environment.custom_container_spec.image_uri` *
-             * `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy`
+             * `custom_container_environment.resources` * `default_container_environment.resources`
+             * * `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy`
+             * Updating `custom_container_environment.resources` or
+             * `default_container_environment.resources` replaces the entire `resources` submessage
+             * and fills omitted limits and ephemeral-storage requests with the template's create-
+             * time defaults.
              */
             @com.google.api.client.util.Key
             private String updateMask;
 
             /** Optional. The fields to update. Only these paths are supported: *
            `custom_container_environment.custom_container_spec.image_uri` *
-           `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy`
+           `custom_container_environment.resources` * `default_container_environment.resources` *
+           `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy` Updating
+           `custom_container_environment.resources` or `default_container_environment.resources` replaces the
+           entire `resources` submessage and fills omitted limits and ephemeral-storage requests with the
+           template's create-time defaults.
              */
             public String getUpdateMask() {
               return updateMask;
@@ -206610,7 +206828,12 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
             /**
              * Optional. The fields to update. Only these paths are supported: *
              * `custom_container_environment.custom_container_spec.image_uri` *
-             * `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy`
+             * `custom_container_environment.resources` * `default_container_environment.resources`
+             * * `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy`
+             * Updating `custom_container_environment.resources` or
+             * `default_container_environment.resources` replaces the entire `resources` submessage
+             * and fills omitted limits and ephemeral-storage requests with the template's create-
+             * time defaults.
              */
             public Patch setUpdateMask(String updateMask) {
               this.updateMask = updateMask;
@@ -214269,7 +214492,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * Optional. Optional. If true, the policy is saved without running the conflict check,
            * even if it conflicts with other policies on its agent. `policy_analysis.state` is then
            * SKIPPED, because the check didn't run. If false, the check runs when it's enabled for
-           * the project, and a conflict fails the operation. Set it after an operation failed with
+           * the project, and a conflict fails the operation. The check compares only policies that
+           * set `natural_language_constraint`. Set it after an operation failed with
            * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           @com.google.api.client.util.Key
@@ -214278,7 +214502,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           /** Optional. Optional. If true, the policy is saved without running the conflict check, even if it
          conflicts with other policies on its agent. `policy_analysis.state` is then SKIPPED, because the
          check didn't run. If false, the check runs when it's enabled for the project, and a conflict fails
-         the operation. Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+         the operation. The check compares only policies that set `natural_language_constraint`. Set it
+         after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           public java.lang.Boolean getIgnoreConflicts() {
             return ignoreConflicts;
@@ -214288,7 +214513,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * Optional. Optional. If true, the policy is saved without running the conflict check,
            * even if it conflicts with other policies on its agent. `policy_analysis.state` is then
            * SKIPPED, because the check didn't run. If false, the check runs when it's enabled for
-           * the project, and a conflict fails the operation. Set it after an operation failed with
+           * the project, and a conflict fails the operation. The check compares only policies that
+           * set `natural_language_constraint`. Set it after an operation failed with
            * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           public Create setIgnoreConflicts(java.lang.Boolean ignoreConflicts) {
@@ -214322,6 +214548,43 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            */
           public Create setSemanticGovernancePolicyId(java.lang.String semanticGovernancePolicyId) {
             this.semanticGovernancePolicyId = semanticGovernancePolicyId;
+            return this;
+          }
+
+          /**
+           * Optional. If true, validate the request as creating the policy would, and fail as
+           * creating it would fail, but don't create it. The project's policy quota isn't checked,
+           * so a create that passes validation can still fail with `RESOURCE_EXHAUSTED`. The
+           * conflict check doesn't run, so a request that passes validation can still fail with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success, returns a done operation whose
+           * response is the policy that would have been created. The operation is not stored, so
+           * getting it by name returns `NOT_FOUND`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean validateOnly;
+
+          /** Optional. If true, validate the request as creating the policy would, and fail as creating it would
+         fail, but don't create it. The project's policy quota isn't checked, so a create that passes
+         validation can still fail with `RESOURCE_EXHAUSTED`. The conflict check doesn't run, so a request
+         that passes validation can still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success,
+         returns a done operation whose response is the policy that would have been created. The operation
+         is not stored, so getting it by name returns `NOT_FOUND`.
+           */
+          public java.lang.Boolean getValidateOnly() {
+            return validateOnly;
+          }
+
+          /**
+           * Optional. If true, validate the request as creating the policy would, and fail as
+           * creating it would fail, but don't create it. The project's policy quota isn't checked,
+           * so a create that passes validation can still fail with `RESOURCE_EXHAUSTED`. The
+           * conflict check doesn't run, so a request that passes validation can still fail with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success, returns a done operation whose
+           * response is the policy that would have been created. The operation is not stored, so
+           * getting it by name returns `NOT_FOUND`.
+           */
+          public Create setValidateOnly(java.lang.Boolean validateOnly) {
+            this.validateOnly = validateOnly;
             return this;
           }
 
@@ -214957,8 +215220,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * even if the result conflicts with other policies on its agent. `policy_analysis.state`
            * is then SKIPPED, because the check didn't run. If false, the check runs when it's
            * enabled for the project and the update changes `natural_language_constraint`,
-           * `mcp_tools` or `agent`, and a conflict fails the operation. Set it after an operation
-           * failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           * `mcp_tools` or `agent`, and a conflict fails the operation. The check compares only
+           * policies that set `natural_language_constraint`. Set it after an operation failed with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           @com.google.api.client.util.Key
           private java.lang.Boolean ignoreConflicts;
@@ -214967,7 +215231,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
          result conflicts with other policies on its agent. `policy_analysis.state` is then SKIPPED, because
          the check didn't run. If false, the check runs when it's enabled for the project and the update
          changes `natural_language_constraint`, `mcp_tools` or `agent`, and a conflict fails the operation.
-         Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+         The check compares only policies that set `natural_language_constraint`. Set it after an operation
+         failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           public java.lang.Boolean getIgnoreConflicts() {
             return ignoreConflicts;
@@ -214978,8 +215243,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * even if the result conflicts with other policies on its agent. `policy_analysis.state`
            * is then SKIPPED, because the check didn't run. If false, the check runs when it's
            * enabled for the project and the update changes `natural_language_constraint`,
-           * `mcp_tools` or `agent`, and a conflict fails the operation. Set it after an operation
-           * failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           * `mcp_tools` or `agent`, and a conflict fails the operation. The check compares only
+           * policies that set `natural_language_constraint`. Set it after an operation failed with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           public Patch setIgnoreConflicts(java.lang.Boolean ignoreConflicts) {
             this.ignoreConflicts = ignoreConflicts;
@@ -215017,6 +215283,40 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            */
           public Patch setUpdateMask(String updateMask) {
             this.updateMask = updateMask;
+            return this;
+          }
+
+          /**
+           * Optional. If true, validate the request as the update would, and fail as the update
+           * would fail, but don't update the policy. The conflict check doesn't run, so a request
+           * that passes validation can still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           * On success, returns a done operation whose response is the policy as it would be after
+           * the update, with the policy's current etag. The operation is not stored, so getting it
+           * by name returns `NOT_FOUND`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean validateOnly;
+
+          /** Optional. If true, validate the request as the update would, and fail as the update would fail, but
+         don't update the policy. The conflict check doesn't run, so a request that passes validation can
+         still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success, returns a done operation
+         whose response is the policy as it would be after the update, with the policy's current etag. The
+         operation is not stored, so getting it by name returns `NOT_FOUND`.
+           */
+          public java.lang.Boolean getValidateOnly() {
+            return validateOnly;
+          }
+
+          /**
+           * Optional. If true, validate the request as the update would, and fail as the update
+           * would fail, but don't update the policy. The conflict check doesn't run, so a request
+           * that passes validation can still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           * On success, returns a done operation whose response is the policy as it would be after
+           * the update, with the policy's current etag. The operation is not stored, so getting it
+           * by name returns `NOT_FOUND`.
+           */
+          public Patch setValidateOnly(java.lang.Boolean validateOnly) {
+            this.validateOnly = validateOnly;
             return this;
           }
 
@@ -264240,14 +264540,22 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         /**
          * Optional. The fields to update. Only these paths are supported: *
          * `custom_container_environment.custom_container_spec.image_uri` *
-         * `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy`
+         * `custom_container_environment.resources` * `default_container_environment.resources` *
+         * `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy` Updating
+         * `custom_container_environment.resources` or `default_container_environment.resources`
+         * replaces the entire `resources` submessage and fills omitted limits and ephemeral-storage
+         * requests with the template's create-time defaults.
          */
         @com.google.api.client.util.Key
         private String updateMask;
 
         /** Optional. The fields to update. Only these paths are supported: *
        `custom_container_environment.custom_container_spec.image_uri` *
-       `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy`
+       `custom_container_environment.resources` * `default_container_environment.resources` *
+       `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy` Updating
+       `custom_container_environment.resources` or `default_container_environment.resources` replaces the
+       entire `resources` submessage and fills omitted limits and ephemeral-storage requests with the
+       template's create-time defaults.
          */
         public String getUpdateMask() {
           return updateMask;
@@ -264256,7 +264564,11 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         /**
          * Optional. The fields to update. Only these paths are supported: *
          * `custom_container_environment.custom_container_spec.image_uri` *
-         * `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy`
+         * `custom_container_environment.resources` * `default_container_environment.resources` *
+         * `warm_pool_config.target_instance_count` * `warm_pool_config.update_strategy` Updating
+         * `custom_container_environment.resources` or `default_container_environment.resources`
+         * replaces the entire `resources` submessage and fills omitted limits and ephemeral-storage
+         * requests with the template's create-time defaults.
          */
         public Patch setUpdateMask(String updateMask) {
           this.updateMask = updateMask;

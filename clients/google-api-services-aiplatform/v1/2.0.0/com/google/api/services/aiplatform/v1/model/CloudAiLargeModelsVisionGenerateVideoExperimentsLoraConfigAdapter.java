@@ -30,6 +30,13 @@ package com.google.api.services.aiplatform.v1.model;
 public final class CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfigAdapter extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional checkpoint ID for dynamic LoRA adapters.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String checkpointId;
+
+  /**
    * The registered ID of the LoRA adapter (e.g. "lora_xxx").
    * The value may be {@code null}.
    */
@@ -49,6 +56,23 @@ public final class CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfigAda
    */
   @com.google.api.client.util.Key
   private java.lang.Float weight;
+
+  /**
+   * Optional checkpoint ID for dynamic LoRA adapters.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getCheckpointId() {
+    return checkpointId;
+  }
+
+  /**
+   * Optional checkpoint ID for dynamic LoRA adapters.
+   * @param checkpointId checkpointId or {@code null} for none
+   */
+  public CloudAiLargeModelsVisionGenerateVideoExperimentsLoraConfigAdapter setCheckpointId(java.lang.String checkpointId) {
+    this.checkpointId = checkpointId;
+    return this;
+  }
 
   /**
    * The registered ID of the LoRA adapter (e.g. "lora_xxx").

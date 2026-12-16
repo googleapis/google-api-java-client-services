@@ -30,6 +30,7 @@ package com.google.api.services.aiplatform.v1.model;
 public final class GenaiVertexV1StepStart extends com.google.api.client.json.GenericJson {
 
   /**
+   * Required. The 0-based index of the step.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -42,6 +43,7 @@ public final class GenaiVertexV1StepStart extends com.google.api.client.json.Gen
   private GenaiVertexV1Step step;
 
   /**
+   * Required. The 0-based index of the step.
    * @return value or {@code null} for none
    */
   public java.lang.Integer getIndex() {
@@ -49,6 +51,7 @@ public final class GenaiVertexV1StepStart extends com.google.api.client.json.Gen
   }
 
   /**
+   * Required. The 0-based index of the step.
    * @param index index or {@code null} for none
    */
   public GenaiVertexV1StepStart setIndex(java.lang.Integer index) {

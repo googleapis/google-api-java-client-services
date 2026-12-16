@@ -96,6 +96,14 @@ public final class GoogleCloudAiplatformV1beta1Part extends com.google.api.clien
   private GoogleCloudAiplatformV1beta1FunctionResponse functionResponse;
 
   /**
+   * Optional. Metadata describing how the model uses an input image. Only valid on parts that
+   * contain an image.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1beta1ImageMetadata imageMetadata;
+
+  /**
    * Optional. The inline data content of the part. This can be used to include images, audio, or
    * video in a request.
    * The value may be {@code null}.
@@ -168,8 +176,9 @@ public final class GoogleCloudAiplatformV1beta1Part extends com.google.api.clien
   private GoogleCloudAiplatformV1beta1PartToolCall toolCall;
 
   /**
-   * Optional. The output from a server-side `ToolCall` execution. This field is populated by the
-   * client with the results of executing the corresponding `ToolCall`.
+   * Optional. The output from a server-side `ToolCall` execution. The server populates this field
+   * with the results of executing the corresponding `ToolCall`. The client should pass this message
+   * back to the API in a subsequent turn along with the corresponding `ToolCall`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -328,6 +337,25 @@ public final class GoogleCloudAiplatformV1beta1Part extends com.google.api.clien
    */
   public GoogleCloudAiplatformV1beta1Part setFunctionResponse(GoogleCloudAiplatformV1beta1FunctionResponse functionResponse) {
     this.functionResponse = functionResponse;
+    return this;
+  }
+
+  /**
+   * Optional. Metadata describing how the model uses an input image. Only valid on parts that
+   * contain an image.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1ImageMetadata getImageMetadata() {
+    return imageMetadata;
+  }
+
+  /**
+   * Optional. Metadata describing how the model uses an input image. Only valid on parts that
+   * contain an image.
+   * @param imageMetadata imageMetadata or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1Part setImageMetadata(GoogleCloudAiplatformV1beta1ImageMetadata imageMetadata) {
+    this.imageMetadata = imageMetadata;
     return this;
   }
 
@@ -531,8 +559,9 @@ public final class GoogleCloudAiplatformV1beta1Part extends com.google.api.clien
   }
 
   /**
-   * Optional. The output from a server-side `ToolCall` execution. This field is populated by the
-   * client with the results of executing the corresponding `ToolCall`.
+   * Optional. The output from a server-side `ToolCall` execution. The server populates this field
+   * with the results of executing the corresponding `ToolCall`. The client should pass this message
+   * back to the API in a subsequent turn along with the corresponding `ToolCall`.
    * @return value or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1PartToolResponse getToolResponse() {
@@ -540,8 +569,9 @@ public final class GoogleCloudAiplatformV1beta1Part extends com.google.api.clien
   }
 
   /**
-   * Optional. The output from a server-side `ToolCall` execution. This field is populated by the
-   * client with the results of executing the corresponding `ToolCall`.
+   * Optional. The output from a server-side `ToolCall` execution. The server populates this field
+   * with the results of executing the corresponding `ToolCall`. The client should pass this message
+   * back to the API in a subsequent turn along with the corresponding `ToolCall`.
    * @param toolResponse toolResponse or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1Part setToolResponse(GoogleCloudAiplatformV1beta1PartToolResponse toolResponse) {

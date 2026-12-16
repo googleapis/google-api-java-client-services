@@ -125,6 +125,30 @@ public final class GenaiInteractionUsage extends com.google.api.client.json.Gene
   private java.util.List<GenaiInteractionUsageModalityTokens> toolUseTokensByModality;
 
   /**
+   * Output only. Total wall-clock seconds of active audio-only live inference during this
+   * interaction, rounded down to whole seconds. Mutually exclusive with `total_audio_video_seconds`
+   * and `total_standby_seconds` (seconds counted in those buckets are excluded here). Reported only
+   * as cumulative totals on `interaction.status_update`, terminal `interaction.completed` /
+   * `interaction.cancelled`, and unary `GET` responses; omitted on `usage_update`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Integer totalAudioSeconds;
+
+  /**
+   * Output only. Total wall-clock seconds of active audio and video live inference during this
+   * interaction, rounded down to whole seconds. Each accepted `input.video.append` frame while
+   * audio is active covers a 1-second window, with overlapping frames or concurrent video streams
+   * merged without double-counting. Mutually exclusive with `total_audio_seconds` and
+   * `total_standby_seconds`. Reported only as cumulative totals on `interaction.status_update`,
+   * terminal `interaction.completed` / `interaction.cancelled`, and unary `GET` responses; omitted
+   * on `usage_update`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Integer totalAudioVideoSeconds;
+
+  /**
    * Number of tokens in the cached part of the prompt (the cached content).
    * The value may be {@code null}.
    */
@@ -152,6 +176,17 @@ public final class GenaiInteractionUsage extends com.google.api.client.json.Gene
    */
   @com.google.api.client.util.Key
   private java.lang.Integer totalOutputTokens;
+
+  /**
+   * Output only. Total wall-clock seconds this interaction spent in standby mode, rounded down to
+   * whole seconds. Mutually exclusive with `total_audio_seconds` and `total_audio_video_seconds`.
+   * Reported only as cumulative totals on `interaction.status_update`, terminal
+   * `interaction.completed` / `interaction.cancelled`, and unary `GET` responses; omitted on
+   * `usage_update`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Integer totalStandbySeconds;
 
   /**
    * Number of tokens of thoughts for thinking models.
@@ -404,6 +439,60 @@ public final class GenaiInteractionUsage extends com.google.api.client.json.Gene
   }
 
   /**
+   * Output only. Total wall-clock seconds of active audio-only live inference during this
+   * interaction, rounded down to whole seconds. Mutually exclusive with `total_audio_video_seconds`
+   * and `total_standby_seconds` (seconds counted in those buckets are excluded here). Reported only
+   * as cumulative totals on `interaction.status_update`, terminal `interaction.completed` /
+   * `interaction.cancelled`, and unary `GET` responses; omitted on `usage_update`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Integer getTotalAudioSeconds() {
+    return totalAudioSeconds;
+  }
+
+  /**
+   * Output only. Total wall-clock seconds of active audio-only live inference during this
+   * interaction, rounded down to whole seconds. Mutually exclusive with `total_audio_video_seconds`
+   * and `total_standby_seconds` (seconds counted in those buckets are excluded here). Reported only
+   * as cumulative totals on `interaction.status_update`, terminal `interaction.completed` /
+   * `interaction.cancelled`, and unary `GET` responses; omitted on `usage_update`.
+   * @param totalAudioSeconds totalAudioSeconds or {@code null} for none
+   */
+  public GenaiInteractionUsage setTotalAudioSeconds(java.lang.Integer totalAudioSeconds) {
+    this.totalAudioSeconds = totalAudioSeconds;
+    return this;
+  }
+
+  /**
+   * Output only. Total wall-clock seconds of active audio and video live inference during this
+   * interaction, rounded down to whole seconds. Each accepted `input.video.append` frame while
+   * audio is active covers a 1-second window, with overlapping frames or concurrent video streams
+   * merged without double-counting. Mutually exclusive with `total_audio_seconds` and
+   * `total_standby_seconds`. Reported only as cumulative totals on `interaction.status_update`,
+   * terminal `interaction.completed` / `interaction.cancelled`, and unary `GET` responses; omitted
+   * on `usage_update`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Integer getTotalAudioVideoSeconds() {
+    return totalAudioVideoSeconds;
+  }
+
+  /**
+   * Output only. Total wall-clock seconds of active audio and video live inference during this
+   * interaction, rounded down to whole seconds. Each accepted `input.video.append` frame while
+   * audio is active covers a 1-second window, with overlapping frames or concurrent video streams
+   * merged without double-counting. Mutually exclusive with `total_audio_seconds` and
+   * `total_standby_seconds`. Reported only as cumulative totals on `interaction.status_update`,
+   * terminal `interaction.completed` / `interaction.cancelled`, and unary `GET` responses; omitted
+   * on `usage_update`.
+   * @param totalAudioVideoSeconds totalAudioVideoSeconds or {@code null} for none
+   */
+  public GenaiInteractionUsage setTotalAudioVideoSeconds(java.lang.Integer totalAudioVideoSeconds) {
+    this.totalAudioVideoSeconds = totalAudioVideoSeconds;
+    return this;
+  }
+
+  /**
    * Number of tokens in the cached part of the prompt (the cached content).
    * @return value or {@code null} for none
    */
@@ -470,6 +559,31 @@ public final class GenaiInteractionUsage extends com.google.api.client.json.Gene
    */
   public GenaiInteractionUsage setTotalOutputTokens(java.lang.Integer totalOutputTokens) {
     this.totalOutputTokens = totalOutputTokens;
+    return this;
+  }
+
+  /**
+   * Output only. Total wall-clock seconds this interaction spent in standby mode, rounded down to
+   * whole seconds. Mutually exclusive with `total_audio_seconds` and `total_audio_video_seconds`.
+   * Reported only as cumulative totals on `interaction.status_update`, terminal
+   * `interaction.completed` / `interaction.cancelled`, and unary `GET` responses; omitted on
+   * `usage_update`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Integer getTotalStandbySeconds() {
+    return totalStandbySeconds;
+  }
+
+  /**
+   * Output only. Total wall-clock seconds this interaction spent in standby mode, rounded down to
+   * whole seconds. Mutually exclusive with `total_audio_seconds` and `total_audio_video_seconds`.
+   * Reported only as cumulative totals on `interaction.status_update`, terminal
+   * `interaction.completed` / `interaction.cancelled`, and unary `GET` responses; omitted on
+   * `usage_update`.
+   * @param totalStandbySeconds totalStandbySeconds or {@code null} for none
+   */
+  public GenaiInteractionUsage setTotalStandbySeconds(java.lang.Integer totalStandbySeconds) {
+    this.totalStandbySeconds = totalStandbySeconds;
     return this;
   }
 

@@ -71,6 +71,15 @@ public final class GoogleCloudAiplatformV1OnlineEvaluator extends com.google.api
   private java.lang.String displayName;
 
   /**
+   * Optional. Immutable. Customer-managed encryption key spec for an OnlineEvaluator. If set, this
+   * OnlineEvaluator will be secured by this key. This field is immutable. Once set, it cannot be
+   * changed.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private GoogleCloudAiplatformV1EncryptionSpec encryptionSpec;
+
+  /**
    * Required. A list of metric sources to be used for evaluating samples. At least one MetricSource
    * must be provided. Right now, only predefined metrics and registered metrics are supported.
    * Every registered metric must have `display_name` (or `title`) and `score_range` defined.
@@ -210,6 +219,27 @@ public final class GoogleCloudAiplatformV1OnlineEvaluator extends com.google.api
    */
   public GoogleCloudAiplatformV1OnlineEvaluator setDisplayName(java.lang.String displayName) {
     this.displayName = displayName;
+    return this;
+  }
+
+  /**
+   * Optional. Immutable. Customer-managed encryption key spec for an OnlineEvaluator. If set, this
+   * OnlineEvaluator will be secured by this key. This field is immutable. Once set, it cannot be
+   * changed.
+   * @return value or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1EncryptionSpec getEncryptionSpec() {
+    return encryptionSpec;
+  }
+
+  /**
+   * Optional. Immutable. Customer-managed encryption key spec for an OnlineEvaluator. If set, this
+   * OnlineEvaluator will be secured by this key. This field is immutable. Once set, it cannot be
+   * changed.
+   * @param encryptionSpec encryptionSpec or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1OnlineEvaluator setEncryptionSpec(GoogleCloudAiplatformV1EncryptionSpec encryptionSpec) {
+    this.encryptionSpec = encryptionSpec;
     return this;
   }
 

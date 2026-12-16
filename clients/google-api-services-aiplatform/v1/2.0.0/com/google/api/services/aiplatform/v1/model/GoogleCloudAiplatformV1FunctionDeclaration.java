@@ -51,6 +51,15 @@ public final class GoogleCloudAiplatformV1FunctionDeclaration extends com.google
   private java.lang.String description;
 
   /**
+   * Optional. Specifies whether the model gives an interim response before calling this function.
+   * This is a hint to the model, so the behavior is best effort. This field is currently only
+   * supported by the BidiGenerateContent method.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String interimResponse;
+
+  /**
    * Required. The name of the function to call. Must start with a letter or an underscore. Must be
    * a-z, A-Z, 0-9, or contain underscores, dots, colons and dashes, with a maximum length of 128.
    * The value may be {@code null}.
@@ -136,6 +145,27 @@ public final class GoogleCloudAiplatformV1FunctionDeclaration extends com.google
    */
   public GoogleCloudAiplatformV1FunctionDeclaration setDescription(java.lang.String description) {
     this.description = description;
+    return this;
+  }
+
+  /**
+   * Optional. Specifies whether the model gives an interim response before calling this function.
+   * This is a hint to the model, so the behavior is best effort. This field is currently only
+   * supported by the BidiGenerateContent method.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getInterimResponse() {
+    return interimResponse;
+  }
+
+  /**
+   * Optional. Specifies whether the model gives an interim response before calling this function.
+   * This is a hint to the model, so the behavior is best effort. This field is currently only
+   * supported by the BidiGenerateContent method.
+   * @param interimResponse interimResponse or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1FunctionDeclaration setInterimResponse(java.lang.String interimResponse) {
+    this.interimResponse = interimResponse;
     return this;
   }
 

@@ -46,6 +46,14 @@ public final class GenaiVertexV1CodeMenderAgentConfigFixRequest extends com.goog
   private java.lang.String findingId;
 
   /**
+   * Whether pre-fix triage should evaluate reachability, mitigations, and scanner context before
+   * editing source code (used for unverified imported findings).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean preFixTriage;
+
+  /**
    * A list of source files providing context for the remediation. These files are typically the
    * ones containing the identified vulnerability.
    * The value may be {@code null}.
@@ -94,6 +102,25 @@ public final class GenaiVertexV1CodeMenderAgentConfigFixRequest extends com.goog
    */
   public GenaiVertexV1CodeMenderAgentConfigFixRequest setFindingId(java.lang.String findingId) {
     this.findingId = findingId;
+    return this;
+  }
+
+  /**
+   * Whether pre-fix triage should evaluate reachability, mitigations, and scanner context before
+   * editing source code (used for unverified imported findings).
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getPreFixTriage() {
+    return preFixTriage;
+  }
+
+  /**
+   * Whether pre-fix triage should evaluate reachability, mitigations, and scanner context before
+   * editing source code (used for unverified imported findings).
+   * @param preFixTriage preFixTriage or {@code null} for none
+   */
+  public GenaiVertexV1CodeMenderAgentConfigFixRequest setPreFixTriage(java.lang.Boolean preFixTriage) {
+    this.preFixTriage = preFixTriage;
     return this;
   }
 

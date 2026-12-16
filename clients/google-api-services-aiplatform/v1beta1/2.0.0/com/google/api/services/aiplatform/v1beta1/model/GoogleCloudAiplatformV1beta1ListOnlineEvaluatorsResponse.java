@@ -45,6 +45,15 @@ public final class GoogleCloudAiplatformV1beta1ListOnlineEvaluatorsResponse exte
   private java.util.List<GoogleCloudAiplatformV1beta1OnlineEvaluator> onlineEvaluators;
 
   /**
+   * Unordered list. OnlineEvaluators that could not be reached, for example when the customer-
+   * managed encryption key (CMEK) securing the OnlineEvaluator is disabled or destroyed. Format:
+   * projects/{project}/locations/{location}/onlineEvaluators/{id}.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.util.List<java.lang.String> unreachable;
+
+  /**
    * A token to retrieve the next page. Absence of this field indicates there are no subsequent
    * pages.
    * @return value or {@code null} for none
@@ -77,6 +86,27 @@ public final class GoogleCloudAiplatformV1beta1ListOnlineEvaluatorsResponse exte
    */
   public GoogleCloudAiplatformV1beta1ListOnlineEvaluatorsResponse setOnlineEvaluators(java.util.List<GoogleCloudAiplatformV1beta1OnlineEvaluator> onlineEvaluators) {
     this.onlineEvaluators = onlineEvaluators;
+    return this;
+  }
+
+  /**
+   * Unordered list. OnlineEvaluators that could not be reached, for example when the customer-
+   * managed encryption key (CMEK) securing the OnlineEvaluator is disabled or destroyed. Format:
+   * projects/{project}/locations/{location}/onlineEvaluators/{id}.
+   * @return value or {@code null} for none
+   */
+  public java.util.List<java.lang.String> getUnreachable() {
+    return unreachable;
+  }
+
+  /**
+   * Unordered list. OnlineEvaluators that could not be reached, for example when the customer-
+   * managed encryption key (CMEK) securing the OnlineEvaluator is disabled or destroyed. Format:
+   * projects/{project}/locations/{location}/onlineEvaluators/{id}.
+   * @param unreachable unreachable or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1ListOnlineEvaluatorsResponse setUnreachable(java.util.List<java.lang.String> unreachable) {
+    this.unreachable = unreachable;
     return this;
   }
 

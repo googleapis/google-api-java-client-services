@@ -54961,6 +54961,1360 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
         }
       }
       /**
+       * An accessor for creating requests from the Detectors collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code Aiplatform aiplatform = new Aiplatform(...);}
+       *   {@code Aiplatform.Detectors.List request = aiplatform.detectors().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public Detectors detectors() {
+        return new Detectors();
+      }
+
+      /**
+       * The "detectors" collection of methods.
+       */
+      public class Detectors {
+
+        /**
+         * Creates a new customer-defined Detector. The detector is always created DISABLED; EnableDetector
+         * starts it scanning.
+         *
+         * Create a request for the method "detectors.create".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the Location to create the Detector in. Format:
+         *        `projects/{project}/locations/{location}`
+         * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector}
+         * @return the request
+         */
+        public Create create(java.lang.String parent, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector content) throws java.io.IOException {
+          Create result = new Create(parent, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Create extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector> {
+
+          private static final String REST_PATH = "v1/{+parent}/detectors";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Creates a new customer-defined Detector. The detector is always created DISABLED;
+           * EnableDetector starts it scanning.
+           *
+           * Create a request for the method "detectors.create".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Create#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the Location to create the Detector in. Format:
+         *        `projects/{project}/locations/{location}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector}
+           * @since 1.13
+           */
+          protected Create(java.lang.String parent, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Create set$Xgafv(java.lang.String $Xgafv) {
+            return (Create) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Create setAccessToken(java.lang.String accessToken) {
+            return (Create) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Create setAlt(java.lang.String alt) {
+            return (Create) super.setAlt(alt);
+          }
+
+          @Override
+          public Create setCallback(java.lang.String callback) {
+            return (Create) super.setCallback(callback);
+          }
+
+          @Override
+          public Create setFields(java.lang.String fields) {
+            return (Create) super.setFields(fields);
+          }
+
+          @Override
+          public Create setKey(java.lang.String key) {
+            return (Create) super.setKey(key);
+          }
+
+          @Override
+          public Create setOauthToken(java.lang.String oauthToken) {
+            return (Create) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Create) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Create setQuotaUser(java.lang.String quotaUser) {
+            return (Create) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Create setUploadType(java.lang.String uploadType) {
+            return (Create) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Create setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Create) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the Location to create the Detector in. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the Location to create the Detector in. Format:
+         `projects/{project}/locations/{location}`
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the Location to create the Detector in. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          public Create setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. The ID to use for the Detector, which becomes the final component of its
+           * resource name. Must match `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If omitted, the server
+           * generates one.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String detectorId;
+
+          /** Optional. The ID to use for the Detector, which becomes the final component of its resource name.
+         Must match `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If omitted, the server generates one.
+           */
+          public java.lang.String getDetectorId() {
+            return detectorId;
+          }
+
+          /**
+           * Optional. The ID to use for the Detector, which becomes the final component of its
+           * resource name. Must match `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If omitted, the server
+           * generates one.
+           */
+          public Create setDetectorId(java.lang.String detectorId) {
+            this.detectorId = detectorId;
+            return this;
+          }
+
+          @Override
+          public Create set(String parameterName, Object value) {
+            return (Create) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Deletes a specific detector. Hard and irreversible: the detector is gone from every read path at
+         * once.
+         *
+         * Create a request for the method "detectors.delete".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the detector to delete. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+         * @return the request
+         */
+        public Delete delete(java.lang.String name) throws java.io.IOException {
+          Delete result = new Delete(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Delete extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleProtobufEmpty> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+
+          /**
+           * Deletes a specific detector. Hard and irreversible: the detector is gone from every read path
+           * at once.
+           *
+           * Create a request for the method "detectors.delete".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the detector to delete. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+           * @since 1.13
+           */
+          protected Delete(java.lang.String name) {
+            super(Aiplatform.this, "DELETE", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleProtobufEmpty.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+          }
+
+          @Override
+          public Delete set$Xgafv(java.lang.String $Xgafv) {
+            return (Delete) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Delete setAccessToken(java.lang.String accessToken) {
+            return (Delete) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Delete setAlt(java.lang.String alt) {
+            return (Delete) super.setAlt(alt);
+          }
+
+          @Override
+          public Delete setCallback(java.lang.String callback) {
+            return (Delete) super.setCallback(callback);
+          }
+
+          @Override
+          public Delete setFields(java.lang.String fields) {
+            return (Delete) super.setFields(fields);
+          }
+
+          @Override
+          public Delete setKey(java.lang.String key) {
+            return (Delete) super.setKey(key);
+          }
+
+          @Override
+          public Delete setOauthToken(java.lang.String oauthToken) {
+            return (Delete) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Delete) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Delete setQuotaUser(java.lang.String quotaUser) {
+            return (Delete) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Delete setUploadType(java.lang.String uploadType) {
+            return (Delete) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Delete) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the detector to delete. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the detector to delete. Format:
+         `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the detector to delete. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public Delete setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Delete set(String parameterName, Object value) {
+            return (Delete) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Disables a specific detector, so that it stops scanning. Disabling an already-DISABLED detector
+         * succeeds and changes nothing. The detector's config and history survive; only DeleteDetector
+         * removes a detector.
+         *
+         * Create a request for the method "detectors.disable".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Disable#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the detector to disable. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+         * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DisableDetectorRequest}
+         * @return the request
+         */
+        public Disable disable(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DisableDetectorRequest content) throws java.io.IOException {
+          Disable result = new Disable(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Disable extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector> {
+
+          private static final String REST_PATH = "v1/{+name}:disable";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+
+          /**
+           * Disables a specific detector, so that it stops scanning. Disabling an already-DISABLED detector
+           * succeeds and changes nothing. The detector's config and history survive; only DeleteDetector
+           * removes a detector.
+           *
+           * Create a request for the method "detectors.disable".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Disable#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Disable#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the detector to disable. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DisableDetectorRequest}
+           * @since 1.13
+           */
+          protected Disable(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1DisableDetectorRequest content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+          }
+
+          @Override
+          public Disable set$Xgafv(java.lang.String $Xgafv) {
+            return (Disable) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Disable setAccessToken(java.lang.String accessToken) {
+            return (Disable) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Disable setAlt(java.lang.String alt) {
+            return (Disable) super.setAlt(alt);
+          }
+
+          @Override
+          public Disable setCallback(java.lang.String callback) {
+            return (Disable) super.setCallback(callback);
+          }
+
+          @Override
+          public Disable setFields(java.lang.String fields) {
+            return (Disable) super.setFields(fields);
+          }
+
+          @Override
+          public Disable setKey(java.lang.String key) {
+            return (Disable) super.setKey(key);
+          }
+
+          @Override
+          public Disable setOauthToken(java.lang.String oauthToken) {
+            return (Disable) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Disable setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Disable) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Disable setQuotaUser(java.lang.String quotaUser) {
+            return (Disable) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Disable setUploadType(java.lang.String uploadType) {
+            return (Disable) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Disable setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Disable) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the detector to disable. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the detector to disable. Format:
+         `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the detector to disable. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public Disable setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Disable set(String parameterName, Object value) {
+            return (Disable) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Enables a specific detector, so that it starts scanning. Enabling an already-ACTIVE detector
+         * succeeds and changes nothing.
+         *
+         * Create a request for the method "detectors.enable".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Enable#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The name of the detector to enable. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+         * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1EnableDetectorRequest}
+         * @return the request
+         */
+        public Enable enable(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1EnableDetectorRequest content) throws java.io.IOException {
+          Enable result = new Enable(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Enable extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector> {
+
+          private static final String REST_PATH = "v1/{+name}:enable";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+
+          /**
+           * Enables a specific detector, so that it starts scanning. Enabling an already-ACTIVE detector
+           * succeeds and changes nothing.
+           *
+           * Create a request for the method "detectors.enable".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Enable#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Enable#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The name of the detector to enable. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1EnableDetectorRequest}
+           * @since 1.13
+           */
+          protected Enable(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1EnableDetectorRequest content) {
+            super(Aiplatform.this, "POST", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+          }
+
+          @Override
+          public Enable set$Xgafv(java.lang.String $Xgafv) {
+            return (Enable) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Enable setAccessToken(java.lang.String accessToken) {
+            return (Enable) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Enable setAlt(java.lang.String alt) {
+            return (Enable) super.setAlt(alt);
+          }
+
+          @Override
+          public Enable setCallback(java.lang.String callback) {
+            return (Enable) super.setCallback(callback);
+          }
+
+          @Override
+          public Enable setFields(java.lang.String fields) {
+            return (Enable) super.setFields(fields);
+          }
+
+          @Override
+          public Enable setKey(java.lang.String key) {
+            return (Enable) super.setKey(key);
+          }
+
+          @Override
+          public Enable setOauthToken(java.lang.String oauthToken) {
+            return (Enable) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Enable setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Enable) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Enable setQuotaUser(java.lang.String quotaUser) {
+            return (Enable) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Enable setUploadType(java.lang.String uploadType) {
+            return (Enable) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Enable setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Enable) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The name of the detector to enable. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The name of the detector to enable. Format:
+         `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The name of the detector to enable. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public Enable setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          @Override
+          public Enable set(String parameterName, Object value) {
+            return (Enable) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Gets the details of a specific detector, including its current configuration.
+         *
+         * Create a request for the method "detectors.get".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Get#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The resource name of the detector. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+         * @return the request
+         */
+        public Get get(java.lang.String name) throws java.io.IOException {
+          Get result = new Get(name);
+          initialize(result);
+          return result;
+        }
+
+        public class Get extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+
+          /**
+           * Gets the details of a specific detector, including its current configuration.
+           *
+           * Create a request for the method "detectors.get".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Get#execute()} method to invoke the remote operation. <p>
+           * {@link Get#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Required. The resource name of the detector. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+           * @since 1.13
+           */
+          protected Get(java.lang.String name) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public Get set$Xgafv(java.lang.String $Xgafv) {
+            return (Get) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Get setAccessToken(java.lang.String accessToken) {
+            return (Get) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Get setAlt(java.lang.String alt) {
+            return (Get) super.setAlt(alt);
+          }
+
+          @Override
+          public Get setCallback(java.lang.String callback) {
+            return (Get) super.setCallback(callback);
+          }
+
+          @Override
+          public Get setFields(java.lang.String fields) {
+            return (Get) super.setFields(fields);
+          }
+
+          @Override
+          public Get setKey(java.lang.String key) {
+            return (Get) super.setKey(key);
+          }
+
+          @Override
+          public Get setOauthToken(java.lang.String oauthToken) {
+            return (Get) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Get setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Get) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Get setQuotaUser(java.lang.String quotaUser) {
+            return (Get) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Get setUploadType(java.lang.String uploadType) {
+            return (Get) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Get setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Get) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the detector. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The resource name of the detector. Format:
+         `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The resource name of the detector. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public Get setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          /**
+           * Optional. Return the detector as configured at this revision. Unset returns the latest
+           * revision.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String revisionId;
+
+          /** Optional. Return the detector as configured at this revision. Unset returns the latest revision.
+           */
+          public java.lang.String getRevisionId() {
+            return revisionId;
+          }
+
+          /**
+           * Optional. Return the detector as configured at this revision. Unset returns the latest
+           * revision.
+           */
+          public Get setRevisionId(java.lang.String revisionId) {
+            this.revisionId = revisionId;
+            return this;
+          }
+
+          @Override
+          public Get set(String parameterName, Object value) {
+            return (Get) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Lists the detectors in a Location.
+         *
+         * Create a request for the method "detectors.list".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The resource name of the Location to list the detectors from. Format:
+         *        `projects/{project}/locations/{location}`
+         * @return the request
+         */
+        public List list(java.lang.String parent) throws java.io.IOException {
+          List result = new List(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class List extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListDetectorsResponse> {
+
+          private static final String REST_PATH = "v1/{+parent}/detectors";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Lists the detectors in a Location.
+           *
+           * Create a request for the method "detectors.list".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link List#execute()} method to invoke the remote operation. <p>
+           * {@link List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The resource name of the Location to list the detectors from. Format:
+         *        `projects/{project}/locations/{location}`
+           * @since 1.13
+           */
+          protected List(java.lang.String parent) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListDetectorsResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public List set$Xgafv(java.lang.String $Xgafv) {
+            return (List) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public List setAccessToken(java.lang.String accessToken) {
+            return (List) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public List setAlt(java.lang.String alt) {
+            return (List) super.setAlt(alt);
+          }
+
+          @Override
+          public List setCallback(java.lang.String callback) {
+            return (List) super.setCallback(callback);
+          }
+
+          @Override
+          public List setFields(java.lang.String fields) {
+            return (List) super.setFields(fields);
+          }
+
+          @Override
+          public List setKey(java.lang.String key) {
+            return (List) super.setKey(key);
+          }
+
+          @Override
+          public List setOauthToken(java.lang.String oauthToken) {
+            return (List) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (List) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public List setQuotaUser(java.lang.String quotaUser) {
+            return (List) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public List setUploadType(java.lang.String uploadType) {
+            return (List) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public List setUploadProtocol(java.lang.String uploadProtocol) {
+            return (List) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the Location to list the detectors from. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The resource name of the Location to list the detectors from. Format:
+         `projects/{project}/locations/{location}`
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The resource name of the Location to list the detectors from. Format:
+           * `projects/{project}/locations/{location}`
+           */
+          public List setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. The maximum number of detectors to return. The maximum value is 100; values
+           * above 100 will be coerced to 100. If unspecified, at most 10 detectors will be
+           * returned.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. The maximum number of detectors to return. The maximum value is 100; values above 100
+         will be coerced to 100. If unspecified, at most 10 detectors will be returned.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /**
+           * Optional. The maximum number of detectors to return. The maximum value is 100; values
+           * above 100 will be coerced to 100. If unspecified, at most 10 detectors will be
+           * returned.
+           */
+          public List setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListDetectors` call. Provide this to
+           * retrieve the subsequent page. When paginating, all other parameters provided to
+           * `ListDetectors` must match the call that provided the page token.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. A page token, received from a previous `ListDetectors` call. Provide this to retrieve the
+         subsequent page. When paginating, all other parameters provided to `ListDetectors` must match the
+         call that provided the page token.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListDetectors` call. Provide this to
+           * retrieve the subsequent page. When paginating, all other parameters provided to
+           * `ListDetectors` must match the call that provided the page token.
+           */
+          public List setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          @Override
+          public List set(String parameterName, Object value) {
+            return (List) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Lists the revisions of a detector, newest first. Each entry is the detector as configured at one
+         * revision, with `revision_id` and `revision_create_time` set. `state` and `selected_revision_id`
+         * are unset: neither is a property of a revision, and GetDetector returns both.
+         *
+         * Create a request for the method "detectors.listRevisions".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link ListRevisions#execute()} method to invoke the remote operation.
+         *
+         * @param name Required. The detector whose revisions to list. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+         * @return the request
+         */
+        public ListRevisions listRevisions(java.lang.String name) throws java.io.IOException {
+          ListRevisions result = new ListRevisions(name);
+          initialize(result);
+          return result;
+        }
+
+        public class ListRevisions extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListDetectorRevisionsResponse> {
+
+          private static final String REST_PATH = "v1/{+name}:listRevisions";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+
+          /**
+           * Lists the revisions of a detector, newest first. Each entry is the detector as configured at
+           * one revision, with `revision_id` and `revision_create_time` set. `state` and
+           * `selected_revision_id` are unset: neither is a property of a revision, and GetDetector returns
+           * both.
+           *
+           * Create a request for the method "detectors.listRevisions".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link ListRevisions#execute()} method to invoke the remote
+           * operation. <p> {@link ListRevisions#initialize(com.google.api.client.googleapis.services.Abstra
+           * ctGoogleClientRequest)} must be called to initialize this instance immediately after invoking
+           * the constructor. </p>
+           *
+           * @param name Required. The detector whose revisions to list. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+           * @since 1.13
+           */
+          protected ListRevisions(java.lang.String name) {
+            super(Aiplatform.this, "GET", REST_PATH, null, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1ListDetectorRevisionsResponse.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public ListRevisions set$Xgafv(java.lang.String $Xgafv) {
+            return (ListRevisions) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public ListRevisions setAccessToken(java.lang.String accessToken) {
+            return (ListRevisions) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public ListRevisions setAlt(java.lang.String alt) {
+            return (ListRevisions) super.setAlt(alt);
+          }
+
+          @Override
+          public ListRevisions setCallback(java.lang.String callback) {
+            return (ListRevisions) super.setCallback(callback);
+          }
+
+          @Override
+          public ListRevisions setFields(java.lang.String fields) {
+            return (ListRevisions) super.setFields(fields);
+          }
+
+          @Override
+          public ListRevisions setKey(java.lang.String key) {
+            return (ListRevisions) super.setKey(key);
+          }
+
+          @Override
+          public ListRevisions setOauthToken(java.lang.String oauthToken) {
+            return (ListRevisions) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public ListRevisions setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (ListRevisions) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public ListRevisions setQuotaUser(java.lang.String quotaUser) {
+            return (ListRevisions) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public ListRevisions setUploadType(java.lang.String uploadType) {
+            return (ListRevisions) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public ListRevisions setUploadProtocol(java.lang.String uploadProtocol) {
+            return (ListRevisions) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The detector whose revisions to list. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Required. The detector whose revisions to list. Format:
+         `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Required. The detector whose revisions to list. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public ListRevisions setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          /**
+           * Optional. The maximum number of revisions to return. The maximum value is 100; values
+           * above 100 will be coerced to 100. If unspecified, at most 10 revisions will be
+           * returned.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. The maximum number of revisions to return. The maximum value is 100; values above 100
+         will be coerced to 100. If unspecified, at most 10 revisions will be returned.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /**
+           * Optional. The maximum number of revisions to return. The maximum value is 100; values
+           * above 100 will be coerced to 100. If unspecified, at most 10 revisions will be
+           * returned.
+           */
+          public ListRevisions setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListDetectorRevisions` call. Provide
+           * this to retrieve the subsequent page. When paginating, `name` must match the call that
+           * provided the page token.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. A page token, received from a previous `ListDetectorRevisions` call. Provide this to
+         retrieve the subsequent page. When paginating, `name` must match the call that provided the page
+         token.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /**
+           * Optional. A page token, received from a previous `ListDetectorRevisions` call. Provide
+           * this to retrieve the subsequent page. When paginating, `name` must match the call that
+           * provided the page token.
+           */
+          public ListRevisions setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          @Override
+          public ListRevisions set(String parameterName, Object value) {
+            return (ListRevisions) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Updates an existing detector. A mask covering `custom_detector_config` replaces the whole config;
+         * `state` cannot be changed here, use EnableDetector or DisableDetector.
+         *
+         * Create a request for the method "detectors.patch".
+         *
+         * This request holds the parameters needed by the aiplatform server.  After setting any optional
+         * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+         *
+         * @param name Identifier. The resource name of the detector. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+         * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector}
+         * @return the request
+         */
+        public Patch patch(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector content) throws java.io.IOException {
+          Patch result = new Patch(name, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Patch extends AiplatformRequest<com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector> {
+
+          private static final String REST_PATH = "v1/{+name}";
+
+          private final java.util.regex.Pattern NAME_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+
+          /**
+           * Updates an existing detector. A mask covering `custom_detector_config` replaces the whole
+           * config; `state` cannot be changed here, use EnableDetector or DisableDetector.
+           *
+           * Create a request for the method "detectors.patch".
+           *
+           * This request holds the parameters needed by the the aiplatform server.  After setting any
+           * optional parameters, call the {@link Patch#execute()} method to invoke the remote operation.
+           * <p> {@link
+           * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param name Identifier. The resource name of the detector. Format:
+         *        `projects/{project}/locations/{location}/detectors/{detector}`
+           * @param content the {@link com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector}
+           * @since 1.13
+           */
+          protected Patch(java.lang.String name, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector content) {
+            super(Aiplatform.this, "PATCH", REST_PATH, content, com.google.api.services.aiplatform.v1.model.GoogleCloudAiplatformV1Detector.class);
+            this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+          }
+
+          @Override
+          public Patch set$Xgafv(java.lang.String $Xgafv) {
+            return (Patch) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Patch setAccessToken(java.lang.String accessToken) {
+            return (Patch) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Patch setAlt(java.lang.String alt) {
+            return (Patch) super.setAlt(alt);
+          }
+
+          @Override
+          public Patch setCallback(java.lang.String callback) {
+            return (Patch) super.setCallback(callback);
+          }
+
+          @Override
+          public Patch setFields(java.lang.String fields) {
+            return (Patch) super.setFields(fields);
+          }
+
+          @Override
+          public Patch setKey(java.lang.String key) {
+            return (Patch) super.setKey(key);
+          }
+
+          @Override
+          public Patch setOauthToken(java.lang.String oauthToken) {
+            return (Patch) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Patch setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Patch) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Patch setQuotaUser(java.lang.String quotaUser) {
+            return (Patch) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Patch setUploadType(java.lang.String uploadType) {
+            return (Patch) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Patch setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Patch) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Identifier. The resource name of the detector. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String name;
+
+          /** Identifier. The resource name of the detector. Format:
+         `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public java.lang.String getName() {
+            return name;
+          }
+
+          /**
+           * Identifier. The resource name of the detector. Format:
+           * `projects/{project}/locations/{location}/detectors/{detector}`
+           */
+          public Patch setName(java.lang.String name) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                  "Parameter name must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/detectors/[^/]+$");
+            }
+            this.name = name;
+            return this;
+          }
+
+          /**
+           * Optional. The list of fields to update. Supported paths are `display_name`,
+           * `description` and `custom_detector_config`. `name` and `state` are ignored if named;
+           * any other path is rejected with INVALID_ARGUMENT.
+           */
+          @com.google.api.client.util.Key
+          private String updateMask;
+
+          /** Optional. The list of fields to update. Supported paths are `display_name`, `description` and
+         `custom_detector_config`. `name` and `state` are ignored if named; any other path is rejected with
+         INVALID_ARGUMENT.
+           */
+          public String getUpdateMask() {
+            return updateMask;
+          }
+
+          /**
+           * Optional. The list of fields to update. Supported paths are `display_name`,
+           * `description` and `custom_detector_config`. `name` and `state` are ignored if named;
+           * any other path is rejected with INVALID_ARGUMENT.
+           */
+          public Patch setUpdateMask(String updateMask) {
+            this.updateMask = updateMask;
+            return this;
+          }
+
+          @Override
+          public Patch set(String parameterName, Object value) {
+            return (Patch) super.set(parameterName, value);
+          }
+        }
+
+      }
+      /**
        * An accessor for creating requests from the Endpoints collection.
        *
        * <p>The typical use is:</p>
@@ -147587,7 +148941,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * Optional. Optional. If true, the policy is saved without running the conflict check,
            * even if it conflicts with other policies on its agent. `policy_analysis.state` is then
            * SKIPPED, because the check didn't run. If false, the check runs when it's enabled for
-           * the project, and a conflict fails the operation. Set it after an operation failed with
+           * the project, and a conflict fails the operation. The check compares only policies that
+           * set `natural_language_constraint`. Set it after an operation failed with
            * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           @com.google.api.client.util.Key
@@ -147596,7 +148951,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
           /** Optional. Optional. If true, the policy is saved without running the conflict check, even if it
          conflicts with other policies on its agent. `policy_analysis.state` is then SKIPPED, because the
          check didn't run. If false, the check runs when it's enabled for the project, and a conflict fails
-         the operation. Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+         the operation. The check compares only policies that set `natural_language_constraint`. Set it
+         after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           public java.lang.Boolean getIgnoreConflicts() {
             return ignoreConflicts;
@@ -147606,7 +148962,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * Optional. Optional. If true, the policy is saved without running the conflict check,
            * even if it conflicts with other policies on its agent. `policy_analysis.state` is then
            * SKIPPED, because the check didn't run. If false, the check runs when it's enabled for
-           * the project, and a conflict fails the operation. Set it after an operation failed with
+           * the project, and a conflict fails the operation. The check compares only policies that
+           * set `natural_language_constraint`. Set it after an operation failed with
            * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           public Create setIgnoreConflicts(java.lang.Boolean ignoreConflicts) {
@@ -147640,6 +148997,43 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            */
           public Create setSemanticGovernancePolicyId(java.lang.String semanticGovernancePolicyId) {
             this.semanticGovernancePolicyId = semanticGovernancePolicyId;
+            return this;
+          }
+
+          /**
+           * Optional. If true, validate the request as creating the policy would, and fail as
+           * creating it would fail, but don't create it. The project's policy quota isn't checked,
+           * so a create that passes validation can still fail with `RESOURCE_EXHAUSTED`. The
+           * conflict check doesn't run, so a request that passes validation can still fail with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success, returns a done operation whose
+           * response is the policy that would have been created. The operation is not stored, so
+           * getting it by name returns `NOT_FOUND`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean validateOnly;
+
+          /** Optional. If true, validate the request as creating the policy would, and fail as creating it would
+         fail, but don't create it. The project's policy quota isn't checked, so a create that passes
+         validation can still fail with `RESOURCE_EXHAUSTED`. The conflict check doesn't run, so a request
+         that passes validation can still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success,
+         returns a done operation whose response is the policy that would have been created. The operation
+         is not stored, so getting it by name returns `NOT_FOUND`.
+           */
+          public java.lang.Boolean getValidateOnly() {
+            return validateOnly;
+          }
+
+          /**
+           * Optional. If true, validate the request as creating the policy would, and fail as
+           * creating it would fail, but don't create it. The project's policy quota isn't checked,
+           * so a create that passes validation can still fail with `RESOURCE_EXHAUSTED`. The
+           * conflict check doesn't run, so a request that passes validation can still fail with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success, returns a done operation whose
+           * response is the policy that would have been created. The operation is not stored, so
+           * getting it by name returns `NOT_FOUND`.
+           */
+          public Create setValidateOnly(java.lang.Boolean validateOnly) {
+            this.validateOnly = validateOnly;
             return this;
           }
 
@@ -148275,8 +149669,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * even if the result conflicts with other policies on its agent. `policy_analysis.state`
            * is then SKIPPED, because the check didn't run. If false, the check runs when it's
            * enabled for the project and the update changes `natural_language_constraint`,
-           * `mcp_tools` or `agent`, and a conflict fails the operation. Set it after an operation
-           * failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           * `mcp_tools` or `agent`, and a conflict fails the operation. The check compares only
+           * policies that set `natural_language_constraint`. Set it after an operation failed with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           @com.google.api.client.util.Key
           private java.lang.Boolean ignoreConflicts;
@@ -148285,7 +149680,8 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
          result conflicts with other policies on its agent. `policy_analysis.state` is then SKIPPED, because
          the check didn't run. If false, the check runs when it's enabled for the project and the update
          changes `natural_language_constraint`, `mcp_tools` or `agent`, and a conflict fails the operation.
-         Set it after an operation failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+         The check compares only policies that set `natural_language_constraint`. Set it after an operation
+         failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           public java.lang.Boolean getIgnoreConflicts() {
             return ignoreConflicts;
@@ -148296,8 +149692,9 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            * even if the result conflicts with other policies on its agent. `policy_analysis.state`
            * is then SKIPPED, because the check didn't run. If false, the check runs when it's
            * enabled for the project and the update changes `natural_language_constraint`,
-           * `mcp_tools` or `agent`, and a conflict fails the operation. Set it after an operation
-           * failed with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           * `mcp_tools` or `agent`, and a conflict fails the operation. The check compares only
+           * policies that set `natural_language_constraint`. Set it after an operation failed with
+           * SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
            */
           public Patch setIgnoreConflicts(java.lang.Boolean ignoreConflicts) {
             this.ignoreConflicts = ignoreConflicts;
@@ -148335,6 +149732,40 @@ public class Aiplatform extends com.google.api.client.googleapis.services.json.A
            */
           public Patch setUpdateMask(String updateMask) {
             this.updateMask = updateMask;
+            return this;
+          }
+
+          /**
+           * Optional. If true, validate the request as the update would, and fail as the update
+           * would fail, but don't update the policy. The conflict check doesn't run, so a request
+           * that passes validation can still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           * On success, returns a done operation whose response is the policy as it would be after
+           * the update, with the policy's current etag. The operation is not stored, so getting it
+           * by name returns `NOT_FOUND`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Boolean validateOnly;
+
+          /** Optional. If true, validate the request as the update would, and fail as the update would fail, but
+         don't update the policy. The conflict check doesn't run, so a request that passes validation can
+         still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND. On success, returns a done operation
+         whose response is the policy as it would be after the update, with the policy's current etag. The
+         operation is not stored, so getting it by name returns `NOT_FOUND`.
+           */
+          public java.lang.Boolean getValidateOnly() {
+            return validateOnly;
+          }
+
+          /**
+           * Optional. If true, validate the request as the update would, and fail as the update
+           * would fail, but don't update the policy. The conflict check doesn't run, so a request
+           * that passes validation can still fail with SEMANTIC_GOVERNANCE_POLICY_CONFLICTS_FOUND.
+           * On success, returns a done operation whose response is the policy as it would be after
+           * the update, with the policy's current etag. The operation is not stored, so getting it
+           * by name returns `NOT_FOUND`.
+           */
+          public Patch setValidateOnly(java.lang.Boolean validateOnly) {
+            this.validateOnly = validateOnly;
             return this;
           }
 

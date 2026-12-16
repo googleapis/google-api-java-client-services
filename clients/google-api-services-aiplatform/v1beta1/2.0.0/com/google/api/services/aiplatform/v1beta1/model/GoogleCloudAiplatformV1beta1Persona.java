@@ -58,6 +58,15 @@ public final class GoogleCloudAiplatformV1beta1Persona extends com.google.api.cl
   private java.lang.String role;
 
   /**
+   * Optional. The ID of the prebuilt voice the agent speaks with, as listed by the voices service,
+   * for example "Puck" or "en-us-fola". Empty means the default voice. At most 64 characters, and
+   * only letters, digits and hyphens.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String voiceName;
+
+  /**
    * Optional. The URL of the agent's avatar.
    * @return value or {@code null} for none
    */
@@ -122,6 +131,27 @@ public final class GoogleCloudAiplatformV1beta1Persona extends com.google.api.cl
    */
   public GoogleCloudAiplatformV1beta1Persona setRole(java.lang.String role) {
     this.role = role;
+    return this;
+  }
+
+  /**
+   * Optional. The ID of the prebuilt voice the agent speaks with, as listed by the voices service,
+   * for example "Puck" or "en-us-fola". Empty means the default voice. At most 64 characters, and
+   * only letters, digits and hyphens.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getVoiceName() {
+    return voiceName;
+  }
+
+  /**
+   * Optional. The ID of the prebuilt voice the agent speaks with, as listed by the voices service,
+   * for example "Puck" or "en-us-fola". Empty means the default voice. At most 64 characters, and
+   * only letters, digits and hyphens.
+   * @param voiceName voiceName or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1Persona setVoiceName(java.lang.String voiceName) {
+    this.voiceName = voiceName;
     return this;
   }
 

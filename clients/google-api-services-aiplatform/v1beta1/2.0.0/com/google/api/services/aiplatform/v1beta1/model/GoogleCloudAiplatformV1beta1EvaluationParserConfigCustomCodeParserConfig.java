@@ -33,8 +33,10 @@ public final class GoogleCloudAiplatformV1beta1EvaluationParserConfigCustomCodeP
    * Optional. The region to use for code execution. If set, the Code Execution Sandbox will be
    * invoked in the specified region regardless of the request's originating region. Must be a
    * region where the Code Execution Sandbox is available. For the current list of [supported
-   * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). If
-   * unset, the request's originating region is used.
+   * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). An
+   * unsupported region fails with INVALID_ARGUMENT. If unset, the request's originating region is
+   * used. Requests to the global location run in us-central1, and requests from other regions where
+   * the sandbox is unavailable fail with FAILED_PRECONDITION.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -61,8 +63,10 @@ public final class GoogleCloudAiplatformV1beta1EvaluationParserConfigCustomCodeP
    * Optional. The region to use for code execution. If set, the Code Execution Sandbox will be
    * invoked in the specified region regardless of the request's originating region. Must be a
    * region where the Code Execution Sandbox is available. For the current list of [supported
-   * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). If
-   * unset, the request's originating region is used.
+   * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). An
+   * unsupported region fails with INVALID_ARGUMENT. If unset, the request's originating region is
+   * used. Requests to the global location run in us-central1, and requests from other regions where
+   * the sandbox is unavailable fail with FAILED_PRECONDITION.
    * @return value or {@code null} for none
    */
   public java.lang.String getCodeExecutionRegion() {
@@ -73,8 +77,10 @@ public final class GoogleCloudAiplatformV1beta1EvaluationParserConfigCustomCodeP
    * Optional. The region to use for code execution. If set, the Code Execution Sandbox will be
    * invoked in the specified region regardless of the request's originating region. Must be a
    * region where the Code Execution Sandbox is available. For the current list of [supported
-   * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). If
-   * unset, the request's originating region is used.
+   * regions](https://cloud.google.com/vertex-ai/generative-ai/docs/agent-engine/locations). An
+   * unsupported region fails with INVALID_ARGUMENT. If unset, the request's originating region is
+   * used. Requests to the global location run in us-central1, and requests from other regions where
+   * the sandbox is unavailable fail with FAILED_PRECONDITION.
    * @param codeExecutionRegion codeExecutionRegion or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1EvaluationParserConfigCustomCodeParserConfig setCodeExecutionRegion(java.lang.String codeExecutionRegion) {

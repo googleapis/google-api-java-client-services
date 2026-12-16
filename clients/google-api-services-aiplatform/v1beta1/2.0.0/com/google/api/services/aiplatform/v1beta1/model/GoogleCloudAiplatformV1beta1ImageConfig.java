@@ -32,12 +32,20 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GoogleCloudAiplatformV1beta1ImageConfig extends com.google.api.client.json.GenericJson {
 
   /**
-   * Optional. The desired aspect ratio for the generated images. The following aspect ratios are
-   * supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
+   * Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on
+   * the model and include: "1:1" "1:4", "4:1" "1:8", "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4"
+   * "9:16", "16:9" "21:9" Cannot be specified when `image_size` is set to custom pixel dimensions.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String aspectRatio;
+
+  /**
+   * Optional. Background transparency mode for generated images.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String background;
 
   /**
    * Optional. The image output format for generated images.
@@ -47,8 +55,10 @@ public final class GoogleCloudAiplatformV1beta1ImageConfig extends com.google.ap
   private GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions imageOutputOptions;
 
   /**
-   * Optional. Specifies the size of generated images. Supported values are `1K`, `2K`, `4K`. If not
-   * specified, the model will use default value `1K`.
+   * Optional. Specifies the size of generated images. Supported values depend on the model and
+   * include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel dimensions in `x` format (for example,
+   * `1024x1024`). Custom pixel dimensions cannot be combined with `aspect_ratio`. If not specified,
+   * the model uses its default size.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -72,8 +82,17 @@ public final class GoogleCloudAiplatformV1beta1ImageConfig extends com.google.ap
   private java.lang.String prominentPeople;
 
   /**
-   * Optional. The desired aspect ratio for the generated images. The following aspect ratios are
-   * supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
+   * Optional. Optional image task. If not set, the model decides what to do from the prompt and
+   * input images.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String task;
+
+  /**
+   * Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on
+   * the model and include: "1:1" "1:4", "4:1" "1:8", "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4"
+   * "9:16", "16:9" "21:9" Cannot be specified when `image_size` is set to custom pixel dimensions.
    * @return value or {@code null} for none
    */
   public java.lang.String getAspectRatio() {
@@ -81,12 +100,30 @@ public final class GoogleCloudAiplatformV1beta1ImageConfig extends com.google.ap
   }
 
   /**
-   * Optional. The desired aspect ratio for the generated images. The following aspect ratios are
-   * supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
+   * Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on
+   * the model and include: "1:1" "1:4", "4:1" "1:8", "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4"
+   * "9:16", "16:9" "21:9" Cannot be specified when `image_size` is set to custom pixel dimensions.
    * @param aspectRatio aspectRatio or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ImageConfig setAspectRatio(java.lang.String aspectRatio) {
     this.aspectRatio = aspectRatio;
+    return this;
+  }
+
+  /**
+   * Optional. Background transparency mode for generated images.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getBackground() {
+    return background;
+  }
+
+  /**
+   * Optional. Background transparency mode for generated images.
+   * @param background background or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1ImageConfig setBackground(java.lang.String background) {
+    this.background = background;
     return this;
   }
 
@@ -108,8 +145,10 @@ public final class GoogleCloudAiplatformV1beta1ImageConfig extends com.google.ap
   }
 
   /**
-   * Optional. Specifies the size of generated images. Supported values are `1K`, `2K`, `4K`. If not
-   * specified, the model will use default value `1K`.
+   * Optional. Specifies the size of generated images. Supported values depend on the model and
+   * include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel dimensions in `x` format (for example,
+   * `1024x1024`). Custom pixel dimensions cannot be combined with `aspect_ratio`. If not specified,
+   * the model uses its default size.
    * @return value or {@code null} for none
    */
   public java.lang.String getImageSize() {
@@ -117,8 +156,10 @@ public final class GoogleCloudAiplatformV1beta1ImageConfig extends com.google.ap
   }
 
   /**
-   * Optional. Specifies the size of generated images. Supported values are `1K`, `2K`, `4K`. If not
-   * specified, the model will use default value `1K`.
+   * Optional. Specifies the size of generated images. Supported values depend on the model and
+   * include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel dimensions in `x` format (for example,
+   * `1024x1024`). Custom pixel dimensions cannot be combined with `aspect_ratio`. If not specified,
+   * the model uses its default size.
    * @param imageSize imageSize or {@code null} for none
    */
   public GoogleCloudAiplatformV1beta1ImageConfig setImageSize(java.lang.String imageSize) {
@@ -163,6 +204,25 @@ public final class GoogleCloudAiplatformV1beta1ImageConfig extends com.google.ap
    */
   public GoogleCloudAiplatformV1beta1ImageConfig setProminentPeople(java.lang.String prominentPeople) {
     this.prominentPeople = prominentPeople;
+    return this;
+  }
+
+  /**
+   * Optional. Optional image task. If not set, the model decides what to do from the prompt and
+   * input images.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getTask() {
+    return task;
+  }
+
+  /**
+   * Optional. Optional image task. If not set, the model decides what to do from the prompt and
+   * input images.
+   * @param task task or {@code null} for none
+   */
+  public GoogleCloudAiplatformV1beta1ImageConfig setTask(java.lang.String task) {
+    this.task = task;
     return this;
   }
 

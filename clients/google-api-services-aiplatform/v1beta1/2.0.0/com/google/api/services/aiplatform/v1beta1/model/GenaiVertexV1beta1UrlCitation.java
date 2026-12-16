@@ -30,6 +30,13 @@ package com.google.api.services.aiplatform.v1beta1.model;
 public final class GenaiVertexV1beta1UrlCitation extends com.google.api.client.json.GenericJson {
 
   /**
+   * The URL of the image from the source used for grounding.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String imageUrl;
+
+  /**
    * The title of the URL.
    * The value may be {@code null}.
    */
@@ -42,6 +49,23 @@ public final class GenaiVertexV1beta1UrlCitation extends com.google.api.client.j
    */
   @com.google.api.client.util.Key
   private java.lang.String url;
+
+  /**
+   * The URL of the image from the source used for grounding.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getImageUrl() {
+    return imageUrl;
+  }
+
+  /**
+   * The URL of the image from the source used for grounding.
+   * @param imageUrl imageUrl or {@code null} for none
+   */
+  public GenaiVertexV1beta1UrlCitation setImageUrl(java.lang.String imageUrl) {
+    this.imageUrl = imageUrl;
+    return this;
+  }
 
   /**
    * The title of the URL.

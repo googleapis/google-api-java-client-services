@@ -76,9 +76,9 @@ public final class IpConfiguration extends com.google.api.client.json.GenericJso
   private java.lang.Boolean ipv4Enabled;
 
   /**
-   * The resource link for the VPC network from which the Cloud SQL instance is accessible for
-   * private IP. For example, `/projects/myProject/global/networks/default`. This setting can be
-   * updated, but it cannot be removed after it is set.
+   * The resource name for the VPC network that your Cloud SQL instance uses for private IP
+   * connectivity. For example: `projects/myProject/global/networks/default`. After you set this
+   * field, you can update it, but you can't remove it.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -243,9 +243,9 @@ public final class IpConfiguration extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The resource link for the VPC network from which the Cloud SQL instance is accessible for
-   * private IP. For example, `/projects/myProject/global/networks/default`. This setting can be
-   * updated, but it cannot be removed after it is set.
+   * The resource name for the VPC network that your Cloud SQL instance uses for private IP
+   * connectivity. For example: `projects/myProject/global/networks/default`. After you set this
+   * field, you can update it, but you can't remove it.
    * @return value or {@code null} for none
    */
   public java.lang.String getPrivateNetwork() {
@@ -253,9 +253,9 @@ public final class IpConfiguration extends com.google.api.client.json.GenericJso
   }
 
   /**
-   * The resource link for the VPC network from which the Cloud SQL instance is accessible for
-   * private IP. For example, `/projects/myProject/global/networks/default`. This setting can be
-   * updated, but it cannot be removed after it is set.
+   * The resource name for the VPC network that your Cloud SQL instance uses for private IP
+   * connectivity. For example: `projects/myProject/global/networks/default`. After you set this
+   * field, you can update it, but you can't remove it.
    * @param privateNetwork privateNetwork or {@code null} for none
    */
   public IpConfiguration setPrivateNetwork(java.lang.String privateNetwork) {

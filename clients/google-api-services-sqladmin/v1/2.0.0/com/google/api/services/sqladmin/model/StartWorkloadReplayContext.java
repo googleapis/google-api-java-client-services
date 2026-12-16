@@ -42,6 +42,14 @@ public final class StartWorkloadReplayContext extends com.google.api.client.json
   private java.lang.String replayInstance;
 
   /**
+   * Output only. The name of the source Cloud SQL instance where the workload was captured,
+   * excluding the project ID (for example, `my-source-instance`).
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String sourceInstance;
+
+  /**
    * Output only. The ID of the workload to start executing on the replay instance. Each workload
    * capture generates a unique ID in the format `workload-` (for example, `workload-1786046400`).
    * Use this ID to start executing the recorded SQL queries.
@@ -70,6 +78,25 @@ public final class StartWorkloadReplayContext extends com.google.api.client.json
    */
   public StartWorkloadReplayContext setReplayInstance(java.lang.String replayInstance) {
     this.replayInstance = replayInstance;
+    return this;
+  }
+
+  /**
+   * Output only. The name of the source Cloud SQL instance where the workload was captured,
+   * excluding the project ID (for example, `my-source-instance`).
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getSourceInstance() {
+    return sourceInstance;
+  }
+
+  /**
+   * Output only. The name of the source Cloud SQL instance where the workload was captured,
+   * excluding the project ID (for example, `my-source-instance`).
+   * @param sourceInstance sourceInstance or {@code null} for none
+   */
+  public StartWorkloadReplayContext setSourceInstance(java.lang.String sourceInstance) {
+    this.sourceInstance = sourceInstance;
     return this;
   }
 

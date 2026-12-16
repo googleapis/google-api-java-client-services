@@ -39,6 +39,15 @@ public final class PrebuiltToolProductSearchConfig extends com.google.api.client
   private java.lang.Boolean enableDynamicResultLimits;
 
   /**
+   * Optional. If true, on a product page, `SAME_CATEGORY_ALTERNATIVES` and `COMPLEMENTARY` searches
+   * (without an explicit gender filter or keyword) drop items whose `gender` is a different
+   * specific gender than the viewed product's.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean enablePdpGenderFilter;
+
+  /**
    * Optional. Whether to instruct the model in the tool and field descriptions to send at most one
    * product category per search input.
    * The value may be {@code null}.
@@ -68,6 +77,15 @@ public final class PrebuiltToolProductSearchConfig extends com.google.api.client
    */
   @com.google.api.client.util.Key
   private java.lang.String noResultsFormatInstruction;
+
+  /**
+   * Optional. If set, on a product page, results for same-category alternatives searches (`purpose:
+   * SAME_CATEGORY_ALTERNATIVES`) keep only in-stock items priced within the band before they reach
+   * the LLM. Skipped when `user_price_limit` is set.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private PrebuiltToolProductSearchConfigPdpPriceBandFilter pdpPriceBandFilter;
 
   /**
    * Optional. Instructions for formatting the output when this tool returns products.
@@ -100,6 +118,27 @@ public final class PrebuiltToolProductSearchConfig extends com.google.api.client
    */
   public PrebuiltToolProductSearchConfig setEnableDynamicResultLimits(java.lang.Boolean enableDynamicResultLimits) {
     this.enableDynamicResultLimits = enableDynamicResultLimits;
+    return this;
+  }
+
+  /**
+   * Optional. If true, on a product page, `SAME_CATEGORY_ALTERNATIVES` and `COMPLEMENTARY` searches
+   * (without an explicit gender filter or keyword) drop items whose `gender` is a different
+   * specific gender than the viewed product's.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getEnablePdpGenderFilter() {
+    return enablePdpGenderFilter;
+  }
+
+  /**
+   * Optional. If true, on a product page, `SAME_CATEGORY_ALTERNATIVES` and `COMPLEMENTARY` searches
+   * (without an explicit gender filter or keyword) drop items whose `gender` is a different
+   * specific gender than the viewed product's.
+   * @param enablePdpGenderFilter enablePdpGenderFilter or {@code null} for none
+   */
+  public PrebuiltToolProductSearchConfig setEnablePdpGenderFilter(java.lang.Boolean enablePdpGenderFilter) {
+    this.enablePdpGenderFilter = enablePdpGenderFilter;
     return this;
   }
 
@@ -174,6 +213,27 @@ public final class PrebuiltToolProductSearchConfig extends com.google.api.client
    */
   public PrebuiltToolProductSearchConfig setNoResultsFormatInstruction(java.lang.String noResultsFormatInstruction) {
     this.noResultsFormatInstruction = noResultsFormatInstruction;
+    return this;
+  }
+
+  /**
+   * Optional. If set, on a product page, results for same-category alternatives searches (`purpose:
+   * SAME_CATEGORY_ALTERNATIVES`) keep only in-stock items priced within the band before they reach
+   * the LLM. Skipped when `user_price_limit` is set.
+   * @return value or {@code null} for none
+   */
+  public PrebuiltToolProductSearchConfigPdpPriceBandFilter getPdpPriceBandFilter() {
+    return pdpPriceBandFilter;
+  }
+
+  /**
+   * Optional. If set, on a product page, results for same-category alternatives searches (`purpose:
+   * SAME_CATEGORY_ALTERNATIVES`) keep only in-stock items priced within the band before they reach
+   * the LLM. Skipped when `user_price_limit` is set.
+   * @param pdpPriceBandFilter pdpPriceBandFilter or {@code null} for none
+   */
+  public PrebuiltToolProductSearchConfig setPdpPriceBandFilter(PrebuiltToolProductSearchConfigPdpPriceBandFilter pdpPriceBandFilter) {
+    this.pdpPriceBandFilter = pdpPriceBandFilter;
     return this;
   }
 

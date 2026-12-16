@@ -31,6 +31,14 @@ package com.google.api.services.ces.v1beta.model;
 public final class SecuritySettings extends com.google.api.client.json.GenericJson {
 
   /**
+   * Output only. Controls whether [Arc](https://docs.cloud.google.com/gemini-enterprise-cx/cx-
+   * agent-studio/arc) is enabled in this project and location. Arc is enabled by default.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private ArcPolicy arcPolicy;
+
+  /**
    * Output only. Create time of the security settings.
    * The value may be {@code null}.
    */
@@ -72,6 +80,25 @@ public final class SecuritySettings extends com.google.api.client.json.GenericJs
    */
   @com.google.api.client.util.Key
   private String updateTime;
+
+  /**
+   * Output only. Controls whether [Arc](https://docs.cloud.google.com/gemini-enterprise-cx/cx-
+   * agent-studio/arc) is enabled in this project and location. Arc is enabled by default.
+   * @return value or {@code null} for none
+   */
+  public ArcPolicy getArcPolicy() {
+    return arcPolicy;
+  }
+
+  /**
+   * Output only. Controls whether [Arc](https://docs.cloud.google.com/gemini-enterprise-cx/cx-
+   * agent-studio/arc) is enabled in this project and location. Arc is enabled by default.
+   * @param arcPolicy arcPolicy or {@code null} for none
+   */
+  public SecuritySettings setArcPolicy(ArcPolicy arcPolicy) {
+    this.arcPolicy = arcPolicy;
+    return this;
+  }
 
   /**
    * Output only. Create time of the security settings.

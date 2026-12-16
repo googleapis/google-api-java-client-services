@@ -38,6 +38,14 @@ public final class EvaluationGoldenTurn extends com.google.api.client.json.Gener
   private java.lang.String hallucinationMetricBehaviorOverride;
 
   /**
+   * Optional. The redaction expectations of this turn. Used only when
+   * EvaluationConfig.enable_redaction_evaluation is set for the run.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private EvaluationRedactionExpectation redactionExpectation;
+
+  /**
    * Optional. The root span of the golden turn for processing and maintaining audio information.
    * The uri for the audio must contain audio saved in 16Khz sample rate.
    * The value may be {@code null}.
@@ -73,6 +81,25 @@ public final class EvaluationGoldenTurn extends com.google.api.client.json.Gener
    */
   public EvaluationGoldenTurn setHallucinationMetricBehaviorOverride(java.lang.String hallucinationMetricBehaviorOverride) {
     this.hallucinationMetricBehaviorOverride = hallucinationMetricBehaviorOverride;
+    return this;
+  }
+
+  /**
+   * Optional. The redaction expectations of this turn. Used only when
+   * EvaluationConfig.enable_redaction_evaluation is set for the run.
+   * @return value or {@code null} for none
+   */
+  public EvaluationRedactionExpectation getRedactionExpectation() {
+    return redactionExpectation;
+  }
+
+  /**
+   * Optional. The redaction expectations of this turn. Used only when
+   * EvaluationConfig.enable_redaction_evaluation is set for the run.
+   * @param redactionExpectation redactionExpectation or {@code null} for none
+   */
+  public EvaluationGoldenTurn setRedactionExpectation(EvaluationRedactionExpectation redactionExpectation) {
+    this.redactionExpectation = redactionExpectation;
     return this;
   }
 

@@ -4078,6 +4078,148 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
             return (TestPersonaVoice) super.set(parameterName, value);
           }
         }
+        /**
+         * Tests how the app's redaction settings redact the given conversation turns. Uses the same
+         * redaction step as live sessions, but nothing is stored or logged.
+         *
+         * Create a request for the method "apps.testRedaction".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link TestRedaction#execute()} method to invoke the remote operation.
+         *
+         * @param app Required. The resource name of the app whose redaction settings are applied. Format:
+         *        `projects/{project}/locations/{location}/apps/{app}`
+         * @param content the {@link com.google.api.services.ces.v1beta.model.TestRedactionRequest}
+         * @return the request
+         */
+        public TestRedaction testRedaction(java.lang.String app, com.google.api.services.ces.v1beta.model.TestRedactionRequest content) throws java.io.IOException {
+          TestRedaction result = new TestRedaction(app, content);
+          initialize(result);
+          return result;
+        }
+
+        public class TestRedaction extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.TestRedactionResponse> {
+
+          private static final String REST_PATH = "v1beta/{+app}:testRedaction";
+
+          private final java.util.regex.Pattern APP_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+
+          /**
+           * Tests how the app's redaction settings redact the given conversation turns. Uses the same
+           * redaction step as live sessions, but nothing is stored or logged.
+           *
+           * Create a request for the method "apps.testRedaction".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link TestRedaction#execute()} method to invoke the remote operation. <p>
+           * {@link TestRedaction#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientR
+           * equest)} must be called to initialize this instance immediately after invoking the constructor.
+           * </p>
+           *
+           * @param app Required. The resource name of the app whose redaction settings are applied. Format:
+         *        `projects/{project}/locations/{location}/apps/{app}`
+           * @param content the {@link com.google.api.services.ces.v1beta.model.TestRedactionRequest}
+           * @since 1.13
+           */
+          protected TestRedaction(java.lang.String app, com.google.api.services.ces.v1beta.model.TestRedactionRequest content) {
+            super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.TestRedactionResponse.class);
+            this.app = com.google.api.client.util.Preconditions.checkNotNull(app, "Required parameter app must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(APP_PATTERN.matcher(app).matches(),
+                  "Parameter app must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+          }
+
+          @Override
+          public TestRedaction set$Xgafv(java.lang.String $Xgafv) {
+            return (TestRedaction) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public TestRedaction setAccessToken(java.lang.String accessToken) {
+            return (TestRedaction) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public TestRedaction setAlt(java.lang.String alt) {
+            return (TestRedaction) super.setAlt(alt);
+          }
+
+          @Override
+          public TestRedaction setCallback(java.lang.String callback) {
+            return (TestRedaction) super.setCallback(callback);
+          }
+
+          @Override
+          public TestRedaction setFields(java.lang.String fields) {
+            return (TestRedaction) super.setFields(fields);
+          }
+
+          @Override
+          public TestRedaction setKey(java.lang.String key) {
+            return (TestRedaction) super.setKey(key);
+          }
+
+          @Override
+          public TestRedaction setOauthToken(java.lang.String oauthToken) {
+            return (TestRedaction) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public TestRedaction setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (TestRedaction) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public TestRedaction setQuotaUser(java.lang.String quotaUser) {
+            return (TestRedaction) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public TestRedaction setUploadType(java.lang.String uploadType) {
+            return (TestRedaction) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public TestRedaction setUploadProtocol(java.lang.String uploadProtocol) {
+            return (TestRedaction) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The resource name of the app whose redaction settings are applied. Format:
+           * `projects/{project}/locations/{location}/apps/{app}`
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String app;
+
+          /** Required. The resource name of the app whose redaction settings are applied. Format:
+         `projects/{project}/locations/{location}/apps/{app}`
+           */
+          public java.lang.String getApp() {
+            return app;
+          }
+
+          /**
+           * Required. The resource name of the app whose redaction settings are applied. Format:
+           * `projects/{project}/locations/{location}/apps/{app}`
+           */
+          public TestRedaction setApp(java.lang.String app) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(APP_PATTERN.matcher(app).matches(),
+                  "Parameter app must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+/apps/[^/]+$");
+            }
+            this.app = app;
+            return this;
+          }
+
+          @Override
+          public TestRedaction set(String parameterName, Object value) {
+            return (TestRedaction) super.set(parameterName, value);
+          }
+        }
 
         /**
          * An accessor for creating requests from the Agents collection.
@@ -21276,6 +21418,900 @@ public class CustomerEngagementSuite extends com.google.api.client.googleapis.se
 
           }
         }
+      }
+      /**
+       * An accessor for creating requests from the DlpTemplates collection.
+       *
+       * <p>The typical use is:</p>
+       * <pre>
+       *   {@code CustomerEngagementSuite ces = new CustomerEngagementSuite(...);}
+       *   {@code CustomerEngagementSuite.DlpTemplates.List request = ces.dlpTemplates().list(parameters ...)}
+       * </pre>
+       *
+       * @return the resource collection
+       */
+      public DlpTemplates dlpTemplates() {
+        return new DlpTemplates();
+      }
+
+      /**
+       * The "dlpTemplates" collection of methods.
+       */
+      public class DlpTemplates {
+
+        /**
+         * Creates a Cloud DLP inspect or de-identify template from a redaction preset, a full
+         * configuration, or a copy of an existing template, using the caller's credentials.
+         *
+         * Create a request for the method "dlpTemplates.create".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link Create#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+         * @param content the {@link com.google.api.services.ces.v1beta.model.CreateDlpTemplateRequest}
+         * @return the request
+         */
+        public Create create(java.lang.String parent, com.google.api.services.ces.v1beta.model.CreateDlpTemplateRequest content) throws java.io.IOException {
+          Create result = new Create(parent, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Create extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.ListDlpTemplatesResponseDlpTemplate> {
+
+          private static final String REST_PATH = "v1beta/{+parent}/dlpTemplates";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Creates a Cloud DLP inspect or de-identify template from a redaction preset, a full
+           * configuration, or a copy of an existing template, using the caller's credentials.
+           *
+           * Create a request for the method "dlpTemplates.create".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link Create#execute()} method to invoke the remote operation. <p> {@link
+           * Create#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+           * @param content the {@link com.google.api.services.ces.v1beta.model.CreateDlpTemplateRequest}
+           * @since 1.13
+           */
+          protected Create(java.lang.String parent, com.google.api.services.ces.v1beta.model.CreateDlpTemplateRequest content) {
+            super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.ListDlpTemplatesResponseDlpTemplate.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Create set$Xgafv(java.lang.String $Xgafv) {
+            return (Create) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Create setAccessToken(java.lang.String accessToken) {
+            return (Create) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Create setAlt(java.lang.String alt) {
+            return (Create) super.setAlt(alt);
+          }
+
+          @Override
+          public Create setCallback(java.lang.String callback) {
+            return (Create) super.setCallback(callback);
+          }
+
+          @Override
+          public Create setFields(java.lang.String fields) {
+            return (Create) super.setFields(fields);
+          }
+
+          @Override
+          public Create setKey(java.lang.String key) {
+            return (Create) super.setKey(key);
+          }
+
+          @Override
+          public Create setOauthToken(java.lang.String oauthToken) {
+            return (Create) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Create setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Create) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Create setQuotaUser(java.lang.String quotaUser) {
+            return (Create) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Create setUploadType(java.lang.String uploadType) {
+            return (Create) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Create setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Create) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The location the template is used in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The location the template is used in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          public Create setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          @Override
+          public Create set(String parameterName, Object value) {
+            return (Create) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Deletes a project-local Cloud DLP template using the caller's credentials, or unlinks a cross-
+         * project or organization template previously linked via `CreateDlpTemplate`.
+         *
+         * Create a request for the method "dlpTemplates.delete".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link Delete#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+         * @param content the {@link com.google.api.services.ces.v1beta.model.DeleteDlpTemplateRequest}
+         * @return the request
+         */
+        public Delete delete(java.lang.String parent, com.google.api.services.ces.v1beta.model.DeleteDlpTemplateRequest content) throws java.io.IOException {
+          Delete result = new Delete(parent, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Delete extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.Empty> {
+
+          private static final String REST_PATH = "v1beta/{+parent}/dlpTemplates:delete";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Deletes a project-local Cloud DLP template using the caller's credentials, or unlinks a cross-
+           * project or organization template previously linked via `CreateDlpTemplate`.
+           *
+           * Create a request for the method "dlpTemplates.delete".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link Delete#execute()} method to invoke the remote operation. <p> {@link
+           * Delete#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+           * @param content the {@link com.google.api.services.ces.v1beta.model.DeleteDlpTemplateRequest}
+           * @since 1.13
+           */
+          protected Delete(java.lang.String parent, com.google.api.services.ces.v1beta.model.DeleteDlpTemplateRequest content) {
+            super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.Empty.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Delete set$Xgafv(java.lang.String $Xgafv) {
+            return (Delete) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Delete setAccessToken(java.lang.String accessToken) {
+            return (Delete) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Delete setAlt(java.lang.String alt) {
+            return (Delete) super.setAlt(alt);
+          }
+
+          @Override
+          public Delete setCallback(java.lang.String callback) {
+            return (Delete) super.setCallback(callback);
+          }
+
+          @Override
+          public Delete setFields(java.lang.String fields) {
+            return (Delete) super.setFields(fields);
+          }
+
+          @Override
+          public Delete setKey(java.lang.String key) {
+            return (Delete) super.setKey(key);
+          }
+
+          @Override
+          public Delete setOauthToken(java.lang.String oauthToken) {
+            return (Delete) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Delete setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Delete) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Delete setQuotaUser(java.lang.String quotaUser) {
+            return (Delete) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Delete setUploadType(java.lang.String uploadType) {
+            return (Delete) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Delete setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Delete) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The location the template is used in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The location the template is used in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          public Delete setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          @Override
+          public Delete set(String parameterName, Object value) {
+            return (Delete) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Gets a Cloud DLP inspect or de-identify template, including its full configuration, using the
+         * caller's credentials.
+         *
+         * Create a request for the method "dlpTemplates.getLookup".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link GetLookup#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+         * @return the request
+         */
+        public GetLookup getLookup(java.lang.String parent) throws java.io.IOException {
+          GetLookup result = new GetLookup(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class GetLookup extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.ListDlpTemplatesResponseDlpTemplate> {
+
+          private static final String REST_PATH = "v1beta/{+parent}/dlpTemplates:lookup";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Gets a Cloud DLP inspect or de-identify template, including its full configuration, using the
+           * caller's credentials.
+           *
+           * Create a request for the method "dlpTemplates.getLookup".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link GetLookup#execute()} method to invoke the remote operation. <p>
+           * {@link
+           * GetLookup#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)}
+           * must be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+           * @since 1.13
+           */
+          protected GetLookup(java.lang.String parent) {
+            super(CustomerEngagementSuite.this, "GET", REST_PATH, null, com.google.api.services.ces.v1beta.model.ListDlpTemplatesResponseDlpTemplate.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public GetLookup set$Xgafv(java.lang.String $Xgafv) {
+            return (GetLookup) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public GetLookup setAccessToken(java.lang.String accessToken) {
+            return (GetLookup) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public GetLookup setAlt(java.lang.String alt) {
+            return (GetLookup) super.setAlt(alt);
+          }
+
+          @Override
+          public GetLookup setCallback(java.lang.String callback) {
+            return (GetLookup) super.setCallback(callback);
+          }
+
+          @Override
+          public GetLookup setFields(java.lang.String fields) {
+            return (GetLookup) super.setFields(fields);
+          }
+
+          @Override
+          public GetLookup setKey(java.lang.String key) {
+            return (GetLookup) super.setKey(key);
+          }
+
+          @Override
+          public GetLookup setOauthToken(java.lang.String oauthToken) {
+            return (GetLookup) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public GetLookup setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (GetLookup) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public GetLookup setQuotaUser(java.lang.String quotaUser) {
+            return (GetLookup) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public GetLookup setUploadType(java.lang.String uploadType) {
+            return (GetLookup) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public GetLookup setUploadProtocol(java.lang.String uploadProtocol) {
+            return (GetLookup) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The location the template is used in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The location the template is used in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          public GetLookup setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Required. The Cloud DLP template resource name, in the Cloud DLP location compatible
+           * with `parent`. Format:
+           * `projects/{project}/locations/{location}/inspectTemplates/{template}`,
+           * `organizations/{organization}/locations/{location}/inspectTemplates/{template}`,
+           * `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or
+           * `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String dlpTemplate;
+
+          /** Required. The Cloud DLP template resource name, in the Cloud DLP location compatible with `parent`.
+         Format: `projects/{project}/locations/{location}/inspectTemplates/{template}`,
+         `organizations/{organization}/locations/{location}/inspectTemplates/{template}`,
+         `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or
+         `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.
+           */
+          public java.lang.String getDlpTemplate() {
+            return dlpTemplate;
+          }
+
+          /**
+           * Required. The Cloud DLP template resource name, in the Cloud DLP location compatible
+           * with `parent`. Format:
+           * `projects/{project}/locations/{location}/inspectTemplates/{template}`,
+           * `organizations/{organization}/locations/{location}/inspectTemplates/{template}`,
+           * `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or
+           * `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.
+           */
+          public GetLookup setDlpTemplate(java.lang.String dlpTemplate) {
+            this.dlpTemplate = dlpTemplate;
+            return this;
+          }
+
+          @Override
+          public GetLookup set(String parameterName, Object value) {
+            return (GetLookup) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Lists the Cloud DLP inspect and de-identify templates available for redaction in the location.
+         *
+         * Create a request for the method "dlpTemplates.list".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link List#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The location to list Cloud DLP templates for. Format:
+         *        `projects/{project}/locations/{location}`.
+         * @return the request
+         */
+        public List list(java.lang.String parent) throws java.io.IOException {
+          List result = new List(parent);
+          initialize(result);
+          return result;
+        }
+
+        public class List extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.ListDlpTemplatesResponse> {
+
+          private static final String REST_PATH = "v1beta/{+parent}/dlpTemplates";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Lists the Cloud DLP inspect and de-identify templates available for redaction in the location.
+           *
+           * Create a request for the method "dlpTemplates.list".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link List#execute()} method to invoke the remote operation. <p> {@link
+           * List#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must be
+           * called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The location to list Cloud DLP templates for. Format:
+         *        `projects/{project}/locations/{location}`.
+           * @since 1.13
+           */
+          protected List(java.lang.String parent) {
+            super(CustomerEngagementSuite.this, "GET", REST_PATH, null, com.google.api.services.ces.v1beta.model.ListDlpTemplatesResponse.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public com.google.api.client.http.HttpResponse executeUsingHead() throws java.io.IOException {
+            return super.executeUsingHead();
+          }
+
+          @Override
+          public com.google.api.client.http.HttpRequest buildHttpRequestUsingHead() throws java.io.IOException {
+            return super.buildHttpRequestUsingHead();
+          }
+
+          @Override
+          public List set$Xgafv(java.lang.String $Xgafv) {
+            return (List) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public List setAccessToken(java.lang.String accessToken) {
+            return (List) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public List setAlt(java.lang.String alt) {
+            return (List) super.setAlt(alt);
+          }
+
+          @Override
+          public List setCallback(java.lang.String callback) {
+            return (List) super.setCallback(callback);
+          }
+
+          @Override
+          public List setFields(java.lang.String fields) {
+            return (List) super.setFields(fields);
+          }
+
+          @Override
+          public List setKey(java.lang.String key) {
+            return (List) super.setKey(key);
+          }
+
+          @Override
+          public List setOauthToken(java.lang.String oauthToken) {
+            return (List) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public List setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (List) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public List setQuotaUser(java.lang.String quotaUser) {
+            return (List) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public List setUploadType(java.lang.String uploadType) {
+            return (List) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public List setUploadProtocol(java.lang.String uploadProtocol) {
+            return (List) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The location to list Cloud DLP templates for. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The location to list Cloud DLP templates for. Format:
+         `projects/{project}/locations/{location}`.
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The location to list Cloud DLP templates for. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          public List setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          /**
+           * Optional. Filter to be applied when listing the templates. See
+           * https://google.aip.dev/160 for more details. Currently supports `preset_id != ""` to
+           * return built-in regionalized CES redaction starter presets (with their full Cloud DLP
+           * `config` populated, regardless of whether templates with the same default names have
+           * already been created in Cloud DLP). Unsupported non-empty filters fail with
+           * `INVALID_ARGUMENT`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String filter;
+
+          /** Optional. Filter to be applied when listing the templates. See https://google.aip.dev/160 for more
+         details. Currently supports `preset_id != ""` to return built-in regionalized CES redaction starter
+         presets (with their full Cloud DLP `config` populated, regardless of whether templates with the
+         same default names have already been created in Cloud DLP). Unsupported non-empty filters fail with
+         `INVALID_ARGUMENT`.
+           */
+          public java.lang.String getFilter() {
+            return filter;
+          }
+
+          /**
+           * Optional. Filter to be applied when listing the templates. See
+           * https://google.aip.dev/160 for more details. Currently supports `preset_id != ""` to
+           * return built-in regionalized CES redaction starter presets (with their full Cloud DLP
+           * `config` populated, regardless of whether templates with the same default names have
+           * already been created in Cloud DLP). Unsupported non-empty filters fail with
+           * `INVALID_ARGUMENT`.
+           */
+          public List setFilter(java.lang.String filter) {
+            this.filter = filter;
+            return this;
+          }
+
+          /**
+           * Optional. Organization ID (`{organization}`) to list organization-level Cloud DLP
+           * templates under `organizations/{organization}/locations/{location}` instead of project-
+           * level templates.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String organizationId;
+
+          /** Optional. Organization ID (`{organization}`) to list organization-level Cloud DLP templates under
+         `organizations/{organization}/locations/{location}` instead of project-level templates.
+           */
+          public java.lang.String getOrganizationId() {
+            return organizationId;
+          }
+
+          /**
+           * Optional. Organization ID (`{organization}`) to list organization-level Cloud DLP
+           * templates under `organizations/{organization}/locations/{location}` instead of project-
+           * level templates.
+           */
+          public List setOrganizationId(java.lang.String organizationId) {
+            this.organizationId = organizationId;
+            return this;
+          }
+
+          /**
+           * Optional. The maximum number of templates to return. The service may return fewer than
+           * this value. If unspecified, at most 50 templates will be returned. The maximum value is
+           * 1000; values above 1000 will be coerced to 1000.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.Integer pageSize;
+
+          /** Optional. The maximum number of templates to return. The service may return fewer than this value.
+         If unspecified, at most 50 templates will be returned. The maximum value is 1000; values above 1000
+         will be coerced to 1000.
+           */
+          public java.lang.Integer getPageSize() {
+            return pageSize;
+          }
+
+          /**
+           * Optional. The maximum number of templates to return. The service may return fewer than
+           * this value. If unspecified, at most 50 templates will be returned. The maximum value is
+           * 1000; values above 1000 will be coerced to 1000.
+           */
+          public List setPageSize(java.lang.Integer pageSize) {
+            this.pageSize = pageSize;
+            return this;
+          }
+
+          /**
+           * Optional. The `next_page_token` value returned from a previous `ListDlpTemplates` call.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String pageToken;
+
+          /** Optional. The `next_page_token` value returned from a previous `ListDlpTemplates` call.
+           */
+          public java.lang.String getPageToken() {
+            return pageToken;
+          }
+
+          /**
+           * Optional. The `next_page_token` value returned from a previous `ListDlpTemplates` call.
+           */
+          public List setPageToken(java.lang.String pageToken) {
+            this.pageToken = pageToken;
+            return this;
+          }
+
+          /**
+           * Optional. Filter by Cloud DLP template type. If unspecified, both inspect and de-
+           * identify templates are returned.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String type;
+
+          /** Optional. Filter by Cloud DLP template type. If unspecified, both inspect and de-identify templates
+         are returned.
+           */
+          public java.lang.String getType() {
+            return type;
+          }
+
+          /**
+           * Optional. Filter by Cloud DLP template type. If unspecified, both inspect and de-
+           * identify templates are returned.
+           */
+          public List setType(java.lang.String type) {
+            this.type = type;
+            return this;
+          }
+
+          @Override
+          public List set(String parameterName, Object value) {
+            return (List) super.set(parameterName, value);
+          }
+        }
+        /**
+         * Updates a Cloud DLP template in place, using the caller's credentials. Only project-level
+         * templates created by CES that no app uses can be updated; otherwise use `CreateDlpTemplate` with
+         * `copy_of`.
+         *
+         * Create a request for the method "dlpTemplates.update".
+         *
+         * This request holds the parameters needed by the ces server.  After setting any optional
+         * parameters, call the {@link Update#execute()} method to invoke the remote operation.
+         *
+         * @param parent Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+         * @param content the {@link com.google.api.services.ces.v1beta.model.UpdateDlpTemplateRequest}
+         * @return the request
+         */
+        public Update update(java.lang.String parent, com.google.api.services.ces.v1beta.model.UpdateDlpTemplateRequest content) throws java.io.IOException {
+          Update result = new Update(parent, content);
+          initialize(result);
+          return result;
+        }
+
+        public class Update extends CustomerEngagementSuiteRequest<com.google.api.services.ces.v1beta.model.ListDlpTemplatesResponseDlpTemplate> {
+
+          private static final String REST_PATH = "v1beta/{+parent}/dlpTemplates:update";
+
+          private final java.util.regex.Pattern PARENT_PATTERN =
+              java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+          /**
+           * Updates a Cloud DLP template in place, using the caller's credentials. Only project-level
+           * templates created by CES that no app uses can be updated; otherwise use `CreateDlpTemplate`
+           * with `copy_of`.
+           *
+           * Create a request for the method "dlpTemplates.update".
+           *
+           * This request holds the parameters needed by the the ces server.  After setting any optional
+           * parameters, call the {@link Update#execute()} method to invoke the remote operation. <p> {@link
+           * Update#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
+           * be called to initialize this instance immediately after invoking the constructor. </p>
+           *
+           * @param parent Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+           * @param content the {@link com.google.api.services.ces.v1beta.model.UpdateDlpTemplateRequest}
+           * @since 1.13
+           */
+          protected Update(java.lang.String parent, com.google.api.services.ces.v1beta.model.UpdateDlpTemplateRequest content) {
+            super(CustomerEngagementSuite.this, "POST", REST_PATH, content, com.google.api.services.ces.v1beta.model.ListDlpTemplatesResponseDlpTemplate.class);
+            this.parent = com.google.api.client.util.Preconditions.checkNotNull(parent, "Required parameter parent must be specified.");
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+          }
+
+          @Override
+          public Update set$Xgafv(java.lang.String $Xgafv) {
+            return (Update) super.set$Xgafv($Xgafv);
+          }
+
+          @Override
+          public Update setAccessToken(java.lang.String accessToken) {
+            return (Update) super.setAccessToken(accessToken);
+          }
+
+          @Override
+          public Update setAlt(java.lang.String alt) {
+            return (Update) super.setAlt(alt);
+          }
+
+          @Override
+          public Update setCallback(java.lang.String callback) {
+            return (Update) super.setCallback(callback);
+          }
+
+          @Override
+          public Update setFields(java.lang.String fields) {
+            return (Update) super.setFields(fields);
+          }
+
+          @Override
+          public Update setKey(java.lang.String key) {
+            return (Update) super.setKey(key);
+          }
+
+          @Override
+          public Update setOauthToken(java.lang.String oauthToken) {
+            return (Update) super.setOauthToken(oauthToken);
+          }
+
+          @Override
+          public Update setPrettyPrint(java.lang.Boolean prettyPrint) {
+            return (Update) super.setPrettyPrint(prettyPrint);
+          }
+
+          @Override
+          public Update setQuotaUser(java.lang.String quotaUser) {
+            return (Update) super.setQuotaUser(quotaUser);
+          }
+
+          @Override
+          public Update setUploadType(java.lang.String uploadType) {
+            return (Update) super.setUploadType(uploadType);
+          }
+
+          @Override
+          public Update setUploadProtocol(java.lang.String uploadProtocol) {
+            return (Update) super.setUploadProtocol(uploadProtocol);
+          }
+
+          /**
+           * Required. The location the template is used in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          @com.google.api.client.util.Key
+          private java.lang.String parent;
+
+          /** Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.
+           */
+          public java.lang.String getParent() {
+            return parent;
+          }
+
+          /**
+           * Required. The location the template is used in. Format:
+           * `projects/{project}/locations/{location}`.
+           */
+          public Update setParent(java.lang.String parent) {
+            if (!getSuppressPatternChecks()) {
+              com.google.api.client.util.Preconditions.checkArgument(PARENT_PATTERN.matcher(parent).matches(),
+                  "Parameter parent must conform to the pattern " +
+                  "^projects/[^/]+/locations/[^/]+$");
+            }
+            this.parent = parent;
+            return this;
+          }
+
+          @Override
+          public Update set(String parameterName, Object value) {
+            return (Update) super.set(parameterName, value);
+          }
+        }
+
       }
       /**
        * An accessor for creating requests from the Operations collection.

@@ -45,6 +45,15 @@ public final class TriggerAction extends com.google.api.client.json.GenericJson 
   private TriggerActionRespondImmediately respondImmediately;
 
   /**
+   * Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike
+   * the other actions, on its own it doesn't stop or replace the agent's response: the flagged
+   * response is still delivered. Only supported for Agent Supervisor guardrails.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private TriggerActionSetVariables setVariables;
+
+  /**
    * Optional. Transfer the conversation to a different agent.
    * The value may be {@code null}.
    */
@@ -82,6 +91,27 @@ public final class TriggerAction extends com.google.api.client.json.GenericJson 
    */
   public TriggerAction setRespondImmediately(TriggerActionRespondImmediately respondImmediately) {
     this.respondImmediately = respondImmediately;
+    return this;
+  }
+
+  /**
+   * Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike
+   * the other actions, on its own it doesn't stop or replace the agent's response: the flagged
+   * response is still delivered. Only supported for Agent Supervisor guardrails.
+   * @return value or {@code null} for none
+   */
+  public TriggerActionSetVariables getSetVariables() {
+    return setVariables;
+  }
+
+  /**
+   * Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike
+   * the other actions, on its own it doesn't stop or replace the agent's response: the flagged
+   * response is still delivered. Only supported for Agent Supervisor guardrails.
+   * @param setVariables setVariables or {@code null} for none
+   */
+  public TriggerAction setSetVariables(TriggerActionSetVariables setVariables) {
+    this.setVariables = setVariables;
     return this;
   }
 

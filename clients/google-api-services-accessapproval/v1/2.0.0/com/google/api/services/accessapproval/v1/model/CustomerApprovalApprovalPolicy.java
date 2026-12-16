@@ -30,11 +30,86 @@ package com.google.api.services.accessapproval.v1.model;
 public final class CustomerApprovalApprovalPolicy extends com.google.api.client.json.GenericJson {
 
   /**
+   * Optional. Permission Rule tiers governing Config and Metadata access requests.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String configAndMetadataPermissionRule;
+
+  /**
+   * Optional. Controls whether Customer Data logs are governed by Metadata rules or Customer Data
+   * rules.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String customerDataLogsPermissionRule;
+
+  /**
+   * Optional. Permission Rule tiers governing Customer Data access requests.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String customerDataPermissionRule;
+
+  /**
    * Optional. Policy for approval based on the justification given.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String justificationBasedApprovalPolicy;
+
+  /**
+   * Optional. Permission Rule tiers governing Config and Metadata access requests.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getConfigAndMetadataPermissionRule() {
+    return configAndMetadataPermissionRule;
+  }
+
+  /**
+   * Optional. Permission Rule tiers governing Config and Metadata access requests.
+   * @param configAndMetadataPermissionRule configAndMetadataPermissionRule or {@code null} for none
+   */
+  public CustomerApprovalApprovalPolicy setConfigAndMetadataPermissionRule(java.lang.String configAndMetadataPermissionRule) {
+    this.configAndMetadataPermissionRule = configAndMetadataPermissionRule;
+    return this;
+  }
+
+  /**
+   * Optional. Controls whether Customer Data logs are governed by Metadata rules or Customer Data
+   * rules.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getCustomerDataLogsPermissionRule() {
+    return customerDataLogsPermissionRule;
+  }
+
+  /**
+   * Optional. Controls whether Customer Data logs are governed by Metadata rules or Customer Data
+   * rules.
+   * @param customerDataLogsPermissionRule customerDataLogsPermissionRule or {@code null} for none
+   */
+  public CustomerApprovalApprovalPolicy setCustomerDataLogsPermissionRule(java.lang.String customerDataLogsPermissionRule) {
+    this.customerDataLogsPermissionRule = customerDataLogsPermissionRule;
+    return this;
+  }
+
+  /**
+   * Optional. Permission Rule tiers governing Customer Data access requests.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getCustomerDataPermissionRule() {
+    return customerDataPermissionRule;
+  }
+
+  /**
+   * Optional. Permission Rule tiers governing Customer Data access requests.
+   * @param customerDataPermissionRule customerDataPermissionRule or {@code null} for none
+   */
+  public CustomerApprovalApprovalPolicy setCustomerDataPermissionRule(java.lang.String customerDataPermissionRule) {
+    this.customerDataPermissionRule = customerDataPermissionRule;
+    return this;
+  }
 
   /**
    * Optional. Policy for approval based on the justification given.

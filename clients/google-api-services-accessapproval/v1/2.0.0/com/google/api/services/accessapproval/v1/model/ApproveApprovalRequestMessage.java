@@ -37,6 +37,14 @@ public final class ApproveApprovalRequestMessage extends com.google.api.client.j
   private String expireTime;
 
   /**
+   * Optional. The set of data access permission rules (e.g., metadata/customer data read/write) to
+   * apply to the approval.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private DataAccessPermissionRules permissionRules;
+
+  /**
    * The expiration time of this approval.
    * @return value or {@code null} for none
    */
@@ -50,6 +58,25 @@ public final class ApproveApprovalRequestMessage extends com.google.api.client.j
    */
   public ApproveApprovalRequestMessage setExpireTime(String expireTime) {
     this.expireTime = expireTime;
+    return this;
+  }
+
+  /**
+   * Optional. The set of data access permission rules (e.g., metadata/customer data read/write) to
+   * apply to the approval.
+   * @return value or {@code null} for none
+   */
+  public DataAccessPermissionRules getPermissionRules() {
+    return permissionRules;
+  }
+
+  /**
+   * Optional. The set of data access permission rules (e.g., metadata/customer data read/write) to
+   * apply to the approval.
+   * @param permissionRules permissionRules or {@code null} for none
+   */
+  public ApproveApprovalRequestMessage setPermissionRules(DataAccessPermissionRules permissionRules) {
+    this.permissionRules = permissionRules;
     return this;
   }
 

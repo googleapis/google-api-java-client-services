@@ -58,6 +58,14 @@ public final class ApproveDecision extends com.google.api.client.json.GenericJso
   private String invalidateTime;
 
   /**
+   * The set of data access permission rules (e.g., metadata/customer data read/write) that were
+   * approved.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private DataAccessPermissionRules permissionRules;
+
+  /**
    * True when the request has been approved by the customer's defined policy.
    * The value may be {@code null}.
    */
@@ -136,6 +144,25 @@ public final class ApproveDecision extends com.google.api.client.json.GenericJso
    */
   public ApproveDecision setInvalidateTime(String invalidateTime) {
     this.invalidateTime = invalidateTime;
+    return this;
+  }
+
+  /**
+   * The set of data access permission rules (e.g., metadata/customer data read/write) that were
+   * approved.
+   * @return value or {@code null} for none
+   */
+  public DataAccessPermissionRules getPermissionRules() {
+    return permissionRules;
+  }
+
+  /**
+   * The set of data access permission rules (e.g., metadata/customer data read/write) that were
+   * approved.
+   * @param permissionRules permissionRules or {@code null} for none
+   */
+  public ApproveDecision setPermissionRules(DataAccessPermissionRules permissionRules) {
+    this.permissionRules = permissionRules;
     return this;
   }
 

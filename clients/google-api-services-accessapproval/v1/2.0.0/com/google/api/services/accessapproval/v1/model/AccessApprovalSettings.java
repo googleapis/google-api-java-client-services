@@ -40,6 +40,15 @@ public final class AccessApprovalSettings extends com.google.api.client.json.Gen
   private java.lang.String activeKeyVersion;
 
   /**
+   * Optional. Optional policy configuration governing automated agent accesses. If no
+   * agent_approval_policy is configured anywhere in the resource hierarchy,
+   * effective_approval_policy is applied to automated agent accesses instead.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private CustomerApprovalApprovalPolicy agentApprovalPolicy;
+
+  /**
    * Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If
    * the field is true, that indicates that an ancestor of this Project or Folder has set
    * active_key_version (this field will always be unset for the organization since organizations do
@@ -63,6 +72,15 @@ public final class AccessApprovalSettings extends com.google.api.client.json.Gen
    */
   @com.google.api.client.util.Key
   private CustomerApprovalApprovalPolicy approvalPolicy;
+
+  /**
+   * Output only. Effective policy applied for automated agent accesses, inclusive of inheritance.
+   * If no agent_approval_policy is configured anywhere in the resource hierarchy, this defaults to
+   * effective_approval_policy.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private CustomerApprovalApprovalPolicy effectiveAgentApprovalPolicy;
 
   /**
    * Output only. Effective policy applied for Access Approval, inclusive of inheritance.
@@ -191,6 +209,27 @@ public final class AccessApprovalSettings extends com.google.api.client.json.Gen
   }
 
   /**
+   * Optional. Optional policy configuration governing automated agent accesses. If no
+   * agent_approval_policy is configured anywhere in the resource hierarchy,
+   * effective_approval_policy is applied to automated agent accesses instead.
+   * @return value or {@code null} for none
+   */
+  public CustomerApprovalApprovalPolicy getAgentApprovalPolicy() {
+    return agentApprovalPolicy;
+  }
+
+  /**
+   * Optional. Optional policy configuration governing automated agent accesses. If no
+   * agent_approval_policy is configured anywhere in the resource hierarchy,
+   * effective_approval_policy is applied to automated agent accesses instead.
+   * @param agentApprovalPolicy agentApprovalPolicy or {@code null} for none
+   */
+  public AccessApprovalSettings setAgentApprovalPolicy(CustomerApprovalApprovalPolicy agentApprovalPolicy) {
+    this.agentApprovalPolicy = agentApprovalPolicy;
+    return this;
+  }
+
+  /**
    * Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If
    * the field is true, that indicates that an ancestor of this Project or Folder has set
    * active_key_version (this field will always be unset for the organization since organizations do
@@ -246,6 +285,27 @@ public final class AccessApprovalSettings extends com.google.api.client.json.Gen
    */
   public AccessApprovalSettings setApprovalPolicy(CustomerApprovalApprovalPolicy approvalPolicy) {
     this.approvalPolicy = approvalPolicy;
+    return this;
+  }
+
+  /**
+   * Output only. Effective policy applied for automated agent accesses, inclusive of inheritance.
+   * If no agent_approval_policy is configured anywhere in the resource hierarchy, this defaults to
+   * effective_approval_policy.
+   * @return value or {@code null} for none
+   */
+  public CustomerApprovalApprovalPolicy getEffectiveAgentApprovalPolicy() {
+    return effectiveAgentApprovalPolicy;
+  }
+
+  /**
+   * Output only. Effective policy applied for automated agent accesses, inclusive of inheritance.
+   * If no agent_approval_policy is configured anywhere in the resource hierarchy, this defaults to
+   * effective_approval_policy.
+   * @param effectiveAgentApprovalPolicy effectiveAgentApprovalPolicy or {@code null} for none
+   */
+  public AccessApprovalSettings setEffectiveAgentApprovalPolicy(CustomerApprovalApprovalPolicy effectiveAgentApprovalPolicy) {
+    this.effectiveAgentApprovalPolicy = effectiveAgentApprovalPolicy;
     return this;
   }
 

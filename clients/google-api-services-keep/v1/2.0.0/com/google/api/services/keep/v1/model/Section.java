@@ -38,7 +38,7 @@ public final class Section extends com.google.api.client.json.GenericJson {
 
   /**
    * Used if this section's content is a block of text. The length of the text content must be less
-   * than 20,000 characters.
+   * than 20,000 characters when creating a note.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -63,7 +63,7 @@ public final class Section extends com.google.api.client.json.GenericJson {
 
   /**
    * Used if this section's content is a block of text. The length of the text content must be less
-   * than 20,000 characters.
+   * than 20,000 characters when creating a note.
    * @return value or {@code null} for none
    */
   public TextContent getText() {
@@ -72,7 +72,7 @@ public final class Section extends com.google.api.client.json.GenericJson {
 
   /**
    * Used if this section's content is a block of text. The length of the text content must be less
-   * than 20,000 characters.
+   * than 20,000 characters when creating a note.
    * @param text text or {@code null} for none
    */
   public Section setText(TextContent text) {

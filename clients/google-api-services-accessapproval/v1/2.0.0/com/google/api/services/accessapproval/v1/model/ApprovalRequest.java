@@ -88,6 +88,21 @@ public final class ApprovalRequest extends com.google.api.client.json.GenericJso
   private AccessLocations requestedLocations;
 
   /**
+   * The set of data access permission rules (e.g., metadata/customer data read/write) that apply to
+   * the approval request.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private DataAccessPermissionRules requestedPermissionRules;
+
+  /**
+   * The type of principal initiating access.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String requestedPrincipalType;
+
+  /**
    * The access reason for which approval is being requested.
    * The value may be {@code null}.
    */
@@ -249,6 +264,42 @@ public final class ApprovalRequest extends com.google.api.client.json.GenericJso
    */
   public ApprovalRequest setRequestedLocations(AccessLocations requestedLocations) {
     this.requestedLocations = requestedLocations;
+    return this;
+  }
+
+  /**
+   * The set of data access permission rules (e.g., metadata/customer data read/write) that apply to
+   * the approval request.
+   * @return value or {@code null} for none
+   */
+  public DataAccessPermissionRules getRequestedPermissionRules() {
+    return requestedPermissionRules;
+  }
+
+  /**
+   * The set of data access permission rules (e.g., metadata/customer data read/write) that apply to
+   * the approval request.
+   * @param requestedPermissionRules requestedPermissionRules or {@code null} for none
+   */
+  public ApprovalRequest setRequestedPermissionRules(DataAccessPermissionRules requestedPermissionRules) {
+    this.requestedPermissionRules = requestedPermissionRules;
+    return this;
+  }
+
+  /**
+   * The type of principal initiating access.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getRequestedPrincipalType() {
+    return requestedPrincipalType;
+  }
+
+  /**
+   * The type of principal initiating access.
+   * @param requestedPrincipalType requestedPrincipalType or {@code null} for none
+   */
+  public ApprovalRequest setRequestedPrincipalType(java.lang.String requestedPrincipalType) {
+    this.requestedPrincipalType = requestedPrincipalType;
     return this;
   }
 

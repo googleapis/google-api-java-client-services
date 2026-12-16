@@ -685,6 +685,13 @@ public final class ClusterUpdate extends com.google.api.client.json.GenericJson 
   private java.lang.String desiredStackType;
 
   /**
+   * Optional. The desired target node version for the cluster.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String desiredTargetNodeVersion;
+
+  /**
    * The desired Cloud TPU configuration. This field is deprecated due to the deprecation of 2VM
    * TPU. The end of life date for 2VM TPU is 2025-04-25.
    * The value may be {@code null}.
@@ -2335,6 +2342,23 @@ public final class ClusterUpdate extends com.google.api.client.json.GenericJson 
    */
   public ClusterUpdate setDesiredStackType(java.lang.String desiredStackType) {
     this.desiredStackType = desiredStackType;
+    return this;
+  }
+
+  /**
+   * Optional. The desired target node version for the cluster.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getDesiredTargetNodeVersion() {
+    return desiredTargetNodeVersion;
+  }
+
+  /**
+   * Optional. The desired target node version for the cluster.
+   * @param desiredTargetNodeVersion desiredTargetNodeVersion or {@code null} for none
+   */
+  public ClusterUpdate setDesiredTargetNodeVersion(java.lang.String desiredTargetNodeVersion) {
+    this.desiredTargetNodeVersion = desiredTargetNodeVersion;
     return this;
   }
 

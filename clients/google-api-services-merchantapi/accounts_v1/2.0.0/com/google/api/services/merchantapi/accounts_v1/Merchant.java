@@ -6819,7 +6819,14 @@ public class Merchant extends com.google.api.client.googleapis.services.json.Abs
         }
       }
       /**
-       * Enable participation in the specified program for the account.
+       * Enable participation in the specified program for the account. Executing this method requires
+       * administrator access. If the program is already enabled, this method returns the current Program
+       * without making changes. Before calling this method, check eligibility with GetProgram. If the
+       * account isn't eligible to participate in the program (for example, state is `NOT_ELIGIBLE`), this
+       * method returns a `FAILED_PRECONDITION` error. For more information about error response formats
+       * and error reasons, see [Handle error
+       * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+       * messages](https://developers.google.com/merchant/api/guides/error-messages).
        *
        * Create a request for the method "programs.enable".
        *
@@ -6846,7 +6853,14 @@ public class Merchant extends com.google.api.client.googleapis.services.json.Abs
             java.util.regex.Pattern.compile("^accounts/[^/]+/programs/[^/]+$");
 
         /**
-         * Enable participation in the specified program for the account.
+         * Enable participation in the specified program for the account. Executing this method requires
+         * administrator access. If the program is already enabled, this method returns the current
+         * Program without making changes. Before calling this method, check eligibility with GetProgram.
+         * If the account isn't eligible to participate in the program (for example, state is
+         * `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error. For more information about
+         * error response formats and error reasons, see [Handle error
+         * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+         * messages](https://developers.google.com/merchant/api/guides/error-messages).
          *
          * Create a request for the method "programs.enable".
          *

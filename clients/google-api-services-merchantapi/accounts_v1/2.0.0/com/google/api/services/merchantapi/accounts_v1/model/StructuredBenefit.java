@@ -51,6 +51,13 @@ public final class StructuredBenefit extends com.google.api.client.json.GenericJ
   private PointsRedemptionBenefit pointsRedemptionBenefit;
 
   /**
+   * Price benefit.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private PriceBenefit priceBenefit;
+
+  /**
    * Shipping benefit.
    * The value may be {@code null}.
    */
@@ -105,6 +112,23 @@ public final class StructuredBenefit extends com.google.api.client.json.GenericJ
    */
   public StructuredBenefit setPointsRedemptionBenefit(PointsRedemptionBenefit pointsRedemptionBenefit) {
     this.pointsRedemptionBenefit = pointsRedemptionBenefit;
+    return this;
+  }
+
+  /**
+   * Price benefit.
+   * @return value or {@code null} for none
+   */
+  public PriceBenefit getPriceBenefit() {
+    return priceBenefit;
+  }
+
+  /**
+   * Price benefit.
+   * @param priceBenefit priceBenefit or {@code null} for none
+   */
+  public StructuredBenefit setPriceBenefit(PriceBenefit priceBenefit) {
+    this.priceBenefit = priceBenefit;
     return this;
   }
 

@@ -34,6 +34,7 @@ public final class YoutubeIndividualCampaignStatsView extends com.google.api.cli
 
   /**
    * The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**
+   * Cannot be selected.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -161,6 +162,7 @@ public final class YoutubeIndividualCampaignStatsView extends com.google.api.cli
 
   /**
    * The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**
+   * Cannot be selected.
    * @return value or {@code null} for none
    */
   public java.lang.String getCampaignId() {
@@ -169,6 +171,7 @@ public final class YoutubeIndividualCampaignStatsView extends com.google.api.cli
 
   /**
    * The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**
+   * Cannot be selected.
    * @param campaignId campaignId or {@code null} for none
    */
   public YoutubeIndividualCampaignStatsView setCampaignId(java.lang.String campaignId) {

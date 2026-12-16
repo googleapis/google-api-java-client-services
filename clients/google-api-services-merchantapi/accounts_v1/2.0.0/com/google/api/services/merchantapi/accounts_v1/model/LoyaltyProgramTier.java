@@ -49,10 +49,11 @@ public final class LoyaltyProgramTier extends com.google.api.client.json.Generic
    * a free-form string. All tier benefits will be displayed to users as a list. Structured benefits
    * will be used to generate a description of the benefit. For example, a `points_earning_benefit`
    * with a `points_earning_benefit_annotation` of 5 points per $1 spent will be displayed to users
-   * as "5 points earned per $1 spent". Only one `points_earning_benefit` and one `shipping_benefit`
-   * are allowed per tier, while up to 10 `points_redemption_benefit` are allowed per tier. Free-
-   * form strings will be displayed to users as-is. A maximum of 10 free-form string benefits are
-   * allowed per tier. These constraints are enforced during API requests.
+   * as "5 points earned per $1 spent". Each tier allows the following benefits: - One
+   * `points_earning_benefit` - One `shipping_benefit` - One `price_benefit` - Up to 10
+   * `points_redemption_benefit` items Free-form strings will be displayed to users as-is. A maximum
+   * of 10 free-form string benefits are allowed per tier. These constraints are enforced during API
+   * requests.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -115,10 +116,11 @@ public final class LoyaltyProgramTier extends com.google.api.client.json.Generic
    * a free-form string. All tier benefits will be displayed to users as a list. Structured benefits
    * will be used to generate a description of the benefit. For example, a `points_earning_benefit`
    * with a `points_earning_benefit_annotation` of 5 points per $1 spent will be displayed to users
-   * as "5 points earned per $1 spent". Only one `points_earning_benefit` and one `shipping_benefit`
-   * are allowed per tier, while up to 10 `points_redemption_benefit` are allowed per tier. Free-
-   * form strings will be displayed to users as-is. A maximum of 10 free-form string benefits are
-   * allowed per tier. These constraints are enforced during API requests.
+   * as "5 points earned per $1 spent". Each tier allows the following benefits: - One
+   * `points_earning_benefit` - One `shipping_benefit` - One `price_benefit` - Up to 10
+   * `points_redemption_benefit` items Free-form strings will be displayed to users as-is. A maximum
+   * of 10 free-form string benefits are allowed per tier. These constraints are enforced during API
+   * requests.
    * @return value or {@code null} for none
    */
   public java.util.List<TierBenefit> getTierBenefits() {
@@ -130,10 +132,11 @@ public final class LoyaltyProgramTier extends com.google.api.client.json.Generic
    * a free-form string. All tier benefits will be displayed to users as a list. Structured benefits
    * will be used to generate a description of the benefit. For example, a `points_earning_benefit`
    * with a `points_earning_benefit_annotation` of 5 points per $1 spent will be displayed to users
-   * as "5 points earned per $1 spent". Only one `points_earning_benefit` and one `shipping_benefit`
-   * are allowed per tier, while up to 10 `points_redemption_benefit` are allowed per tier. Free-
-   * form strings will be displayed to users as-is. A maximum of 10 free-form string benefits are
-   * allowed per tier. These constraints are enforced during API requests.
+   * as "5 points earned per $1 spent". Each tier allows the following benefits: - One
+   * `points_earning_benefit` - One `shipping_benefit` - One `price_benefit` - Up to 10
+   * `points_redemption_benefit` items Free-form strings will be displayed to users as-is. A maximum
+   * of 10 free-form string benefits are allowed per tier. These constraints are enforced during API
+   * requests.
    * @param tierBenefits tierBenefits or {@code null} for none
    */
   public LoyaltyProgramTier setTierBenefits(java.util.List<TierBenefit> tierBenefits) {

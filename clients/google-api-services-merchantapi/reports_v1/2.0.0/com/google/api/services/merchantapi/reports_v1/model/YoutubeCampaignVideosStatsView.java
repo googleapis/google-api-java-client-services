@@ -33,14 +33,14 @@ package com.google.api.services.merchantapi.reports_v1.model;
 public final class YoutubeCampaignVideosStatsView extends com.google.api.client.json.GenericJson {
 
   /**
-   * The ID of the campaign. Required filter in `WHERE` clause.
+   * The ID of the campaign. Required filter in `WHERE` clause. Cannot be selected.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String campaignId;
 
   /**
-   * The ID of the creator channel. Required filter in `WHERE` clause.
+   * The ID of the creator channel. Required filter in `WHERE` clause. Cannot be selected.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -140,7 +140,7 @@ public final class YoutubeCampaignVideosStatsView extends com.google.api.client.
   private java.lang.Long views;
 
   /**
-   * The ID of the campaign. Required filter in `WHERE` clause.
+   * The ID of the campaign. Required filter in `WHERE` clause. Cannot be selected.
    * @return value or {@code null} for none
    */
   public java.lang.String getCampaignId() {
@@ -148,7 +148,7 @@ public final class YoutubeCampaignVideosStatsView extends com.google.api.client.
   }
 
   /**
-   * The ID of the campaign. Required filter in `WHERE` clause.
+   * The ID of the campaign. Required filter in `WHERE` clause. Cannot be selected.
    * @param campaignId campaignId or {@code null} for none
    */
   public YoutubeCampaignVideosStatsView setCampaignId(java.lang.String campaignId) {
@@ -157,7 +157,7 @@ public final class YoutubeCampaignVideosStatsView extends com.google.api.client.
   }
 
   /**
-   * The ID of the creator channel. Required filter in `WHERE` clause.
+   * The ID of the creator channel. Required filter in `WHERE` clause. Cannot be selected.
    * @return value or {@code null} for none
    */
   public java.lang.String getChannelId() {
@@ -165,7 +165,7 @@ public final class YoutubeCampaignVideosStatsView extends com.google.api.client.
   }
 
   /**
-   * The ID of the creator channel. Required filter in `WHERE` clause.
+   * The ID of the creator channel. Required filter in `WHERE` clause. Cannot be selected.
    * @param channelId channelId or {@code null} for none
    */
   public YoutubeCampaignVideosStatsView setChannelId(java.lang.String channelId) {

@@ -80,6 +80,14 @@ public final class YoutubeCreatorPerformanceView extends com.google.api.client.j
   private Price grossSales;
 
   /**
+   * Optional. The number of product impressions, which is the number of times your tagged products
+   * were shown to viewers on the creator's YouTube content.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long impressions;
+
+  /**
    * The net sales amount (includes both purchase and refunds).
    * The value may be {@code null}.
    */
@@ -218,6 +226,25 @@ public final class YoutubeCreatorPerformanceView extends com.google.api.client.j
    */
   public YoutubeCreatorPerformanceView setGrossSales(Price grossSales) {
     this.grossSales = grossSales;
+    return this;
+  }
+
+  /**
+   * Optional. The number of product impressions, which is the number of times your tagged products
+   * were shown to viewers on the creator's YouTube content.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getImpressions() {
+    return impressions;
+  }
+
+  /**
+   * Optional. The number of product impressions, which is the number of times your tagged products
+   * were shown to viewers on the creator's YouTube content.
+   * @param impressions impressions or {@code null} for none
+   */
+  public YoutubeCreatorPerformanceView setImpressions(java.lang.Long impressions) {
+    this.impressions = impressions;
     return this;
   }
 

@@ -31,6 +31,13 @@ package com.google.api.services.searchads360.v23.model;
 public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api.client.json.GenericJson {
 
   /**
+   * Ad Destination type.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String adDestinationType;
+
+  /**
    * Ad Format type.
    * The value may be {@code null}.
    */
@@ -45,6 +52,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   private java.lang.String adNetworkType;
 
   /**
+   * Indicates whether an ad is using product data from a Google Merchant Center feed. This segment
+   * is only available for PMax campaigns and will not return data when any other campaign type is
+   * selected.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean adUsingProductData;
+
+  /**
+   * Indicates whether an ad is using a video asset. This segment is only available for PMax
+   * campaigns and will not return data when any other campaign type is selected.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean adUsingVideo;
+
+  /**
    * Only used with CustomerAsset, CampaignAsset and AdGroupAsset metrics. Indicates whether the
    * interaction metrics occurred on the asset itself or a different asset or ad unit. Interactions
    * (for example, clicks) are counted across all the parts of the served ad (for example, Ad itself
@@ -56,6 +80,13 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   @com.google.api.client.util.Key
   private GoogleAdsSearchads360V23CommonAssetInteractionTarget assetInteractionTarget;
+
+  /**
+   * Click type.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String clickType;
 
   /**
    * Resource name of the conversion action.
@@ -107,6 +138,20 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   private java.lang.String device;
 
   /**
+   * Resource name of the geo target constant that represents an airport.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String geoTargetAirport;
+
+  /**
+   * Resource name of the geo target constant that represents a canton.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String geoTargetCanton;
+
+  /**
    * Resource name of the geo target constant that represents a city.
    * The value may be {@code null}.
    */
@@ -121,11 +166,32 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   private java.lang.String geoTargetCountry;
 
   /**
+   * Resource name of the geo target constant that represents a county.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String geoTargetCounty;
+
+  /**
+   * Resource name of the geo target constant that represents a district.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String geoTargetDistrict;
+
+  /**
    * Resource name of the geo target constant that represents a metro.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String geoTargetMetro;
+
+  /**
+   * Resource name of the geo target constant that represents the most specific location.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String geoTargetMostSpecificLocation;
 
   /**
    * Resource name of the geo target constant that represents a postal code.
@@ -135,11 +201,25 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   private java.lang.String geoTargetPostalCode;
 
   /**
+   * Resource name of the geo target constant that represents a province.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String geoTargetProvince;
+
+  /**
    * Resource name of the geo target constant that represents a region.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
   private java.lang.String geoTargetRegion;
+
+  /**
+   * Resource name of the geo target constant that represents a state.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String geoTargetState;
 
   /**
    * Hour of day as a number between 0 and 23, inclusive.
@@ -156,6 +236,15 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   private GoogleAdsSearchads360V23CommonKeyword keyword;
 
   /**
+   * The match type of the keyword that triggered the ad. This segment is for use with keyword_view.
+   * For other resources, use search_term_match_type. While match_type is filtered to Broad, Exact,
+   * Phrase and Ai Max, search_term_match_type includes variants like Near Exact, Near Phrase.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String matchType;
+
+  /**
    * Mobile device platform to which metrics apply.
    * The value may be {@code null}.
    */
@@ -168,6 +257,20 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   @com.google.api.client.util.Key
   private java.lang.String month;
+
+  /**
+   * Month of the year, for example, January.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String monthOfYear;
+
+  /**
+   * Aggregator ID of the product.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long productAggregatorId;
 
   /**
    * Bidding category (level 1) of the product.
@@ -275,6 +378,13 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   private java.lang.String productCustomAttribute4;
 
   /**
+   * Feed label of the product.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String productFeedLabel;
+
+  /**
    * Item ID of the product.
    * The value may be {@code null}.
    */
@@ -287,6 +397,13 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   @com.google.api.client.util.Key
   private java.lang.String productLanguage;
+
+  /**
+   * Merchant ID of the product.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key @com.google.api.client.json.JsonString
+  private java.lang.Long productMerchantId;
 
   /**
    * Bidding category (level 1) of the product sold.
@@ -487,6 +604,20 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   private java.util.List<GoogleAdsSearchads360V23CommonValue> rawEventConversionDimensions;
 
   /**
+   * Match type of the keyword that triggered the ad.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String searchTermMatchType;
+
+  /**
+   * Position of the ad.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String slot;
+
+  /**
    * The display names of participants in an event listing, like performers, speakers, or teams.
    * The value may be {@code null}.
    */
@@ -569,6 +700,13 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   private java.lang.String verticalAdsVertical;
 
   /**
+   * Resource name of the ad group criterion that represents webpage criterion.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String webpage;
+
+  /**
    * Week as defined as Monday through Sunday, and represented by the date of Monday. Formatted as
    * yyyy-MM-dd.
    * The value may be {@code null}.
@@ -582,6 +720,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   @com.google.api.client.util.Key
   private java.lang.Integer year;
+
+  /**
+   * Ad Destination type.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getAdDestinationType() {
+    return adDestinationType;
+  }
+
+  /**
+   * Ad Destination type.
+   * @param adDestinationType adDestinationType or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setAdDestinationType(java.lang.String adDestinationType) {
+    this.adDestinationType = adDestinationType;
+    return this;
+  }
 
   /**
    * Ad Format type.
@@ -618,6 +773,46 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   }
 
   /**
+   * Indicates whether an ad is using product data from a Google Merchant Center feed. This segment
+   * is only available for PMax campaigns and will not return data when any other campaign type is
+   * selected.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getAdUsingProductData() {
+    return adUsingProductData;
+  }
+
+  /**
+   * Indicates whether an ad is using product data from a Google Merchant Center feed. This segment
+   * is only available for PMax campaigns and will not return data when any other campaign type is
+   * selected.
+   * @param adUsingProductData adUsingProductData or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setAdUsingProductData(java.lang.Boolean adUsingProductData) {
+    this.adUsingProductData = adUsingProductData;
+    return this;
+  }
+
+  /**
+   * Indicates whether an ad is using a video asset. This segment is only available for PMax
+   * campaigns and will not return data when any other campaign type is selected.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getAdUsingVideo() {
+    return adUsingVideo;
+  }
+
+  /**
+   * Indicates whether an ad is using a video asset. This segment is only available for PMax
+   * campaigns and will not return data when any other campaign type is selected.
+   * @param adUsingVideo adUsingVideo or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setAdUsingVideo(java.lang.Boolean adUsingVideo) {
+    this.adUsingVideo = adUsingVideo;
+    return this;
+  }
+
+  /**
    * Only used with CustomerAsset, CampaignAsset and AdGroupAsset metrics. Indicates whether the
    * interaction metrics occurred on the asset itself or a different asset or ad unit. Interactions
    * (for example, clicks) are counted across all the parts of the served ad (for example, Ad itself
@@ -643,6 +838,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   public GoogleAdsSearchads360V23CommonSegments setAssetInteractionTarget(GoogleAdsSearchads360V23CommonAssetInteractionTarget assetInteractionTarget) {
     this.assetInteractionTarget = assetInteractionTarget;
+    return this;
+  }
+
+  /**
+   * Click type.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getClickType() {
+    return clickType;
+  }
+
+  /**
+   * Click type.
+   * @param clickType clickType or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setClickType(java.lang.String clickType) {
+    this.clickType = clickType;
     return this;
   }
 
@@ -766,6 +978,40 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   }
 
   /**
+   * Resource name of the geo target constant that represents an airport.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGeoTargetAirport() {
+    return geoTargetAirport;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents an airport.
+   * @param geoTargetAirport geoTargetAirport or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setGeoTargetAirport(java.lang.String geoTargetAirport) {
+    this.geoTargetAirport = geoTargetAirport;
+    return this;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents a canton.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGeoTargetCanton() {
+    return geoTargetCanton;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents a canton.
+   * @param geoTargetCanton geoTargetCanton or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setGeoTargetCanton(java.lang.String geoTargetCanton) {
+    this.geoTargetCanton = geoTargetCanton;
+    return this;
+  }
+
+  /**
    * Resource name of the geo target constant that represents a city.
    * @return value or {@code null} for none
    */
@@ -800,6 +1046,40 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   }
 
   /**
+   * Resource name of the geo target constant that represents a county.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGeoTargetCounty() {
+    return geoTargetCounty;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents a county.
+   * @param geoTargetCounty geoTargetCounty or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setGeoTargetCounty(java.lang.String geoTargetCounty) {
+    this.geoTargetCounty = geoTargetCounty;
+    return this;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents a district.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGeoTargetDistrict() {
+    return geoTargetDistrict;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents a district.
+   * @param geoTargetDistrict geoTargetDistrict or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setGeoTargetDistrict(java.lang.String geoTargetDistrict) {
+    this.geoTargetDistrict = geoTargetDistrict;
+    return this;
+  }
+
+  /**
    * Resource name of the geo target constant that represents a metro.
    * @return value or {@code null} for none
    */
@@ -813,6 +1093,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   public GoogleAdsSearchads360V23CommonSegments setGeoTargetMetro(java.lang.String geoTargetMetro) {
     this.geoTargetMetro = geoTargetMetro;
+    return this;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents the most specific location.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGeoTargetMostSpecificLocation() {
+    return geoTargetMostSpecificLocation;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents the most specific location.
+   * @param geoTargetMostSpecificLocation geoTargetMostSpecificLocation or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setGeoTargetMostSpecificLocation(java.lang.String geoTargetMostSpecificLocation) {
+    this.geoTargetMostSpecificLocation = geoTargetMostSpecificLocation;
     return this;
   }
 
@@ -834,6 +1131,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   }
 
   /**
+   * Resource name of the geo target constant that represents a province.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGeoTargetProvince() {
+    return geoTargetProvince;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents a province.
+   * @param geoTargetProvince geoTargetProvince or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setGeoTargetProvince(java.lang.String geoTargetProvince) {
+    this.geoTargetProvince = geoTargetProvince;
+    return this;
+  }
+
+  /**
    * Resource name of the geo target constant that represents a region.
    * @return value or {@code null} for none
    */
@@ -847,6 +1161,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   public GoogleAdsSearchads360V23CommonSegments setGeoTargetRegion(java.lang.String geoTargetRegion) {
     this.geoTargetRegion = geoTargetRegion;
+    return this;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents a state.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getGeoTargetState() {
+    return geoTargetState;
+  }
+
+  /**
+   * Resource name of the geo target constant that represents a state.
+   * @param geoTargetState geoTargetState or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setGeoTargetState(java.lang.String geoTargetState) {
+    this.geoTargetState = geoTargetState;
     return this;
   }
 
@@ -885,6 +1216,27 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   }
 
   /**
+   * The match type of the keyword that triggered the ad. This segment is for use with keyword_view.
+   * For other resources, use search_term_match_type. While match_type is filtered to Broad, Exact,
+   * Phrase and Ai Max, search_term_match_type includes variants like Near Exact, Near Phrase.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getMatchType() {
+    return matchType;
+  }
+
+  /**
+   * The match type of the keyword that triggered the ad. This segment is for use with keyword_view.
+   * For other resources, use search_term_match_type. While match_type is filtered to Broad, Exact,
+   * Phrase and Ai Max, search_term_match_type includes variants like Near Exact, Near Phrase.
+   * @param matchType matchType or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setMatchType(java.lang.String matchType) {
+    this.matchType = matchType;
+    return this;
+  }
+
+  /**
    * Mobile device platform to which metrics apply.
    * @return value or {@code null} for none
    */
@@ -915,6 +1267,40 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   public GoogleAdsSearchads360V23CommonSegments setMonth(java.lang.String month) {
     this.month = month;
+    return this;
+  }
+
+  /**
+   * Month of the year, for example, January.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getMonthOfYear() {
+    return monthOfYear;
+  }
+
+  /**
+   * Month of the year, for example, January.
+   * @param monthOfYear monthOfYear or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setMonthOfYear(java.lang.String monthOfYear) {
+    this.monthOfYear = monthOfYear;
+    return this;
+  }
+
+  /**
+   * Aggregator ID of the product.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getProductAggregatorId() {
+    return productAggregatorId;
+  }
+
+  /**
+   * Aggregator ID of the product.
+   * @param productAggregatorId productAggregatorId or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setProductAggregatorId(java.lang.Long productAggregatorId) {
+    this.productAggregatorId = productAggregatorId;
     return this;
   }
 
@@ -1174,6 +1560,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   }
 
   /**
+   * Feed label of the product.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getProductFeedLabel() {
+    return productFeedLabel;
+  }
+
+  /**
+   * Feed label of the product.
+   * @param productFeedLabel productFeedLabel or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setProductFeedLabel(java.lang.String productFeedLabel) {
+    this.productFeedLabel = productFeedLabel;
+    return this;
+  }
+
+  /**
    * Item ID of the product.
    * @return value or {@code null} for none
    */
@@ -1204,6 +1607,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   public GoogleAdsSearchads360V23CommonSegments setProductLanguage(java.lang.String productLanguage) {
     this.productLanguage = productLanguage;
+    return this;
+  }
+
+  /**
+   * Merchant ID of the product.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Long getProductMerchantId() {
+    return productMerchantId;
+  }
+
+  /**
+   * Merchant ID of the product.
+   * @param productMerchantId productMerchantId or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setProductMerchantId(java.lang.Long productMerchantId) {
+    this.productMerchantId = productMerchantId;
     return this;
   }
 
@@ -1688,6 +2108,40 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
   }
 
   /**
+   * Match type of the keyword that triggered the ad.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getSearchTermMatchType() {
+    return searchTermMatchType;
+  }
+
+  /**
+   * Match type of the keyword that triggered the ad.
+   * @param searchTermMatchType searchTermMatchType or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setSearchTermMatchType(java.lang.String searchTermMatchType) {
+    this.searchTermMatchType = searchTermMatchType;
+    return this;
+  }
+
+  /**
+   * Position of the ad.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getSlot() {
+    return slot;
+  }
+
+  /**
+   * Position of the ad.
+   * @param slot slot or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setSlot(java.lang.String slot) {
+    this.slot = slot;
+    return this;
+  }
+
+  /**
    * The display names of participants in an event listing, like performers, speakers, or teams.
    * @return value or {@code null} for none
    */
@@ -1881,6 +2335,23 @@ public final class GoogleAdsSearchads360V23CommonSegments extends com.google.api
    */
   public GoogleAdsSearchads360V23CommonSegments setVerticalAdsVertical(java.lang.String verticalAdsVertical) {
     this.verticalAdsVertical = verticalAdsVertical;
+    return this;
+  }
+
+  /**
+   * Resource name of the ad group criterion that represents webpage criterion.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getWebpage() {
+    return webpage;
+  }
+
+  /**
+   * Resource name of the ad group criterion that represents webpage criterion.
+   * @param webpage webpage or {@code null} for none
+   */
+  public GoogleAdsSearchads360V23CommonSegments setWebpage(java.lang.String webpage) {
+    this.webpage = webpage;
     return this;
   }
 

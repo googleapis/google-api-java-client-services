@@ -62,6 +62,12 @@ public class GoogleHealthAPIScopes {
   /** Add nutrition data to Google Health, and edit or delete the data it adds.. */
   public static final String GOOGLEHEALTH_NUTRITION_WRITEONLY = "https://www.googleapis.com/auth/googlehealth.nutrition.writeonly";
 
+  /** See your Google Health pregnancy data. */
+  public static final String GOOGLEHEALTH_PREGNANCY_READONLY = "https://www.googleapis.com/auth/googlehealth.pregnancy.readonly";
+
+  /** Add pregnancy data to Google Health, and edit or delete the data it adds. */
+  public static final String GOOGLEHEALTH_PREGNANCY_WRITEONLY = "https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly";
+
   /** See your Google Health profile data. */
   public static final String GOOGLEHEALTH_PROFILE_READONLY = "https://www.googleapis.com/auth/googlehealth.profile.readonly";
 
@@ -79,6 +85,12 @@ public class GoogleHealthAPIScopes {
 
   /** Add settings data to Google Health, and edit or delete the data it adds.. */
   public static final String GOOGLEHEALTH_SETTINGS_WRITEONLY = "https://www.googleapis.com/auth/googlehealth.settings.writeonly";
+
+  /** See your Google Health sexual health data. */
+  public static final String GOOGLEHEALTH_SEXUAL_HEALTH_READONLY = "https://www.googleapis.com/auth/googlehealth.sexual_health.readonly";
+
+  /** Add sexual health data to Google Health, and edit or delete the data it adds. */
+  public static final String GOOGLEHEALTH_SEXUAL_HEALTH_WRITEONLY = "https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly";
 
   /** See your Google Health sleep data. */
   public static final String GOOGLEHEALTH_SLEEP_READONLY = "https://www.googleapis.com/auth/googlehealth.sleep.readonly";
@@ -106,12 +118,16 @@ public class GoogleHealthAPIScopes {
     set.add(GOOGLEHEALTH_MINDFULNESS_READONLY);
     set.add(GOOGLEHEALTH_MINDFULNESS_WRITEONLY);
     set.add(GOOGLEHEALTH_NUTRITION_WRITEONLY);
+    set.add(GOOGLEHEALTH_PREGNANCY_READONLY);
+    set.add(GOOGLEHEALTH_PREGNANCY_WRITEONLY);
     set.add(GOOGLEHEALTH_PROFILE_READONLY);
     set.add(GOOGLEHEALTH_PROFILE_WRITEONLY);
     set.add(GOOGLEHEALTH_REPRODUCTIVE_HEALTH_READONLY);
     set.add(GOOGLEHEALTH_REPRODUCTIVE_HEALTH_WRITEONLY);
     set.add(GOOGLEHEALTH_SETTINGS_READONLY);
     set.add(GOOGLEHEALTH_SETTINGS_WRITEONLY);
+    set.add(GOOGLEHEALTH_SEXUAL_HEALTH_READONLY);
+    set.add(GOOGLEHEALTH_SEXUAL_HEALTH_WRITEONLY);
     set.add(GOOGLEHEALTH_SLEEP_READONLY);
     set.add(GOOGLEHEALTH_SLEEP_WRITEONLY);
     return java.util.Collections.unmodifiableSet(set);

@@ -80,6 +80,14 @@ public final class CodeCompilationConfig extends com.google.api.client.json.Gene
   private java.lang.String defaultSchema;
 
   /**
+   * Output only. Whether OpenLineage events are emitted for actions in this workflow. Reflects the
+   * `lineage.enabled` setting from `workflow_settings.yaml`.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.Boolean lineageEnabled;
+
+  /**
    * Optional. The pipeline options which defines the pipeline type and path within the Git
    * repository.
    * The value may be {@code null}.
@@ -226,6 +234,25 @@ public final class CodeCompilationConfig extends com.google.api.client.json.Gene
    */
   public CodeCompilationConfig setDefaultSchema(java.lang.String defaultSchema) {
     this.defaultSchema = defaultSchema;
+    return this;
+  }
+
+  /**
+   * Output only. Whether OpenLineage events are emitted for actions in this workflow. Reflects the
+   * `lineage.enabled` setting from `workflow_settings.yaml`.
+   * @return value or {@code null} for none
+   */
+  public java.lang.Boolean getLineageEnabled() {
+    return lineageEnabled;
+  }
+
+  /**
+   * Output only. Whether OpenLineage events are emitted for actions in this workflow. Reflects the
+   * `lineage.enabled` setting from `workflow_settings.yaml`.
+   * @param lineageEnabled lineageEnabled or {@code null} for none
+   */
+  public CodeCompilationConfig setLineageEnabled(java.lang.Boolean lineageEnabled) {
+    this.lineageEnabled = lineageEnabled;
     return this;
   }
 

@@ -174,6 +174,154 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
     public class Locations {
 
       /**
+       * Download multiple compliance documents in a single zip file.
+       *
+       * Create a request for the method "locations.downloadCertifications".
+       *
+       * This request holds the parameters needed by the auditmanager server.  After setting any optional
+       * parameters, call the {@link DownloadCertifications#execute()} method to invoke the remote
+       * operation.
+       *
+       * @param name Required. The name of the organization, folder, or project that you want to download compliance
+       *        documents for. Supported formats include: `organizations/{organization}/locations/global`
+       *        `folders/{folder}/locations/global` `projects/{project}/locations/global`
+       * @param content the {@link com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest}
+       * @return the request
+       */
+      public DownloadCertifications downloadCertifications(java.lang.String name, com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest content) throws java.io.IOException {
+        DownloadCertifications result = new DownloadCertifications(name, content);
+        initialize(result);
+        return result;
+      }
+
+      public class DownloadCertifications extends CloudAuditManagerRequest<com.google.api.services.auditmanager.v1.model.DownloadCertificationsResponse> {
+
+        private static final String REST_PATH = "v1/{+name}:downloadCertifications";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^folders/[^/]+/locations/[^/]+$");
+
+        /**
+         * Download multiple compliance documents in a single zip file.
+         *
+         * Create a request for the method "locations.downloadCertifications".
+         *
+         * This request holds the parameters needed by the the auditmanager server.  After setting any
+         * optional parameters, call the {@link DownloadCertifications#execute()} method to invoke the
+         * remote operation. <p> {@link DownloadCertifications#initialize(com.google.api.client.googleapis
+         * .services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+         * after invoking the constructor. </p>
+         *
+         * @param name Required. The name of the organization, folder, or project that you want to download compliance
+       *        documents for. Supported formats include: `organizations/{organization}/locations/global`
+       *        `folders/{folder}/locations/global` `projects/{project}/locations/global`
+         * @param content the {@link com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest}
+         * @since 1.13
+         */
+        protected DownloadCertifications(java.lang.String name, com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest content) {
+          super(CloudAuditManager.this, "POST", REST_PATH, content, com.google.api.services.auditmanager.v1.model.DownloadCertificationsResponse.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^folders/[^/]+/locations/[^/]+$");
+          }
+        }
+
+        @Override
+        public DownloadCertifications set$Xgafv(java.lang.String $Xgafv) {
+          return (DownloadCertifications) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public DownloadCertifications setAccessToken(java.lang.String accessToken) {
+          return (DownloadCertifications) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public DownloadCertifications setAlt(java.lang.String alt) {
+          return (DownloadCertifications) super.setAlt(alt);
+        }
+
+        @Override
+        public DownloadCertifications setCallback(java.lang.String callback) {
+          return (DownloadCertifications) super.setCallback(callback);
+        }
+
+        @Override
+        public DownloadCertifications setFields(java.lang.String fields) {
+          return (DownloadCertifications) super.setFields(fields);
+        }
+
+        @Override
+        public DownloadCertifications setKey(java.lang.String key) {
+          return (DownloadCertifications) super.setKey(key);
+        }
+
+        @Override
+        public DownloadCertifications setOauthToken(java.lang.String oauthToken) {
+          return (DownloadCertifications) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public DownloadCertifications setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (DownloadCertifications) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public DownloadCertifications setQuotaUser(java.lang.String quotaUser) {
+          return (DownloadCertifications) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public DownloadCertifications setUploadType(java.lang.String uploadType) {
+          return (DownloadCertifications) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public DownloadCertifications setUploadProtocol(java.lang.String uploadProtocol) {
+          return (DownloadCertifications) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The name of the organization, folder, or project that you want to download
+         * compliance documents for. Supported formats include:
+         * `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
+         * `projects/{project}/locations/global`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Required. The name of the organization, folder, or project that you want to download compliance
+       documents for. Supported formats include: `organizations/{organization}/locations/global`
+       `folders/{folder}/locations/global` `projects/{project}/locations/global`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Required. The name of the organization, folder, or project that you want to download
+         * compliance documents for. Supported formats include:
+         * `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
+         * `projects/{project}/locations/global`
+         */
+        public DownloadCertifications setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^folders/[^/]+/locations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public DownloadCertifications set(String parameterName, Object value) {
+          return (DownloadCertifications) super.set(parameterName, value);
+        }
+      }
+      /**
        * Adds your project, folder, or organization to Audit Manager. This method creates the Audit
        * Manager service agent in your workload and grants required permissions to the service agent. If
        * you make this request on a workload that's already enrolled, then this method overrides the
@@ -2834,6 +2982,154 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
      */
     public class Locations {
 
+      /**
+       * Download multiple compliance documents in a single zip file.
+       *
+       * Create a request for the method "locations.downloadCertifications".
+       *
+       * This request holds the parameters needed by the auditmanager server.  After setting any optional
+       * parameters, call the {@link DownloadCertifications#execute()} method to invoke the remote
+       * operation.
+       *
+       * @param name Required. The name of the organization, folder, or project that you want to download compliance
+       *        documents for. Supported formats include: `organizations/{organization}/locations/global`
+       *        `folders/{folder}/locations/global` `projects/{project}/locations/global`
+       * @param content the {@link com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest}
+       * @return the request
+       */
+      public DownloadCertifications downloadCertifications(java.lang.String name, com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest content) throws java.io.IOException {
+        DownloadCertifications result = new DownloadCertifications(name, content);
+        initialize(result);
+        return result;
+      }
+
+      public class DownloadCertifications extends CloudAuditManagerRequest<com.google.api.services.auditmanager.v1.model.DownloadCertificationsResponse> {
+
+        private static final String REST_PATH = "v1/{+name}:downloadCertifications";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^organizations/[^/]+/locations/[^/]+$");
+
+        /**
+         * Download multiple compliance documents in a single zip file.
+         *
+         * Create a request for the method "locations.downloadCertifications".
+         *
+         * This request holds the parameters needed by the the auditmanager server.  After setting any
+         * optional parameters, call the {@link DownloadCertifications#execute()} method to invoke the
+         * remote operation. <p> {@link DownloadCertifications#initialize(com.google.api.client.googleapis
+         * .services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+         * after invoking the constructor. </p>
+         *
+         * @param name Required. The name of the organization, folder, or project that you want to download compliance
+       *        documents for. Supported formats include: `organizations/{organization}/locations/global`
+       *        `folders/{folder}/locations/global` `projects/{project}/locations/global`
+         * @param content the {@link com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest}
+         * @since 1.13
+         */
+        protected DownloadCertifications(java.lang.String name, com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest content) {
+          super(CloudAuditManager.this, "POST", REST_PATH, content, com.google.api.services.auditmanager.v1.model.DownloadCertificationsResponse.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^organizations/[^/]+/locations/[^/]+$");
+          }
+        }
+
+        @Override
+        public DownloadCertifications set$Xgafv(java.lang.String $Xgafv) {
+          return (DownloadCertifications) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public DownloadCertifications setAccessToken(java.lang.String accessToken) {
+          return (DownloadCertifications) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public DownloadCertifications setAlt(java.lang.String alt) {
+          return (DownloadCertifications) super.setAlt(alt);
+        }
+
+        @Override
+        public DownloadCertifications setCallback(java.lang.String callback) {
+          return (DownloadCertifications) super.setCallback(callback);
+        }
+
+        @Override
+        public DownloadCertifications setFields(java.lang.String fields) {
+          return (DownloadCertifications) super.setFields(fields);
+        }
+
+        @Override
+        public DownloadCertifications setKey(java.lang.String key) {
+          return (DownloadCertifications) super.setKey(key);
+        }
+
+        @Override
+        public DownloadCertifications setOauthToken(java.lang.String oauthToken) {
+          return (DownloadCertifications) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public DownloadCertifications setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (DownloadCertifications) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public DownloadCertifications setQuotaUser(java.lang.String quotaUser) {
+          return (DownloadCertifications) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public DownloadCertifications setUploadType(java.lang.String uploadType) {
+          return (DownloadCertifications) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public DownloadCertifications setUploadProtocol(java.lang.String uploadProtocol) {
+          return (DownloadCertifications) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The name of the organization, folder, or project that you want to download
+         * compliance documents for. Supported formats include:
+         * `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
+         * `projects/{project}/locations/global`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Required. The name of the organization, folder, or project that you want to download compliance
+       documents for. Supported formats include: `organizations/{organization}/locations/global`
+       `folders/{folder}/locations/global` `projects/{project}/locations/global`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Required. The name of the organization, folder, or project that you want to download
+         * compliance documents for. Supported formats include:
+         * `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
+         * `projects/{project}/locations/global`
+         */
+        public DownloadCertifications setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^organizations/[^/]+/locations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public DownloadCertifications set(String parameterName, Object value) {
+          return (DownloadCertifications) super.set(parameterName, value);
+        }
+      }
       /**
        * Adds your project, folder, or organization to Audit Manager. This method creates the Audit
        * Manager service agent in your workload and grants required permissions to the service agent. If
@@ -6156,6 +6452,154 @@ public class CloudAuditManager extends com.google.api.client.googleapis.services
      */
     public class Locations {
 
+      /**
+       * Download multiple compliance documents in a single zip file.
+       *
+       * Create a request for the method "locations.downloadCertifications".
+       *
+       * This request holds the parameters needed by the auditmanager server.  After setting any optional
+       * parameters, call the {@link DownloadCertifications#execute()} method to invoke the remote
+       * operation.
+       *
+       * @param name Required. The name of the organization, folder, or project that you want to download compliance
+       *        documents for. Supported formats include: `organizations/{organization}/locations/global`
+       *        `folders/{folder}/locations/global` `projects/{project}/locations/global`
+       * @param content the {@link com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest}
+       * @return the request
+       */
+      public DownloadCertifications downloadCertifications(java.lang.String name, com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest content) throws java.io.IOException {
+        DownloadCertifications result = new DownloadCertifications(name, content);
+        initialize(result);
+        return result;
+      }
+
+      public class DownloadCertifications extends CloudAuditManagerRequest<com.google.api.services.auditmanager.v1.model.DownloadCertificationsResponse> {
+
+        private static final String REST_PATH = "v1/{+name}:downloadCertifications";
+
+        private final java.util.regex.Pattern NAME_PATTERN =
+            java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
+
+        /**
+         * Download multiple compliance documents in a single zip file.
+         *
+         * Create a request for the method "locations.downloadCertifications".
+         *
+         * This request holds the parameters needed by the the auditmanager server.  After setting any
+         * optional parameters, call the {@link DownloadCertifications#execute()} method to invoke the
+         * remote operation. <p> {@link DownloadCertifications#initialize(com.google.api.client.googleapis
+         * .services.AbstractGoogleClientRequest)} must be called to initialize this instance immediately
+         * after invoking the constructor. </p>
+         *
+         * @param name Required. The name of the organization, folder, or project that you want to download compliance
+       *        documents for. Supported formats include: `organizations/{organization}/locations/global`
+       *        `folders/{folder}/locations/global` `projects/{project}/locations/global`
+         * @param content the {@link com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest}
+         * @since 1.13
+         */
+        protected DownloadCertifications(java.lang.String name, com.google.api.services.auditmanager.v1.model.DownloadCertificationsRequest content) {
+          super(CloudAuditManager.this, "POST", REST_PATH, content, com.google.api.services.auditmanager.v1.model.DownloadCertificationsResponse.class);
+          this.name = com.google.api.client.util.Preconditions.checkNotNull(name, "Required parameter name must be specified.");
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^projects/[^/]+/locations/[^/]+$");
+          }
+        }
+
+        @Override
+        public DownloadCertifications set$Xgafv(java.lang.String $Xgafv) {
+          return (DownloadCertifications) super.set$Xgafv($Xgafv);
+        }
+
+        @Override
+        public DownloadCertifications setAccessToken(java.lang.String accessToken) {
+          return (DownloadCertifications) super.setAccessToken(accessToken);
+        }
+
+        @Override
+        public DownloadCertifications setAlt(java.lang.String alt) {
+          return (DownloadCertifications) super.setAlt(alt);
+        }
+
+        @Override
+        public DownloadCertifications setCallback(java.lang.String callback) {
+          return (DownloadCertifications) super.setCallback(callback);
+        }
+
+        @Override
+        public DownloadCertifications setFields(java.lang.String fields) {
+          return (DownloadCertifications) super.setFields(fields);
+        }
+
+        @Override
+        public DownloadCertifications setKey(java.lang.String key) {
+          return (DownloadCertifications) super.setKey(key);
+        }
+
+        @Override
+        public DownloadCertifications setOauthToken(java.lang.String oauthToken) {
+          return (DownloadCertifications) super.setOauthToken(oauthToken);
+        }
+
+        @Override
+        public DownloadCertifications setPrettyPrint(java.lang.Boolean prettyPrint) {
+          return (DownloadCertifications) super.setPrettyPrint(prettyPrint);
+        }
+
+        @Override
+        public DownloadCertifications setQuotaUser(java.lang.String quotaUser) {
+          return (DownloadCertifications) super.setQuotaUser(quotaUser);
+        }
+
+        @Override
+        public DownloadCertifications setUploadType(java.lang.String uploadType) {
+          return (DownloadCertifications) super.setUploadType(uploadType);
+        }
+
+        @Override
+        public DownloadCertifications setUploadProtocol(java.lang.String uploadProtocol) {
+          return (DownloadCertifications) super.setUploadProtocol(uploadProtocol);
+        }
+
+        /**
+         * Required. The name of the organization, folder, or project that you want to download
+         * compliance documents for. Supported formats include:
+         * `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
+         * `projects/{project}/locations/global`
+         */
+        @com.google.api.client.util.Key
+        private java.lang.String name;
+
+        /** Required. The name of the organization, folder, or project that you want to download compliance
+       documents for. Supported formats include: `organizations/{organization}/locations/global`
+       `folders/{folder}/locations/global` `projects/{project}/locations/global`
+         */
+        public java.lang.String getName() {
+          return name;
+        }
+
+        /**
+         * Required. The name of the organization, folder, or project that you want to download
+         * compliance documents for. Supported formats include:
+         * `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
+         * `projects/{project}/locations/global`
+         */
+        public DownloadCertifications setName(java.lang.String name) {
+          if (!getSuppressPatternChecks()) {
+            com.google.api.client.util.Preconditions.checkArgument(NAME_PATTERN.matcher(name).matches(),
+                "Parameter name must conform to the pattern " +
+                "^projects/[^/]+/locations/[^/]+$");
+          }
+          this.name = name;
+          return this;
+        }
+
+        @Override
+        public DownloadCertifications set(String parameterName, Object value) {
+          return (DownloadCertifications) super.set(parameterName, value);
+        }
+      }
       /**
        * Adds your project, folder, or organization to Audit Manager. This method creates the Audit
        * Manager service agent in your workload and grants required permissions to the service agent. If

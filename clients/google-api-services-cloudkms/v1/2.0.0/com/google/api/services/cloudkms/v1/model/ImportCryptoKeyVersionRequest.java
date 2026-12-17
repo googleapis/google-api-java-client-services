@@ -68,9 +68,9 @@ public final class ImportCryptoKeyVersionRequest extends com.google.api.client.j
   private java.lang.String rsaAesWrappedKey;
 
   /**
-   * Optional. Whether trusted wrapping will be enabled on the imported [CryptoKeyVersion]. This
-   * field is only supported for keys with CryptoKeyVersionTemplate.protection_level
-   * HSM_SINGLE_TENANT. This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
+   * Optional. Whether trusted wrapping will be enabled on the imported CryptoKeyVersion. This field
+   * is only supported for keys with CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT.
+   * This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -212,9 +212,9 @@ public final class ImportCryptoKeyVersionRequest extends com.google.api.client.j
   }
 
   /**
-   * Optional. Whether trusted wrapping will be enabled on the imported [CryptoKeyVersion]. This
-   * field is only supported for keys with CryptoKeyVersionTemplate.protection_level
-   * HSM_SINGLE_TENANT. This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
+   * Optional. Whether trusted wrapping will be enabled on the imported CryptoKeyVersion. This field
+   * is only supported for keys with CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT.
+   * This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
    * @return value or {@code null} for none
    */
   public java.lang.Boolean getTrustedWrappingEnabled() {
@@ -222,9 +222,9 @@ public final class ImportCryptoKeyVersionRequest extends com.google.api.client.j
   }
 
   /**
-   * Optional. Whether trusted wrapping will be enabled on the imported [CryptoKeyVersion]. This
-   * field is only supported for keys with CryptoKeyVersionTemplate.protection_level
-   * HSM_SINGLE_TENANT. This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
+   * Optional. Whether trusted wrapping will be enabled on the imported CryptoKeyVersion. This field
+   * is only supported for keys with CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT.
+   * This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
    * @param trustedWrappingEnabled trustedWrappingEnabled or {@code null} for none
    */
   public ImportCryptoKeyVersionRequest setTrustedWrappingEnabled(java.lang.Boolean trustedWrappingEnabled) {

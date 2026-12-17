@@ -137,7 +137,7 @@ public final class CryptoKeyVersion extends com.google.api.client.json.GenericJs
   private String importTime;
 
   /**
-   * Output only. The resource name for this CryptoKeyVersion in the format
+   * Identifier. The resource name for this CryptoKeyVersion in the format
    * `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
    * The value may be {@code null}.
    */
@@ -421,7 +421,7 @@ public final class CryptoKeyVersion extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * Output only. The resource name for this CryptoKeyVersion in the format
+   * Identifier. The resource name for this CryptoKeyVersion in the format
    * `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
    * @return value or {@code null} for none
    */
@@ -430,7 +430,7 @@ public final class CryptoKeyVersion extends com.google.api.client.json.GenericJs
   }
 
   /**
-   * Output only. The resource name for this CryptoKeyVersion in the format
+   * Identifier. The resource name for this CryptoKeyVersion in the format
    * `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
    * @param name name or {@code null} for none
    */

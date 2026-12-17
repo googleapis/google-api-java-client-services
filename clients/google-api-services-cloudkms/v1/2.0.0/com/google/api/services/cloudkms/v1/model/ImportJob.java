@@ -101,7 +101,7 @@ public final class ImportJob extends com.google.api.client.json.GenericJson {
   private java.lang.String importMethod;
 
   /**
-   * Output only. The resource name for this ImportJob in the format
+   * Identifier. The resource name for this ImportJob in the format
    * `projects/locations/keyRings/importJobs`.
    * The value may be {@code null}.
    */
@@ -275,7 +275,7 @@ public final class ImportJob extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name for this ImportJob in the format
+   * Identifier. The resource name for this ImportJob in the format
    * `projects/locations/keyRings/importJobs`.
    * @return value or {@code null} for none
    */
@@ -284,7 +284,7 @@ public final class ImportJob extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name for this ImportJob in the format
+   * Identifier. The resource name for this ImportJob in the format
    * `projects/locations/keyRings/importJobs`.
    * @param name name or {@code null} for none
    */

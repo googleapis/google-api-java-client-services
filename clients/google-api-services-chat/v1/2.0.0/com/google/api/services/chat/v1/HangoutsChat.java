@@ -988,15 +988,21 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
     }
     /**
      * Uploads an attachment. For an example, see [Upload media as a file
-     * attachment](https://developers.google.com/workspace/chat/upload-media-attachments). Requires user
-     * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-     * with one of the following [authorization
-     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+     * attachment](https://developers.google.com/workspace/chat/upload-media-attachments). Supports the
+     * following types of [authentication](https://developers.google.com/workspace/chat/authenticate-
+     * authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-
+     * authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` -
+     * [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-
+     * user) with one of the following authorization scopes: -
      * `https://www.googleapis.com/auth/chat.messages.create` -
      * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-     * (import mode spaces only) You can upload attachments up to 200 MB. Certain file types aren't
-     * supported. For details, see [File types blocked by Google Chat](https://support.google.com/chat/a
-     * nswer/7651457?&co=GENIE.Platform%3DDesktop#File%20types%20blocked%20in%20Google%20Chat).
+     * (import mode spaces only) App authentication is only supported for private apps, which are Chat
+     * apps that aren't published publicly to the Google Workspace Marketplace and are only available to
+     * a single Google Workspace organization. Private apps can only upload attachments to spaces and
+     * direct messages that belong to that organization and don't allow external users. You can upload
+     * attachments up to 200 MB. Certain file types aren't supported. For details, see [File types
+     * blocked by Google Chat](https://support.google.com/chat/answer/7651457?&co=GENIE.Platform%3DDeskt
+     * op#File%20types%20blocked%20in%20Google%20Chat).
      *
      * Create a request for the method "media.upload".
      *
@@ -1016,15 +1022,21 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
 
     /**
      * Uploads an attachment. For an example, see [Upload media as a file
-     * attachment](https://developers.google.com/workspace/chat/upload-media-attachments). Requires user
-     * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-     * with one of the following [authorization
-     * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+     * attachment](https://developers.google.com/workspace/chat/upload-media-attachments). Supports the
+     * following types of [authentication](https://developers.google.com/workspace/chat/authenticate-
+     * authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-
+     * authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` -
+     * [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-
+     * user) with one of the following authorization scopes: -
      * `https://www.googleapis.com/auth/chat.messages.create` -
      * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-     * (import mode spaces only) You can upload attachments up to 200 MB. Certain file types aren't
-     * supported. For details, see [File types blocked by Google Chat](https://support.google.com/chat/a
-     * nswer/7651457?&co=GENIE.Platform%3DDesktop#File%20types%20blocked%20in%20Google%20Chat).
+     * (import mode spaces only) App authentication is only supported for private apps, which are Chat
+     * apps that aren't published publicly to the Google Workspace Marketplace and are only available to
+     * a single Google Workspace organization. Private apps can only upload attachments to spaces and
+     * direct messages that belong to that organization and don't allow external users. You can upload
+     * attachments up to 200 MB. Certain file types aren't supported. For details, see [File types
+     * blocked by Google Chat](https://support.google.com/chat/answer/7651457?&co=GENIE.Platform%3DDeskt
+     * op#File%20types%20blocked%20in%20Google%20Chat).
      *
      * Create a request for the method "media.upload".
      *
@@ -1057,15 +1069,22 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
 
       /**
        * Uploads an attachment. For an example, see [Upload media as a file
-       * attachment](https://developers.google.com/workspace/chat/upload-media-attachments). Requires
-       * user [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-
-       * user) with one of the following [authorization
-       * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+       * attachment](https://developers.google.com/workspace/chat/upload-media-attachments). Supports
+       * the following types of
+       * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` - [User
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+       * with one of the following authorization scopes: -
        * `https://www.googleapis.com/auth/chat.messages.create` -
        * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-       * (import mode spaces only) You can upload attachments up to 200 MB. Certain file types aren't
-       * supported. For details, see [File types blocked by Google Chat](https://support.google.com/chat
-       * /answer/7651457?&co=GENIE.Platform%3DDesktop#File%20types%20blocked%20in%20Google%20Chat).
+       * (import mode spaces only) App authentication is only supported for private apps, which are Chat
+       * apps that aren't published publicly to the Google Workspace Marketplace and are only available
+       * to a single Google Workspace organization. Private apps can only upload attachments to spaces
+       * and direct messages that belong to that organization and don't allow external users. You can
+       * upload attachments up to 200 MB. Certain file types aren't supported. For details, see [File
+       * types blocked by Google Chat](https://support.google.com/chat/answer/7651457?&co=GENIE.Platform
+       * %3DDesktop#File%20types%20blocked%20in%20Google%20Chat).
        *
        * Create a request for the method "media.upload".
        *
@@ -1091,15 +1110,22 @@ public class HangoutsChat extends com.google.api.client.googleapis.services.json
 
       /**
        * Uploads an attachment. For an example, see [Upload media as a file
-       * attachment](https://developers.google.com/workspace/chat/upload-media-attachments). Requires
-       * user [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-
-       * user) with one of the following [authorization
-       * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+       * attachment](https://developers.google.com/workspace/chat/upload-media-attachments). Supports
+       * the following types of
+       * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+       * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` - [User
+       * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+       * with one of the following authorization scopes: -
        * `https://www.googleapis.com/auth/chat.messages.create` -
        * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
-       * (import mode spaces only) You can upload attachments up to 200 MB. Certain file types aren't
-       * supported. For details, see [File types blocked by Google Chat](https://support.google.com/chat
-       * /answer/7651457?&co=GENIE.Platform%3DDesktop#File%20types%20blocked%20in%20Google%20Chat).
+       * (import mode spaces only) App authentication is only supported for private apps, which are Chat
+       * apps that aren't published publicly to the Google Workspace Marketplace and are only available
+       * to a single Google Workspace organization. Private apps can only upload attachments to spaces
+       * and direct messages that belong to that organization and don't allow external users. You can
+       * upload attachments up to 200 MB. Certain file types aren't supported. For details, see [File
+       * types blocked by Google Chat](https://support.google.com/chat/answer/7651457?&co=GENIE.Platform
+       * %3DDesktop#File%20types%20blocked%20in%20Google%20Chat).
        *
        * Create a request for the method "media.upload".
        *

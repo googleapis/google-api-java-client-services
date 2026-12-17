@@ -17,8 +17,8 @@
 package com.google.api.services.androidpublisher.model;
 
 /**
- * Response listing all releases for a given track that are either ready to be sent for review, in
- * review, approved, not approved or available.
+ * Response listing all releases for a given track that are either ready to be sent for review,
+ * queued for review, in review, approved, not approved or available.
  *
  * <p> This is the Java data model class that specifies how to parse/serialize into the JSON that is
  * transmitted over HTTP when working with the Google Play Android Developer API. For a detailed

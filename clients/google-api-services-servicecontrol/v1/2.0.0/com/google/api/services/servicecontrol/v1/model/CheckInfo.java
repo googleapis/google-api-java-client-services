@@ -30,6 +30,16 @@ package com.google.api.services.servicecontrol.v1.model;
 public final class CheckInfo extends com.google.api.client.json.GenericJson {
 
   /**
+   * The unique id of the API key string in the format of "keystring:". Introduced for API Keys V3,
+   * where an API key is a combination of a key (identified by `api_key_uid`) and one or more key
+   * strings (each with its own UID). This field will be populated when the consumer passed to
+   * Chemist is an API key and all the API key related validations are successful.
+   * The value may be {@code null}.
+   */
+  @com.google.api.client.util.Key
+  private java.lang.String apiKeyStringUid;
+
+  /**
    * The unique id of the api key in the format of "apikey:". This field will be populated when the
    * consumer passed to Chemist is an API key and all the API key related validations are
    * successful.
@@ -59,6 +69,29 @@ public final class CheckInfo extends com.google.api.client.json.GenericJson {
    */
   @com.google.api.client.util.Key
   private java.util.List<java.lang.String> unusedArguments;
+
+  /**
+   * The unique id of the API key string in the format of "keystring:". Introduced for API Keys V3,
+   * where an API key is a combination of a key (identified by `api_key_uid`) and one or more key
+   * strings (each with its own UID). This field will be populated when the consumer passed to
+   * Chemist is an API key and all the API key related validations are successful.
+   * @return value or {@code null} for none
+   */
+  public java.lang.String getApiKeyStringUid() {
+    return apiKeyStringUid;
+  }
+
+  /**
+   * The unique id of the API key string in the format of "keystring:". Introduced for API Keys V3,
+   * where an API key is a combination of a key (identified by `api_key_uid`) and one or more key
+   * strings (each with its own UID). This field will be populated when the consumer passed to
+   * Chemist is an API key and all the API key related validations are successful.
+   * @param apiKeyStringUid apiKeyStringUid or {@code null} for none
+   */
+  public CheckInfo setApiKeyStringUid(java.lang.String apiKeyStringUid) {
+    this.apiKeyStringUid = apiKeyStringUid;
+    return this;
+  }
 
   /**
    * The unique id of the api key in the format of "apikey:". This field will be populated when the

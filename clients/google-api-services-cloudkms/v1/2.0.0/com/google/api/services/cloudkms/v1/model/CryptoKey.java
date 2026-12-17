@@ -91,7 +91,7 @@ public final class CryptoKey extends com.google.api.client.json.GenericJson {
   private java.util.Map<String, java.lang.String> labels;
 
   /**
-   * Output only. The resource name for this CryptoKey in the format
+   * Identifier. The resource name for this CryptoKey in the format
    * `projects/locations/keyRings/cryptoKeys`.
    * The value may be {@code null}.
    */
@@ -280,7 +280,7 @@ public final class CryptoKey extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name for this CryptoKey in the format
+   * Identifier. The resource name for this CryptoKey in the format
    * `projects/locations/keyRings/cryptoKeys`.
    * @return value or {@code null} for none
    */
@@ -289,7 +289,7 @@ public final class CryptoKey extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name for this CryptoKey in the format
+   * Identifier. The resource name for this CryptoKey in the format
    * `projects/locations/keyRings/cryptoKeys`.
    * @param name name or {@code null} for none
    */

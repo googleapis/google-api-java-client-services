@@ -38,7 +38,7 @@ public final class KeyRing extends com.google.api.client.json.GenericJson {
   private String createTime;
 
   /**
-   * Output only. The resource name for the KeyRing in the format `projects/locations/keyRings`.
+   * Identifier. The resource name for the KeyRing in the format `projects/locations/keyRings`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -62,7 +62,7 @@ public final class KeyRing extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name for the KeyRing in the format `projects/locations/keyRings`.
+   * Identifier. The resource name for the KeyRing in the format `projects/locations/keyRings`.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -70,7 +70,7 @@ public final class KeyRing extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name for the KeyRing in the format `projects/locations/keyRings`.
+   * Identifier. The resource name for the KeyRing in the format `projects/locations/keyRings`.
    * @param name name or {@code null} for none
    */
   public KeyRing setName(java.lang.String name) {

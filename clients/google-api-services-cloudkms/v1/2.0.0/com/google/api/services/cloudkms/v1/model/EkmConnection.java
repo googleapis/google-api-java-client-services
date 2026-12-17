@@ -63,7 +63,7 @@ public final class EkmConnection extends com.google.api.client.json.GenericJson 
   private java.lang.String keyManagementMode;
 
   /**
-   * Output only. The resource name for the EkmConnection in the format
+   * Identifier. The resource name for the EkmConnection in the format
    * `projects/locations/ekmConnections`.
    * The value may be {@code null}.
    */
@@ -151,7 +151,7 @@ public final class EkmConnection extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Output only. The resource name for the EkmConnection in the format
+   * Identifier. The resource name for the EkmConnection in the format
    * `projects/locations/ekmConnections`.
    * @return value or {@code null} for none
    */
@@ -160,7 +160,7 @@ public final class EkmConnection extends com.google.api.client.json.GenericJson 
   }
 
   /**
-   * Output only. The resource name for the EkmConnection in the format
+   * Identifier. The resource name for the EkmConnection in the format
    * `projects/locations/ekmConnections`.
    * @param name name or {@code null} for none
    */

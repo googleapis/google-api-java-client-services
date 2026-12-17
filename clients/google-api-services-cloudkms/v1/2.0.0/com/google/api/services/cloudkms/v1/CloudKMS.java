@@ -302,7 +302,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
       }
     }
     /**
-     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM
+     * Permissions Authorization requires the following IAM permission on the specified resource `name`:
+     * - `cloudkms.kajPolicyConfigs.get`
      *
      * Create a request for the method "folders.getKajPolicyConfig".
      *
@@ -326,7 +328,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           java.util.regex.Pattern.compile("^folders/[^/]+/kajPolicyConfig$");
 
       /**
-       * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+       * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+       * IAM Permissions Authorization requires the following IAM permission on the specified resource
+       * `name`: - `cloudkms.kajPolicyConfigs.get`
        *
        * Create a request for the method "folders.getKajPolicyConfig".
        *
@@ -769,7 +773,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
       }
     }
     /**
-     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+     * IAM Permissions Authorization requires the following IAM permission on the specified resource
+     * `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
      *
      * Create a request for the method "folders.updateKajPolicyConfig".
      *
@@ -796,7 +802,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           java.util.regex.Pattern.compile("^folders/[^/]+/kajPolicyConfig$");
 
       /**
-       * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+       * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+       * IAM Permissions Authorization requires the following IAM permission on the specified resource
+       * `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
        *
        * Create a request for the method "folders.updateKajPolicyConfig".
        *
@@ -949,7 +957,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
   public class Organizations {
 
     /**
-     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM
+     * Permissions Authorization requires the following IAM permission on the specified resource `name`:
+     * - `cloudkms.kajPolicyConfigs.get`
      *
      * Create a request for the method "organizations.getKajPolicyConfig".
      *
@@ -973,7 +983,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           java.util.regex.Pattern.compile("^organizations/[^/]+/kajPolicyConfig$");
 
       /**
-       * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+       * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+       * IAM Permissions Authorization requires the following IAM permission on the specified resource
+       * `name`: - `cloudkms.kajPolicyConfigs.get`
        *
        * Create a request for the method "organizations.getKajPolicyConfig".
        *
@@ -1088,7 +1100,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
       }
     }
     /**
-     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+     * IAM Permissions Authorization requires the following IAM permission on the specified resource
+     * `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
      *
      * Create a request for the method "organizations.updateKajPolicyConfig".
      *
@@ -1115,7 +1129,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           java.util.regex.Pattern.compile("^organizations/[^/]+/kajPolicyConfig$");
 
       /**
-       * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+       * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+       * IAM Permissions Authorization requires the following IAM permission on the specified resource
+       * `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
        *
        * Create a request for the method "organizations.updateKajPolicyConfig".
        *
@@ -1416,7 +1432,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
       }
     }
     /**
-     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM
+     * Permissions Authorization requires the following IAM permission on the specified resource `name`:
+     * - `cloudkms.kajPolicyConfigs.get`
      *
      * Create a request for the method "projects.getKajPolicyConfig".
      *
@@ -1440,7 +1458,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           java.util.regex.Pattern.compile("^projects/[^/]+/kajPolicyConfig$");
 
       /**
-       * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+       * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+       * IAM Permissions Authorization requires the following IAM permission on the specified resource
+       * `name`: - `cloudkms.kajPolicyConfigs.get`
        *
        * Create a request for the method "projects.getKajPolicyConfig".
        *
@@ -1718,7 +1738,8 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
     }
     /**
      * Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to the given project
-     * in hierarchy.
+     * in hierarchy. # IAM Permissions Authorization requires the following IAM permission on the
+     * specified resource `project`: - `cloudkms.projects.showEffectiveKajEnrollmentConfig`
      *
      * Create a request for the method "projects.showEffectiveKeyAccessJustificationsEnrollmentConfig".
      *
@@ -1745,7 +1766,8 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
       /**
        * Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to the given
-       * project in hierarchy.
+       * project in hierarchy. # IAM Permissions Authorization requires the following IAM permission on
+       * the specified resource `project`: - `cloudkms.projects.showEffectiveKajEnrollmentConfig`
        *
        * Create a request for the method
        * "projects.showEffectiveKeyAccessJustificationsEnrollmentConfig".
@@ -1871,7 +1893,8 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
     }
     /**
      * Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the given project in
-     * hierarchy.
+     * hierarchy. # IAM Permissions Authorization requires the following IAM permission on the specified
+     * resource `project`: - `cloudkms.projects.showEffectiveKajPolicyConfig`
      *
      * Create a request for the method "projects.showEffectiveKeyAccessJustificationsPolicyConfig".
      *
@@ -1898,7 +1921,8 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
       /**
        * Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the given project in
-       * hierarchy.
+       * hierarchy. # IAM Permissions Authorization requires the following IAM permission on the
+       * specified resource `project`: - `cloudkms.projects.showEffectiveKajPolicyConfig`
        *
        * Create a request for the method "projects.showEffectiveKeyAccessJustificationsPolicyConfig".
        *
@@ -2188,7 +2212,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
       }
     }
     /**
-     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+     * IAM Permissions Authorization requires the following IAM permission on the specified resource
+     * `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
      *
      * Create a request for the method "projects.updateKajPolicyConfig".
      *
@@ -2215,7 +2241,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           java.util.regex.Pattern.compile("^projects/[^/]+/kajPolicyConfig$");
 
       /**
-       * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+       * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. #
+       * IAM Permissions Authorization requires the following IAM permission on the specified resource
+       * `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
        *
        * Create a request for the method "projects.updateKajPolicyConfig".
        *
@@ -2366,7 +2394,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
     public class Locations {
 
       /**
-       * Generate random bytes using the Cloud KMS randomness source in the provided location.
+       * Generate random bytes using the Cloud KMS randomness source in the provided location. # IAM
+       * Permissions Authorization requires the following IAM permission on the specified resource
+       * `location`: - `cloudkms.locations.generateRandomBytes`
        *
        * Create a request for the method "locations.generateRandomBytes".
        *
@@ -2392,7 +2422,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
             java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+$");
 
         /**
-         * Generate random bytes using the Cloud KMS randomness source in the provided location.
+         * Generate random bytes using the Cloud KMS randomness source in the provided location. # IAM
+         * Permissions Authorization requires the following IAM permission on the specified resource
+         * `location`: - `cloudkms.locations.generateRandomBytes`
          *
          * Create a request for the method "locations.generateRandomBytes".
          *
@@ -3023,14 +3055,16 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         }
       }
       /**
-       * Updates the EkmConfig singleton resource for a given project and location.
+       * Updates the EkmConfig singleton resource for a given project and location. # IAM Permissions
+       * Authorization requires the following IAM permission on the specified resource `ekm_config.name`:
+       * - `cloudkms.ekmConfigs.update`
        *
        * Create a request for the method "locations.updateEkmConfig".
        *
        * This request holds the parameters needed by the cloudkms server.  After setting any optional
        * parameters, call the {@link UpdateEkmConfig#execute()} method to invoke the remote operation.
        *
-       * @param name Output only. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
+       * @param name Identifier. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
        * @param content the {@link com.google.api.services.cloudkms.v1.model.EkmConfig}
        * @return the request
        */
@@ -3048,7 +3082,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
             java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/ekmConfig$");
 
         /**
-         * Updates the EkmConfig singleton resource for a given project and location.
+         * Updates the EkmConfig singleton resource for a given project and location. # IAM Permissions
+         * Authorization requires the following IAM permission on the specified resource
+         * `ekm_config.name`: - `cloudkms.ekmConfigs.update`
          *
          * Create a request for the method "locations.updateEkmConfig".
          *
@@ -3058,7 +3094,7 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
          * ractGoogleClientRequest)} must be called to initialize this instance immediately after invoking
          * the constructor. </p>
          *
-         * @param name Output only. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
+         * @param name Identifier. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
          * @param content the {@link com.google.api.services.cloudkms.v1.model.EkmConfig}
          * @since 1.13
          */
@@ -3128,20 +3164,20 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         }
 
         /**
-         * Output only. The resource name for the EkmConfig in the format
+         * Identifier. The resource name for the EkmConfig in the format
          * `projects/locations/ekmConfig`.
          */
         @com.google.api.client.util.Key
         private java.lang.String name;
 
-        /** Output only. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
+        /** Identifier. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
          */
         public java.lang.String getName() {
           return name;
         }
 
         /**
-         * Output only. The resource name for the EkmConfig in the format
+         * Identifier. The resource name for the EkmConfig in the format
          * `projects/locations/ekmConfig`.
          */
         public UpdateEkmConfig setName(java.lang.String name) {
@@ -3198,7 +3234,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
         /**
          * Gets the access control policy for a resource. Returns an empty policy if the resource exists and
-         * does not have a policy set.
+         * does not have a policy set. # IAM Permissions Authorization requires the following IAM permission
+         * on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy`
+         * (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) -
+         * `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for
+         * an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
          *
          * Create a request for the method "ekmConfig.getIamPolicy".
          *
@@ -3225,7 +3265,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
           /**
            * Gets the access control policy for a resource. Returns an empty policy if the resource exists
-           * and does not have a policy set.
+           * and does not have a policy set. # IAM Permissions Authorization requires the following IAM
+           * permission on the specified `resource`, depending on the resource type: -
+           * `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a
+           * `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) -
+           * `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) -
+           * `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "ekmConfig.getIamPolicy".
            *
@@ -3396,7 +3441,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         }
         /**
          * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-         * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+         * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+         * Authorization requires the following IAM permission on the specified `resource`, depending on the
+         * resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+         * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for
+         * an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+         * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
          *
          * Create a request for the method "ekmConfig.setIamPolicy".
          *
@@ -3424,7 +3474,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
           /**
            * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+           * Authorization requires the following IAM permission on the specified `resource`, depending on
+           * the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+           * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy`
+           * (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+           * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "ekmConfig.setIamPolicy".
            *
@@ -3545,7 +3600,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
          * Returns permissions that a caller has on the specified resource. If the resource does not exist,
          * this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is
          * designed to be used for building permission-aware UIs and command-line tools, not for
-         * authorization checking. This operation may "fail open" without warning.
+         * authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling
+         * this method does not require any IAM permissions on `resource`. The response returns the subset
+         * of the requested `permissions` that the caller has on `resource`.
          *
          * Create a request for the method "ekmConfig.testIamPermissions".
          *
@@ -3575,7 +3632,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
            * Returns permissions that a caller has on the specified resource. If the resource does not
            * exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This
            * operation is designed to be used for building permission-aware UIs and command-line tools, not
-           * for authorization checking. This operation may "fail open" without warning.
+           * for authorization checking. This operation may "fail open" without warning. # IAM Permissions
+           * Calling this method does not require any IAM permissions on `resource`. The response returns
+           * the subset of the requested `permissions` that the caller has on `resource`.
            *
            * Create a request for the method "ekmConfig.testIamPermissions".
            *
@@ -4017,7 +4076,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         }
         /**
          * Gets the access control policy for a resource. Returns an empty policy if the resource exists and
-         * does not have a policy set.
+         * does not have a policy set. # IAM Permissions Authorization requires the following IAM permission
+         * on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy`
+         * (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) -
+         * `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for
+         * an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
          *
          * Create a request for the method "ekmConnections.getIamPolicy".
          *
@@ -4044,7 +4107,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
           /**
            * Gets the access control policy for a resource. Returns an empty policy if the resource exists
-           * and does not have a policy set.
+           * and does not have a policy set. # IAM Permissions Authorization requires the following IAM
+           * permission on the specified `resource`, depending on the resource type: -
+           * `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a
+           * `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) -
+           * `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) -
+           * `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "ekmConnections.getIamPolicy".
            *
@@ -4464,14 +4532,15 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           }
         }
         /**
-         * Updates an EkmConnection's metadata.
+         * Updates an EkmConnection's metadata. # IAM Permissions Authorization requires the following IAM
+         * permission on the specified resource `ekm_connection.name`: - `cloudkms.ekmConnections.update`
          *
          * Create a request for the method "ekmConnections.patch".
          *
          * This request holds the parameters needed by the cloudkms server.  After setting any optional
          * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
          *
-         * @param name Output only. The resource name for the EkmConnection in the format
+         * @param name Identifier. The resource name for the EkmConnection in the format
          *        `projects/locations/ekmConnections`.
          * @param content the {@link com.google.api.services.cloudkms.v1.model.EkmConnection}
          * @return the request
@@ -4490,7 +4559,8 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
               java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/ekmConnections/[^/]+$");
 
           /**
-           * Updates an EkmConnection's metadata.
+           * Updates an EkmConnection's metadata. # IAM Permissions Authorization requires the following IAM
+           * permission on the specified resource `ekm_connection.name`: - `cloudkms.ekmConnections.update`
            *
            * Create a request for the method "ekmConnections.patch".
            *
@@ -4500,7 +4570,7 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
            * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
            * be called to initialize this instance immediately after invoking the constructor. </p>
            *
-           * @param name Output only. The resource name for the EkmConnection in the format
+           * @param name Identifier. The resource name for the EkmConnection in the format
          *        `projects/locations/ekmConnections`.
            * @param content the {@link com.google.api.services.cloudkms.v1.model.EkmConnection}
            * @since 1.13
@@ -4571,13 +4641,13 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           }
 
           /**
-           * Output only. The resource name for the EkmConnection in the format
+           * Identifier. The resource name for the EkmConnection in the format
            * `projects/locations/ekmConnections`.
            */
           @com.google.api.client.util.Key
           private java.lang.String name;
 
-          /** Output only. The resource name for the EkmConnection in the format
+          /** Identifier. The resource name for the EkmConnection in the format
          `projects/locations/ekmConnections`.
            */
           public java.lang.String getName() {
@@ -4585,7 +4655,7 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           }
 
           /**
-           * Output only. The resource name for the EkmConnection in the format
+           * Identifier. The resource name for the EkmConnection in the format
            * `projects/locations/ekmConnections`.
            */
           public Patch setName(java.lang.String name) {
@@ -4621,7 +4691,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         }
         /**
          * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-         * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+         * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+         * Authorization requires the following IAM permission on the specified `resource`, depending on the
+         * resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+         * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for
+         * an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+         * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
          *
          * Create a request for the method "ekmConnections.setIamPolicy".
          *
@@ -4649,7 +4724,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
           /**
            * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+           * Authorization requires the following IAM permission on the specified `resource`, depending on
+           * the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+           * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy`
+           * (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+           * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "ekmConnections.setIamPolicy".
            *
@@ -4770,7 +4850,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
          * Returns permissions that a caller has on the specified resource. If the resource does not exist,
          * this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is
          * designed to be used for building permission-aware UIs and command-line tools, not for
-         * authorization checking. This operation may "fail open" without warning.
+         * authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling
+         * this method does not require any IAM permissions on `resource`. The response returns the subset
+         * of the requested `permissions` that the caller has on `resource`.
          *
          * Create a request for the method "ekmConnections.testIamPermissions".
          *
@@ -4800,7 +4882,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
            * Returns permissions that a caller has on the specified resource. If the resource does not
            * exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This
            * operation is designed to be used for building permission-aware UIs and command-line tools, not
-           * for authorization checking. This operation may "fail open" without warning.
+           * for authorization checking. This operation may "fail open" without warning. # IAM Permissions
+           * Calling this method does not require any IAM permissions on `resource`. The response returns
+           * the subset of the requested `permissions` that the caller has on `resource`.
            *
            * Create a request for the method "ekmConnections.testIamPermissions".
            *
@@ -6087,7 +6171,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         }
         /**
          * Gets the access control policy for a resource. Returns an empty policy if the resource exists and
-         * does not have a policy set.
+         * does not have a policy set. # IAM Permissions Authorization requires the following IAM permission
+         * on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy`
+         * (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) -
+         * `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for
+         * an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
          *
          * Create a request for the method "keyRings.getIamPolicy".
          *
@@ -6114,7 +6202,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
           /**
            * Gets the access control policy for a resource. Returns an empty policy if the resource exists
-           * and does not have a policy set.
+           * and does not have a policy set. # IAM Permissions Authorization requires the following IAM
+           * permission on the specified `resource`, depending on the resource type: -
+           * `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a
+           * `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) -
+           * `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) -
+           * `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "keyRings.getIamPolicy".
            *
@@ -6533,7 +6626,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         }
         /**
          * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-         * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+         * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+         * Authorization requires the following IAM permission on the specified `resource`, depending on the
+         * resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+         * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for
+         * an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+         * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
          *
          * Create a request for the method "keyRings.setIamPolicy".
          *
@@ -6561,7 +6659,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
           /**
            * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+           * Authorization requires the following IAM permission on the specified `resource`, depending on
+           * the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+           * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy`
+           * (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+           * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "keyRings.setIamPolicy".
            *
@@ -6682,7 +6785,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
          * Returns permissions that a caller has on the specified resource. If the resource does not exist,
          * this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is
          * designed to be used for building permission-aware UIs and command-line tools, not for
-         * authorization checking. This operation may "fail open" without warning.
+         * authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling
+         * this method does not require any IAM permissions on `resource`. The response returns the subset
+         * of the requested `permissions` that the caller has on `resource`.
          *
          * Create a request for the method "keyRings.testIamPermissions".
          *
@@ -6712,7 +6817,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
            * Returns permissions that a caller has on the specified resource. If the resource does not
            * exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This
            * operation is designed to be used for building permission-aware UIs and command-line tools, not
-           * for authorization checking. This operation may "fail open" without warning.
+           * for authorization checking. This operation may "fail open" without warning. # IAM Permissions
+           * Calling this method does not require any IAM permissions on `resource`. The response returns
+           * the subset of the requested `permissions` that the caller has on `resource`.
            *
            * Create a request for the method "keyRings.testIamPermissions".
            *
@@ -6852,7 +6959,17 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
           /**
            * Create a new CryptoKey within a KeyRing. CryptoKey.purpose and
-           * CryptoKey.version_template.algorithm are required.
+           * CryptoKey.version_template.algorithm are required. # IAM Permissions Authorization requires the
+           * following IAM permission on the specified resource `parent`: - `cloudkms.cryptoKeys.create` Some
+           * key configurations require the following additional permissions: - `cloudkms.ekmConnections.use`
+           * on the `EkmConnection` specified in crypto_key_backend when protection_level is `EXTERNAL_VPC`
+           * and crypto_key_backend is set - `cloudkms.singleTenantHsmInstances.use` on the
+           * `SingleTenantHsmInstance` specified in crypto_key_backend when protection_level is
+           * `HSM_SINGLE_TENANT` - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when algorithm
+           * is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` -
+           * `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when algorithm is `AES_128_CBC` or
+           * `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when algorithm is
+           * `AES_128_CTR` or `AES_256_CTR`
            *
            * Create a request for the method "cryptoKeys.create".
            *
@@ -6878,7 +6995,18 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
             /**
              * Create a new CryptoKey within a KeyRing. CryptoKey.purpose and
-             * CryptoKey.version_template.algorithm are required.
+             * CryptoKey.version_template.algorithm are required. # IAM Permissions Authorization requires the
+             * following IAM permission on the specified resource `parent`: - `cloudkms.cryptoKeys.create`
+             * Some key configurations require the following additional permissions: -
+             * `cloudkms.ekmConnections.use` on the `EkmConnection` specified in crypto_key_backend when
+             * protection_level is `EXTERNAL_VPC` and crypto_key_backend is set -
+             * `cloudkms.singleTenantHsmInstances.use` on the `SingleTenantHsmInstance` specified in
+             * crypto_key_backend when protection_level is `HSM_SINGLE_TENANT` -
+             * `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when algorithm is
+             * `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` -
+             * `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when algorithm is `AES_128_CBC` or
+             * `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when algorithm is
+             * `AES_128_CTR` or `AES_256_CTR`
              *
              * Create a request for the method "cryptoKeys.create".
              *
@@ -7613,7 +7741,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           }
           /**
            * Gets the access control policy for a resource. Returns an empty policy if the resource exists and
-           * does not have a policy set.
+           * does not have a policy set. # IAM Permissions Authorization requires the following IAM permission
+           * on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy`
+           * (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) -
+           * `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for
+           * an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "cryptoKeys.getIamPolicy".
            *
@@ -7640,7 +7772,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
             /**
              * Gets the access control policy for a resource. Returns an empty policy if the resource exists
-             * and does not have a policy set.
+             * and does not have a policy set. # IAM Permissions Authorization requires the following IAM
+             * permission on the specified `resource`, depending on the resource type: -
+             * `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a
+             * `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) -
+             * `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) -
+             * `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
              *
              * Create a request for the method "cryptoKeys.getIamPolicy".
              *
@@ -8071,14 +8208,21 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
             }
           }
           /**
-           * Update a CryptoKey.
+           * Update a CryptoKey. # IAM Permissions Authorization requires the following IAM permission on the
+           * specified resource `crypto_key.name`: - `cloudkms.cryptoKeys.update` In addition, when updating
+           * algorithm, authorization requires: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on
+           * `crypto_key.name` when setting algorithm to `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`,
+           * or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on
+           * `crypto_key.name` when setting algorithm to `AES_128_CBC` or `AES_256_CBC` -
+           * `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `crypto_key.name` when setting algorithm to
+           * `AES_128_CTR` or `AES_256_CTR`
            *
            * Create a request for the method "cryptoKeys.patch".
            *
            * This request holds the parameters needed by the cloudkms server.  After setting any optional
            * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
            *
-           * @param name Output only. The resource name for this CryptoKey in the format
+           * @param name Identifier. The resource name for this CryptoKey in the format
            *        `projects/locations/keyRings/cryptoKeys`.
            * @param content the {@link com.google.api.services.cloudkms.v1.model.CryptoKey}
            * @return the request
@@ -8097,7 +8241,14 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/[^/]+$");
 
             /**
-             * Update a CryptoKey.
+             * Update a CryptoKey. # IAM Permissions Authorization requires the following IAM permission on
+             * the specified resource `crypto_key.name`: - `cloudkms.cryptoKeys.update` In addition, when
+             * updating algorithm, authorization requires: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys`
+             * on `crypto_key.name` when setting algorithm to `RSA_SIGN_RAW_PKCS1_2048`,
+             * `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` -
+             * `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `crypto_key.name` when setting algorithm to
+             * `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on
+             * `crypto_key.name` when setting algorithm to `AES_128_CTR` or `AES_256_CTR`
              *
              * Create a request for the method "cryptoKeys.patch".
              *
@@ -8107,7 +8258,7 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
              * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
              * be called to initialize this instance immediately after invoking the constructor. </p>
              *
-             * @param name Output only. The resource name for this CryptoKey in the format
+             * @param name Identifier. The resource name for this CryptoKey in the format
            *        `projects/locations/keyRings/cryptoKeys`.
              * @param content the {@link com.google.api.services.cloudkms.v1.model.CryptoKey}
              * @since 1.13
@@ -8178,13 +8329,13 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
             }
 
             /**
-             * Output only. The resource name for this CryptoKey in the format
+             * Identifier. The resource name for this CryptoKey in the format
              * `projects/locations/keyRings/cryptoKeys`.
              */
             @com.google.api.client.util.Key
             private java.lang.String name;
 
-            /** Output only. The resource name for this CryptoKey in the format
+            /** Identifier. The resource name for this CryptoKey in the format
            `projects/locations/keyRings/cryptoKeys`.
              */
             public java.lang.String getName() {
@@ -8192,7 +8343,7 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
             }
 
             /**
-             * Output only. The resource name for this CryptoKey in the format
+             * Identifier. The resource name for this CryptoKey in the format
              * `projects/locations/keyRings/cryptoKeys`.
              */
             public Patch setName(java.lang.String name) {
@@ -8228,7 +8379,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           }
           /**
            * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+           * Authorization requires the following IAM permission on the specified `resource`, depending on the
+           * resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+           * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for
+           * an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+           * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "cryptoKeys.setIamPolicy".
            *
@@ -8256,7 +8412,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
             /**
              * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-             * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+             * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+             * Authorization requires the following IAM permission on the specified `resource`, depending on
+             * the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+             * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy`
+             * (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+             * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
              *
              * Create a request for the method "cryptoKeys.setIamPolicy".
              *
@@ -8377,7 +8538,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
            * Returns permissions that a caller has on the specified resource. If the resource does not exist,
            * this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is
            * designed to be used for building permission-aware UIs and command-line tools, not for
-           * authorization checking. This operation may "fail open" without warning.
+           * authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling
+           * this method does not require any IAM permissions on `resource`. The response returns the subset
+           * of the requested `permissions` that the caller has on `resource`.
            *
            * Create a request for the method "cryptoKeys.testIamPermissions".
            *
@@ -8407,7 +8570,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
              * Returns permissions that a caller has on the specified resource. If the resource does not
              * exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This
              * operation is designed to be used for building permission-aware UIs and command-line tools, not
-             * for authorization checking. This operation may "fail open" without warning.
+             * for authorization checking. This operation may "fail open" without warning. # IAM Permissions
+             * Calling this method does not require any IAM permissions on `resource`. The response returns
+             * the subset of the requested `permissions` that the caller has on `resource`.
              *
              * Create a request for the method "cryptoKeys.testIamPermissions".
              *
@@ -8947,7 +9112,15 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
             }
             /**
              * Create a new CryptoKeyVersion in a CryptoKey. The server will assign the next sequential id. If
-             * unset, state will be set to ENABLED.
+             * unset, state will be set to ENABLED. # IAM Permissions Authorization requires the following IAM
+             * permission on the specified resource `parent`: - `cloudkms.cryptoKeyVersions.create` Some key
+             * configurations require the following additional permissions: - `cloudkms.ekmConnections.use` on
+             * the `EkmConnection` specified in ekm_connection_backend_override when set -
+             * `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when the parent key's algorithm is
+             * `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` -
+             * `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when the parent key's algorithm is
+             * `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent`
+             * when the parent key's algorithm is `AES_128_CTR` or `AES_256_CTR`
              *
              * Create a request for the method "cryptoKeyVersions.create".
              *
@@ -8973,7 +9146,15 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
               /**
                * Create a new CryptoKeyVersion in a CryptoKey. The server will assign the next sequential id. If
-               * unset, state will be set to ENABLED.
+               * unset, state will be set to ENABLED. # IAM Permissions Authorization requires the following IAM
+               * permission on the specified resource `parent`: - `cloudkms.cryptoKeyVersions.create` Some key
+               * configurations require the following additional permissions: - `cloudkms.ekmConnections.use` on
+               * the `EkmConnection` specified in ekm_connection_backend_override when set -
+               * `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when the parent key's algorithm is
+               * `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` -
+               * `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when the parent key's algorithm is
+               * `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent`
+               * when the parent key's algorithm is `AES_128_CTR` or `AES_256_CTR`
                *
                * Create a request for the method "cryptoKeyVersions.create".
                *
@@ -9490,7 +9671,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
             /**
              * Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have
              * trusted_wrapping_enabled set to true. The CryptoKeyVersion of the [wrapping_key] must have the
-             * AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm.
+             * AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm. # IAM Permissions
+             * Authorization requires the following IAM permissions: - `cloudkms.cryptoKeyVersions.get` on
+             * `name` - `cloudkms.cryptoKeyVersions.trustedImportExport` on `wrapping_key`
              *
              * Create a request for the method "cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion".
              *
@@ -9518,7 +9701,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
               /**
                * Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have
                * trusted_wrapping_enabled set to true. The CryptoKeyVersion of the [wrapping_key] must have the
-               * AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm.
+               * AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm. # IAM Permissions
+               * Authorization requires the following IAM permissions: - `cloudkms.cryptoKeyVersions.get` on
+               * `name` - `cloudkms.cryptoKeyVersions.trustedImportExport` on `wrapping_key`
                *
                * Create a request for the method "cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion".
                *
@@ -9975,7 +10160,16 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
              * Import wrapped key material into a CryptoKeyVersion. All requests must specify a CryptoKey. If a
              * CryptoKeyVersion is additionally specified in the request, key material will be reimported into
              * that version. Otherwise, a new version will be created, and will be assigned the next sequential
-             * id within the CryptoKey.
+             * id within the CryptoKey. # IAM Permissions Authorization requires the following IAM permissions:
+             * - `cloudkms.cryptoKeyVersions.create` on `parent` when creating a new CryptoKeyVersion (when
+             * `crypto_key_version` is not specified), or `cloudkms.cryptoKeyVersions.update` on
+             * `crypto_key_version` when reimporting into an existing version -
+             * `cloudkms.importJobs.useToImport` on `import_job` Some key configurations require the following
+             * additional permissions: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when
+             * `algorithm` is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096`
+             * - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when `algorithm` is `AES_128_CBC`
+             * or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when `algorithm`
+             * is `AES_128_CTR` or `AES_256_CTR`
              *
              * Create a request for the method "cryptoKeyVersions.import".
              *
@@ -10004,7 +10198,17 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
                * Import wrapped key material into a CryptoKeyVersion. All requests must specify a CryptoKey. If
                * a CryptoKeyVersion is additionally specified in the request, key material will be reimported
                * into that version. Otherwise, a new version will be created, and will be assigned the next
-               * sequential id within the CryptoKey.
+               * sequential id within the CryptoKey. # IAM Permissions Authorization requires the following IAM
+               * permissions: - `cloudkms.cryptoKeyVersions.create` on `parent` when creating a new
+               * CryptoKeyVersion (when `crypto_key_version` is not specified), or
+               * `cloudkms.cryptoKeyVersions.update` on `crypto_key_version` when reimporting into an existing
+               * version - `cloudkms.importJobs.useToImport` on `import_job` Some key configurations require the
+               * following additional permissions: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent`
+               * when `algorithm` is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or
+               * `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when
+               * `algorithm` is `AES_128_CBC` or `AES_256_CBC` -
+               * `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when `algorithm` is `AES_128_CTR`
+               * or `AES_256_CTR`
                *
                * Create a request for the method "cryptoKeyVersions.import".
                *
@@ -10122,7 +10326,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
              * a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be
              * reimported into that version. Otherwise, a new version will be created, and will be assigned the
              * next sequential id within the CryptoKey. The CryptoKeyVersion will have trusted_wrapping_enabled
-             * set to true.
+             * set to true. # IAM Permissions Authorization requires the following IAM permissions: -
+             * `cloudkms.cryptoKeyVersions.create` on `parent` when creating a new CryptoKeyVersion (when
+             * `crypto_key_version` is not specified), or `cloudkms.cryptoKeyVersions.update` on
+             * `crypto_key_version` when reimporting into an existing version -
+             * `cloudkms.cryptoKeyVersions.trustedImportExport` on `importing_key`
              *
              * Create a request for the method "cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion".
              *
@@ -10152,7 +10360,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
                * specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key
                * material will be reimported into that version. Otherwise, a new version will be created, and
                * will be assigned the next sequential id within the CryptoKey. The CryptoKeyVersion will have
-               * trusted_wrapping_enabled set to true.
+               * trusted_wrapping_enabled set to true. # IAM Permissions Authorization requires the following
+               * IAM permissions: - `cloudkms.cryptoKeyVersions.create` on `parent` when creating a new
+               * CryptoKeyVersion (when `crypto_key_version` is not specified), or
+               * `cloudkms.cryptoKeyVersions.update` on `crypto_key_version` when reimporting into an existing
+               * version - `cloudkms.cryptoKeyVersions.trustedImportExport` on `importing_key`
                *
                * Create a request for the method "cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion".
                *
@@ -10792,14 +11004,19 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
             /**
              * Update a CryptoKeyVersion's metadata. state may be changed between ENABLED and DISABLED using
              * this method. See DestroyCryptoKeyVersion and RestoreCryptoKeyVersion to move between other
-             * states.
+             * states. # IAM Permissions Authorization requires the following IAM permission on the specified
+             * resource `crypto_key_version.name`: - `cloudkms.cryptoKeyVersions.update` In addition, when
+             * changing the `EkmConnection` associated with an `EXTERNAL_VPC` key version (for example, when
+             * updating ekm_connection_backend_override or changing protection_level from `EXTERNAL` to
+             * `EXTERNAL_VPC`), authorization requires the following IAM permission on the target
+             * `EkmConnection`: - `cloudkms.ekmConnections.use`
              *
              * Create a request for the method "cryptoKeyVersions.patch".
              *
              * This request holds the parameters needed by the cloudkms server.  After setting any optional
              * parameters, call the {@link Patch#execute()} method to invoke the remote operation.
              *
-             * @param name Output only. The resource name for this CryptoKeyVersion in the format
+             * @param name Identifier. The resource name for this CryptoKeyVersion in the format
              *        `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
              * @param content the {@link com.google.api.services.cloudkms.v1.model.CryptoKeyVersion}
              * @return the request
@@ -10820,7 +11037,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
               /**
                * Update a CryptoKeyVersion's metadata. state may be changed between ENABLED and DISABLED using
                * this method. See DestroyCryptoKeyVersion and RestoreCryptoKeyVersion to move between other
-               * states.
+               * states. # IAM Permissions Authorization requires the following IAM permission on the specified
+               * resource `crypto_key_version.name`: - `cloudkms.cryptoKeyVersions.update` In addition, when
+               * changing the `EkmConnection` associated with an `EXTERNAL_VPC` key version (for example, when
+               * updating ekm_connection_backend_override or changing protection_level from `EXTERNAL` to
+               * `EXTERNAL_VPC`), authorization requires the following IAM permission on the target
+               * `EkmConnection`: - `cloudkms.ekmConnections.use`
                *
                * Create a request for the method "cryptoKeyVersions.patch".
                *
@@ -10830,7 +11052,7 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
                * Patch#initialize(com.google.api.client.googleapis.services.AbstractGoogleClientRequest)} must
                * be called to initialize this instance immediately after invoking the constructor. </p>
                *
-               * @param name Output only. The resource name for this CryptoKeyVersion in the format
+               * @param name Identifier. The resource name for this CryptoKeyVersion in the format
              *        `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
                * @param content the {@link com.google.api.services.cloudkms.v1.model.CryptoKeyVersion}
                * @since 1.13
@@ -10901,13 +11123,13 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
               }
 
               /**
-               * Output only. The resource name for this CryptoKeyVersion in the format
+               * Identifier. The resource name for this CryptoKeyVersion in the format
                * `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
                */
               @com.google.api.client.util.Key
               private java.lang.String name;
 
-              /** Output only. The resource name for this CryptoKeyVersion in the format
+              /** Identifier. The resource name for this CryptoKeyVersion in the format
              `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
                */
               public java.lang.String getName() {
@@ -10915,7 +11137,7 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
               }
 
               /**
-               * Output only. The resource name for this CryptoKeyVersion in the format
+               * Identifier. The resource name for this CryptoKeyVersion in the format
                * `projects/locations/keyRings/cryptoKeys/cryptoKeyVersions`.
                */
               public Patch setName(java.lang.String name) {
@@ -11372,7 +11594,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
         public class ImportJobs {
 
           /**
-           * Create a new ImportJob within a KeyRing. ImportJob.import_method is required.
+           * Create a new ImportJob within a KeyRing. ImportJob.import_method is required. # IAM Permissions
+           * Authorization requires the following IAM permission on the specified resource `parent`: -
+           * `cloudkms.importJobs.create` In addition, when protection_level is `HSM_SINGLE_TENANT`,
+           * authorization requires the following IAM permission on the `SingleTenantHsmInstance` specified in
+           * crypto_key_backend: - `cloudkms.singleTenantHsmInstances.use`
            *
            * Create a request for the method "importJobs.create".
            *
@@ -11397,7 +11623,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
                 java.util.regex.Pattern.compile("^projects/[^/]+/locations/[^/]+/keyRings/[^/]+$");
 
             /**
-             * Create a new ImportJob within a KeyRing. ImportJob.import_method is required.
+             * Create a new ImportJob within a KeyRing. ImportJob.import_method is required. # IAM Permissions
+             * Authorization requires the following IAM permission on the specified resource `parent`: -
+             * `cloudkms.importJobs.create` In addition, when protection_level is `HSM_SINGLE_TENANT`,
+             * authorization requires the following IAM permission on the `SingleTenantHsmInstance` specified
+             * in crypto_key_backend: - `cloudkms.singleTenantHsmInstances.use`
              *
              * Create a request for the method "importJobs.create".
              *
@@ -11698,7 +11928,11 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           }
           /**
            * Gets the access control policy for a resource. Returns an empty policy if the resource exists and
-           * does not have a policy set.
+           * does not have a policy set. # IAM Permissions Authorization requires the following IAM permission
+           * on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy`
+           * (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) -
+           * `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for
+           * an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "importJobs.getIamPolicy".
            *
@@ -11725,7 +11959,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
             /**
              * Gets the access control policy for a resource. Returns an empty policy if the resource exists
-             * and does not have a policy set.
+             * and does not have a policy set. # IAM Permissions Authorization requires the following IAM
+             * permission on the specified `resource`, depending on the resource type: -
+             * `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a
+             * `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) -
+             * `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) -
+             * `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
              *
              * Create a request for the method "importJobs.getIamPolicy".
              *
@@ -12141,7 +12380,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
           }
           /**
            * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+           * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+           * Authorization requires the following IAM permission on the specified `resource`, depending on the
+           * resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+           * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for
+           * an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+           * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
            *
            * Create a request for the method "importJobs.setIamPolicy".
            *
@@ -12169,7 +12413,12 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
 
             /**
              * Sets the access control policy on the specified resource. Replaces any existing policy. Can
-             * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+             * return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions
+             * Authorization requires the following IAM permission on the specified `resource`, depending on
+             * the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) -
+             * `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy`
+             * (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) -
+             * `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
              *
              * Create a request for the method "importJobs.setIamPolicy".
              *
@@ -12290,7 +12539,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
            * Returns permissions that a caller has on the specified resource. If the resource does not exist,
            * this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is
            * designed to be used for building permission-aware UIs and command-line tools, not for
-           * authorization checking. This operation may "fail open" without warning.
+           * authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling
+           * this method does not require any IAM permissions on `resource`. The response returns the subset
+           * of the requested `permissions` that the caller has on `resource`.
            *
            * Create a request for the method "importJobs.testIamPermissions".
            *
@@ -12320,7 +12571,9 @@ public class CloudKMS extends com.google.api.client.googleapis.services.json.Abs
              * Returns permissions that a caller has on the specified resource. If the resource does not
              * exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This
              * operation is designed to be used for building permission-aware UIs and command-line tools, not
-             * for authorization checking. This operation may "fail open" without warning.
+             * for authorization checking. This operation may "fail open" without warning. # IAM Permissions
+             * Calling this method does not require any IAM permissions on `resource`. The response returns
+             * the subset of the requested `permissions` that the caller has on `resource`.
              *
              * Create a request for the method "importJobs.testIamPermissions".
              *

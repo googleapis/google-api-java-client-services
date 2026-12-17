@@ -41,7 +41,7 @@ public final class EkmConfig extends com.google.api.client.json.GenericJson {
   private java.lang.String defaultEkmConnection;
 
   /**
-   * Output only. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
+   * Identifier. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
    * The value may be {@code null}.
    */
   @com.google.api.client.util.Key
@@ -67,7 +67,7 @@ public final class EkmConfig extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
+   * Identifier. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
    * @return value or {@code null} for none
    */
   public java.lang.String getName() {
@@ -75,7 +75,7 @@ public final class EkmConfig extends com.google.api.client.json.GenericJson {
   }
 
   /**
-   * Output only. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
+   * Identifier. The resource name for the EkmConfig in the format `projects/locations/ekmConfig`.
    * @param name name or {@code null} for none
    */
   public EkmConfig setName(java.lang.String name) {
